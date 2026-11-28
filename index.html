@@ -4842,7 +4842,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.100.3</div>
+      <div class="ver">גרסה 7.100.4</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -4991,7 +4991,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="invstage3fix-2026-11-28a">גרסה 7.100.3</div>
+    <div class="side-foot" title="inve2e-2026-11-28a">גרסה 7.100.4</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -13153,7 +13153,7 @@ function invTools(){
 function invViews(){
   const el = $('#inv-views'); if(!el) return;
   const act = INV.filter(invActionable).length;
-  const rec = INV.filter(r=>Number(r.qty_recommended)>0).length;
+  const rec = INV.filter(r=>Number(r.qty_recommended)>0 && !invIsKit(r)).length;   /* 7.100.4: בלי ערכות להרכבה */
   const exc = INV_LOADED ? invIssues(INV).total : 0;
   const V = [['act','מה לעשות עכשיו',act],['dash','סקירת מלאי',null],['rec','המלצות רכש',rec],
              ['bsk','סל הזמנה',invBskCount()],   /* 7.100.0 — invplan */
@@ -13355,8 +13355,9 @@ function invGroups(rows, fld){
 }
 function invGrpHead(t){
   if(!(t.cap>0)) t.cap = Number(INV_DEF && INV_DEF.container_cbm) || 0;   /* 7.100.0 — ברירת המחדל מ"הגדרות מלאי" */
-  const pct = t.cap>0 ? Math.round(t.cbm/t.cap*100) : null;
-  const bar = pct==null
+  const pct = (t.cap>0 && t.key !== '__none') ? Math.round(t.cbm/t.cap*100) : null;   /* 7.100.4: בלי ספק — אין מכולה */
+  const bar = t.key === '__none' ? '<span class="mt">נפח <b>' + invD(t.cbm,2) + '</b> מ״ק · לשיוך ספק: כרטיס המק״ט ← פרמטרי תכנון</span>'
+    : pct==null
     ? '<span class="mt">נפח <b>' + invD(t.cbm,2) + '</b> מ״ק · לא הוגדר נפח מכולה לספק</span>'
     : '<div class="inv-bar" title="' + esc(invD(t.cbm,2) + ' מ״ק מתוך ' + invD(t.cap,2)) + '"><i class="' + (pct>100?'over':'') + '" style="width:' + Math.min(100,pct) + '%"></i></div>'
       + '<span class="mt"><b>' + pct + '%</b> ממכולה</span>';
@@ -13485,7 +13486,8 @@ function invDash(){
 }
 
 function invRec(){
-  const rows = invFiltered().filter(r=>Number(r.qty_recommended)>0);
+  const all = invFiltered().filter(r=>Number(r.qty_recommended)>0);
+  const rows = all.filter(r=>!invIsKit(r)), kits = all.filter(invIsKit);   /* 7.100.4 */
   const a = invAgg(rows);
   let h = '<div class="stats">'
     + '<div class="stat"><div class="n">' + fmtNum(a.n)     + '</div><div class="l">מק״טים להזמנה</div></div>'
@@ -13494,13 +13496,22 @@ function invRec(){
     + '<div class="stat"><div class="n">' + invD(a.cbm,2)   + '</div><div class="l">מ״ק נדרשים</div></div>'
     + '</div>';
   h += '<div class="note">זהו הפלט הקלאסי של מודל (R,s,S): ההשלמה עד רמת היעד עבור מק״טים שפוזיציית המלאי שלהם ירדה מתחת לנקודת ההזמנה. הוא אינו כולל מק״טים שההזמנה שלהם מאחרת או שהיתרה שלהם שלילית — אלה נמצאים במסך "מה לעשות עכשיו".</div>';
-  if(!rows.length) return h + '<div class="empty">אין המלצות רכש בסינון הנוכחי</div>';
-  if(invMgr()) h += invSelBar();   /* 7.100.0 — invplan */
-  invGroups(rows).forEach((t,i)=>{
-    h += '<div class="inv-grp">' + invGrpHead(t)
-      + invTable(t.rows.slice().sort((x,y)=>(Number(y.value_at_risk)||0)-(Number(x.value_at_risk)||0)), invRecCols(), 'inv-g'+i)
+  if(!rows.length) h += '<div class="empty">אין המלצות רכש בסינון הנוכחי</div>';
+  else {
+    if(invMgr()) h += invSelBar();   /* 7.100.0 — invplan */
+    invGroups(rows).forEach((t,i)=>{
+      h += '<div class="inv-grp">' + invGrpHead(t)
+        + invTable(t.rows.slice().sort((x,y)=>(Number(y.value_at_risk)||0)-(Number(x.value_at_risk)||0)), invRecCols(), 'inv-g'+i)
+        + '</div>';
+    });
+  }
+  if(kits.length){
+    const k = invAgg(kits);
+    h += '<div class="inv-sec" id="inv-kits"><div class="inv-sec-h">להרכבה אצלנו — לא לרכישה <span class="sub">' + fmtNum(k.n) + ' ערכות · ' + fmtNum(k.units) + ' יחידות · ' + shekel(k.cost) + '</span></div>'
+      + '<div class="note">מוצרים שמרכיבים אצלנו מרכיבים (עץ המוצר במודול התמחור). הכמות היא כמה להרכיב כדי לחזור לרמת היעד. אין מה להזמין מספק — הרכיבים שלהם מתוכננים בנפרד, והביקוש שלהם כבר כולל את הערכות. לכן הם אינם נספרים בסיכום הרכש שלמעלה ואינם נכנסים לסל.</div>'
+      + invTable(kits.slice().sort((x,y)=>(Number(y.value_at_risk)||0)-(Number(x.value_at_risk)||0)), INV_REC_COLS, 'inv-gk')
       + '</div>';
-  });
+  }
   return h;
 }
 
@@ -13663,11 +13674,11 @@ window.openInv = pn => {
   runCardHooks('inv', pn);
   invDemandExtras(r);
 };
-/* 7.100.2 — invstage3: מה שהמנוע עושה בביקוש, בכרטיס.
-   פרויקטים — ord.v_inv_sales_clean: הזמנה בודדת ≥ project_factor × המכירה החודשית הרגילה (חציון); העודף לא נספר
-   בתחזית ובמלאי הביטחון (רומן: "לא לספור את העודף ... אבל כן לציין זאת").
-   מורכבים — ord.v_inv_bom_links: ביקוש האב × הכמות ברכיב נוסף לביקוש הרכיב (רומן: "בפריטים שמרכיבים מוצר אב
-   אז להתחשב בזה גם כמובן"). ביקוש האב נלקח מ-INV — אותו מספר שהמנוע מחשב.
+/* 7.100.2 → 7.100.4 — מה שהמנוע עושה בביקוש, בכרטיס.
+   פרויקטים — ord.v_inv_sales_clean.proj_excess: הזמנה בודדת ≥ project_factor × המכירה החודשית הרגילה (חציון המכירה
+   הישירה); העודף לא נספר בתחזית ובמלאי הביטחון (רומן: "לא לספור את העודף ... אבל כן לציין זאת").
+   ערכות — kit_qty לכל חודש: מה שנגזר מהזמנות של ערכות שהרכיב נכנס אליהן, פחות מה שכבר נרשם לרכיב בשורה משלו באותה
+   הזמנה (inventory-sync v35). זה המספר שהמנוע סופר; האבות מ-ord.v_inv_bom_links מוצגים כמידע.
    כשל או ריק ⇒ לא מוצג דבר; תשובה מאוחרת לכרטיס אחר נזרקת. */
 async function invDemandExtras(r){
   const pn = r.partname, mine = () => { const b = $('#inv-dmx'); return b && b.dataset.pn === String(pn) ? b : null; };
@@ -13694,7 +13705,10 @@ async function invDemandExtras(r){
   }
   if(kr.length){
     /* 7.100.3: מה שהמנוע סופר — kit_qty לכל חודש (פירוק לפי הזמנה, רק כשהרכיב לא רשום בשורה משלו) */
-    const tot = kr.reduce((s, x) => s + (Number(x.kit_qty) || 0), 0), n = rows.length || 1;
+    const tot = kr.reduce((s, x) => s + (Number(x.kit_qty) || 0), 0);
+    /* 7.100.4: הממוצע על פני חודשי ההיסטוריה (מהחודש הראשון שיש בו שורה ועד היום), לא רק חודשים עם שורה */
+    const fy = rows.map(x => String(x.ym || '')).filter(Boolean).sort()[0] || '', nd = new Date();
+    const n = fy ? Math.max(1, (nd.getFullYear() - Number(fy.slice(0, 4))) * 12 + (nd.getMonth() + 1 - Number(fy.slice(5, 7))) + 1) : 1;
     const par = bl.map(b => esc(b.parent) + ' ×' + invD(b.qty, 0)).join(' · ');
     h += '<div class="inv-sec-h">ביקוש דרך מוצרים מורכבים <span class="sub">' + invN(tot) + ' יח׳ ב-' + n + ' חודשים · ממוצע ' + invD(tot / n, 1) + ' לחודש</span></div>'
       + '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>חודש</th><th>דרך מוצרים מורכבים</th><th>מכירה ישירה</th></tr></thead><tbody>'
@@ -13742,7 +13756,11 @@ window.invAct = async (kind, val)=>{
    🔴 סל שסומן "הוזמן" נספר במנוע כרכש בדרך עד שההזמנה (po_ordname) מגיעה מפריוריטי (po-sync) — כך ההמלצה יורדת
       מהרשימה ולא נספרת פעמיים. מספר ההזמנה חובה (check במסד), וסל שהוזמן/בוטל קפוא (RLS).
    🔴 נפח = inv_params.ship_cbm בלבד (נפח משלוח). מידות המוצר בכרטיס הפריט הן של מוצר מורכב ואינן מזינות מכולה. */
-let INV_P = {}, INV_SUP = [], INV_DEF = {}, INV_BSK = [], INV_POS = new Set(), INV_SEL = {};
+let INV_P = {}, INV_SUP = [], INV_DEF = {}, INV_BSK = [], INV_POS = new Map(), INV_SEL = {};
+/* 7.100.4: ערכה = אב בעץ המוצר שמרכיבים אצלנו (מורכב, או שמעולם לא נרכש כיחידה) — ord.v_inv_bom_links.
+   ההמלצה שלה היא להרכבה, לא לרכש; הרכיבים שלה מתוכננים עם הביקוש שלה (kit_qty). */
+let INV_KIT = new Set();
+const invIsKit = r => INV_KIT.has(r.partname);
 async function invAuxLoad(){
   const S = sb.schema('ord');
   const safe = p => Promise.resolve(p).then(r => r, e => ({ data:null, error:e }));
@@ -13761,12 +13779,14 @@ async function invAuxLoad(){
     const lines = q[4].error ? [] : (q[4].data || []);
     INV_BSK = (q[3].data || []).map(b => Object.assign({}, b, { lines: lines.filter(l => l.basket_id === b.id) }));
     const pos = INV_BSK.filter(b => b.status === 'הוזמן' && b.po_ordname).map(b => b.po_ordname);
-    INV_POS = new Set();
+    INV_POS = new Map();
     if(pos.length){
-      const r = await safe(S.from('purchase_orders').select('ordname').in('ordname', pos));
-      if(!r.error) (r.data || []).forEach(x => INV_POS.add(x.ordname));
+      const r = await safe(S.from('purchase_orders').select('ordname,supplier_no,priority_status').in('ordname', pos));
+      if(!r.error) (r.data || []).forEach(x => INV_POS.set(x.ordname, x));
     }
   }
+  const kq = await safe(S.from('v_inv_bom_links').select('parent'));
+  if(!kq.error) INV_KIT = new Set((kq.data || []).map(x => x.parent));
 }
 const invSupName = code => { const s = INV_SUP.find(x => x.supplier_code === code); return s ? (s.supplier_name || code) : (code || ''); };
 const invBskDraft = code => INV_BSK.find(b => b.status === 'טיוטה' && b.supplier_code === code);
@@ -13799,7 +13819,7 @@ function invSelSet(pn, on){
   const r = INV.find(x => x.partname === pn);
   const rec = Number(r && r.qty_recommended) || 0;
   /* 7.100.1 (סקירה): כמות לא תקינה/0 בתיבה ⇒ ההמלצה — וגם בתיבה, כדי שמה שנשמר בסל הוא מה שרואים */
-  if(typeof v === 'number' && v > 0) INV_SEL[pn] = Math.round(v);
+  if(typeof v === 'number' && v > 0) INV_SEL[pn] = Math.max(1, Math.round(v));
   else { INV_SEL[pn] = rec; if(inp) inp.value = String(rec); }
   if(!(INV_SEL[pn] > 0)){ delete INV_SEL[pn]; const cb = document.querySelector('.inv-sel[data-sel="' + invCss(pn) + '"]'); if(cb) cb.checked = false; }
 }
@@ -13816,7 +13836,7 @@ function invSelChange(ev){
        חיובית מעדכנת · 0 מבטל את הבחירה · ערך לא תקין חוזר לכמות הקודמת. הסימון קורא את התיבה (invSelSet). */
     const pn = t.dataset.q, v = numIn(t.value), cb = document.querySelector('.inv-sel[data-sel="' + invCss(pn) + '"]');
     const r = INV.find(x => x.partname === pn), prev = INV_SEL[pn] != null ? INV_SEL[pn] : (Number(r && r.qty_recommended) || 0);
-    if(typeof v === 'number' && v > 0){ t.value = String(Math.round(v)); if(INV_SEL[pn] != null) INV_SEL[pn] = Math.round(v); }
+    if(typeof v === 'number' && v > 0){ const q1 = Math.max(1, Math.round(v)); t.value = String(q1); if(INV_SEL[pn] != null) INV_SEL[pn] = q1; }
     else if(v === 0){ if(INV_SEL[pn] != null){ delete INV_SEL[pn]; if(cb) cb.checked = false; toast('כמות 0 — השורה הוסרה מהבחירה'); } }
     else { t.value = String(prev); toast('כמות לא תקינה — הוחזרה ל-' + prev); }
   } else if(t.classList.contains('inv-bq')){
@@ -13920,15 +13940,22 @@ function invBasket(){
       + ordered.map(b => '<tr><td>' + esc(invSupName(b.supplier_code)) + '</td><td dir="ltr">' + esc(b.po_ordname || '') + '</td><td>' + invDate(b.ordered_at) + '</td>'
           + '<td>' + fmtNum(b.lines.length) + '</td><td>' + fmtNum(b.lines.reduce((s, l) => s + (Number(l.qty) || 0), 0)) + '</td>'
           + '<td>' + invBskState(b) + '</td>'
-          + (invMgr() && !INV_POS.has(b.po_ordname) ? '<td><button class="inv-btn ghost" data-inv-act="bskfix" data-inv-val="' + esc(b.id) + '">תיקון מספר</button> '
-              + '<button class="inv-btn ghost" data-inv-act="bskcancel" data-inv-val="' + esc(b.id) + '">ביטול</button></td>' : (invMgr() ? '<td></td>' : '')) + '</tr>').join('')
+          + (invMgr() ? '<td><button class="inv-btn ghost" data-inv-act="bskfix" data-inv-val="' + esc(b.id) + '">תיקון מספר</button> '
+              + '<button class="inv-btn ghost" data-inv-act="bskcancel" data-inv-val="' + esc(b.id) + '">ביטול</button></td>' : '') + '</tr>').join('')
       + '</tbody></table></div></div>';
   }
   return h;
 }
 /* 7.100.1: המנוע סופר סל "הוזמן" כבדרך רק 14 יום מהסימון ועד שההזמנה מופיעה בסנכרון (inv_review_fixes.20261128.sql) */
 function invBskState(b){
-  if(INV_POS.has(b.po_ordname)) return 'נקלטה מפריוריטי — נספרת מההזמנה עצמה';
+  const po = INV_POS.get(b.po_ordname);
+  if(po){   /* 7.100.4: מספר שהוקלד יכול להיות של הזמנה אחרת — אז הכמויות אינן נספרות בכלל */
+    if(po.supplier_no && b.supplier_code && String(po.supplier_no) !== String(b.supplier_code))
+      return '<b style="color:var(--red)">ההזמנה ' + esc(b.po_ordname) + ' שייכת לספק אחר — הכמויות אינן נספרות. לתקן את המספר</b>';
+    if(/בוטל|סגור/.test(String(po.priority_status || '')))
+      return '<b style="color:var(--red)">ההזמנה ' + esc(b.po_ordname) + ' סגורה או מבוטלת בפריוריטי — הכמויות אינן נספרות</b>';
+    return 'נקלטה מפריוריטי — נספרת מההזמנה עצמה';
+  }
   const age = b.ordered_at ? (Date.now() - new Date(b.ordered_at).getTime()) / 86400000 : 0;
   return age > 14 ? '<b style="color:var(--red)">לא נמצאה בפריוריטי 14 יום — אינה נספרת. לתקן את המספר או לבטל</b>' : 'ממתינה לסנכרון — נספרת כבדרך';
 }
@@ -13974,8 +14001,10 @@ async function invBskOrder(bid){
   const r = await sb.schema('ord').from('inv_baskets').update({ status:'הוזמן', po_ordname:v })
     .eq('id', bid).eq('status', 'טיוטה').select('id');
   if(r.error || !(r.data || []).length){ toast('הסימון נכשל' + (r.error ? ' — ' + invErrText(r.error) : ' — ייתכן שהסל כבר סומן')); await invAuxLoad(); invBody(); return; }
-  const ex = await sb.schema('ord').from('purchase_orders').select('ordname').eq('ordname', v).limit(1);
-  if(!ex.error && !(ex.data || []).length) toast('סומן הוזמן — ' + v + '. ההזמנה עוד לא בסנכרון: הכמויות נספרות כבדרך עד שתגיע (עד 14 יום)');
+  const ex = await sb.schema('ord').from('purchase_orders').select('ordname,supplier_no').eq('ordname', v).limit(1);
+  const poRow = !ex.error && (ex.data || [])[0];
+  if(!ex.error && !poRow) toast('סומן הוזמן — ' + v + '. ההזמנה עוד לא בסנכרון: הכמויות נספרות כבדרך עד שתגיע (עד 14 יום)');
+  else if(poRow && poRow.supplier_no && String(poRow.supplier_no) !== String(b.supplier_code)) await sysAlert('ההזמנה ' + v + ' קיימת בפריוריטי אבל שייכת לספק אחר. הסל סומן, אך הכמויות לא ייספרו — יש לתקן את המספר בטבלת "הוזמנו".');
   else toast('סומן הוזמן — ' + v + '. התכנון מתעדכן');
   await invLoad(true);
 }
@@ -14007,7 +14036,7 @@ function invBskXls(bid){
 /* ---- כרטיס המלאי: פרמטרי תכנון עריכים ----
    [שדה, תווית, יחידה, סוג] — sup: ספק · int: ימים · pct: אחוז (נשמר כשבר) · num: מספר חיובי · dem: ביקוש (0 מותר) */
 const INV_PF = [
-  ['supplier_code','ספק','','sup'], ['lead_days','זמן אספקה','ימים','int'], ['lead_sd_days','סטיית זמן אספקה','ימים','int'],
+  ['supplier_code','ספק','','sup'], ['lead_days','זמן אספקה','ימים','int'], ['lead_sd_days','סטיית זמן אספקה','ימים','int0'],
   ['review_days','מחזור בדיקה','ימים','int'], ['service_level','רמת זמינות','%','pct'], ['min_order_qty','מינימום הזמנה','יח׳','num'],
   ['pack_size','כפולת הזמנה','יח׳','num'], ['max_cover_months','תקרת כיסוי','חודשים','num'], ['manual_monthly_demand','ביקוש חודשי ידני','יח׳','dem'],
   ['ship_cbm','נפח משלוח ליחידה','מ״ק','num'], ['ship_kg','משקל משלוח ליחידה','ק״ג','num'], ['cartons_per_unit','קרטונים ליחידה','','num']
@@ -14065,7 +14094,7 @@ function invParse(raw, k){
   if(k === 'sup' || k === 'txt') return { ok:true, v:s };
   const n = invNum(s);
   if(typeof n !== 'number' || n < 0) return { ok:false };
-  if(k === 'int') return (n === Math.round(n) && n <= 400) ? { ok:true, v:n } : { ok:false };
+  if(k === 'int' || k === 'int0') return (n === Math.round(n) && n <= 400 && (k === 'int0' || n >= 1)) ? { ok:true, v:n } : { ok:false };
   if(k === 'pct') return (n >= 50 && n <= 99.9) ? { ok:true, v:Math.round(n * 10) / 1000 } : { ok:false };
   if(k === 'dem') return { ok:true, v:n };
   return n > 0 ? { ok:true, v:n } : { ok:false };
@@ -14148,7 +14177,7 @@ const INVSET_SUP = [
 ];
 /* [כותרת באקסל, שדה, סוג] — עמודות שאינן כאן נקראות כמידע בלבד */
 const INV_PX = [
-  ['ספק (קוד)','supplier_code','sup'], ['זמן אספקה (ימים)','lead_days','int'], ['סטיית זמן אספקה','lead_sd_days','int'],
+  ['ספק (קוד)','supplier_code','sup'], ['זמן אספקה (ימים)','lead_days','int'], ['סטיית זמן אספקה','lead_sd_days','int0'],
   ['מחזור בדיקה','review_days','int'], ['רמת זמינות %','service_level','pct'], ['מינימום הזמנה','min_order_qty','num'],
   ['כפולת הזמנה','pack_size','num'], ['תקרת כיסוי (חודשים)','max_cover_months','num'], ['ביקוש חודשי ידני','manual_monthly_demand','dem'],
   ['נפח משלוח ליחידה (מ״ק)','ship_cbm','num'], ['משקל משלוח ליחידה (ק״ג)','ship_kg','num'], ['קרטונים ליחידה','cartons_per_unit','num'], ['הערות','notes','txt']
@@ -14190,7 +14219,7 @@ function invSetPaint(){
     + INVSET_DEF.map(([f, l, u, k]) => { const v = invSetShow(k, D[f]);
         return '<label>' + esc(l) + (u ? ' (' + esc(u) + ')' : '') + '<input id="isd-' + f + '" inputmode="decimal" dir="ltr" data-o="' + esc(v) + '" value="' + esc(v) + '"' + dis + '></label>'; }).join('')
     + '</div>' + (ed ? '<div class="invset-act"><button type="button" class="st-save" onclick="invSetSaveDef()">שמירה</button><span class="st-msg" id="isd-msg"></span></div>' : '') + '</section>';
-  h += '<section class="st-card"><div class="st-hd"><h3>ספקים</h3><small>זמן האספקה נמדד מהזמנות הרכש — ימים מההזמנה עד המשלוח הראשון, כלומר עד הנמל — ולתכנון מתווספים ימי השחרור. דריסה גוברת על הנמדד ואינה מוחקת אותו; ריק = הנמדד</small></div>'
+  h += '<section class="st-card"><div class="st-hd"><h3>ספקים</h3><small>זמן האספקה נמדד מהזמנות הרכש — ימים מההזמנה עד המשלוח הראשון, כלומר עד הנמל — ולתכנון מתווספים ימי השחרור. הדריסה היא סך הימים מההזמנה עד המחסן (כולל שחרור), גוברת על הנמדד ואינה מוחקת אותו; ריק = הנמדד + ימי השחרור</small></div>'
     + '<div class="tbl-wrap"><table class="tbl invset-tbl"><thead><tr><th>ספק</th><th>מטבע</th><th>מדידות</th><th>נמדד (ימים)</th>' + INVSET_SUP.map(x => '<th>' + esc(x[1]) + '</th>').join('') + (ed ? '<th></th>' : '') + '</tr></thead><tbody>'
     + INVSET.sup.map(s => '<tr data-sup="' + esc(s.supplier_code) + '"><td>' + esc(s.supplier_name || s.supplier_code) + '</td><td>' + esc(s.currency || '') + '</td><td>' + fmtNum(s.obs_count || 0) + '</td><td>' + (s.lead_days_median != null ? fmtNum(s.lead_days_median) : '—') + '</td>'
         + INVSET_SUP.map(([f, l, k]) => { const v = invSetShow(k, s[f]);
@@ -17339,7 +17368,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'invstage3fix-2026-11-28a';
+const BUILD_ID = 'inve2e-2026-11-28a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
