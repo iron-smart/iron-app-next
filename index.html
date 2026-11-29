@@ -4641,20 +4641,24 @@ tr.lb-on td{ background-color:#eef5fd !important; }
 #tab-sana .sa-glh{ display:flex; align-items:baseline; gap:var(--sp-2); flex-wrap:wrap; margin:0 0 var(--sp-2); font-size:var(--fs-sm); color:var(--ink-3); }
 #tab-sana .sa-glh > b{ color:var(--navy); font-size:var(--fs-md); }
 #tab-sana .sa-glh .sa-gle{ margin-inline-start:auto; }
-#tab-sana .sa-glv{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-4) var(--sp-6); }
-#tab-sana .sa-glm{ display:flex; flex-direction:column; gap:var(--sp-0h); min-width:0; }
-#tab-sana .sa-glm > .l{ font-size:var(--fs-sm); font-weight:700; color:var(--ink-1); }
-#tab-sana .sa-glm > b{ font-size:var(--fs-h); font-weight:800; color:var(--navy); line-height:1.1; }
-#tab-sana .sa-glm > .v{ font-size:var(--fs-sm); color:var(--ink-2); white-space:nowrap; }
+/* 7.108.1 — goalsclean: אותן עמודות ואותו רווח של ‎.sa-kpis — מתהליכי מכירה מתחת ל"מכירות החודש", הטבעות מתחת לחמשת האריחים,
+   עם אותו קו מפריד. הגופנים של מתהליכי מכירה = של האריחים (תווית · מספר · פירוט). */
+#tab-sana .sa-glv{ display:grid; grid-template-columns:minmax(0,1.5fr) repeat(5,minmax(0,1fr)); column-gap:var(--sp-5); row-gap:var(--sp-4); align-items:start; }
+#tab-sana .sa-glm{ grid-column:1; display:flex; flex-direction:column; gap:var(--sp-0h); min-width:0; }
+#tab-sana .sa-glm > .l{ font-size:var(--fs-sm); font-weight:700; color:var(--ink-3); }
+#tab-sana .sa-glm > b{ font-size:var(--fs-h); font-weight:800; color:var(--navy); line-height:1.35; }
+#tab-sana .sa-glm > .v{ font-size:var(--fs-sm); color:var(--ink-2); white-space:nowrap; line-height:1.5; }
 #tab-sana .sa-glm > .s{ font-size:var(--fs-sm); font-weight:700; white-space:nowrap; }
-#tab-sana .sa-glm > .pj{ font-size:var(--fs-sm); font-weight:600; color:var(--ink-3); white-space:nowrap; }
+#tab-sana .sa-glm > .pj{ font-size:var(--fs-sm); color:var(--ink-2); white-space:nowrap; line-height:1.5; }
 #tab-sana .sa-glm > .ok{ color:var(--green); }
 #tab-sana .sa-glm > .mid{ color:var(--amber); }
 #tab-sana .sa-glm > .bad{ color:var(--red); }
 /* 7.106.1 — goalsrings: הטבעות תופסות את הרוחב שהקו פינה, וגדלו (4.75rem ⇒ 7rem) */
-#tab-sana .sa-glrs{ flex:1 1 30rem; min-width:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(8rem, 1fr)); gap:var(--sp-4); }
+#tab-sana .sa-glrs{ grid-column:2 / -1; min-width:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(6.5rem, 1fr)); gap:var(--sp-3); align-items:start; }
+#tab-sana .sa-glm + .sa-glrs{ border-inline-start:1px solid var(--line-soft); padding-inline-start:var(--sp-5); }
+#tab-sana .sa-glrs:only-child{ grid-column:1 / -1; }
 #tab-sana .sa-glring{ display:flex; flex-direction:column; align-items:center; gap:var(--sp-1); min-width:0; text-align:center; }
-#tab-sana .sa-glring svg{ display:block; width:7rem; height:7rem; }
+#tab-sana .sa-glring svg{ display:block; width:min(7rem, 100%); height:auto; aspect-ratio:1; }   /* 7.108.1 — מתכווצת לעמודה: עד 7 טבעות בשורה אחת ב-1440 */
 #tab-sana .sa-glring .tr{ fill:none; stroke:var(--hol-bg); stroke-width:7; }
 #tab-sana .sa-glring .fl{ fill:none; stroke:var(--green); stroke-width:7; }
 #tab-sana .sa-glring.st-mid .fl{ stroke:var(--amber); }
@@ -4662,7 +4666,8 @@ tr.lb-on td{ background-color:#eef5fd !important; }
 #tab-sana .sa-glring .tk{ stroke:var(--ink-1); stroke-width:2; }
 #tab-sana .sa-glring text{ font-size:var(--fs-md); font-weight:800; fill:var(--ink-1); }
 #tab-sana .sa-glring text.xl{ font-size:var(--fs-sm); }
-#tab-sana .sa-glrl{ font-size:var(--fs-md); font-weight:700; color:var(--ink-1); }
+#tab-sana .sa-glrl{ font-size:var(--fs-md); font-weight:700; color:var(--ink-1); line-height:1.6; }
+#tab-sana .sa-glrl .pill{ border:1px solid transparent; }   /* 7.108.1 — השבב הניטרלי ("אתר") בלי מסגרת היה נמוך ב-2px, והסכום שמתחתיו זז (נמדד); המסגרת הצבעונית שבשורה (selSty) דורסת */
 #tab-sana .sa-glrv{ font-size:var(--fs-sm); color:var(--ink-2); white-space:nowrap; }
 #tab-sana .sa-gln{ margin-top:var(--sp-2); font-size:var(--fs-xs); color:var(--ink-3); }
 /* 7.99.0 — חץ שמקפל כרטיס ("מכירות חודשיות", "סך המכירות"); מקופל ⇒ רק הכותרת. (1,2,1) גובר על #tab-sana .sa-mbars{display:grid} (1,1,0) */
@@ -4714,6 +4719,9 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   #tab-sana .sa-kpi.all + .sa-kpi{ border-inline-start:0; padding-inline-start:0; }
   #tab-sana .sa-kpi > b{ font-size:max(var(--fs-md), min(var(--fs-h), 2.8cqi)); }
   #tab-sana .sa-kpi.main > b{ font-size:max(var(--fs-h), min(calc(var(--fs-h) * 1.5), 4.4cqi)); }
+  #tab-sana .sa-glv{ grid-template-columns:minmax(0,1fr); }   /* 7.108.1 — האריחים כבר אינם בשורה אחת: מתהליכי מכירה למעלה, הטבעות מתחת */
+  #tab-sana .sa-glrs, #tab-sana .sa-glrs:only-child{ grid-column:1; }
+  #tab-sana .sa-glm + .sa-glrs{ border-inline-start:0; padding-inline-start:0; }
 }
 @media(max-width:1024px){
   #tab-sana .sa-kpis{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--sp-4); }
@@ -4726,7 +4734,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
 @media(max-width:759.98px){
   #tab-sana .sa-card, #tab-mkt .mkt-card{ padding:var(--sp-3); }
   #tab-sana .sa-glv{ gap:var(--sp-3); }   /* 7.99.0 — יעדי החודש בטלפון · 7.106.1 — בלי הקו; הטבעות ברוחב מלא מתחת למספרים */
-  #tab-sana .sa-glrs{ flex-basis:100%; grid-template-columns:repeat(auto-fill, minmax(7.5rem, 1fr)); }
+  #tab-sana .sa-glrs{ grid-template-columns:repeat(auto-fill, minmax(7.5rem, 1fr)); }
   #tab-sana .sa-mbars{ gap:var(--sp-0h); height:calc(var(--sp-6) * 4); }
   #tab-sana .sa-mbt small{ display:none; }
 }
@@ -4881,7 +4889,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.108.0</div>
+      <div class="ver">גרסה 7.108.1</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5034,7 +5042,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="plannerprod-2026-11-29a">גרסה 7.108.0</div>
+    <div class="side-foot" title="goalsclean-2026-11-29a">גרסה 7.108.1</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -17685,7 +17693,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'plannerprod-2026-11-29a';
+const BUILD_ID = 'goalsclean-2026-11-29a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -25292,21 +25300,18 @@ function saGoals(m, D, G, to){
   const W = saWd(m), left = W.tot - W.done, sg = SA_GL_SEGS.filter(s=>G.seg[s] > 0);
   const hd = '<div class="sa-glh"><b>יעדי החודש</b> <small>'+esc(ml)+(W.past ? '' : ' · '+(left===1 ? 'נותר יום עבודה אחד' : 'נותרו '+left+' ימי עבודה'))+'</small>'+ed+'</div>';
   if(!(G.sales > 0 || G.web > 0 || sg.length)) return '<div class="sa-gl" id="sa-gl">'+hd+'<div class="sa-gln">לא הוגדרו יעדים לחודש הזה.</div></div>';
-  const free = X ? SA_GL_SEGS.filter(s=>!(G.seg[s] > 0)).map(s=>[s, segAct(s)]).filter(z=>z[1] > 0) : [];
   let main = '';
   if(G.sales > 0){
-    const act = +(bc.sales||{}).net||0, goal = G.sales, st = saGlSt(act, goal, W.frac), gap = act - goal * W.frac;
+    const act = +(bc.sales||{}).net||0, goal = G.sales;
     const pj = (!W.past && W.done > 0) ? act / W.done * W.tot : null;
-    const s1 = W.past ? (act >= goal - .5 ? '<span class="s ok">✓ היעד הושג</span>' : '<span class="s bad">חסר '+saMoney(goal - act)+' ליעד</span>')
-      : (Math.abs(gap) < goal * .02 ? '<span class="s ok">בקצב</span>' : gap > 0 ? '<span class="s ok">מקדים ב-'+saMoney(gap)+'</span>'
-        : '<span class="s '+(st==='mid' ? 'mid' : 'bad')+'">מאחור ב-'+saMoney(-gap)+'</span>');
-    main = '<div class="sa-glm" data-k="sales"><span class="l">מתהליכי מכירה</span><b>'+Math.round(100 * act / goal)+'%</b><span class="v">'+saMoney(act)+' מתוך '+saMoney(goal)+'</span>'+s1+
+    main = '<div class="sa-glm" data-k="sales"><span class="l">מתהליכי מכירה</span><b>'+Math.round(100 * act / goal)+'%</b><span class="v">'+saMoney(act)+' מתוך '+saMoney(goal)+'</span>'+
       (pj != null ? '<span class="pj">צפי לסוף החודש '+saMoney(pj)+'</span>' : '')+'</div>';
   }
   const sc = cuSegColors();
-  const rings = sg.map(s=>saGlRing(mdPill(s, sc), segAct(s), G.seg[s], W, s)).join('')+(G.web > 0 ? saGlRing('אתר', +(bc.web||{}).net||0, G.web, W, 'web') : '');
-  return '<div class="sa-gl" id="sa-gl">'+hd+'<div class="sa-glv">'+main+(rings ? '<div class="sa-glrs">'+rings+'</div>' : '')+'</div>'+
-    (free.length ? '<div class="sa-gln sa-sub">מתהליכים בלי יעד: '+free.map(z=>esc(z[0])+' '+saMoney(z[1])).join(' · ')+'</div>' : '')+'</div>';
+  const rings = sg.map(s=>saGlRing(mdPill(s, sc), segAct(s), G.seg[s], W, s)).join('')+(G.web > 0 ? saGlRing(mdPill('אתר', {}), +(bc.web||{}).net||0, G.web, W, 'web') : '');   /* 7.108.1 — שבב ניטרלי: כל השמות באותו גובה */
+  /* 7.108.1 — goalsclean (רומן, 29/11/2026: "תוריד: מתהליכים בלי יעד … מאחור ב-…, ותיישר את כל השורות"): בלי שורת המצב ובלי
+     "מתהליכים בלי יעד". הבלוק על אותן עמודות של שורת האריחים — ראו ‎.sa-glv ב-CSS. */
+  return '<div class="sa-gl" id="sa-gl">'+hd+'<div class="sa-glv">'+main+(rings ? '<div class="sa-glrs">'+rings+'</div>' : '')+'</div></div>';
 }
 window.saGlEdit = m=>{
   if(!SA_ISO.test(m||'')) return;
