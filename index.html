@@ -4886,7 +4886,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.103.0</div>
+      <div class="ver">גרסה 7.104.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5037,7 +5037,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="skubom-2026-11-29a">גרסה 7.103.0</div>
+    <div class="side-foot" title="invcushion-2026-11-29a">גרסה 7.104.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -13306,7 +13306,7 @@ let INV = [], INV_LOADED = false, INV_LOADING = false, INV_TRIED = false, INV_ER
 let INV_VIEW = 'act', INV_EXC = 0, INV_ACT = '';
 const INV_F = { q:'', st:'', sup:'', abc:'', fam:'' };
 const invMgr = () => { try{ return canEdit('inv.stock'); }catch(_e){ return false; } };
-const INV_STATUSES = ['אדום','כתום','ירוק','אפור','רדום','חסום','לא מנוהל'];
+const INV_STATUSES = ['אדום','כתום','ירוק','אפור','רדום','לא מנוהל'];   /* 7.104.0: בלי 'חסום' — יתרה שלילית אינה חוסמת */
 const INV_ST_CLS = { 'אדום':'red','כתום':'org','ירוק':'grn','אפור':'gry','רדום':'slp','חסום':'blk','לא מנוהל':'non' };
 const invPill = s => '<span class="inv-st ' + (INV_ST_CLS[s]||'gry') + '">' + esc(s||'—') + '</span>';
 const invN = v => (v==null||v==='') ? '—' : Number(v).toLocaleString('he-IL',{maximumFractionDigits:0});
@@ -13318,9 +13318,6 @@ function invDate(d){ if(!d) return '—'; const t = String(d).slice(0,10).split(
 
 /* שכבת ההחלטה. הסדר כאן הוא סדר הדחיפות ולא סדר אלפביתי — הוא זהה ל-action_rank בתצוגה. */
 const INV_ACTS = [
-  { k:'יתרה שלילית', cls:'a1', order:true,
-    lead:'לתקן במקור לפני שמזמינים',
-    txt:'היתרה בפריוריטי שלילית, כלומר יש תנועת מלאי שלא נרשמה. כל חישוב על המק״טים האלה נשען על נתון שגוי, ולכן הם קודמים לכל השאר. הכמות המוצגת היא ההשלמה עד רמת היעד בהנחה שהיתרה תתוקן לאפס — היא אומדן, לא הזמנה מוכנה.' },
   { k:'הזמנה מאחרת', cls:'a2', order:true,
     lead:'הסחורה בדרך, אבל מאחרת',
     txt:'יש הזמנת רכש פתוחה, אך היא נוחתת אחרי שהמלאי כבר נגמר. המודל הקלאסי שותק כאן, כי פוזיציית המלאי סופרת את מה שבדרך ולכן נראית תקינה — וזו בדיוק הקטגוריה שלא הופיעה בדוח עד היום. הכמות המוצגת היא מה שדרוש כדי לגשר על ימי החוסר עד לנחיתה; לעיתים נכון יותר לזרז את הספק מאשר להזמין שוב.' },
@@ -13589,7 +13586,8 @@ function invLegend(){
     + 'ירוק — המלאי מכסה את זמן האספקה. '
     + 'אפור — אין ביקוש מדוד בתקופה הנמדדת. '
     + 'רדום — לא נמכר תקופה ארוכה. '
-    + 'חסום — יתרה שלילית, ולכן אי אפשר לחשב פוזיציית מלאי אמינה. '
+    + 'יתרה שלילית בפריוריטי אינה חוסמת: החישוב נעשה לפי היתרה כפי שהיא, עם הערה לבדוק ספירה. '
+    + '"אזילה" במסך הזה היא היום שבו אספקה ללקוח תיפגע — כלומר אחרי ימי המתנת הלקוח. '
     + 'לא מנוהל — שירות, הרכבה או פריט שאינו מנוהל במלאי בפריוריטי; ניתן לכפות הכללה מתוך הכרטיס. '
     + 'שימו לב שהסטטוס מתאר את מצב המלאי, בעוד קטגוריית הפעולה במסך "מה לעשות עכשיו" מתארת את הצעד הנדרש — מק״ט יכול להיות ירוק ועדיין לדרוש פעולה אם ההזמנה שלו מאחרת.';
 }
@@ -13777,7 +13775,7 @@ function invExc(){
     ['פעולות ללא ספק משויך', iss.noSup, true, 'אי אפשר לפתוח הזמנת רכש בלי לדעת ממי מזמינים. הספק ידוע היום רק ממק״טים שיש עליהם שורת רכש פתוחה, ולכן כל מק״ט בלי רכש פתוח נשאר ללא שיוך. הפתרון הוא מילוי טבלת הספקים ord.inv_supplier_stats ממשיכת נתוני ספק בפריוריטי.'],
     ['בלי זמן אספקה מדוד', iss.noLead, true, 'אף מק״ט אינו מתוכנן לפי זמן אספקה שנמדד בפועל, אלא לפי ברירת מחדל של 120 יום. זהו הגורם המרכזי לכמות המק״טים באדום, ותיקונו יזיז את כל המספרים במסך.'],
     ['היסטוריה קצרה מ־3 חודשים', iss.thin, false, 'הביקוש מחושב על מדגם קצר מדי, ולכן סטיית התקן ומלאי הביטחון עלולים להיות מוטים.'],
-    ['יתרה שלילית', iss.neg, true, 'יתרה שלילית בפריוריטי מעידה על תנועה שלא נרשמה. היא חוסמת חישוב אמין ולכן המק״ט מסומן חסום.'],
+    ['יתרה שלילית', iss.neg, true, 'יתרה שלילית בפריוריטי מעידה על תנועה שלא נרשמה. ההמלצה מחושבת לפי היתרה כפי שהיא — כדאי לבדוק ספירה.'],
     ['שורות רכש באיחור', iss.late, false, 'תאריך האספקה שהובטח עבר ולא נקלטה סחורה. אלה השורות שדורשות בירור מול הספק.'],
     ['שורות רכש בלי תאריך', iss.noEta, false, 'אי אפשר לדעת מתי הסחורה מגיעה, ולכן אי אפשר לתזמן נכון את ההזמנה הבאה ולא לזהות איחור.'],
     ['פעולה בלי מחיר עלות', iss.noCost, false, 'העלות והחשיפה מוערכות לפי מחיר המכירה במקום לפי עלות אמיתית, ולכן המספרים מנופחים כלפי מעלה.'],
@@ -13801,13 +13799,17 @@ function invAll(){
     + invTable(rows, INV_ALL_COLS, 'inv-all');
 }
 
+/* 7.104.0 — המתנת הלקוח שבחישוב: למק"ט, אחרת ברירת המחדל (ord.inv_defaults.customer_lead_days) */
+function invCustLead(r){
+  const P = INV_P[r.partname] || {};
+  return P.customer_lead_days != null ? Number(P.customer_lead_days) : (Number((INV_DEF || {}).customer_lead_days) || 0);
+}
 function invWhy(r){
   if(r.not_managed && !r.force_include)
     return 'המק״ט מסומן בפריוריטי כפריט שאינו מנוהל במלאי — שירות, הרכבה או ערכה — ולכן אינו נכנס לתכנון ואינו מקבל המלצת רכש. אם מדובר בפריט פיזי שכן מזמינים, אפשר לכפות הכללה בכפתור שלמטה.';
   if(r.is_excluded)
     return 'המק״ט הוצא ידנית מהתכנון ולכן אינו מקבל המלצה. אפשר להחזיר אותו בכפתור שלמטה.';
-  if(r.neg_balance)
-    return 'היתרה בפריוריטי שלילית, כלומר יש תנועה שלא נרשמה. אי אפשר לחשב פוזיציית מלאי אמינה ולכן המק״ט מסומן חסום. הכמות המוצגת היא אומדן בהנחה שהיתרה תתוקן לאפס.';
+  /* 7.104.0 (רומן, 29/11/2026: "תציג המלצה עם אזהרה אז מה אם הוא שלילי") — יתרה שלילית אינה חוסמת; האזהרה מגיעה ב-qty_note */
   const d = Number(r.daily_demand)||0, L = Number(r.lead_days)||0, R = Number(r.review_days)||0;
   const ss = Number(r.safety_stock)||0, s = Number(r.reorder_point)||0, S = Number(r.order_up_to)||0, p = Number(r.inv_position)||0;
   let t = 'הביקוש היומי המדוד הוא <b>' + invD(d,2) + '</b> יחידות, על בסיס <b>' + invN(r.months_hist) + '</b> חודשי מכירות'
@@ -13815,15 +13817,19 @@ function invWhy(r){
   t += 'זמן האספקה שבשימוש הוא <b>' + invN(L) + '</b> ימים '
     + (r.lead_from_history ? '(נמדד מהזמנות רכש שנסגרו)' : r.lead_is_manual ? '(הוגדר ידנית)' : '(ברירת מחדל — טרם נמדד בפועל)')
     + ', ומחזור הבדיקה הוא <b>' + invN(R) + '</b> ימים. ';
-  t += 'מלאי הביטחון יוצא <b>' + invN(ss) + '</b> יחידות ברמת שירות ' + invD((Number(r.service_level)||0)*100,0)
-    + '% (z=' + invD(r.z,2) + '), ומכאן נקודת הזמנה <b>' + invN(s) + '</b> ורמת יעד <b>' + invN(S) + '</b>. ';
+  const T = invCustLead(r), cu = (INV_P[r.partname] || {}).cushion_days;
+  if(T > 0) t += 'לקוח ממתין לאספקה כ־<b>' + invN(T) + '</b> ימים, ולכן המלאי צריך לכסות <b>' + invN(Math.max(L - T, 0)) + '</b> ימים בלבד. ';
+  t += (cu != null)
+    ? 'כרית הביטחון נקבעה ידנית ל־<b>' + invN(cu) + '</b> ימים (<b>' + invN(ss) + '</b> יחידות)' + (Number(cu) < 0 ? ' — מוכנים לחוסר' : '')
+    : 'מלאי הביטחון יוצא <b>' + invN(ss) + '</b> יחידות ברמת שירות ' + invD((Number(r.service_level)||0)*100,0) + '% (z=' + invD(r.z,2) + ')';
+  t += ', ומכאן נקודת הזמנה <b>' + invN(s) + '</b> ורמת יעד <b>' + invN(S) + '</b>. ';
   t += 'פוזיציית המלאי היום — יתרה פחות שריון להזמנות ועוד רכש בדרך — היא <b>' + invN(p) + '</b>, ';
   t += (p <= s)
     ? 'כלומר מתחת לנקודת ההזמנה. ההשלמה הגולמית עד רמת היעד היא <b>' + invN(r.q_raw) + '</b> יחידות. '
     : 'כלומר מעל נקודת ההזמנה, ולכן המודל הקלאסי אינו ממליץ להזמין. ';
   if(r.po_late)
     t += 'אלא שהפוזיציה הזו סופרת <b>' + invN(r.on_order_qty) + '</b> יחידות שנוחתות רק בעוד <b>' + invN(r.days_to_arrival)
-      + '</b> ימים, בעוד המלאי בפועל נגמר בעוד <b>' + invN(r.days_to_runout) + '</b> ימים — <b>' + invN(r.gap_days)
+      + '</b> ימים, בעוד המלאי יספיק לאספקות ללקוחות רק עוד <b>' + invN(r.days_to_runout) + '</b> ימים — <b>' + invN(r.gap_days)
       + '</b> ימי חוסר שהמודל הקלאסי אינו רואה. ';
   if(r.qty_note) t += esc(r.qty_note) + ' ';
   if(Number(r.qty_recommended)>0) t += 'הכמות הסופית להזמנה, לאחר עיגול לאריזה ולמינימום ההזמנה, היא <b>' + invN(r.qty_recommended) + '</b> יחידות.';
@@ -13872,7 +13878,8 @@ window.openInv = pn => {
     + '</div>';
   h += '<div id="inv-dmx" data-pn="' + esc(r.partname) + '"></div>';   /* 7.100.2 — פרויקטים ומורכבים, נטען אחרי הפתיחה */
 
-  if(invMgr()) h += invParamForm(r) + '<div class="inv-kv">' + kv('מלאי ביטחון', invN(r.safety_stock)) + kv('נקודת הזמנה', invN(r.reorder_point)) + kv('רמת יעד', invN(r.order_up_to)) + '</div>';   /* 7.100.0 — invplan · 7.100.1 */
+  if(invMgr()) h += invParamForm(r) + '<div class="inv-kv">' + kv('מלאי ביטחון', invN(r.safety_stock)) + kv('נקודת הזמנה', invN(r.reorder_point)) + kv('רמת יעד', invN(r.order_up_to))
+      + kv('מלאי מינימום בפריוריטי', (INV_P[r.partname] || {}).min_stock != null ? invN((INV_P[r.partname] || {}).min_stock) + ' · למידע בלבד' : '—') + '</div>';   /* 7.100.0 — invplan · 7.100.1 · 7.104.0 */
   else h += '<div class="inv-sec-h">פרמטרי תכנון</div><div class="inv-kv">'
     + kv('זמן אספקה', invN(r.lead_days) + ' ימים')
     + kv('סטיית זמן אספקה', invN(r.lead_sd_days) + ' ימים')
@@ -13880,6 +13887,8 @@ window.openInv = pn => {
     + kv('רמת שירות', invD((Number(r.service_level)||0)*100,0) + '%')
     + kv('מלאי ביטחון', invN(r.safety_stock))
     + kv('נקודת הזמנה', invN(r.reorder_point))
+    + kv('מלאי מינימום בפריוריטי', (INV_P[r.partname] || {}).min_stock != null ? invN((INV_P[r.partname] || {}).min_stock) + ' · למידע בלבד' : '—')
+    + kv('המתנת לקוח', invN(invCustLead(r)) + ' ימים')
     + kv('רמת יעד', invN(r.order_up_to))
     + kv('גודל אריזה', invN(r.pack_size))
     + kv('מינימום הזמנה', invN(r.min_order_qty))
@@ -14289,11 +14298,13 @@ function invBskXls(bid){
 }
 
 /* ---- כרטיס המלאי: פרמטרי תכנון עריכים ----
-   [שדה, תווית, יחידה, סוג] — sup: ספק · int: ימים · pct: אחוז (נשמר כשבר) · num: מספר חיובי · dem: ביקוש (0 מותר) */
+   [שדה, תווית, יחידה, סוג] — sup: ספק · int: ימים · pct: אחוז (נשמר כשבר) · num: מספר חיובי · dem: ביקוש (0 מותר)
+   7.104.0: sint — ימים, שלם, גם שלילי (כרית ביטחון: -14 = מוכנים לשבועיים חוסר) · cl — המתנת לקוח, 0 עד 90 ימים */
 const INV_PF = [
   ['supplier_code','ספק','','sup'], ['lead_days','זמן אספקה','ימים','int'], ['lead_sd_days','סטיית זמן אספקה','ימים','int0'],
   ['review_days','מחזור בדיקה','ימים','int'], ['service_level','רמת זמינות','%','pct'], ['min_order_qty','מינימום הזמנה','יח׳','num'],
   ['pack_size','כפולת הזמנה','יח׳','num'], ['max_cover_months','תקרת כיסוי','חודשים','num'], ['manual_monthly_demand','ביקוש חודשי ידני','יח׳','dem'],
+  ['cushion_days','כרית ביטחון','ימים','sint'], ['customer_lead_days','המתנת לקוח','ימים','cl'],
   ['ship_cbm','נפח משלוח ליחידה','מ״ק','num'], ['ship_kg','משקל משלוח ליחידה','ק״ג','num'], ['cartons_per_unit','קרטונים ליחידה','','num']
 ];
 const INV_SHIP = ['ship_cbm', 'ship_kg', 'cartons_per_unit'];
@@ -14302,11 +14313,15 @@ function invPfSrc(f, r, P){
   if(f === 'supplier_code') return P.supplier_code ? 'משויך' : (r.supplier_code ? 'משורות הרכש' : 'לא משויך');
   if(f === 'lead_days') return r.lead_is_manual ? 'ידני' : r.lead_from_history ? 'נמדד אצל הספק' : (Number(r.lead_days) === 21 ? 'לפי סוג המקור' : 'ברירת מחדל');
   if(INV_SHIP.indexOf(f) >= 0) return P[f] != null ? (P.ship_src || 'ידני') : 'חסר';
+  if(f === 'cushion_days') return P[f] != null ? (Number(P[f]) < 0 ? 'ידני — מוכנים לחוסר' : 'ידני') : 'מחושבת';
   return P[f] != null ? 'ידני' : 'ברירת מחדל';
 }
 function invPfEff(f, r){
   const m = { lead_days:r.lead_days, lead_sd_days:r.lead_sd_days, review_days:r.review_days, service_level:r.service_level,
-              min_order_qty:r.min_order_qty, pack_size:r.pack_size, max_cover_months:r.max_cover_months, manual_monthly_demand:r.demand_month };
+              min_order_qty:r.min_order_qty, pack_size:r.pack_size, max_cover_months:r.max_cover_months, manual_monthly_demand:r.demand_month,
+              /* 7.104.0: הכרית בימים = מלאי הביטחון חלקי הביקוש היומי; המתנת הלקוח — ברירת המחדל מ"הגדרות מלאי" */
+              cushion_days: Number(r.daily_demand) > 0 ? Math.round(Number(r.safety_stock) / Number(r.daily_demand)) : null,
+              customer_lead_days: (INV_DEF || {}).customer_lead_days };
   return m[f];
 }
 function invParamForm(r){
@@ -14330,6 +14345,8 @@ function invParamForm(r){
   }).join('');
   return '<div class="inv-sec-h">פרמטרי תכנון <span class="sub">שדה ריק = ברירת המחדל שמוצגת באפור · השמירה מעדכנת את ההמלצה</span></div>'
     + '<div class="inv-pf">' + flds + '</div>'
+    + '<div class="note" id="ipf-help">כרית ביטחון: ריק = הכרית שהמערכת מחשבת · 0 = בלי כרית · מספר שלילי = מוכנים לחוסר (‎-14 = שבועיים). '
+    + 'המתנת לקוח: כמה ימים עוברים מהזמנת הלקוח עד האספקה. היא מקצרת את התקופה שהמלאי צריך לכסות; 0 = מוצר שנשלח מיד (אתר).</div>'
     + '<label class="inv-pf-n">הערות<textarea id="ipf-notes" rows="2" data-o="' + esc(P.notes || '') + '">' + esc(P.notes || '') + '</textarea></label>'
     + (P.ship_verify ? '<label class="inv-pf-n"><span><input type="checkbox" id="ipf-verify" data-o="1" checked> נתוני המשלוח מסומנים לאימות (נראים כמילוי ולא כמדידה)</span></label>' : '')
     + '<div class="inv-pf-act"><button class="inv-btn" data-inv-act="psave" data-inv-pn="' + esc(r.partname) + '">שמירת הפרמטרים</button>'
@@ -14347,8 +14364,10 @@ function invParse(raw, k){
   const s = String(raw == null ? '' : raw).trim();
   if(s === '' || s === '-' || s === '—') return { ok:true, v:null };
   if(k === 'sup' || k === 'txt') return { ok:true, v:s };
+  if(k === 'sint') return (/^-?\d+$/.test(s) && Number(s) >= -60 && Number(s) <= 365) ? { ok:true, v:Number(s) } : { ok:false };
   const n = invNum(s);
   if(typeof n !== 'number' || n < 0) return { ok:false };
+  if(k === 'cl') return (n === Math.round(n) && n <= 90) ? { ok:true, v:n } : { ok:false };
   if(k === 'int' || k === 'int0') return (n === Math.round(n) && n <= 400 && (k === 'int0' || n >= 1)) ? { ok:true, v:n } : { ok:false };
   if(k === 'pct') return (n >= 50 && n <= 99.9) ? { ok:true, v:Math.round(n * 10) / 1000 } : { ok:false };
   if(k === 'dem') return { ok:true, v:n };
@@ -14424,6 +14443,8 @@ const INVSET_DEF = [
   ['lead_days','זמן אספקה (ברירת מחדל)','ימים','int'], ['lead_sd_days','סטיית זמן אספקה','ימים','int'], ['review_days','מחזור בדיקה','ימים','int'],
   ['sl_a','רמת זמינות — מובילים (A)','%','pct'], ['sl_b','רמת זמינות — בינוניים (B)','%','pct'], ['sl_c','רמת זמינות — זנב (C)','%','pct'],
   ['max_cover_months','תקרת כיסוי','חודשים','num'], ['clearance_days','שחרור והובלה מהנמל (יבוא)','ימים','int'],
+  ['customer_lead_days','המתנת לקוח — מהזמנה עד אספקה','ימים','cl'], ['demand_months','ביקוש — כמה חודשים אחורה','חודשים','dm'],
+  ['sigma_months','תנודתיות — כמה חודשים אחורה','חודשים','sm'],
   ['container_cbm','נפח מכולה','מ״ק','num'], ['container_fill_pct','סף מילוי מכולה להתראה','%','fill']
 ];
 const INVSET_SUP = [
@@ -14435,6 +14456,7 @@ const INV_PX = [
   ['ספק (קוד)','supplier_code','sup'], ['זמן אספקה (ימים)','lead_days','int'], ['סטיית זמן אספקה','lead_sd_days','int0'],
   ['מחזור בדיקה','review_days','int'], ['רמת זמינות %','service_level','pct'], ['מינימום הזמנה','min_order_qty','num'],
   ['כפולת הזמנה','pack_size','num'], ['תקרת כיסוי (חודשים)','max_cover_months','num'], ['ביקוש חודשי ידני','manual_monthly_demand','dem'],
+  ['כרית ביטחון (ימים)','cushion_days','sint'], ['המתנת לקוח (ימים)','customer_lead_days','cl'],
   ['נפח משלוח ליחידה (מ״ק)','ship_cbm','num'], ['משקל משלוח ליחידה (ק״ג)','ship_kg','num'], ['קרטונים ליחידה','cartons_per_unit','num'], ['הערות','notes','txt']
 ];
 let INVSET = null;
@@ -14462,6 +14484,9 @@ function invSetParse(raw, k){
   const n = invNum(s);
   if(typeof n !== 'number' || n < 0) return { ok:false };
   if(k === 'int') return (n === Math.round(n) && n <= 400) ? { ok:true, v:n } : { ok:false };
+  if(k === 'cl') return (n === Math.round(n) && n <= 90) ? { ok:true, v:n } : { ok:false };          /* 7.104.0 — כמו ה-check במסד */
+  if(k === 'dm') return (n === Math.round(n) && n >= 2 && n <= 24) ? { ok:true, v:n } : { ok:false };
+  if(k === 'sm') return (n === Math.round(n) && n >= 3 && n <= 36) ? { ok:true, v:n } : { ok:false };
   if(k === 'pct') return (n >= 50 && n <= 99.9) ? { ok:true, v:Math.round(n * 10) / 1000 } : { ok:false };
   if(k === 'fill') return (n >= 10 && n <= 100) ? { ok:true, v:Math.round(n * 10) / 1000 } : { ok:false };
   if(k === 'adv') return (n <= 100) ? { ok:true, v:Math.round(n * 10) / 1000 } : { ok:false };
@@ -17623,7 +17648,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'skubom-2026-11-29a';
+const BUILD_ID = 'invcushion-2026-11-29a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
