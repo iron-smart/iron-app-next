@@ -4851,7 +4851,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.102.0</div>
+      <div class="ver">גרסה 7.102.1</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5002,7 +5002,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="plannercat-2026-11-29a">גרסה 7.102.0</div>
+    <div class="side-foot" title="idlever-2026-11-29a">גרסה 7.102.1</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -17385,7 +17385,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'plannercat-2026-11-29a';
+const BUILD_ID = 'idlever-2026-11-29a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -42237,7 +42237,9 @@ boot();
   /* 7.10.0 — "פנוי": אין כרטיס/דיאלוג/בחירה/מיקוד בשדה (crmAutoHeld — אותו שער של הרענון האוטומטי), אין
      שינוי שלא נשמר, אין העלאה רצה, ואין מגע/הקלדה בדקה האחרונה. לשונית מוסתרת פנויה (איש אינו מסתכל). */
   var VER_LAST_INPUT = 0;
-  ['pointerdown','input','wheel'].forEach(function(ev){
+  /* 7.102.1 — idlever: דף שנטען זה עתה אינו "נטוש" — הסף נמדד מ-max(קלט אחרון, טעינה). keydown = שימוש (גלילה במקלדת). */
+  var VER_T0 = Date.now(), VER_IDLE_MS = VER_GRACE_MS;
+  ['pointerdown','input','wheel','keydown'].forEach(function(ev){
     document.addEventListener(ev, function(){ VER_LAST_INPUT = Date.now(); }, { passive:true, capture:true });
   });
   function verFree(){
@@ -42328,7 +42330,7 @@ boot();
 
   /* 7.10.0 — במקום ניתוק: רענון לבנייה החדשה. ⚠️ מטמון הקצה של Pages מפגר (נמדד ~4 דקות): אם כבר רעננו
      בלשונית הזו בשביל הבנייה הזו וחזרנו לישנה — עוד חסד במקום לולאת רענונים. force = הדיאלוג של התקרה. */
-  async function verKick(force){
+  async function verKick(force, act){
     if(verOut) return;
     var r = verStale(); if(!r) return;
     if(!force && verAuto() === String(r.b)){
@@ -42338,7 +42340,7 @@ boot();
     verOut = true;
     try{ if(verTick){ clearInterval(verTick); verTick = null; } }catch(_e){}
     try{ if(verPoll){ clearInterval(verPoll); verPoll = null; } }catch(_e){}
-    try{ await verAudit('רענון אוטומטי לגרסה חדשה', r.v || r.b); }catch(_e){}
+    try{ await verAudit(act || 'רענון אוטומטי לגרסה חדשה', r.v || r.b); }catch(_e){}
     verAutoSet(String(r.b));
     verGo(r.b);
   }
@@ -42361,6 +42363,22 @@ boot();
   };
   VER.clear = VER.arrived;
 
+  /* ===== 7.102.1 — idlever: לשונית שאיש לא נגע בה — רענון מיד, בלי פס =====
+     רומן (29/11/2026): "תיקנת את זה? אני עדיין רואה את זה קורה". שער הכניסה (7.93.3) עובד, אבל לשונית שנשארה
+     מחוברת כל הלילה על מחשב ישן לא עוברת בכניסה: בבוקר VER.check מגלה את הגרסה של הלילה ופותח עשר דקות חסד
+     עם פס — כאילו מישהו באמצע עבודה (נמדד 29/11: נח, ניב ובן, 08:36–08:48, לחצו "רענון" בעצמם).
+     החסד נועד לא לקטוע עבודה. בלי קלט VER_IDLE_MS ובלי כרטיס/שינוי שלא נשמר (verFree) — אין מה לקטוע.
+     פעם אחת לכל בנייה בלשונית (VK_AUTO): אם חזרנו לישנה (מטמון קצה) — הפס הרגיל ממשיך משם. */
+  function verIdleKick(sid){
+    if(IS_NEXT || verOut) return false;
+    if(verAuto() === String(sid)) return false;
+    if(Date.now() - Math.max(VER_LAST_INPUT, VER_T0) < VER_IDLE_MS) return false;
+    if(!verFree()) return false;
+    verKick(false, 'רענון מיד — הלשונית עמדה ללא שימוש');
+    return true;
+  }
+  VER.idleKick = verIdleKick;
+
   VER.check = async function(){
     if(IS_NEXT) return;
     if(verBusy || verOut) return;
@@ -42381,6 +42399,7 @@ boot();
         verAudit('זוהתה גרסה חדשה', lbl || sid);
         verPost({ t:'seen' });
       } else if(String(r.v || '') !== lbl){ r.v = lbl; verSave(r); }
+      if(verIdleKick(sid)) return;   /* 7.102.1 — idlever */
       if(vGet(VK_KICKED) === sid){
         if(verAuto() !== sid){
           /* נותקנו בגלל הבנייה הזו והתחברנו מחדש על אותה בנייה ישנה. רענון
