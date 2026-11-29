@@ -4889,7 +4889,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.108.1</div>
+      <div class="ver">גרסה 7.109.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -4950,6 +4950,10 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       <div class="nf-push hidden" id="nfPush"></div>
     </div>
     <button class="out hidden" id="syncBtn" onclick="syncPriority()" title="סנכרון פריוריטי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:-2px;margin-inline-end:var(--sp-1);"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>סנכרון פריוריטי</button>
+    <!-- 7.109.0 — chatfloat: המסך המלא של הצ׳אט, ליד החיפוש. מוצג רק למי שיש לו הרשאת chat (chatFlVis). -->
+    <button class="gs-btn hidden" id="chatTopBtn" onclick="chatScreen()" title="צ׳אט — המסך המלא" aria-label="צ׳אט — המסך המלא">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.6A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>
+    </button>
     <button class="gs-btn" id="gsBtn" onclick="GS.open()" title="חיפוש בכל המערכת — שם, טלפון או אימייל (Ctrl/Cmd + S)" aria-label="חיפוש בכל המערכת">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:17px;height:17px"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4-4"/></svg>
     </button>
@@ -4961,8 +4965,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
     </div>
     <nav aria-label="תפריט ראשי">
     <button class="nav-item active" data-tab="today"><span>דשבורד</span></button>
-    <!-- 7.107.0 — צ׳אט עובדים (רומן, 29/11/2026). פריט ראשי בלי חץ: מסך אחד. המונה — הודעות שלא נקראו בשיחות שאינן מושתקות. -->
-    <button class="nav-item" data-tab="chat"><span>צ׳אט</span><span class="chat-badge hidden" id="chatBadge" data-n="" aria-label="הודעות שלא נקראו"></span></button>
+    <!-- 7.109.0 — הפריט "צ׳אט" ירד מכאן (רומן, 29/11/2026: "במקום ״צאט״ בתפריט צד תוסיף את המסך בפאנל למעלה ליד החיפוש"). -->
     <!-- CRM — שבעת מסכי ניהול הלקוחות והמכירה תחת קטגוריית אב אחת (רומן 29/07/2026) -->
     <div class="nav-wrap" data-tabs="tasks,leads,deals,customers,contacts,meets,paylinks,revreq">
       <button class="nav-item" data-tab="tasks" aria-expanded="false">CRM <span class="nav-arrow"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></button>
@@ -5042,7 +5045,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="goalsclean-2026-11-29a">גרסה 7.108.1</div>
+    <div class="side-foot" title="chatfloat-2026-11-29a">גרסה 7.109.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -5535,6 +5538,22 @@ tr.lb-on td{ background-color:#eef5fd !important; }
 </div>
 <!-- 7.9.0 — relsub: "רלוונטי" רק עם תת-סטטוס (רומן: "איך אני מחייב אותם לבחור תת סטטוס כשהם לוחצים רלוונטי").
      data-must קבוע — Esc/רקע אינם סוגרים; "ביטול" מצייר מחדש והסטטוס לא משתנה. -->
+<!-- 7.109.0 — chatfloat: הצ׳אט הצף. רומן, 29/11/2026: "שכל הצ׳אט יהיה צף במסך מצד שמאל למטה בחלונית כזאת כמו צאט בוט".
+     z-index 45 — מתחת לכרטיסים ולחלוניות (.modal = 50), כדי שמלכודת המיקוד של כרטיס פתוח לא תתנגש בשדה הכתיבה.
+     #chat-wrap עצמו יושב ב-#tab-chat ועובר לכאן (#chatFlBody) כשהחלונית נפתחת — chatMount. -->
+<div class="chat-fl hidden" id="chatFl">
+  <div class="chat-fl-panel hidden" id="chatFlPanel" role="dialog" aria-label="צ׳אט">
+    <div class="chat-fl-hd"><b>צ׳אט</b><span class="chat-fl-sp"></span>
+      <button type="button" class="chat-fl-x" onclick="chatScreen()" title="פתיחה במסך מלא" aria-label="פתיחה במסך מלא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+      <button type="button" class="chat-fl-x" onclick="chatFloat(false)" title="סגירה" aria-label="סגירת הצ׳אט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="chat-fl-body" id="chatFlBody"></div>
+  </div>
+  <button type="button" class="chat-fl-btn" id="chatFlBtn" onclick="chatFloat()" title="צ׳אט" aria-label="צ׳אט">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.6A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>
+    <span class="chat-badge hidden" id="chatBadge" data-n="" aria-label="הודעות שלא נקראו"></span>
+  </button>
+</div>
 <!-- 7.107.0 — chat: שיחה חדשה · קבוצה חדשה / ניהול קבוצה · קישור לרשומה. modal-over: Esc/רקע סוגרים; שום דבר אינו נשמר עד לחיצה. -->
 <div class="modal modal-over hidden" id="chatModal">
   <div class="sheet" id="chat-sheet"></div>
@@ -7364,7 +7383,8 @@ function scrTitleSync(){
   const el = document.getElementById('scrTitle'); if(!el) return;
   const grp = document.querySelector('#side .nav-item.active'), sub = document.querySelector('#side .submenu button.on');
   const g = grp ? grp.textContent.replace(/\s+/g,' ').trim() : '', s = sub ? sub.textContent.replace(/\s+/g,' ').trim() : '';
-  el.textContent = (g && s && s !== g) ? (g + ' · ' + s) : (s || g);
+  /* 7.109.0 — לצ׳אט אין פריט בתפריט הצד, ולכן אין ממה לגזור את הכותרת. */
+  el.textContent = (g && s && s !== g) ? (g + ' · ' + s) : (s || g || (CUR_TAB === 'chat' ? 'צ׳אט' : ''));
 }
 function navMark(){
   prcGate();
@@ -17693,7 +17713,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'goalsclean-2026-11-29a';
+const BUILD_ID = 'chatfloat-2026-11-29a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -24008,7 +24028,7 @@ const NF_KINDS = [
   /* 7.44.0 — crm.sales_weekly_digest (cron sales-weekly-sun): נמענים = dash.salesteam ומנהלי מערכת. לחיצה ⇒ מסך הניתוח. */
   ['sales_weekly','הצעות ועסקאות','סיכום שבועי — מכירות','כל יום ראשון ב-07:00 — שבוע שעבר, עמידה ביעד החודש, מועדפות (לדחיפה / ממתינות), הצעות ערך ותקועים','מנהל המכירות','sales'],
   /* 7.107.0 — chat: core.chat_send. קהל 'all' אינו מפתח ב-core.nf_audience ⇒ כל העובדים (כמו admin_note); בפועל מקבל רק חבר בשיחה. */
-  ['chat_msg','מערכת','הודעת צ׳אט','הודעה חדשה בשיחה או בקבוצה שאתה חבר בה. כל עובד יכול להשתיק שיחה מסוימת מתוך מסך הצ׳אט','חברי השיחה, חוץ מהשולח','all'],
+  ['chat_msg','מערכת','הודעת צ׳אט','הודעה חדשה בשיחה או בקבוצה שאתה חבר בה. במחשב — מונה על כפתור הצ׳אט הצף, בלי שורה בפעמון ובלי חלון קופץ; בטלפון — התראה. כל עובד יכול להשתיק שיחה מסוימת מתוך הצ׳אט','חברי השיחה, חוץ מהשולח','all'],
 ];
 const nfKindsOf = r => [r[0]].concat(r[6] || []);
 let NFM_USERS = null, NFM_AUD = null;
@@ -40014,26 +40034,44 @@ const CHAT_CSS = `
   color:#fff; font-size:var(--fs-xs); font-weight:700; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; }
 .chat-badge.hidden{ display:none; }
 .chat-badge::after{ content:attr(data-n); }
+.chat-fl{ position:fixed; left:var(--sp-4); bottom:var(--sp-4); z-index:45; display:flex; flex-direction:column; align-items:flex-start; gap:var(--sp-2h);
+  direction:ltr; }   /* ltr כאן בלבד: הכפתור נשאר בפינה השמאלית גם כשהחלונית (הרחבה ממנו) פתוחה מעליו; התוכן עצמו rtl */
+.chat-fl.hidden{ display:none; }
+.chat-fl-btn{ position:relative; width:52px; height:52px; min-height:0; padding:0; border:0; border-radius:var(--r-pill); background-color:var(--navy); color:#fff;
+  cursor:pointer; display:inline-flex; align-items:center; justify-content:center; box-shadow:var(--sh-pop); }
+.chat-fl-btn:hover{ background-color:var(--dark); }
+.chat-fl-btn svg{ width:24px; height:24px; }
+.chat-fl-btn .chat-badge{ position:absolute; top:-4px; right:-4px; margin:0; border:2px solid #fff; height:22px; min-width:22px; }
+.chat-fl-panel{ direction:rtl; width:380px; max-width:calc(100vw - var(--sp-6)); height:min(600px, calc(100vh - 110px)); height:min(600px, calc(100dvh - 110px));
+  background-color:#fff; border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--sh-modal); display:flex; flex-direction:column; overflow:hidden; }
+.chat-fl-panel.hidden{ display:none; }
+.chat-fl-hd{ display:flex; align-items:center; gap:var(--sp-1); padding:var(--sp-2) var(--sp-3); background-color:var(--navy); color:#fff; font-size:var(--fs-lg); }
+.chat-fl-sp{ flex:1 1 auto; }
+.chat-fl-x{ width:30px; height:30px; min-height:0; padding:0; border:0; border-radius:var(--r-sm); background:none; color:#fff; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; box-shadow:none; }
+.chat-fl-x:hover{ background-color:var(--hol-wash); }
+.chat-fl-x svg{ width:16px; height:16px; }
+.chat-fl-body{ flex:1 1 auto; min-height:0; display:flex; }
 .chat-ava{ flex:0 0 auto; width:36px; height:36px; border-radius:var(--r-pill); background-color:var(--hol-bg); color:var(--navy);
   display:inline-flex; align-items:center; justify-content:center; font-size:var(--fs-sm); font-weight:700;
   background-size:cover; background-position:center; }
 .chat-ava.img{ color:transparent; }
 .chat-ava.grp{ background-color:var(--navy); color:#fff; }
-#tab-chat .chat-wrap{ display:grid; grid-template-columns:320px minmax(0,1fr); gap:var(--sp-3); height:calc(100vh - 150px); height:calc(100dvh - 150px); min-height:420px; }
-#tab-chat .chat-side, #tab-chat .chat-main{ background-color:#fff; border:1px solid var(--line); border-radius:var(--r-lg); min-height:0; min-width:0;
+#chat-wrap{ display:grid; grid-template-columns:320px minmax(0,1fr); gap:var(--sp-3); height:calc(100vh - 150px); height:calc(100dvh - 150px); min-height:420px; }
+#chat-wrap .chat-side, #chat-wrap .chat-main{ background-color:#fff; border:1px solid var(--line); border-radius:var(--r-lg); min-height:0; min-width:0;
   display:flex; flex-direction:column; overflow:hidden; }
-#tab-chat .chat-side-hd{ display:flex; gap:var(--sp-2); padding:var(--sp-3); border-bottom:1px solid var(--line); }
-#tab-chat .chat-side-hd button{ flex:1 1 0; width:auto; min-height:var(--ctl-h-md); white-space:nowrap; }
-#tab-chat .chat-all{ display:flex; align-items:center; gap:var(--sp-1h); padding:var(--sp-2) var(--sp-3); font-size:var(--fs-sm); color:var(--ink-2);
+#chat-wrap .chat-side-hd{ display:flex; gap:var(--sp-2); padding:var(--sp-3); border-bottom:1px solid var(--line); }
+#chat-wrap .chat-side-hd button{ flex:1 1 0; width:auto; min-height:var(--ctl-h-md); white-space:nowrap; }
+#chat-wrap .chat-all{ display:flex; align-items:center; gap:var(--sp-1h); padding:var(--sp-2) var(--sp-3); font-size:var(--fs-sm); color:var(--ink-2);
   border-bottom:1px solid var(--line-soft); cursor:pointer; }
-#tab-chat .chat-all.hidden{ display:none; }
-#tab-chat .chat-list{ flex:1 1 auto; overflow-y:auto; }
-#tab-chat .chat-row, #chatModal .chat-prow{ display:flex; align-items:center; gap:var(--sp-2h); width:100%; padding:var(--sp-2h) var(--sp-3); border:0;
+#chat-wrap .chat-all.hidden{ display:none; }
+#chat-wrap .chat-list{ flex:1 1 auto; overflow-y:auto; }
+#chat-wrap .chat-row, #chatModal .chat-prow{ display:flex; align-items:center; gap:var(--sp-2h); width:100%; padding:var(--sp-2h) var(--sp-3); border:0;
   border-bottom:1px solid var(--line-soft); border-radius:0; background-color:#fff; color:var(--ink-1); font:inherit; font-weight:400;
   text-align:start; cursor:pointer; box-shadow:none; min-height:0; }
-#tab-chat .chat-row:hover, #chatModal .chat-prow:hover{ background-color:var(--bg-subtle); }
-#tab-chat .chat-row.on{ background-color:var(--bg-muted); }
-#tab-chat .chat-row-obs .chat-row-nm{ color:var(--ink-2); }
+#chat-wrap .chat-row:hover, #chatModal .chat-prow:hover{ background-color:var(--bg-subtle); }
+#chat-wrap .chat-row.on{ background-color:var(--bg-muted); }
+#chat-wrap .chat-row-obs .chat-row-nm{ color:var(--ink-2); }
 .chat-row-tx{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:var(--sp-0h); }
 .chat-row-nm{ font-size:var(--fs-md); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .chat-row-pv{ font-size:var(--fs-sm); color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -40043,53 +40081,53 @@ const CHAT_CSS = `
   font-size:var(--fs-xs); font-weight:700; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; }
 .chat-mut{ font-size:var(--fs-2xs); font-weight:600; color:var(--ink-3); }
 .chat-empty{ padding:var(--sp-5) var(--sp-4); text-align:center; color:var(--ink-3); font-size:var(--fs-md); line-height:1.6; }
-#tab-chat .chat-empty-main{ margin:auto; }
-#tab-chat .chat-hd{ display:flex; align-items:center; gap:var(--sp-2h); padding:var(--sp-2h) var(--sp-3); border-bottom:1px solid var(--line); flex-wrap:wrap; }
-#tab-chat .chat-hd-tx{ flex:1 1 160px; min-width:0; }
-#tab-chat .chat-hd-nm{ font-size:var(--fs-lg); font-weight:700; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-#tab-chat .chat-hd-sub{ font-size:var(--fs-sm); color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-#tab-chat .chat-hd .ghost{ min-height:var(--ctl-h-sm); white-space:nowrap; }
-#tab-chat .chat-back{ display:none; }
-#tab-chat .chat-msgs{ flex:1 1 auto; min-height:0; overflow-y:auto; padding:var(--sp-3); display:flex; flex-direction:column; gap:var(--sp-1h);
+#chat-wrap .chat-empty-main{ margin:auto; }
+#chat-wrap .chat-hd{ display:flex; align-items:center; gap:var(--sp-2h); padding:var(--sp-2h) var(--sp-3); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+#chat-wrap .chat-hd-tx{ flex:1 1 160px; min-width:0; }
+#chat-wrap .chat-hd-nm{ font-size:var(--fs-lg); font-weight:700; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#chat-wrap .chat-hd-sub{ font-size:var(--fs-sm); color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#chat-wrap .chat-hd .ghost{ min-height:var(--ctl-h-sm); white-space:nowrap; }
+#chat-wrap .chat-back{ display:none; }
+#chat-wrap .chat-msgs{ flex:1 1 auto; min-height:0; overflow-y:auto; padding:var(--sp-3); display:flex; flex-direction:column; gap:var(--sp-1h);
   background-color:var(--bg-subtle); }
-#tab-chat .chat-day{ text-align:center; margin:var(--sp-2) 0; }
-#tab-chat .chat-day span{ background-color:var(--bg-muted); color:var(--ink-2); font-size:var(--fs-xs); font-weight:600;
+#chat-wrap .chat-day{ text-align:center; margin:var(--sp-2) 0; }
+#chat-wrap .chat-day span{ background-color:var(--bg-muted); color:var(--ink-2); font-size:var(--fs-xs); font-weight:600;
   padding:var(--sp-0h) var(--sp-2h); border-radius:var(--r-pill); }
-#tab-chat .chat-msg{ max-width:min(78%, 620px); align-self:flex-start; background-color:#fff; border:1px solid var(--line);
+#chat-wrap .chat-msg{ max-width:min(78%, 620px); align-self:flex-start; background-color:#fff; border:1px solid var(--line);
   border-radius:var(--r-lg); padding:var(--sp-2) var(--sp-3); box-sizing:border-box; }
-#tab-chat .chat-msg.me{ align-self:flex-end; background-color:var(--hol-bg); border-color:var(--hol-bg); }
-#tab-chat .chat-who{ font-size:var(--fs-xs); font-weight:700; color:var(--navy); margin-bottom:var(--sp-0h); }
-#tab-chat .chat-tx{ font-size:var(--fs-md); line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ink-1); }
-#tab-chat .chat-tm{ font-size:var(--fs-2xs); color:var(--ink-3); text-align:end; margin-top:var(--sp-0h); }
-#tab-chat .chat-link{ display:inline-flex; gap:var(--sp-1h); align-items:center; margin-top:var(--sp-1); padding:var(--sp-1) var(--sp-2h);
+#chat-wrap .chat-msg.me{ align-self:flex-end; background-color:var(--hol-bg); border-color:var(--hol-bg); }
+#chat-wrap .chat-who{ font-size:var(--fs-xs); font-weight:700; color:var(--navy); margin-bottom:var(--sp-0h); }
+#chat-wrap .chat-tx{ font-size:var(--fs-md); line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ink-1); }
+#chat-wrap .chat-tm{ font-size:var(--fs-2xs); color:var(--ink-3); text-align:end; margin-top:var(--sp-0h); }
+#chat-wrap .chat-link{ display:inline-flex; gap:var(--sp-1h); align-items:center; margin-top:var(--sp-1); padding:var(--sp-1) var(--sp-2h);
   border:1px solid var(--line-strong); border-radius:var(--r-md); background-color:#fff; color:var(--navy); font:inherit; font-size:var(--fs-sm);
   font-weight:400; cursor:pointer; max-width:100%; text-align:start; min-height:0; }
-#tab-chat .chat-link:hover{ border-color:var(--navy); }
-#tab-chat .chat-files{ display:flex; flex-wrap:wrap; align-items:flex-start; gap:var(--sp-1h); margin-top:var(--sp-1); }
-#tab-chat .chat-img{ padding:0; border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; background-color:var(--bg-muted);
+#chat-wrap .chat-link:hover{ border-color:var(--navy); }
+#chat-wrap .chat-files{ display:flex; flex-wrap:wrap; align-items:flex-start; gap:var(--sp-1h); margin-top:var(--sp-1); }
+#chat-wrap .chat-img{ padding:0; border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; background-color:var(--bg-muted);
   cursor:pointer; width:180px; height:130px; min-height:0; }
-#tab-chat .chat-img img{ width:100%; height:100%; object-fit:cover; display:block; }
-#tab-chat .chat-file{ display:inline-flex; align-items:center; gap:var(--sp-2); padding:var(--sp-1h) var(--sp-2h); border:1px solid var(--line-strong);
+#chat-wrap .chat-img img{ width:100%; height:100%; object-fit:cover; display:block; }
+#chat-wrap .chat-file{ display:inline-flex; align-items:center; gap:var(--sp-2); padding:var(--sp-1h) var(--sp-2h); border:1px solid var(--line-strong);
   border-radius:var(--r-md); background-color:#fff; color:var(--ink-1); font:inherit; font-size:var(--fs-sm); font-weight:400; cursor:pointer;
   max-width:100%; min-height:0; }
-#tab-chat .chat-file-nm{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:220px; font-weight:600; }
-#tab-chat .chat-file-sz{ color:var(--ink-3); font-size:var(--fs-xs); white-space:nowrap; }
-#tab-chat .chat-more{ align-self:center; }
-#tab-chat .chat-cmp{ border-top:1px solid var(--line); padding:var(--sp-2h) var(--sp-3); background-color:#fff; }
-#tab-chat .chat-cmp-row{ display:flex; gap:var(--sp-2); align-items:flex-end; }
-#tab-chat .chat-cmp textarea{ flex:1 1 auto; min-width:0; resize:none; min-height:var(--ctl-h-lg); max-height:140px; padding:var(--sp-2) var(--sp-3);
+#chat-wrap .chat-file-nm{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:220px; font-weight:600; }
+#chat-wrap .chat-file-sz{ color:var(--ink-3); font-size:var(--fs-xs); white-space:nowrap; }
+#chat-wrap .chat-more{ align-self:center; }
+#chat-wrap .chat-cmp{ border-top:1px solid var(--line); padding:var(--sp-2h) var(--sp-3); background-color:#fff; }
+#chat-wrap .chat-cmp-row{ display:flex; gap:var(--sp-2); align-items:flex-end; }
+#chat-wrap .chat-cmp textarea{ flex:1 1 auto; min-width:0; resize:none; min-height:var(--ctl-h-lg); max-height:140px; padding:var(--sp-2) var(--sp-3);
   border:1px solid var(--field-bd); border-radius:var(--r-md); font:inherit; font-size:var(--fs-md); line-height:1.4; box-sizing:border-box;
   background-color:#fff; color:var(--ink-1); }
-#tab-chat .chat-cmp .ghost, #tab-chat .chat-cmp .btn{ flex:0 0 auto; width:auto; min-height:var(--ctl-h-lg); white-space:nowrap; box-sizing:border-box; }
-#tab-chat .chat-fbtn{ display:inline-flex; align-items:center; cursor:pointer; }
-#tab-chat .chat-att{ display:flex; flex-wrap:wrap; gap:var(--sp-1h); }
-#tab-chat .chat-att:not(:empty){ margin-bottom:var(--sp-2); }
-#tab-chat .chat-chip{ display:inline-flex; align-items:center; gap:var(--sp-1h); padding:var(--sp-0h) var(--sp-2); border-radius:var(--r-pill);
+#chat-wrap .chat-cmp .ghost, #chat-wrap .chat-cmp .btn{ flex:0 0 auto; width:auto; min-height:var(--ctl-h-lg); white-space:nowrap; box-sizing:border-box; }
+#chat-wrap .chat-fbtn{ display:inline-flex; align-items:center; cursor:pointer; }
+#chat-wrap .chat-att{ display:flex; flex-wrap:wrap; gap:var(--sp-1h); }
+#chat-wrap .chat-att:not(:empty){ margin-bottom:var(--sp-2); }
+#chat-wrap .chat-chip{ display:inline-flex; align-items:center; gap:var(--sp-1h); padding:var(--sp-0h) var(--sp-2); border-radius:var(--r-pill);
   background-color:var(--bg-muted); color:var(--ink-2); font-size:var(--fs-sm); max-width:100%; }
-#tab-chat .chat-chip span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:240px; }
-#tab-chat .chat-chip button{ border:0; background:none; color:var(--ink-3); cursor:pointer; font:inherit; font-weight:700; padding:0 var(--sp-1);
+#chat-wrap .chat-chip span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:240px; }
+#chat-wrap .chat-chip button{ border:0; background:none; color:var(--ink-3); cursor:pointer; font:inherit; font-weight:700; padding:0 var(--sp-1);
   min-height:0; box-shadow:none; }
-#tab-chat .chat-ro{ color:var(--ink-3); font-size:var(--fs-sm); text-align:center; padding:var(--sp-1) 0; }
+#chat-wrap .chat-ro{ color:var(--ink-3); font-size:var(--fs-sm); text-align:center; padding:var(--sp-1) 0; }
 #chatModal .chat-pick{ max-height:min(50vh, 420px); overflow-y:auto; border:1px solid var(--line); border-radius:var(--r-md); }
 #chatModal .chat-crow{ display:flex; align-items:center; gap:var(--sp-2h); padding:var(--sp-2) var(--sp-3); border-bottom:1px solid var(--line-soft);
   cursor:pointer; font-size:var(--fs-md); }
@@ -40097,18 +40135,32 @@ const CHAT_CSS = `
 #chatModal .chat-merr{ color:var(--red); font-size:var(--fs-sm); min-height:var(--sp-4); margin-top:var(--sp-2); }
 #chatModal .chat-lt{ flex:0 0 auto; font-size:var(--fs-xs); font-weight:700; color:var(--navy); background-color:var(--hol-bg);
   border-radius:var(--r-pill); padding:var(--sp-0h) var(--sp-2); white-space:nowrap; }
+#chat-wrap.chat-compact{ grid-template-columns:minmax(0,1fr); gap:0; width:100%; height:100%; min-height:0; }
+#chat-wrap.chat-compact .chat-side, #chat-wrap.chat-compact .chat-main{ border:0; border-radius:0; }
+#chat-wrap.chat-compact.chat-open .chat-side{ display:none; }
+#chat-wrap.chat-compact:not(.chat-open) .chat-main{ display:none; }
+#chat-wrap.chat-compact .chat-back{ display:inline-flex; }
+#chat-wrap.chat-compact .chat-msg{ max-width:88%; }
+#chat-wrap.chat-compact .chat-cmp-row{ flex-wrap:wrap; }
+#chat-wrap.chat-compact .chat-cmp textarea{ flex:1 1 100%; }
+#chat-wrap.chat-compact .chat-cmp .ghost, #chat-wrap.chat-compact .chat-cmp .btn{ flex:1 1 0; justify-content:center; }
+#chat-wrap.chat-compact .chat-img{ width:150px; height:110px; }
 @media (max-width:759.98px){
-  #tab-chat .chat-wrap{ grid-template-columns:minmax(0,1fr); height:calc(100vh - 120px); height:calc(100dvh - 120px); }
-  #tab-chat .chat-wrap.chat-open .chat-side{ display:none; }
-  #tab-chat .chat-wrap:not(.chat-open) .chat-main{ display:none; }
-  #tab-chat .chat-back{ display:inline-flex; }
-  #tab-chat .chat-msg{ max-width:88%; }
-  #tab-chat .chat-cmp-row{ flex-wrap:wrap; }
-  #tab-chat .chat-cmp textarea{ flex:1 1 100%; }
-  #tab-chat .chat-cmp .ghost, #tab-chat .chat-cmp .btn{ flex:1 1 0; min-height:var(--ctl-h-touch); justify-content:center; }
+  .chat-fl-panel{ position:fixed; inset:0; width:auto; max-width:none; height:auto; border:0; border-radius:0; }
+  .chat-fl.open .chat-fl-btn{ display:none; }
+  #chatTopBtn{ display:none; }   /* בטלפון אין מקום בסרגל העליון (שם המסך התכווץ ל-0 ברוחב 375); החלונית הצפה שם ממילא על כל המסך */
+  #chat-wrap{ grid-template-columns:minmax(0,1fr); height:calc(100vh - 120px); height:calc(100dvh - 120px); }
+  #chat-wrap.chat-compact{ height:100%; }
+  #chat-wrap.chat-open .chat-side{ display:none; }
+  #chat-wrap:not(.chat-open) .chat-main{ display:none; }
+  #chat-wrap .chat-back{ display:inline-flex; }
+  #chat-wrap .chat-msg{ max-width:88%; }
+  #chat-wrap .chat-cmp-row{ flex-wrap:wrap; }
+  #chat-wrap .chat-cmp textarea{ flex:1 1 100%; }
+  #chat-wrap .chat-cmp .ghost, #chat-wrap .chat-cmp .btn{ flex:1 1 0; min-height:var(--ctl-h-touch); justify-content:center; }
 }
 `;
-const CHAT = { on:false, uid:null, wired:false, dir:[], by:{}, rooms:[], all:false, cur:null, msgs:[], more:false, busy:false, up:[], link:null,
+const CHAT = { on:false, uid:null, wired:false, fl:false, dir:[], by:{}, rooms:[], all:false, cur:null, msgs:[], more:false, busy:false, up:[], link:null,
                ch:null, hb:null, t:null, pend:false, seq:0, urls:{}, lres:[], lseq:0, lt:null };
 const CHAT_MIME = { jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png', webp:'image/webp', gif:'image/gif', pdf:'application/pdf',
   doc:'application/msword', docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -40131,6 +40183,49 @@ function chatErr(e){ return String((e && e.message) || 'הפעולה לא הוש
 /* שליחה/ניהול: רמה 2, ולא בלשונית התחקות. */
 function chatCanSend(){ return !VAS && window.canEdit('chat'); }
 function chatAdmin(){ return !!(ME && ME.role === 'admin'); }
+/* 7.109.0 — chatfloat: הצ׳אט מוצג בשני מקומות — החלונית הצפה (CHAT.fl) או המסך המלא (לשונית chat). זו ההגדרה היחידה. */
+function chatTab(){ return typeof CUR_TAB !== 'undefined' && CUR_TAB === 'chat'; }
+function chatHere(){ return CHAT.fl || chatTab(); }
+/* אותו #chat-wrap עובר בין המארחים; chat-compact = פריסת מסך אחד (רשימה ⇄ שיחה) בלי תלות ברוחב החלון. */
+function chatMount(fl){
+  const w = document.getElementById('chat-wrap'), host = document.getElementById(fl ? 'chatFlBody' : 'tab-chat');
+  if(!w || !host) return;
+  if(w.parentNode !== host) host.appendChild(w);
+  w.classList.toggle('chat-compact', !!fl);
+}
+/* הכפתור הצף מוסתר במסך המלא ולמי שאין לו הרשאה; הכפתור שבסרגל העליון — רק לפי ההרשאה. */
+function chatFlVis(){
+  const f = document.getElementById('chatFl'), t = document.getElementById('chatTopBtn'), p = document.getElementById('chatFlPanel');
+  if(t) t.classList.toggle('hidden', !CHAT.on);
+  if(f){ f.classList.toggle('hidden', !CHAT.on || chatTab()); f.classList.toggle('open', !!CHAT.fl); }
+  if(p) p.classList.toggle('hidden', !CHAT.fl);
+  const b = document.getElementById('chatFlBtn'); if(b) b.setAttribute('aria-expanded', CHAT.fl ? 'true' : 'false');
+}
+function chatPaintAll(){
+  const lab = document.getElementById('chat-all-lab'); if(lab) lab.classList.toggle('hidden', !chatAdmin());
+  document.querySelectorAll('#chat-wrap .chat-ed').forEach(b => { b.disabled = !chatCanSend(); });
+  chatPaintList(); chatPaintMain();
+  chatSync(false);
+  if(CHAT.cur) chatFocusRoom();
+}
+/* פתיחה/סגירה של החלונית הצפה. בלי ארגומנט — היפוך. סגירה = "כבר לא מולי" (ההודעה הבאה תתריע בטלפון). */
+window.chatFloat = function(open){
+  if(!CHAT.on) return;
+  const want = open === undefined ? !CHAT.fl : !!open;
+  if(want === CHAT.fl) return;
+  if(want){
+    if(chatTab()) return;   /* המסך המלא כבר פתוח */
+    CHAT.fl = true; chatMount(true); chatFlVis(); chatPaintAll();
+  } else {
+    chatStopHb(); chatSeen(false);
+    CHAT.fl = false; chatFlVis();
+  }
+};
+/* המסך המלא — מהסרגל העליון או מכותרת החלונית. renderChat מעביר את #chat-wrap ללשונית. */
+window.chatScreen = function(){
+  if(!CHAT.on) return;
+  gotoTab('chat');
+};
 function chatRoom(id){ for(let i = 0; i < CHAT.rooms.length; i++){ if(CHAT.rooms[i].id === id) return CHAT.rooms[i]; } return null; }
 function chatName(uid){ const p = CHAT.by[uid]; return p ? p.name : 'עובד לשעבר'; }
 function chatInit(s){ return String(s || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join(''); }
@@ -40198,12 +40293,13 @@ async function chatLoadDir(){
 /* הפעלה אחרי הכניסה: ערוץ, ספרייה, רשימת השיחות (למונה שבתפריט). קריאה נפרדת — לא בתוך ה-Promise.all של loadLeads. */
 async function chatStart(){
   const uid = ME && ME.id;
-  if(!uid || !window.canView('chat')){ CHAT.on = false; CHAT.uid = null; CHAT.rooms = []; CHAT.cur = null; chatStopHb(); chatBadge(); return; }
+  if(!uid || !window.canView('chat')){ CHAT.on = false; CHAT.uid = null; CHAT.rooms = []; CHAT.cur = null; CHAT.fl = false; chatStopHb(); chatBadge(); chatFlVis(); return; }
   if(CHAT.on && CHAT.uid === uid) return;
   /* כניסה מחדש בלי טעינת דף (משתמש אחר באותה לשונית): המצב של הקודם לא נשאר על המסך. */
   chatStopHb();
   CHAT.on = true; CHAT.uid = uid; CHAT.rooms = []; CHAT.cur = null; CHAT.msgs = []; CHAT.all = false; CHAT.up = []; CHAT.link = null; CHAT.urls = {};
-  chatCss();
+  CHAT.fl = false;
+  chatCss(); chatFlVis();
   if(!CHAT.wired){
     CHAT.wired = true;
     try{
@@ -40215,7 +40311,7 @@ async function chatStart(){
   await chatLoadDir();
   await chatSync(false);
   /* המסך נפתח לפני שהספרייה נטענה (נחיתה על הצ׳אט, או התראה מהטלפון): מציירים שוב עם השמות. */
-  if(typeof CUR_TAB !== 'undefined' && CUR_TAB === 'chat'){ chatPaintList(); if(CHAT.cur && CHAT.msgs.length){ chatPaintHead(); chatPaintMsgs(true); } else chatPaintMain(); }
+  if(chatHere()){ chatPaintList(); if(CHAT.cur && CHAT.msgs.length){ chatPaintHead(); chatPaintMsgs(true); } else chatPaintMain(); }
 }
 /* כל שידור = "משהו זז". מקבצים 350ms ומושכים את הרשימה; אין כאן אמון בתוכן השידור. */
 function chatOnPing(){
@@ -40225,14 +40321,14 @@ function chatOnPing(){
 async function chatSync(pinged){
   if(!CHAT.on) return;
   if(document.hidden){ CHAT.pend = true; return; }
-  const seq = ++CHAT.seq, before = chatUnreadTotal();
+  const seq = ++CHAT.seq;
   let rooms;
   try{ rooms = await chatRpc('chat_list', { p_all: !!CHAT.all }); }catch(_e){ return; }
   if(seq !== CHAT.seq) return;   /* תשובה ישנה — יצאה משיכה חדשה יותר */
   CHAT.rooms = Array.isArray(rooms) ? rooms : [];
   chatBadge();
-  const here = typeof CUR_TAB !== 'undefined' && CUR_TAB === 'chat';
-  if(here) chatPaintList();
+  const here = chatHere();
+  if(here) chatPaintList();   /* המונה (chatBadge, שורה למעלה) הוא ה"התראה" במחשב — 7.109.0 */
   if(CHAT.cur){
     const cur = chatRoom(CHAT.cur);
     if(!cur && CHAT.msgs.length){   /* הוצאתי מהקבוצה / עזבתי */
@@ -40242,15 +40338,12 @@ async function chatSync(pinged){
       if((Number(cur.last_msg_id) || 0) > last) await chatPull(false); else chatPaintHead();
     }
   }
-  if(pinged && chatUnreadTotal() > before && window.NF && NF.poll) NF.poll();   /* הפעמון והחלון הקופץ — בלי לחכות 30 שניות */
 }
+/* המסך המלא (gotoTab('chat')). החלונית הצפה נסגרת והכפתור הצף מוסתר — הצ׳אט כולו כאן. */
 function renderChat(){
   chatCss();
-  const lab = document.getElementById('chat-all-lab'); if(lab) lab.classList.toggle('hidden', !chatAdmin());
-  document.querySelectorAll('#tab-chat .chat-ed').forEach(b => { b.disabled = !chatCanSend(); });
-  chatPaintList(); chatPaintMain();
-  chatSync(false);
-  if(CHAT.cur) chatFocusRoom();
+  CHAT.fl = false; chatMount(false); chatFlVis();
+  chatPaintAll();
 }
 function chatPaintList(){
   const el = document.getElementById('chat-list'); if(!el) return;
@@ -40378,7 +40471,8 @@ window.chatOpenRoom = function(id){
   if(!CHAT_UUID.test(String(id || ''))) return;
   if(CHAT.cur && CHAT.cur !== id){ chatSeen(false); chatDropDraft(); }
   if(CHAT.cur !== id){ CHAT.cur = id; CHAT.msgs = []; CHAT.more = false; }
-  if(typeof CUR_TAB === 'undefined' || CUR_TAB !== 'chat'){ gotoTab('chat'); return; }   /* renderChat ממשיך משם */
+  /* 7.109.0 — לא במסך המלא ⇒ החלונית הצפה (התראה מהטלפון, קישור) ולא מעבר מסך. chatFloat מצייר וממקד. */
+  if(!chatHere()){ window.chatFloat(true); return; }
   chatPaintList(); chatPaintMain(); chatFocusRoom();
 };
 async function chatFocusRoom(){
@@ -40423,7 +40517,7 @@ window.chatOlder = async function(){
 function chatSeen(viewing){
   const id = CHAT.cur; if(!id || VAS) return;
   const r = chatRoom(id); if(r && !r.mine) return;
-  const vis = !!viewing && typeof CUR_TAB !== 'undefined' && CUR_TAB === 'chat' && !document.hidden;
+  const vis = !!viewing && chatHere() && !document.hidden;
   const last = (vis && CHAT.msgs.length) ? CHAT.msgs[CHAT.msgs.length - 1].id : null;
   sb.schema('core').rpc('chat_seen', { p_room:id, p_last:last, p_viewing:vis }).then(res => {
     if(res && !res.error && vis && r && Number(r.unread) > 0){ r.unread = 0; chatBadge(); chatPaintList(); }
@@ -40431,12 +40525,13 @@ function chatSeen(viewing){
 }
 function chatStartHb(){
   chatStopHb();
-  CHAT.hb = setInterval(() => { if(CHAT.cur && typeof CUR_TAB !== 'undefined' && CUR_TAB === 'chat' && !document.hidden) chatSeen(true); }, CHAT_HB_MS);
+  CHAT.hb = setInterval(() => { if(CHAT.cur && chatHere() && !document.hidden) chatSeen(true); }, CHAT_HB_MS);
 }
 function chatStopHb(){ if(CHAT.hb){ clearInterval(CHAT.hb); CHAT.hb = null; } }
 /* יציאה מהמסך (gotoTab לכל לשונית אחרת). */
 function chatBlur(){
-  if(!CHAT.hb) return;
+  chatFlVis();                        /* יצאנו מהמסך המלא ⇒ הכפתור הצף חוזר */
+  if(CHAT.fl || !CHAT.hb) return;     /* החלונית הצפה פתוחה ⇒ השיחה עדיין מולי בכל מסך */
   chatStopHb(); chatSeen(false);
 }
 window.chatBack = function(){
@@ -43604,6 +43699,7 @@ boot();
     try{
       var res = await sb.schema('core').from('notifications')
         .select('id,kind,title,body,linked_type,linked_id,created_at')
+        .neq('kind', 'chat_msg')   /* 7.109.0 — רומן: "את ההתראות במחשב תעשה +1 בצאט הצף". המונה שם מגיע מ-chat_list */
         .is('read_at', null).order('id', {ascending:false}).limit(50);
       if(res && !res.error && Array.isArray(res.data)){
         /* 7.7.0 — ציור רק כשהרשימה השתנתה: פאנל פתוח לא מצויר מחדש מתחת לעכבר כל 30ש' */
