@@ -4886,7 +4886,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.104.0</div>
+      <div class="ver">גרסה 7.104.1</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5037,7 +5037,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="invcushion-2026-11-29a">גרסה 7.104.0</div>
+    <div class="side-foot" title="vercap-2026-11-29a">גרסה 7.104.1</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -17648,7 +17648,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'invcushion-2026-11-29a';
+const BUILD_ID = 'vercap-2026-11-29a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -42465,7 +42465,9 @@ boot();
       if(typeof ME === 'undefined' || !ME || !ME.email) return Promise.resolve();
       return sb.schema('ord').from('audit_log').insert({
         user_email: ME.email, action: action, entity: 'app_version',
-        entity_id: String(b || (verState() || {}).b || ''), label: String(label == null ? '' : label)
+        entity_id: String(b || (verState() || {}).b || ''),
+        /* 7.104.1 — vercap: גם הבנייה שהלשונית רצה עליה — כך רואים ביומן מי נשאר מאחור ועל מה */
+        label: String(label == null ? '' : label) + ' · מ-' + String(BUILD_ID)
       }).then(function(){}, function(){});
     }catch(_e){ return Promise.resolve(); }
   }
@@ -42581,7 +42583,13 @@ boot();
       if(verFree()){ verKick(); return; }
       /* תקרה: רשומה של בנייה קודמת אינה נושאת h — נגזרת מ-t */
       var cap = (+r.h) || ((+r.t) + VER_CAP_MS);
-      if(now >= cap && !verCapAsk){ verCapAsk = true; verCapPrompt(); }
+      if(now >= cap){
+        /* 7.104.1 — vercap: רומן (29/11/2026): "נח לא מעדכן גרסה ימים שלמים וזה לא מחייב עדכון". אחרי 8 שעות
+           "פנוי" כבר אינו תנאי — כרטיס פתוח, מיקוד או בחירה אינם מחזיקים עוד. רק שינוי שלא נשמר או העלאה רצה
+           מחזיקים, ורק אז החלון עם "עוד 10 דקות". verKick(false) — מנעול VK_AUTO מונע לולאה מול מטמון קצה. */
+        if(!verDirty() && !window.MEDIA_BUSY){ verKick(false, 'רענון כפוי — 8 שעות בלי עדכון'); return; }
+        if(!verCapAsk){ verCapAsk = true; verCapPrompt(); }
+      }
     }
     verShow(); verPaint();
   }
