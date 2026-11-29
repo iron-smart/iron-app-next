@@ -1732,6 +1732,41 @@
   .sku-box .po-open .row{ font-size:var(--fs-sm); padding:var(--sp-1) 0; }
   .sku-box .po-open .row .k{ color:var(--ink-2); }
   .sku-box .po-open .row .v{ font-weight:700; color:var(--navy); white-space:nowrap; }
+  /* 7.103.0 — skubom: לשונית "עץ מוצר" בכרטיס הפריט.
+     הגובה הקבוע של כרטיס עם לשוניות (6.170.0) הוא 640px — קטן מדי לכרטיס הפריט הרחב, שהיה עד 92vh. הבורר עם
+     המזהה (1,2,0) גובר על .modal .sheet.tabbed (0,3,0) בלי תלות בסדר בגיליון. */
+  #skuModal .sheet.tabbed{ height:min(88vh, 860px); max-height:min(88vh, 860px); }
+  .skb .bx-t .skb-n{ color:var(--ink-3); font-weight:600; }
+  .skb .skb-kit{ font-size:var(--fs-xs); color:var(--ink-2); margin:0 0 var(--sp-1h); }
+  .skb-tbl td.td-desc{ white-space:normal; min-width:160px; }
+  .skb-tbl th.skb-qh, .skb-tbl td.skb-qc{ text-align:center; width:96px; }
+  .skb-tbl th.skb-xh, .skb-tbl td.skb-xc{ text-align:center; width:44px; }
+  button.skb-lnk{ background:none; border:none; padding:0; font:inherit; font-weight:800; color:var(--navy); cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+  button.skb-lnk:hover{ color:var(--green); }
+  button.skb-lnk:focus-visible, button.skb-x:focus-visible, button.skb-opt:focus-visible{ outline:2px solid var(--navy); outline-offset:2px; }
+  .skb-tbl input.skb-qty{ width:72px; box-sizing:border-box; text-align:center; padding:5px 6px; font-size:var(--fs-sm); font-family:inherit; border:1px solid var(--field-bd); border-radius:var(--r-sm); background:#fff; }
+  button.skb-x{ background:none; border:1px solid transparent; border-radius:var(--r-sm); color:var(--ink-3); cursor:pointer; font-size:var(--fs-md); font-family:inherit; min-width:var(--ctl-h-sm); min-height:var(--ctl-h-sm); padding:0; }
+  button.skb-x:hover{ color:var(--red); border-color:var(--line); }
+  .skb-add{ display:flex; gap:var(--sp-2); align-items:flex-start; flex-wrap:wrap; margin-top:var(--sp-2h); }
+  .skb-pickwrap{ position:relative; flex:1 1 240px; min-width:0; }
+  .skb-add input{ box-sizing:border-box; padding:7px 9px; font-size:var(--fs-sm); font-family:inherit; border:1px solid var(--field-bd); border-radius:var(--r-md); min-height:var(--ctl-h-md); background:#fff; }
+  .skb-pickwrap input{ width:100%; }
+  .skb-add input.skb-nq{ width:84px; text-align:center; }
+  .skb-res{ position:absolute; inset-inline:0; top:100%; z-index:6; background:#fff; border:1px solid var(--line); border-radius:var(--r-md); box-shadow:var(--sh-pop); max-height:240px; overflow:auto; margin-top:var(--sp-0h); }
+  button.skb-opt{ display:flex; gap:var(--sp-2); align-items:baseline; width:100%; text-align:right; background:none; border:none; border-bottom:1px solid var(--line-soft); padding:8px 10px; font-family:inherit; font-size:var(--fs-sm); color:var(--ink-1); cursor:pointer; }
+  button.skb-opt:hover{ background:var(--bg-subtle); }
+  button.skb-opt b{ color:var(--navy); white-space:nowrap; }
+  button.skb-opt span{ color:var(--ink-2); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .skb-none{ padding:var(--sp-2); font-size:var(--fs-sm); color:var(--ink-3); }
+  .skb .err{ text-align:start; margin-top:var(--sp-1h); }
+  .skb-retry{ margin-top:var(--sp-2); }
+  #sk-bom-box.skb-busy{ opacity:.6; pointer-events:none; }
+  @media (max-width:559.98px){
+    .skb-tbl th.skb-qh, .skb-tbl td.skb-qc{ width:64px; }
+    .skb-tbl th.skb-xh, .skb-tbl td.skb-xc{ width:36px; }
+    .skb-tbl input.skb-qty{ width:56px; }
+    .skb-tbl td.td-desc{ min-width:96px; }
+  }
   /* סבב 9 סעיף 4 — מציין המקום היחיד שנשאר (אורך/רוחב/גובה) מובחן ויזואלית כדי שלא ייראה כערך אמיתי */
   .sku-box.install .field input::placeholder{ color:#c9bb96; font-style:italic; }
   /* כללי המיון אוחדו בסבב 4 לבלוק אחד — ראו "מיון בלחיצה על כותרת עמודה" בהמשך. */
@@ -4851,7 +4886,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.102.1</div>
+      <div class="ver">גרסה 7.103.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5002,7 +5037,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="idlever-2026-11-29a">גרסה 7.102.1</div>
+    <div class="side-foot" title="skubom-2026-11-29a">גרסה 7.103.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -12847,20 +12882,23 @@ function skuAdvBtnState(){
 }
 
 /* ---- כרטיס פריט — פרופיל מק"ט קומפקטי (סעיפים 6, 9, 10, 11, 12 + סבב 2) ---- */
-window.openSku = (pn)=>{
+window.openSku = (pn, tab)=>{
   /* השדות הכבדים של הכרטיס נמשכים רק עכשיו, פעם אחת לכל מק"ט (ראו skuFill) */
   if(!SKU_FULL.has(String(pn))){
-    skuFill([pn]).then(ok=> ok ? _openSku(pn) : toast('טעינת נתוני המק״ט נכשלה'));
+    skuFill([pn]).then(ok=> ok ? _openSku(pn, tab) : toast('טעינת נתוני המק״ט נכשלה'));
     return;
   }
-  _openSku(pn);
+  _openSku(pn, tab);
 };
-function _openSku(pn){
+function _openSku(pn, tab){
   const s = SKUS.find(x=>String(x.partname)===String(pn)); if(!s) return;
   const mgr = skuMgr();
   /* 6.217.0 — sku.cards.cost: מחירוני הבסיס, מחירוני הלקוח ועלויות ההתקנה/השילוח מצוירים רק למי שהמפתח
      מותר אצלו. עד כאן המפתח הופיע אפס פעמים בקוד (נמדד 31/08/2026) — מיקי ונח ראו הכול. */
   const cost = window.canView('sku.cards.cost');
+  /* 7.103.0 — skubom: לשונית "עץ מוצר" (רומן, 29/11/2026). sku.bom הוא שורש: 1 = צפייה · 2 = עריכה. בלי המפתח
+     הכרטיס נשאר בלי לשוניות, בדיוק כפי שהיה. הלשונית אינה מציגה עלות או מחיר — רק מק"ט, תיאור וכמות. */
+  const bomV = skuBomV();
   /* 6.226.0 — sku.ship: מחירי ההתקנה והשילוח ללקוח, שמזינים את המחשבון בכרטיס העסקה. מפתח שורש
      (לאנשי המכירות sku=0, ותקרת האב הייתה חוסמת). 1 = קריאה · 2 = עריכה, דרך ord.sku_ship_set. */
   const shipV = window.canView('sku.ship'), shipE = window.canEdit('sku.ship');
@@ -12880,6 +12918,7 @@ function _openSku(pn){
   const exp = Number(s.expected_qty||0), expF = Number(s.expected_qty_full||0);
   $('#skuSheet').innerHTML = `
     <h3 style="display:flex;align-items:center;gap:var(--sp-2h);flex-wrap:wrap">${esc(s.partdes||s.partname)} ${skuActPill(s)}</h3>
+    ${bomV ? ctabsHtml('sk') + '<div id="sk-pn-main">' : ''}
     <div class="sku-hero">
       ${s.image_url?`<img class="ph" src="${esc(s.image_full||s.image_url)}" loading="lazy" onclick="window.open('${jsq(s.image_full||s.image_url)}','_blank')" title="פתיחת התמונה בגודל מלא">`:'<div class="ph sku-none"></div>'}
       <div class="pi">
@@ -12960,8 +12999,13 @@ ${canView('inv.stock')?`
       </div>`}
     </div>
 
-    <div class="note">שדות פריוריטי (מחירון לפני וכולל מע"מ, מלאי, זמינות, מכירות, סטטוס פעיל) מסונכרנים אוטומטית כל יום ב-07:00, א׳–ו׳, ואינם ניתנים לעריכה כאן. שני המחירים נמשכים כמות שהם ממחירון הבסיס בפריוריטי — אף אחד מהם אינו מחושב.</div>`;
+    <div class="note">שדות פריוריטי (מחירון לפני וכולל מע"מ, מלאי, זמינות, מכירות, סטטוס פעיל) מסונכרנים אוטומטית כל יום ב-07:00, א׳–ו׳, ואינם ניתנים לעריכה כאן. שני המחירים נמשכים כמות שהם ממחירון הבסיס בפריוריטי — אף אחד מהם אינו מחושב.</div>
+    ${bomV ? '</div><div id="sk-pn-bom" class="hidden" data-pn="' + esc(s.partname) + '"><div id="sk-bom-box"></div></div>' : ''}`;
   mountCard('skuModal', ()=>openSku(pn));
+  /* 7.103.0 — skubom: כל פתיחה מאפסת את מצב הלשונית (אחרת כרטיס שני היה מציג את העץ של הראשון). tab='bom' מגיע
+     רק מ"→ חזרה" אחרי ניווט מתוך הלשונית (skuBomGo). */
+  skuBomReset(bomV ? s.partname : null);
+  if(bomV){ CTAB_CUR = 'main'; if(tab === 'bom') ctabGo('sk', 'bom'); }
   skuPlFill(pn);
   skuCovFill(pn);   /* 7.100.0 — invplan */
 }
@@ -13043,6 +13087,200 @@ window.saveSku = async (pn)=>{
   toast('נשמר'); closeCards(); renderSkus();
 };
 
+
+/* ===== 7.103.0 — skubom: לשונית "עץ מוצר" בכרטיס הפריט =====
+   רומן, 29/11/2026: "העץ מוצר חייב להיות גם בכרטיס הפריט (ללא מחיר עלות רק המקטים) - תעשה לשונית נפרד וכמובן את כל
+   ההגדרות שצריך. ואז אחרי שיהיה בנוי צריך למשוך משם."
+   🔴 הלשונית קוראת וכותבת **רק** דרך שלוש פונקציות שרת: sku_bom_get · sku_bom_search · sku_bom_write. אין כאן שום
+      גישה לטבלאות התמחור ואין שום שדה עלות/מחיר — השרת מחזיר מק"ט, תיאור וכמות בלבד, והבנייה נופלת אם הבלוק
+      הזה יזכיר טבלת תמחור.
+   🔴 מקור האמת הוא ord.prc_bom (דרך ה-RPC): מודול התמחור ומנוע המלאי קוראים את אותן שורות. אחרי כל כתיבה הלשונית
+      נטענת מחדש מהשרת, ו-PRC_LOADED יורד כדי שמודול התמחור לא ימשיך לעבוד מול עץ ישן.
+   ⚠️ מק"ט מכיל גרש, נקודה, לוכסן ואותיות עבריות (נמדד) — ולכן הוא עובר ב-data-sku עם esc ולא במחרוזת בתוך onclick. */
+const skuBomV = () => { try{ return window.canView('sku.bom'); }catch(_e){ return false; } };
+const skuBomE = () => { try{ return window.canEdit('sku.bom') && !!(SK_BOM.data && SK_BOM.data.can_edit === true); }catch(_e){ return false; } };
+let SK_BOM = { pn:null, data:null, state:'idle', busy:false, pick:null, found:[], msg:'' };
+let SK_BOM_REQ = 0, SK_BOM_SREQ = 0, SK_BOM_ST = null;
+function skuBomReset(pn){
+  SK_BOM_REQ++; SK_BOM_SREQ++; clearTimeout(SK_BOM_ST);
+  SK_BOM = { pn:(pn == null ? null : String(pn)), data:null, state:'idle', busy:false, pick:null, found:[], msg:'' };
+}
+const skuBomKnown = pn => { try{ return (SKUS || []).some(s => String(s.partname) === String(pn)); }catch(_e){ return false; } };
+const skuBomMsg = e => String((e && e.message) || e || 'שגיאה לא ידועה');
+function skuBomErr(m){ const el = document.getElementById('sk-bom-err'); if(el) el.textContent = m || ''; }
+function skuBomLock(on){
+  const box = document.getElementById('sk-bom-box'); if(!box) return;
+  box.classList.toggle('skb-busy', !!on);
+  box.querySelectorAll('input,button').forEach(e => { e.disabled = !!on; });
+}
+/* כניסה ראשונה ללשונית טוענת; כניסה חוזרת באותו כרטיס אינה טוענת שוב */
+window.skuBomArm = ()=>{
+  if(!skuBomV() || !SK_BOM.pn) return;
+  if(SK_BOM.state === 'idle') skuBomLoad(false);
+};
+window.skuBomRetry = ()=>{ if(skuBomV() && SK_BOM.pn && !SK_BOM.busy) skuBomLoad(false); };
+async function skuBomLoad(keep){
+  const pn = SK_BOM.pn; if(!pn) return;
+  const tok = ++SK_BOM_REQ;
+  if(!keep){ SK_BOM.state = 'loading'; skuBomPaint(); }
+  let r;
+  try{ r = await sb.schema('ord').rpc('sku_bom_get', { p_partname: pn }); }
+  catch(e){ r = { error: e }; }
+  if(tok !== SK_BOM_REQ || SK_BOM.pn !== pn) return;   /* כרטיס אחר כבר נפתח, או תשובה ישנה */
+  const d = r && r.data;
+  if(!r || r.error || !d || typeof d !== 'object' || Array.isArray(d)){
+    SK_BOM.state = 'err'; SK_BOM.msg = (r && r.error) ? skuBomMsg(r.error) : 'לא התקבלה תשובה מהשרת';
+  } else { SK_BOM.data = d; SK_BOM.state = 'ok'; SK_BOM.pick = null; SK_BOM.found = []; }
+  skuBomPaint();
+}
+const skuBomQ = v => { const x = Number(v); return isFinite(x) ? String(x) : ''; };
+function skuBomLnk(x){
+  const sku = String(x && x.sku != null ? x.sku : '');
+  return skuBomKnown(sku)
+    ? '<button type="button" class="skb-lnk" dir="ltr" data-sku="' + esc(sku) + '" onclick="skuBomGo(this.dataset.sku)" title="פתיחת כרטיס הפריט">' + esc(sku) + '</button>'
+    : '<b dir="ltr">' + esc(sku) + '</b>';
+}
+function skuBomPaint(){
+  const box = document.getElementById('sk-bom-box'), pnEl = document.getElementById('sk-pn-bom');
+  if(!box || !pnEl || !SK_BOM.pn || pnEl.dataset.pn !== SK_BOM.pn) return;
+  box.classList.remove('skb-busy');
+  if(SK_BOM.state === 'idle' || SK_BOM.state === 'loading'){ box.innerHTML = crmLoading('טוען את עץ המוצר…'); return; }
+  if(SK_BOM.state === 'err'){
+    box.innerHTML = '<div class="note">טעינת עץ המוצר נכשלה: ' + esc(SK_BOM.msg) + '</div>'
+      + '<div class="skb-retry"><button type="button" class="tb-clear" onclick="skuBomRetry()">ניסיון נוסף</button></div>';
+    return;
+  }
+  const d = SK_BOM.data || {};
+  const kids = Array.isArray(d.children) ? d.children : [], pars = Array.isArray(d.parents) ? d.parents : [];
+  const ed = skuBomE();
+  const kidRows = kids.map((x, i) => '<tr><td class="rownum">' + (i + 1) + '</td><td>' + skuBomLnk(x) + '</td>'
+    + '<td class="td-desc">' + esc(x.name || '—') + '</td>'
+    + '<td class="skb-qc">' + (ed
+        ? '<input class="skb-qty" type="text" inputmode="decimal" dir="ltr" value="' + esc(skuBomQ(x.qty)) + '" data-o="' + esc(skuBomQ(x.qty)) + '" data-sku="' + esc(x.sku) + '" aria-label="כמות של ' + esc(x.sku) + '" onchange="skuBomQty(this)">'
+        : '<b>' + esc(fmtNum(x.qty)) + '</b>') + '</td>'
+    + (ed ? '<td class="skb-xc"><button type="button" class="skb-x" data-sku="' + esc(x.sku) + '" title="הסרת הרכיב" aria-label="הסרת הרכיב ' + esc(x.sku) + '" onclick="skuBomDel(this.dataset.sku)">✕</button></td>' : '')
+    + '</tr>').join('');
+  const kit = !kids.length ? '' : (d.is_kit === true
+      ? '<div class="skb-kit">מעקב המלאי מפרק כל מכירה של המוצר הזה לרכיבים שבטבלה.</div>'
+      : (d.is_kit === false ? '<div class="skb-kit">המוצר נרכש מהספק כיחידה אחת, ולכן מעקב המלאי אינו מפרק אותו לרכיבים.</div>' : ''));
+  const add = !ed ? '' : (d.in_pricing === false
+    ? '<div class="note">כדי לבנות עץ מוצר למק״ט הזה צריך קודם להקים אותו במודול התמחור.</div>'
+    : '<div class="skb-add">'
+      + '<div class="skb-pickwrap"><input id="sk-bom-q" type="text" autocomplete="off" placeholder="חיפוש רכיב לפי מק״ט או תיאור" aria-label="חיפוש רכיב להוספה" oninput="skuBomSearch(this.value)">'
+      + '<div id="sk-bom-res" class="skb-res hidden" role="listbox" aria-label="תוצאות החיפוש"></div></div>'
+      + '<input id="sk-bom-nq" class="skb-nq" type="text" inputmode="decimal" dir="ltr" value="1" aria-label="כמות" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); skuBomAdd(); }">'
+      + '<button type="button" class="tb-clear" id="sk-bom-addbtn" onclick="skuBomAdd()">הוספת רכיב</button>'
+      + '</div>');
+  const parRows = pars.map((x, i) => '<tr><td class="rownum">' + (i + 1) + '</td><td>' + skuBomLnk(x) + '</td>'
+    + '<td class="td-desc">' + esc(x.name || '—') + '</td><td class="skb-qc"><b>' + esc(fmtNum(x.qty)) + '</b></td></tr>').join('');
+  box.innerHTML =
+    '<div class="sku-box skb" id="sk-bom-kids"><div class="bx-t">רכיבי המוצר' + (kids.length ? ' <span class="skb-n">· ' + kids.length + '</span>' : '') + '</div>' + kit
+    + (kids.length
+        ? '<div class="tbl-wrap"><table class="tbl skb-tbl"><thead><tr><th class="rownum">#</th><th>מק"ט</th><th>תיאור</th><th class="skb-qh">כמות</th>' + (ed ? '<th class="skb-xh"></th>' : '') + '</tr></thead><tbody>' + kidRows + '</tbody></table></div>'
+        : '<div class="note">למוצר הזה לא הוגדר עץ מוצר.</div>')
+    + add + (ed ? '<div class="err" id="sk-bom-err" role="alert"></div>' : '') + '</div>'
+    + '<div class="sku-box skb" id="sk-bom-pars"><div class="bx-t">איפה המוצר משמש' + (pars.length ? ' <span class="skb-n">· ' + pars.length + '</span>' : '') + '</div>'
+    + (pars.length
+        ? '<div class="tbl-wrap"><table class="tbl skb-tbl"><thead><tr><th class="rownum">#</th><th>מק"ט האב</th><th>תיאור</th><th class="skb-qh">כמות במוצר</th></tr></thead><tbody>' + parRows + '</tbody></table></div>'
+        : '<div class="note">המוצר אינו רכיב באף מוצר אחר.</div>')
+    + '</div>';
+}
+/* ניווט לכרטיס של רכיב/אב. "→ חזרה" מחזירה ללשונית העץ: הסגירה שנדחפת למחסנית היא CARD_CUR, ולכן מחליפים אותה
+   לפני goCard — בלי דגל גלובלי שהיה נשאר דלוק אם הכרטיס נסגר ב-✕ במקום בחזרה. */
+window.skuBomGo = (sku)=>{
+  sku = String(sku == null ? '' : sku);
+  if(!sku || SK_BOM.busy || !skuBomKnown(sku)) return;
+  const cur = SK_BOM.pn;
+  if(cur) CARD_CUR = ()=>openSku(cur, 'bom');
+  goCard(()=>openSku(sku));
+};
+/* כתיבה אחת בכל רגע. הצלחה ⇒ טעינה מחדש מהשרת; כישלון ⇒ הודעה, והמסך נשאר כפי שהיה. */
+async function skuBomWrite(op, child, qty, okMsg){
+  if(SK_BOM.busy || !skuBomE()) return false;
+  const pn = SK_BOM.pn;
+  SK_BOM.busy = true; skuBomErr(''); skuBomLock(true);
+  let r;
+  try{ r = await sb.schema('ord').rpc('sku_bom_write', { p_op: op, p_parent: pn, p_child: String(child), p_qty: (op === 'del' ? null : qty) }); }
+  catch(e){ r = { error: e }; }
+  if(SK_BOM.pn !== pn) return false;   /* הכרטיס הוחלף בזמן הכתיבה — skuBomReset כבר איפס את המצב */
+  SK_BOM.busy = false;
+  if(!r || r.error){ skuBomLock(false); skuBomErr('השמירה נכשלה — ' + skuBomMsg(r && r.error)); return false; }
+  try{ PRC_LOADED = false; }catch(_e){}
+  toast((op === 'del' && r.data && r.data.removed === false) ? 'הרכיב כבר לא היה בעץ' : okMsg);
+  await skuBomLoad(true);
+  return true;
+}
+/* חוזה ה-snapshot: משווים את מה שהוצג (data-o) למה שיש עכשיו בשדה — שתי מחרוזות מאותו אלמנט. */
+window.skuBomQty = async (el)=>{
+  if(!el || !el.dataset) return;
+  const shown = String(el.dataset.o || ''), raw = String(el.value || '').trim();
+  if(raw === shown) return;
+  const q = numIn(raw);
+  if(q == null || !(q > 0)){ el.value = shown; skuBomErr('הכמות חייבת להיות מספר גדול מאפס'); return; }
+  const ok = await skuBomWrite('qty', el.dataset.sku, q, 'הכמות עודכנה');
+  if(!ok && document.contains(el)) el.value = shown;
+};
+window.skuBomDel = async (sku)=>{
+  sku = String(sku == null ? '' : sku);
+  if(!sku || SK_BOM.busy || !skuBomE()) return;
+  const pn = SK_BOM.pn;
+  const ok = await sysConfirm('להסיר את הרכיב ' + sku + ' מעץ המוצר של ' + pn + '?', { ok:'הסרה', danger:true });
+  if(!ok || SK_BOM.pn !== pn) return;
+  await skuBomWrite('del', sku, null, 'הרכיב הוסר');
+};
+/* חיפוש רכיב להוספה — בשרת, כי רק מק"ט שקיים במודול התמחור יכול להיכנס לעץ, והלקוח אינו רואה את הרשימה הזאת. */
+window.skuBomSearch = (v)=>{
+  SK_BOM.pick = null;
+  clearTimeout(SK_BOM_ST);
+  const q = String(v || '').trim();
+  if(q.length < 2){
+    SK_BOM_SREQ++; SK_BOM.found = [];
+    const res = document.getElementById('sk-bom-res'); if(res){ res.innerHTML = ''; res.classList.add('hidden'); }
+    return;
+  }
+  SK_BOM_ST = setTimeout(()=>skuBomSearchRun(q), 220);
+};
+async function skuBomSearchRun(q){
+  const pn = SK_BOM.pn, tok = ++SK_BOM_SREQ;
+  if(!pn || !skuBomE()) return;
+  let r;
+  try{ r = await sb.schema('ord').rpc('sku_bom_search', { p_q: q, p_parent: pn }); }
+  catch(e){ r = { error: e }; }
+  if(tok !== SK_BOM_SREQ || SK_BOM.pn !== pn) return;
+  const res = document.getElementById('sk-bom-res'); if(!res) return;
+  if(!r || r.error){
+    SK_BOM.found = [];
+    res.innerHTML = '<div class="skb-none">החיפוש נכשל: ' + esc(skuBomMsg(r && r.error)) + '</div>';
+  } else {
+    const rows = (Array.isArray(r.data) ? r.data : []).filter(x => x && x.sku != null);
+    SK_BOM.found = rows;
+    res.innerHTML = rows.length
+      ? rows.map(x => '<button type="button" class="skb-opt" role="option" data-sku="' + esc(x.sku) + '" data-name="' + esc(x.name || '') + '" onclick="skuBomPick(this.dataset.sku, this.dataset.name)"><b dir="ltr">' + esc(x.sku) + '</b><span>' + esc(x.name || '') + '</span></button>').join('')
+      : '<div class="skb-none">לא נמצא מק״ט מתאים. רכיב חייב להיות מוקם במודול התמחור.</div>';
+  }
+  res.classList.remove('hidden');
+  try{ res.scrollIntoView({ block:'nearest' }); }catch(_e){}
+}
+window.skuBomPick = (sku, name)=>{
+  SK_BOM.pick = String(sku == null ? '' : sku) || null;
+  const q = document.getElementById('sk-bom-q'); if(q) q.value = String(sku || '') + (name ? ' · ' + name : '');
+  const res = document.getElementById('sk-bom-res'); if(res){ res.innerHTML = ''; res.classList.add('hidden'); }
+  const n = document.getElementById('sk-bom-nq'); if(n){ try{ n.focus(); n.select(); }catch(_e){} }
+};
+window.skuBomAdd = async ()=>{
+  if(SK_BOM.busy || !skuBomE()) return;
+  let sku = SK_BOM.pick;
+  if(!sku){
+    /* מי שהקליד מק"ט מלא ולא לחץ על השורה — מתקבל רק אם הוא אחת מתוצאות החיפוש, בדיוק */
+    const raw = String((document.getElementById('sk-bom-q') || {}).value || '').trim().toUpperCase();
+    const hit = (SK_BOM.found || []).filter(x => String(x.sku).toUpperCase() === raw);
+    if(raw && hit.length === 1) sku = String(hit[0].sku);
+  }
+  if(!sku){ skuBomErr('יש לבחור רכיב מתוך רשימת החיפוש'); return; }
+  const q = numIn((document.getElementById('sk-bom-nq') || {}).value);
+  if(q == null || !(q > 0)){ skuBomErr('הכמות חייבת להיות מספר גדול מאפס'); return; }
+  await skuBomWrite('add', sku, q, 'הרכיב נוסף');
+};
 
 /* ===== מלאי ורכש — שכבת החלטה (6.8.0) =====
    מקור יחיד: ord.v_inventory_actions, הנשענת על ord.v_inventory_plan ועל ord.inv_items — בדיוק אותם נתונים
@@ -17385,7 +17623,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'idlever-2026-11-29a';
+const BUILD_ID = 'skubom-2026-11-29a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -28020,7 +28258,10 @@ const CTABS = [['main','פרטים'],['upd','עדכונים'],['hist','היסט�
    אין שיחת Heyy (רומן, 24/10/2026: "אופציה 2 בלשונית נפרדת בכרטיס ליד").
    🔴 שלושת הצרכנים (ctabsHtml · ctabGo · ctabKeys) קוראים ctabList(pfx) ולא CTABS — נאכף בבנייה. */
 const CTABS_X = { lb: [['wa','וואטסאפ']] };
-function ctabList(pfx){ return CTABS.concat(CTABS_X[pfx] || []); }
+/* 7.103.0 — skubom: כרטיס שהלשוניות שלו אינן פרטים/עדכונים/היסטוריה מגדיר רשימה מלאה. כרטיס הפריט ('sk'):
+   פרטים + עץ מוצר. ctabList נשארת נקודת החנק היחידה של שלושת הצרכנים. */
+const CTABS_ONLY = { sk: [['main','פרטים'],['bom','עץ מוצר']] };
+function ctabList(pfx){ return CTABS_ONLY[pfx] || CTABS.concat(CTABS_X[pfx] || []); }
 let CTAB_CUR = 'main';
 function ctabsHtml(pfx){
   return '<div class="ctabs" role="tablist" aria-label="לשוניות הכרטיס" onkeydown="ctabKeys(event,\''+pfx+'\')">'
@@ -28046,6 +28287,7 @@ window.ctabGo = (pfx, k)=>{
      לפני 6.135.0, וירידתו הייתה מחזירה את העלות לכל פתיחת כרטיס. */
   if(k==='upd') updArm(pfx);
   if(k==='wa') waArm(pfx);   /* 7.35.0 — השיחה בוואטסאפ, אותה טעינה עצלה */
+  if(k==='bom' && pfx==='sk') skuBomArm();   /* 7.103.0 — עץ המוצר בכרטיס הפריט, אותה טעינה עצלה */
 };
 /* דריכת לשונית העדכונים: מזהה ויעד נשמרים על הפאנל, והטעינה נדחית.
    ⚠️ מתאפס בכל פתיחת כרטיס — dataset.loaded יורד, אחרת כרטיס שני של
