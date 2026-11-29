@@ -2516,6 +2516,8 @@
   .plc-off .plc-t > b{ color:var(--ink-3); text-decoration:line-through; }
   .plc-off .plc-img{ opacity:.45; }
   .plc-gh{ padding:var(--sp-2) var(--sp-4); font-size:var(--fs-xs); font-weight:800; color:var(--ink-3); background:var(--bg-subtle); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
+  .pla-add .pla-in{ flex:1 1 150px; min-width:0; }
+  .pla-off .st-l > b{ color:var(--ink-3); }
   .plc-sum{ display:flex; align-items:center; justify-content:space-between; gap:var(--sp-3); padding:var(--sp-2h) var(--sp-4); font-size:var(--fs-sm); color:var(--ink-2); }
   /* 7.27.0 — טבלת ההתראות */
   #tab-set .nfm .nfm-row{ display:grid; grid-template-columns:minmax(0,1fr) 52px 52px 76px 76px 104px; align-items:center; gap:var(--sp-1) var(--sp-3); padding:var(--sp-2h) var(--sp-4); border-bottom:1px solid var(--line-soft); }
@@ -4886,7 +4888,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.104.1</div>
+      <div class="ver">גרסה 7.105.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5037,7 +5039,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="vercap-2026-11-29a">גרסה 7.104.1</div>
+    <div class="side-foot" title="plannerlogin-2026-11-29a">גרסה 7.105.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -6615,7 +6617,23 @@ window.NAV_LAND_ORDER = ['today','tasks','leads','deals','customers','contacts',
 window.navLanding = ()=> NAV_LAND_ORDER.find(t=>navCanTab(t)) || null;
 /* 7.101.0 — הקישור למודל התכנון: מצב איש מכירות (בלי מחירים ובלי סל). כתובת קבועה — לא מהמסד ולא מהמשתמש */
 const PLANNER_URL = 'https://build.ironfitness.co.il/?mode=sales';
-window.plannerOpen = () => { if(!canView('crm.planner')) return; window.open(PLANNER_URL, '_blank', 'noopener'); };
+/* 7.105.0 — רמת עריכה ב-crm.planner (ו-admin): המודל נפתח עם מחירים — ord.planner_pass_create מנפיקה אסימון ל-12 שעות, והוא עובר
+   ב-fragment (‎#s=‎: אינו נשלח לשרת ואינו נרשם ביומן). 🔴 החלון נפתח לפני ה-await (בתוך הלחיצה) והכתובת נקבעת אחריו — חלון
+   שנפתח אחרי await נחסם כחלון קופץ. בלי אסימון (אין הרשאה בשרת, כשל) — נפתח כמו לרמת צפייה, בלי מחירים, עם הודעה */
+const PLANNER_BASE = 'https://build.ironfitness.co.il/';
+window.plannerOpen = async () => {
+  if(!canView('crm.planner')) return;
+  if(!canEdit('crm.planner')){ window.open(PLANNER_URL, '_blank', 'noopener'); return; }
+  const w = window.open('about:blank', '_blank');
+  let url = PLANNER_URL;
+  try{
+    const { data, error } = await sb.schema('ord').rpc('planner_pass_create');
+    if(!error && data && /^[0-9a-f]{64}$/.test(String(data.token || ''))) url = PLANNER_BASE + '#s=' + data.token;
+    else toast('המודל נפתח בלי מחירים — לא התקבל אישור כניסה', 'err');
+  }catch(_e){ toast('המודל נפתח בלי מחירים — לא התקבל אישור כניסה', 'err'); }
+  if(w){ try{ w.opener = null; }catch(_e){} w.location.replace(url); }
+  else window.open(url, '_blank', 'noopener');
+};
 window.canView = k => window.pLevel(k) >= 1;
 window.canEdit = k => window.pLevel(k) >= 2;
 
@@ -17648,7 +17666,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'vercap-2026-11-29a';
+const BUILD_ID = 'plannerlogin-2026-11-29a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -23751,8 +23769,79 @@ function plannerSetHtml(){
     ${stCard('planner', ed)}
     <section class="st-card" id="plc-card"><div class="st-hd"><h3>${esc(ST_GROUPS.plancat[0])}</h3><small>${esc(ST_GROUPS.plancat[1])}</small></div>
       <input type="hidden" id="stv-planner_off_skus" value="${esc(stVal(PLC_KEY) || '')}">
-      <div id="plc-body">${plcBodyHtml(ed)}</div></section>`;
+      <div id="plc-body">${plcBodyHtml(ed)}</div></section>
+    <section class="st-card" id="pla-card"><div class="st-hd"><h3>גישת לקוחות למודל</h3><small>לקוח נכנס עם מספר הלקוח והסיסמה שנקבעה כאן, ורואה את המחירון שלו בפריוריטי. בלי כניסה מוצגים מחירי האתר</small></div>
+      <div id="pla-body">${plaBodyHtml()}</div></section>`;
 }
+/* ═══ 7.105.0 — plannerlogin: גישת לקוחות למודל התכנון (רומן, 29/11/2026) ═══════════════════════════════════════════════════════
+   "סיסמא שאני קובע במסך ההגדרות לאותו לקוח". הרשימה והפעולות — RPC בלבד (ord.planner_login_list / _set / _active / _delete):
+   בשרת admin בלבד, הסיסמה נשמרת מגובבת ואינה חוזרת; לטבלה עצמה אין הרשאה לאיש. שינוי סיסמה, השבתה ומחיקה מנתקים את הלקוח מיד.
+   המחירון אינו נקבע כאן — הוא המחירון של הלקוח בפריוריטי (ord.customer_price_lists), ומוצג לידיעה.
+   🔴 מספר הלקוח לפעולה נקרא מ-data-pla של השורה (dataset), לא משורשר לתוך onclick. הכול דרך esc. */
+let PLA = { state:'idle', rows:[], busy:false, err:'' };
+function plaPaint(){ const b = document.getElementById('pla-body'); if(b) b.innerHTML = plaBodyHtml(); }
+window.plaLoad = async ()=>{
+  if(PLA.state === 'loading') return;
+  PLA.state = 'loading'; plaPaint();
+  try{
+    const { data, error } = await sb.schema('ord').rpc('planner_login_list');
+    if(error){ PLA.state = 'err'; PLA.err = /42501|אין הרשאה/.test((error.code || '') + ' ' + (error.message || '')) ? 'רק מנהל המערכת מנהל את גישת הלקוחות.' : 'הרשימה לא נטענה: ' + (error.message || ''); }
+    else { PLA.rows = Array.isArray(data) ? data : []; PLA.state = 'ok'; }
+  }catch(_e){ PLA.state = 'err'; PLA.err = 'הרשימה לא נטענה.'; }
+  plaPaint();
+};
+window.plaHint = ()=>{
+  const el = document.getElementById('pla-num'), h = document.getElementById('pla-hint'); if(!el || !h) return;
+  const v = el.value.trim(), k = v ? (CUSTS || []).find(x => x && x.priority_id === v) : null;
+  h.textContent = !v ? '' : k ? k.name : 'לא נמצא ברשימת הלקוחות שנטענה — ייבדק בשמירה';
+};
+function plaBodyHtml(){
+  if(PLA.state === 'idle') setTimeout(plaLoad, 0);
+  if(PLA.state === 'idle' || PLA.state === 'loading') return `<div class="st-rows"><div class="st-row"><div class="st-l"><b>טוען…</b></div></div></div>`;
+  if(PLA.state === 'err') return `<div class="st-rows"><div class="st-row"><div class="st-l"><b>${esc(PLA.err)}</b></div><div class="st-c"><button type="button" class="st-save st-go" onclick="plaLoad()">ניסיון נוסף</button></div></div></div>`;
+  const ed = canEdit('set.crm');
+  const add = ed ? `<div class="st-row st-wide pla-add"><div class="st-l"><b>לקוח חדש, או סיסמה חדשה ללקוח קיים</b><small id="pla-hint"></small></div>
+      <div class="st-c"><input type="text" class="st-txt pla-in" id="pla-num" dir="ltr" placeholder="מספר לקוח" maxlength="20" autocomplete="off" aria-label="מספר לקוח" oninput="plaHint()">
+        <input type="text" class="st-txt pla-in" id="pla-pass" dir="ltr" placeholder="סיסמה, 6 תווים לפחות" maxlength="72" autocomplete="off" aria-label="סיסמה">
+        <button type="button" class="st-save st-go" onclick="plaSet()">שמירה</button></div></div>` : '';
+  const rows = PLA.rows.map(r => {
+    const num = String(r.customer_number || ''), st = !r.active ? 'מושבת' : r.locked ? 'נעול זמנית' : 'פעיל';
+    return `<div class="st-row pla-row${r.active ? '' : ' pla-off'}" data-pla="${esc(num)}"><div class="st-l"><b>${esc(r.name || num)}</b><small><bdi dir="ltr">${esc(num)}</bdi> · מחירון ${esc(r.plname || '')} · ${r.last_login_at ? 'כניסה אחרונה ' + esc(fmtDT(r.last_login_at)) : 'עוד לא נכנס'}</small></div>
+      <div class="st-c"><span class="st-note">${st}</span>${ed ? `<button type="button" class="st-save" onclick="plaPick(this)">סיסמה חדשה</button><button type="button" class="st-save" onclick="plaActive(this, ${r.active ? 'false' : 'true'})">${r.active ? 'השבתה' : 'הפעלה'}</button><button type="button" class="st-save" onclick="plaDelete(this)">מחיקה</button>` : ''}</div></div>`;
+  }).join('');
+  return `<div class="st-rows">${add}${rows || '<div class="st-row"><div class="st-l"><b>עדיין אין לקוחות עם כניסה</b></div></div>'}</div>`;
+}
+function plaNum(btn){ const r = btn && btn.closest ? btn.closest('[data-pla]') : null; return r ? String(r.dataset.pla || '') : ''; }
+window.plaPick = btn=>{
+  const n = plaNum(btn), a = document.getElementById('pla-num'), p = document.getElementById('pla-pass'); if(!n || !a || !p) return;
+  a.value = n; plaHint(); p.value = ''; p.focus();
+};
+async function plaRun(fn, args, okMsg){
+  if(PLA.busy || !canEdit('set.crm')) return false;
+  PLA.busy = true;
+  try{
+    const { data, error } = await sb.schema('ord').rpc(fn, args);
+    if(error || data === null || data === undefined || data === false){ toast('לא בוצע: ' + ((error && error.message) || 'הלקוח לא נמצא ברשימה'), 'err'); return false; }
+    toast(typeof okMsg === 'function' ? okMsg(data) : okMsg); PLA.state = 'idle'; plaPaint(); return true;
+  }catch(_e){ toast('לא בוצע — אין תשובה מהשרת', 'err'); return false; }
+  finally { PLA.busy = false; }
+}
+window.plaSet = async ()=>{
+  const a = document.getElementById('pla-num'), p = document.getElementById('pla-pass'); if(!a || !p) return;
+  const num = a.value.trim(), pass = p.value;
+  if(!num){ toast('חסר מספר לקוח', 'err'); a.focus(); return; }
+  if(pass.length < 6){ toast('סיסמה: 6 תווים לפחות', 'err'); p.focus(); return; }
+  await plaRun('planner_login_set', { p_customer:num, p_password:pass }, d => 'נשמר: ' + ((d && d.name) || num) + '. הסיסמה לא תוצג שוב');
+};
+window.plaActive = async (btn, on)=>{
+  const n = plaNum(btn); if(!n) return;
+  await plaRun('planner_login_active', { p_customer:n, p_active:on === true }, on === true ? 'הגישה הופעלה' : 'הגישה הושבתה, והלקוח נותק');
+};
+window.plaDelete = async btn=>{
+  const n = plaNum(btn); if(!n || PLA.busy) return;
+  if(!(await sysConfirm('למחוק את הגישה של לקוח ' + n + ' למודל התכנון? הוא ינותק מיד.', { danger:true, ok:'מחיקה' }))) return;
+  await plaRun('planner_login_delete', { p_customer:n }, 'הגישה נמחקה');
+};
 /* ═══ 7.102.0 — plannercat: אביזרים במודל התכנון, מאושר / לא מאושר (רומן, 29/11/2026) ══════════════════════════════════════════
    "מה שלא מאושר אני רוצה להוריד ... שליטה" · "תתחיל בטבלה". הרשימה מגיעה ממודל התכנון עצמו (catalog.json שהוא מפרסם), ולכן
    אביזר חדש שם מופיע כאן בלי בנייה. הבחירה נשמרת ב-ord.settings.planner_off_skus דרך stSave — המודל קורא אותה מ-planner-config.
