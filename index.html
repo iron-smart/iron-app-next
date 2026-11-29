@@ -4881,7 +4881,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.107.0</div>
+      <div class="ver">גרסה 7.108.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5034,7 +5034,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="chat-2026-11-29a">גרסה 7.107.0</div>
+    <div class="side-foot" title="plannerprod-2026-11-29a">גרסה 7.108.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -17685,7 +17685,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'chat-2026-11-29a';
+const BUILD_ID = 'plannerprod-2026-11-29a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -22757,7 +22757,7 @@ const ST_REG = [
   ['planner_bar_gap_h','planner','planner','מתח בין התחנות','ניתן לשינוי במעמד ההתקנה.','sel',{opts:PLAN_H_OPTS,suf:' ס״מ'}],
   ['planner_mgb_h','planner','planner','מתח מולטי גריפ (ST-BAR-70M)','מחליף בהדמיה את מתח 109 של התחנה.','sel',{opts:PLAN_H_OPTS,suf:' ס״מ'}],
   /* 7.102.0 — plannercat: נערך בטבלת "אביזרים במודל" (plcToggle), לא כשורת טקסט */
-  ['planner_off_skus','planner','plancat','אביזרים שאינם מאושרים','מק״טים בפסיקים. נערך בטבלת האביזרים שבמסך.','list',{ltr:true}],
+  ['planner_off_skus','planner','plancat','מוצרים ואביזרים שאינם מאושרים','מפתחות ומק״טים בפסיקים. נערך בטבלה שבמסך.','list',{ltr:true}],
   ['leads_default_view','adv','adv','לידים: תצוגת ברירת מחדל (לא פעיל)','מ-7.2.0 הבורד נפתח תמיד ב"שלי" — הערך אינו קובע עוד את תצוגת הפתיחה.','txt',{ltr:1}],
   ['crm_source_of_truth','adv','adv','CRM: מקור האמת','"system" מדויק בלבד מציג את משיכת ההצעה מפריוריטי בכרטיס העסקה — אותו תנאי של השרת.','txt',{ltr:1}],
   ['supply_service_skus','adv','adv','מק"טי שירות','התקנה, משלוח וסבלות — אינם נספרים כפריטים פתוחים באספקה.','list'],
@@ -22836,7 +22836,7 @@ const ST_GROUPS = {
   gen:['תצוגה וזמנים',''],
   mon:['ניטור',''],
   planner:['גובה המתח','בקפיצות של 5 ס״מ, לפי חורי הקורה'],
-  plancat:['אביזרים במודל','אביזר שאינו מאושר אינו מוצע במודל, אינו מצויר ואינו נכנס למחיר'],
+  plancat:['מוצרים ואביזרים במודל','קטגוריה או דגם שאינם מאושרים אינם מופיעים בתפריט של המודל. אביזר שאינו מאושר אינו מוצע, אינו מצויר ואינו נכנס למחיר'],
 };
 /* view_as_allow — שער ההתחקות (6.227.0). אינו מוצג בשום מסך: נערך במסד בלבד. */
 const ST_HIDE = new Set(['view_as_allow']);
@@ -23784,7 +23784,7 @@ function crmSettingsHtml(){
 function plannerSetHtml(){
   const ed = canEdit('set.crm');
   return `<div class="st-top"><h2 class="sec">מודל תכנון</h2></div>
-    <div class="st-lead">גובה המתח שמודל התכנון מציג, והאביזרים שמוצעים בו. כל שינוי מגיע למודל התכנון <b>תוך דקה, בלי פריסה</b>.</div>
+    <div class="st-lead">גובה המתח שמודל התכנון מציג, והמוצרים והאביזרים שמוצעים בו. כל שינוי מגיע למודל התכנון <b>תוך דקה, בלי פריסה</b>.</div>
     ${stCard('planner', ed)}
     <section class="st-card" id="plc-card"><div class="st-hd"><h3>${esc(ST_GROUPS.plancat[0])}</h3><small>${esc(ST_GROUPS.plancat[1])}</small></div>
       <input type="hidden" id="stv-planner_off_skus" value="${esc(stVal(PLC_KEY) || '')}">
@@ -23883,27 +23883,54 @@ window.plcLoad = async ()=>{
     const seen = new Set();
     PLC.items = its.filter(x => x && typeof x.sku === 'string' && PLC_SKU.test(x.sku) && !seen.has(x.sku) && seen.add(x.sku)).slice(0, 200)
       .map(x => ({ sku:x.sku, name:String(x.name || x.sku).slice(0, 80), group:String(x.group || 'אביזרים').slice(0, 40),
-                   img: typeof x.img === 'string' && x.img.length < 20000 && PLC_IMG.test(x.img) ? x.img : '' }));
+                   img: typeof x.img === 'string' && x.img.length < 20000 && PLC_IMG.test(x.img) ? x.img : '',
+                   kind: x.kind === 'cat' || x.kind === 'model' ? x.kind : 'acc',
+                   parent: x.kind === 'model' && typeof x.parent === 'string' && PLC_SKU.test(x.parent) ? x.parent : '' }));
     if(!PLC.items.length) throw new Error('empty');
     PLC.state = 'ok';
   }catch(_e){ PLC.state = 'err'; }
   clearTimeout(tm); plcPaint();
 };
-function plcRow(sku, name, img, on, ed){
+function plcRow(sku, name, img, on, ed, alt){
   return `<div class="st-row st-yn plc-row${on ? '' : ' plc-off'}" data-plc="${esc(sku)}"><div class="st-l plc-l">${img ? `<img class="plc-img" alt="" src="${esc(img)}">` : '<span class="plc-img"></span>'}<span class="plc-t"><b>${esc(name)}</b><small dir="ltr">${esc(sku)}</small></span></div>
-    <div class="st-c"><span class="st-note">${on ? 'מאושר' : 'לא מאושר'}</span><input type="checkbox" class="st-sw" ${on ? 'checked' : ''} ${ed && !PLC.busy ? '' : 'disabled'} aria-label="${esc(name)}: מאושר" onchange="plcToggle('${esc(sku)}', this.checked)"></div></div>`;
+    <div class="st-c"><span class="st-note">${on ? esc(alt || 'מאושר') : 'לא מאושר'}</span><input type="checkbox" class="st-sw" ${on ? 'checked' : ''} ${ed && !PLC.busy ? '' : 'disabled'} aria-label="${esc(name)}: מאושר" onchange="plcToggle('${esc(sku)}', this.checked)"></div></div>`;
 }
+/* plannerprod (רומן, 29/11/2026: "תבנה את 4" — מוצרי הליבה בטבלת האישור). catalog.json של מודל התכנון נושא מעכשיו גם קטגוריות
+   (kind 'cat') ודגמים (kind 'model', parent = מפתח הקטגוריה), באותה רשימה ובאותו מפתח במסד. קטגוריה כבויה אינה בתפריט של המודל;
+   דגם כבוי אינו בבורר הדגמים. 🔴 מודל התכנון מתעלם מרשימה שלא משאירה אף קטגוריה (אין לו מה להציג) — ולכן כאן לא נותנים להגיע
+   אליה: לא מכבים את הקטגוריה המאושרת האחרונה, ולא את הדגם המאושר האחרון של קטגוריה (לזה מכבים את הקטגוריה עצמה).
+   off = הרשימה כפי שתהיה אחרי השינוי. מחזיר הסבר, או '' כשמותר. אביזר — תמיד מותר. */
+function plcBlock(sku, off){
+  const it = PLC.items.find(x => x.sku === sku); if(!it || it.kind === 'acc') return '';
+  const isOff = s => off.includes(s), kids = c => PLC.items.filter(m => m.kind === 'model' && m.parent === c);
+  /* קטגוריה שכבר כבויה — הדגמים שלה ממילא אינם מוצגים, ואין מה לחסום (סקירה, 29/11/2026); plcAlt יסמן אותה כשתודלק בלי דגמים */
+  if(it.kind === 'model' && it.parent && !isOff(it.parent)){ const sib = kids(it.parent); if(sib.length && sib.every(m => isOff(m.sku))) return 'זה הדגם המאושר האחרון בקטגוריה. כדי להסתיר את כולה מכבים את הקטגוריה עצמה.'; }
+  const cats = PLC.items.filter(x => x.kind === 'cat');
+  if(cats.length && !cats.some(k => !isOff(k.sku) && (!kids(k.sku).length || kids(k.sku).some(m => !isOff(m.sku))))) return 'חייבת להישאר במודל התכנון קטגוריה מאושרת אחת לפחות.';
+  return '';
+}
+/* מתג דולק שאינו מוצג במודל בפועל — הכיתוב אומר זאת, והמתג נשאר כמו שהוא: דגם שהקטגוריה שלו כבויה (יחזור לבד כשהיא תודלק),
+   וקטגוריה שכל הדגמים שלה כבויים (המודל מסתיר אותה). מצב כזה מגיע מרשימה שנשמרה בבנייה קודמת, שלא היה בה שומר */
+function plcAlt(x, off){
+  if(x.kind === 'model' && x.parent && off.includes(x.parent)) return 'הקטגוריה כבויה';
+  if(x.kind === 'cat'){ const ms = PLC.items.filter(m => m.kind === 'model' && m.parent === x.sku); if(ms.length && ms.every(m => off.includes(m.sku))) return 'כל הדגמים כבויים'; }
+  return '';
+}
+/* מאושר בפועל = המתג דולק, וגם מוצג במודל (plcAlt ריק). לסיכום ולאזהרה */
+function plcLive(x, off){ return !off.includes(x.sku) && !plcAlt(x, off); }
 function plcBodyHtml(ed){
-  if(stVal(PLC_KEY) === null) return `<div class="st-rows"><div class="st-row st-miss"><div class="st-l"><b>ההגדרה חסרה במסד</b><small>בלי ההגדרה אי אפשר לסמן אביזר כלא מאושר.</small><code class="st-k" dir="ltr">${PLC_KEY}</code></div></div></div>`;
+  if(stVal(PLC_KEY) === null) return `<div class="st-rows"><div class="st-row st-miss"><div class="st-l"><b>ההגדרה חסרה במסד</b><small>בלי ההגדרה אי אפשר לסמן מוצר או אביזר כלא מאושר.</small><code class="st-k" dir="ltr">${PLC_KEY}</code></div></div></div>`;
   const off = plcOff();
   if(PLC.state === 'idle') setTimeout(plcLoad, 0);
-  if(PLC.state === 'idle' || PLC.state === 'loading') return `<div class="st-rows"><div class="st-row"><div class="st-l"><b>טוען את רשימת האביזרים…</b></div></div></div>`;
-  if(PLC.state === 'err') return `<div class="st-rows"><div class="st-row"><div class="st-l"><b>רשימת האביזרים לא נטענה</b><small>הרשימה מגיעה ממודל התכנון. מה שכבר סומן כלא מאושר נשאר כך, ומוצג כאן למטה.</small></div><div class="st-c"><button type="button" class="st-save st-go" onclick="plcLoad()">ניסיון נוסף</button></div></div>${off.map(s => plcRow(s, s, '', false, ed)).join('')}</div>`;
+  if(PLC.state === 'idle' || PLC.state === 'loading') return `<div class="st-rows"><div class="st-row"><div class="st-l"><b>טוען את הרשימה…</b></div></div></div>`;
+  if(PLC.state === 'err') return `<div class="st-rows"><div class="st-row"><div class="st-l"><b>הרשימה לא נטענה</b><small>הרשימה מגיעה ממודל התכנון. מה שכבר סומן כלא מאושר נשאר כך, ומוצג כאן למטה.</small></div><div class="st-c"><button type="button" class="st-save st-go" onclick="plcLoad()">ניסיון נוסף</button></div></div>${off.map(s => plcRow(s, s, '', false, ed)).join('')}</div>`;
   const known = new Set(PLC.items.map(x => x.sku)), extra = off.filter(s => !known.has(s)), groups = [];
   PLC.items.forEach(x=>{ let g = groups.find(y => y[0] === x.group); if(!g) groups.push(g = [x.group, []]); g[1].push(x); });
-  const nOn = PLC.items.filter(x => !off.includes(x.sku)).length;
-  return `<div class="plc-sum"><span id="plc-sum">${nOn} מאושרים מתוך ${PLC.items.length}</span><button type="button" class="st-save" onclick="plcLoad()">רענון הרשימה</button></div>`
-    + groups.map(([g, xs]) => `<div class="plc-gh">${esc(g)}</div><div class="st-rows">${xs.map(x => plcRow(x.sku, x.name, x.img, !off.includes(x.sku), ed)).join('')}</div>`).join('')
+  const nOn = PLC.items.filter(x => plcLive(x, off)).length, cats = PLC.items.filter(x => x.kind === 'cat');
+  const none = cats.length && !cats.some(x => plcLive(x, off));
+  return (none ? `<div class="st-rows" id="plc-warn"><div class="st-row st-miss"><div class="st-l"><b>אין אף קטגוריה מאושרת</b><small>מודל התכנון מתעלם ממצב כזה ומציג את כל הקטגוריות והדגמים. כדי שהכיבוי יחול, מאשרים קטגוריה אחת לפחות.</small></div></div></div>` : '')
+    + `<div class="plc-sum"><span id="plc-sum">${nOn} מאושרים מתוך ${PLC.items.length}</span><button type="button" class="st-save" onclick="plcLoad()">רענון הרשימה</button></div>`
+    + groups.map(([g, xs]) => `<div class="plc-gh">${esc(g)}</div><div class="st-rows">${xs.map(x => plcRow(x.sku, x.name, x.img, !off.includes(x.sku), ed, plcAlt(x, off))).join('')}</div>`).join('')
     + (extra.length ? `<div class="plc-gh">לא מאושרים שאינם ברשימת המודל</div><div class="st-rows">${extra.map(s => plcRow(s, s, '', false, ed)).join('')}</div>` : '');
 }
 window.plcToggle = async (sku, on)=>{
@@ -23912,6 +23939,8 @@ window.plcToggle = async (sku, on)=>{
   const ord = PLC.items.map(x => x.sku), rk = s => { const i = ord.indexOf(s); return i < 0 ? 999 : i; };
   const off = plcOff().filter(s => s !== sku); if(!on) off.push(sku);
   off.sort((a, b) => rk(a) - rk(b) || (a < b ? -1 : a > b ? 1 : 0));
+  /* plannerprod: הקטגוריה האחרונה / הדגם האחרון — לא נשמר; הטבלה מצוירת מחדש (המתג חוזר) עם הסבר */
+  if(!on){ const why = plcBlock(String(sku), off); if(why){ toast(why, 'err'); plcPaint(); return; } }
   PLC.busy = true; document.querySelectorAll('#plc-body .st-sw').forEach(i => { i.disabled = true; });
   el.value = off.join(',');
   try{ await stSave(PLC_KEY); }
