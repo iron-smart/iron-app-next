@@ -4888,7 +4888,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.105.0</div>
+      <div class="ver">גרסה 7.106.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5039,7 +5039,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="plannerlogin-2026-11-29a">גרסה 7.105.0</div>
+    <div class="side-foot" title="paseg-2026-11-29a">גרסה 7.106.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -17666,7 +17666,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'plannerlogin-2026-11-29a';
+const BUILD_ID = 'paseg-2026-11-29a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -25172,7 +25172,7 @@ const saN = n=> (+n||0)===1 ? 'הזמנה אחת' : (+n||0)+' הזמנות';   /
    (שורת הצוות ב-crm.sales_targets; אחרת סכום אנשי המכירות — אותה הגדרה של sales_analytics). null מהשרת = אין הרשאה.
    ביצוע: מתהליכי מכירה = by_class.sales · אתר = by_class.web · סוג = by_cls_seg של ליד + לקוח קיים. הכול לפני מע״מ.
    ⚠️ רק כשהטווח הוא חודש אחד שלם (או החודש עד היום) — יעד חודשי מול טווח אחר אינו השוואה. */
-const SA_GL_SEGS = ['פרטי', 'עסקי', 'ארגוני', 'מוסדי', 'מסחרי', 'סיטונאי', 'ריטייל', 'אחר'];   /* 7.95.1 — חנויות ⇒ ריטייל */
+const SA_GL_SEGS = ['פרטי', 'פ.ע', 'עסקי', 'ארגוני', 'מוסדי', 'מסחרי', 'סיטונאי', 'ריטייל', 'אחר'];   /* 7.95.1 — חנויות ⇒ ריטייל · 7.106.0 — פ.ע בנפרד מפרטי (גם בבדיקת הסוג של sales_goal_set בשרת) */
 let SA_GL = {};
 function saGlReset(){ SA_GL = {}; }
 function saGlMonth(R){
@@ -25511,7 +25511,7 @@ window.saOcls = k=>{ SA_OCLS = k||''; renderSana(); };
 /* ===== 7.93.0 — soseg: סוג לקוח ב"סך המכירות" (רומן, 26/11/2026: "אפשר להוסיף את כל הפילוח עליה") =====
    הסוג = crm.customer_segment על המחירון הנוכחי (אותו חוק של custSeg במסך הלקוחות). by_cls_seg = מקור × סוג מהשרת;
    כל שורת שבבים נספרת לפי הבחירה בשורה השנייה, כך ששני הסינונים משתלבים. ⚠️ ערך שאינו ברשימה ⇒ "כל הסוגים". */
-const SO_SEGS = ['פרטי', 'עסקי', 'ארגוני', 'מוסדי', 'מסחרי', 'סיטונאי', 'ריטייל', 'אחר', 'לא מסווג'];
+const SO_SEGS = ['פרטי', 'פ.ע', 'עסקי', 'ארגוני', 'מוסדי', 'מסחרי', 'סיטונאי', 'ריטייל', 'אחר', 'לא מסווג'];
 let SA_OSEG = '';
 window.saOseg = k=>{ SA_OSEG = SO_SEGS.includes(k) ? k : ''; renderSana(); };
 function soSegPill(s){
@@ -25804,8 +25804,8 @@ function saTypes(d){
   const T = d.types, tot = k=> T.reduce((a,x)=>a+(+x[k]||0),0);
   const un = T.find(x=>x.seg==='לא מסווג'), unN = un ? (+un.opened_n||0)+(+un.won_n||0)+(+un.lost_n||0)+(+un.open_n||0) : 0;
   const allN = tot('opened_n')+tot('won_n')+tot('lost_n')+tot('open_n');
-  return '<div class="sa-card" id="sa-types"><h3>לפי סוג לקוח <span class="cnt">שבעת הסוגים של תוכנית המכירות</span></h3>'+
-    '<div class="sa-sub">הסוג = המחירון של הלקוח בפריוריטי (בסיס ופ.ע = פרטי, ה.פ/מסחרי = מסחרי, סטונאי = סיטונאי); לקוח אתר (WP) בלי מחירון = פרטי.</div>'+
+  return '<div class="sa-card" id="sa-types"><h3>לפי סוג לקוח <span class="cnt">סוגי הלקוח של תוכנית המכירות</span></h3>'+
+    '<div class="sa-sub">הסוג = המחירון של הלקוח בפריוריטי (בסיס = פרטי, פ.ע = פ.ע, ה.פ/מסחרי = מסחרי, סטונאי = סיטונאי); לקוח אתר (WP) בלי מחירון = פרטי.</div>'+
       (unN ? '<div class="sa-sub sa-warn">'+Math.round(100*unN/Math.max(1,allN))+'% מהשורות בלי מחירון בפריוריטי.</div>' : '')+
     (T.length ? '<div class="tbl-wrap"><table class="tbl" data-gs="own"><thead><tr><th>סוג</th><th class="num">פתוח עכשיו</th><th class="num">נפתחו</th><th class="num">נסגרו להזמנה</th><th class="num">ירדו</th><th class="num">אחוז סגירה</th></tr></thead><tbody>'+
       T.map(x=>'<tr data-seg="'+esc(x.seg)+'"><td><b>'+esc(x.seg)+'</b></td><td class="num">'+saNv(+x.open_n, +x.open_s)+'</td><td class="num">'+saNv(+x.opened_n, +x.opened_s)+'</td>'+
@@ -29399,7 +29399,10 @@ function custRow(c){
       custpltest משווה ביניהם. שינוי באחד ⇒ גם בשני.
    ⚠️ הטעינה עצלה ולא ב-Promise.all של loadLeads: הוספה שם מסיטה את כל המפרק (מלכודת הטוען). */
 /* 7.90.1 — wpseg (רומן, 25/11/2026): "פ.ע זה פרטי" · "ריטייל זה חנויות" · "אין סיווג כזה אתר". */
-const CU_SEG_OF = { 'בסיס':'פרטי', 'פ.ע':'פרטי', 'עסקי':'עסקי', 'ארגוני':'ארגוני', 'מוסדי':'מוסדי',
+/* 7.106.0 — paseg (רומן, 29/11/2026, מול עורך היעדים: "איפה מחירון פ.ע?" ⇒ "כן, שורה נפרדת"): פ.ע הוא סוג לעצמו ולא "פרטי".
+   מבטל את "פ.ע זה פרטי" שבשורה למעלה. השרת: customer_segment.20261129.sql — אותו מיפוי, custpltest/wpsegtest משווים.
+   הצבע נגזר ב-cuSegColors מהמחירון הראשון של כל סוג: "פרטי" = האפור של בסיס, "פ.ע" = הכחול של פ.ע בלידים. */
+const CU_SEG_OF = { 'בסיס':'פרטי', 'פ.ע':'פ.ע', 'עסקי':'עסקי', 'ארגוני':'ארגוני', 'מוסדי':'מוסדי',
   'מסחרי':'מסחרי', 'ה.פ':'מסחרי', 'ספייס':'מסחרי', 'פיט':'מסחרי', 'סטונאי':'סיטונאי', 'ריטייל':'ריטייל' };   /* 7.95.1 — רומן, 27/11: "חנויות — תשנה את זה לסוג ריטייל בכל המערכת" */
 const CU_SEGS = new Set([...Object.values(CU_SEG_OF), 'לא מסווג', 'אחר']);
 const CPL_TTL = 5*60*1000;
