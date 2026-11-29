@@ -4651,26 +4651,19 @@ tr.lb-on td{ background-color:#eef5fd !important; }
 #tab-sana .sa-glm > .ok{ color:var(--green); }
 #tab-sana .sa-glm > .mid{ color:var(--amber); }
 #tab-sana .sa-glm > .bad{ color:var(--red); }
-#tab-sana .sa-glln{ display:block; flex:1 1 22rem; width:100%; min-width:0; max-width:36rem; height:auto; }
-#tab-sana .sa-glln text{ font-size:var(--fs-xs); fill:var(--ink-3); }
-#tab-sana .sa-glln .ax{ stroke:var(--line); stroke-width:1; }
-#tab-sana .sa-glln .gl{ fill:none; stroke:var(--ink-3); stroke-width:1.5; stroke-dasharray:5 4; }
-#tab-sana .sa-glln .al{ fill:none; stroke:var(--navy); stroke-width:2.5; stroke-linejoin:round; }
-#tab-sana .sa-glln .pj{ stroke:var(--amber); stroke-width:2.5; stroke-dasharray:3 4; }
-#tab-sana .sa-glln .td{ stroke:var(--line); stroke-width:1; }
-#tab-sana .sa-glln .dot{ fill:var(--navy); }
-#tab-sana .sa-glln text.gll{ fill:var(--ink-2); font-weight:700; }
-#tab-sana .sa-glrs{ display:flex; flex-wrap:wrap; gap:var(--sp-3) var(--sp-4); }
-#tab-sana .sa-glring{ display:flex; flex-direction:column; align-items:center; gap:var(--sp-0h); min-width:5.5rem; text-align:center; }
-#tab-sana .sa-glring svg{ display:block; width:4.75rem; height:4.75rem; }
+/* 7.106.1 — goalsrings: הטבעות תופסות את הרוחב שהקו פינה, וגדלו (4.75rem ⇒ 7rem) */
+#tab-sana .sa-glrs{ flex:1 1 30rem; min-width:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(8rem, 1fr)); gap:var(--sp-4); }
+#tab-sana .sa-glring{ display:flex; flex-direction:column; align-items:center; gap:var(--sp-1); min-width:0; text-align:center; }
+#tab-sana .sa-glring svg{ display:block; width:7rem; height:7rem; }
 #tab-sana .sa-glring .tr{ fill:none; stroke:var(--hol-bg); stroke-width:7; }
 #tab-sana .sa-glring .fl{ fill:none; stroke:var(--green); stroke-width:7; }
 #tab-sana .sa-glring.st-mid .fl{ stroke:var(--amber); }
 #tab-sana .sa-glring.st-bad .fl{ stroke:var(--red); }
 #tab-sana .sa-glring .tk{ stroke:var(--ink-1); stroke-width:2; }
 #tab-sana .sa-glring text{ font-size:var(--fs-md); font-weight:800; fill:var(--ink-1); }
-#tab-sana .sa-glrl{ font-size:var(--fs-sm); font-weight:700; color:var(--ink-1); }
-#tab-sana .sa-glrv{ font-size:var(--fs-xs); color:var(--ink-3); white-space:nowrap; }
+#tab-sana .sa-glring text.xl{ font-size:var(--fs-sm); }
+#tab-sana .sa-glrl{ font-size:var(--fs-md); font-weight:700; color:var(--ink-1); }
+#tab-sana .sa-glrv{ font-size:var(--fs-sm); color:var(--ink-2); white-space:nowrap; }
 #tab-sana .sa-gln{ margin-top:var(--sp-2); font-size:var(--fs-xs); color:var(--ink-3); }
 /* 7.99.0 — חץ שמקפל כרטיס ("מכירות חודשיות", "סך המכירות"); מקופל ⇒ רק הכותרת. (1,2,1) גובר על #tab-sana .sa-mbars{display:grid} (1,1,0) */
 #tab-sana .sa-clb{ display:inline-flex; align-items:center; gap:var(--sp-1); padding:0; border:0; background:transparent; color:inherit; font:inherit; text-align:start; cursor:pointer; }
@@ -4732,8 +4725,8 @@ tr.lb-on td{ background-color:#eef5fd !important; }
 }
 @media(max-width:759.98px){
   #tab-sana .sa-card, #tab-mkt .mkt-card{ padding:var(--sp-3); }
-  #tab-sana .sa-glv{ gap:var(--sp-3); }   /* 7.99.0 — יעדי החודש בטלפון: הקו ברוחב מלא, הטבעות מתחתיו */
-  #tab-sana .sa-glln{ flex-basis:100%; max-width:none; }
+  #tab-sana .sa-glv{ gap:var(--sp-3); }   /* 7.99.0 — יעדי החודש בטלפון · 7.106.1 — בלי הקו; הטבעות ברוחב מלא מתחת למספרים */
+  #tab-sana .sa-glrs{ flex-basis:100%; grid-template-columns:repeat(auto-fill, minmax(7.5rem, 1fr)); }
   #tab-sana .sa-mbars{ gap:var(--sp-0h); height:calc(var(--sp-6) * 4); }
   #tab-sana .sa-mbt small{ display:none; }
 }
@@ -4888,7 +4881,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.106.0</div>
+      <div class="ver">גרסה 7.106.1</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5039,7 +5032,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="paseg-2026-11-29a">גרסה 7.106.0</div>
+    <div class="side-foot" title="goalsrings-2026-11-29a">גרסה 7.106.1</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -17666,7 +17659,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'paseg-2026-11-29a';
+const BUILD_ID = 'goalsrings-2026-11-29a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -25224,40 +25217,15 @@ function saGlRing(lbl, act, goal, W, k){
   const has = act != null, p = has && goal > 0 ? act / goal : 0, st = has ? saGlSt(act, goal, W.frac) : '', C = 2 * Math.PI * 30;
   const a = -Math.PI / 2 + W.frac * 2 * Math.PI, f = n=> n.toFixed(1);
   const tk = (W.frac > 0 && W.frac < 1) ? '<line class="tk" x1="'+f(40 + 23*Math.cos(a))+'" y1="'+f(40 + 23*Math.sin(a))+'" x2="'+f(40 + 37*Math.cos(a))+'" y2="'+f(40 + 37*Math.sin(a))+'"/>' : '';
-  const tt = has ? saMoney(act)+' מתוך '+saMoney(goal)+(W.frac > 0 && W.frac < 1 ? ' · לפי הקצב היום: '+saMoney(goal * W.frac) : '') : '';
+  /* 7.106.1 — מעל 999% ⇒ "999%+" (רומן: "מה זה אומר בעסקי 104633%? תתקן" — היעד היה ₪575). ה-title אומר במילים מה לבדוק */
+  const tt = has ? (p >= 10 ? 'היעד נמוך מאוד ביחס לביצוע — כדאי לבדוק אותו בעריכת היעדים. ' : '')+saMoney(act)+' מתוך '+saMoney(goal)+(W.frac > 0 && W.frac < 1 ? ' · לפי הקצב היום: '+saMoney(goal * W.frac) : '') : '';
   return '<div class="sa-glring'+(st ? ' st-'+st : '')+'" data-k="'+esc(k)+'" title="'+esc(tt)+'"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="tr" cx="40" cy="40" r="30"/>'+
     (p > 0 ? '<circle class="fl" cx="40" cy="40" r="30" stroke-dasharray="'+f(Math.min(1, p) * C)+' '+f(C)+'" transform="rotate(-90 40 40)"/>' : '')+tk+
-    '<text x="40" y="46" text-anchor="middle">'+(has ? Math.round(p * 100)+'%' : '—')+'</text></svg>'+
+    '<text x="40" y="46" text-anchor="middle"'+(p >= 10 ? ' class="xl"' : '')+'>'+(has ? (p >= 10 ? '999%+' : Math.round(p * 100)+'%') : '—')+'</text></svg>'+
     '<div class="sa-glrl">'+lbl+'</div><div class="sa-glrv">'+(has ? ilsK(act) : '—')+' מתוך '+ilsK(goal)+'</div></div>';   /* "מתוך" ולא "/" — ב-RTL הסדר של "X / Y" מתבלבל */
 }
-/* ההזמנות מתהליכי מכירה בחודש — רק כשכולן נטענו. עוד עמוד רק כשהקודם הוסיף שורות (אחרת — לולאת ציור) */
-const SA_GLO = {};
-function saGlOrd(m, to){
-  const n = solGet('sales_orders_list', { from:m, to:to, cls:'sales' }, ()=>{ try{ if(CUR_TAB==='sana') renderSana(); }catch(_e){} });
-  if(!n || n.busy || n.err) return null;
-  if(n.rows.length >= n.total) return n.rows;
-  if(n.rows.length < 1000 && SA_GLO[n.key] !== n.rows.length){ SA_GLO[n.key] = n.rows.length; setTimeout(()=>solMore(n.key), 0); }
-  return null;
-}
-/* קו מצטבר: ביצוע עד היום · קו הקצב אל היעד (לפי ימי עבודה) · צפי מהיום לסוף החודש. ציר הזמן מימין לשמאל, כמו "מכירות חודשיות" */
-function saGlLine(m, W, goal, rows){
-  const dim = W.dim, td = W.past ? dim : Math.min(dim, +W.today.slice(8)), cum = [];
-  for(let d = 0; d <= dim; d++) cum.push(0);
-  rows.forEach(r=>{ const s = String(r.order_date||''), d = +s.slice(8, 10); if(s.slice(0, 7)===m.slice(0, 7) && d >= 1 && d <= dim) cum[d] += (+r.net||0); });
-  for(let d = 1; d <= dim; d++) cum[d] += cum[d-1];
-  const act = cum[td], pj = (!W.past && W.done > 0) ? act / W.done * W.tot : act;
-  const pre = addDaysIso(m, -1), wd = d=> d ? (workDaysBetween(pre, m.slice(0, 8)+String(d).padStart(2, '0')) || 0) : 0;
-  const vmax = Math.max(goal, act, pj, 1) * 1.08, X = d=> (548 - d / dim * 500).toFixed(1), Y = v=> (148 - v / vmax * 132).toFixed(1);
-  const gl = [], al = [];
-  for(let d = 0; d <= dim; d++){ gl.push(X(d)+','+Y(goal * wd(d) / W.tot)); if(d <= td) al.push(X(d)+','+Y(cum[d])); }
-  return '<svg class="sa-glln" viewBox="0 0 560 170" role="img" aria-label="מתהליכי מכירה לאורך החודש מול קצב היעד">'+
-    '<line class="ax" x1="48" x2="548" y1="148" y2="148"/><polyline class="gl" points="'+gl.join(' ')+'"/><polyline class="al" points="'+al.join(' ')+'"/>'+
-    (Math.abs(pj - act) >= 1 ? '<line class="pj" x1="'+X(td)+'" y1="'+Y(act)+'" x2="'+X(dim)+'" y2="'+Y(pj)+'"/>' : '')+
-    (W.past ? '' : '<line class="td" x1="'+X(td)+'" x2="'+X(td)+'" y1="14" y2="148"/><text class="tdl" x="'+X(td)+'" y="10" text-anchor="middle">היום</text>')+
-    '<circle class="dot" cx="'+X(td)+'" cy="'+Y(act)+'" r="4"/>'+
-    '<text class="gll" x="'+X(dim)+'" y="'+(+Y(goal) - 6).toFixed(1)+'" text-anchor="start">יעד</text>'+
-    [1, 8, 15, 22, 29].filter(d=>d <= dim).map(d=>'<text class="dl" x="'+X(d)+'" y="165" text-anchor="middle">'+d+'</text>').join('')+'</svg>';
-}
+/* 7.106.1 — goalsrings (רומן, 29/11/2026): "תעיף את הגרף". הקו המצטבר (saGlLine) והשליפה שהזינה אותו (saGlOrd ⇒
+   sales_orders_list לחודש) נמחקו; "יעדי החודש" = המספרים של מתהליכי מכירה + טבעת לכל סוג ולאתר. */
 function saGoals(m, D, G, to){
   if(!m || !G) return '';
   const bc = D.by_class || {}, X = Array.isArray(D.by_cls_seg) ? D.by_cls_seg : null;
@@ -25275,9 +25243,8 @@ function saGoals(m, D, G, to){
     const s1 = W.past ? (act >= goal - .5 ? '<span class="s ok">✓ היעד הושג</span>' : '<span class="s bad">חסר '+saMoney(goal - act)+' ליעד</span>')
       : (Math.abs(gap) < goal * .02 ? '<span class="s ok">בקצב</span>' : gap > 0 ? '<span class="s ok">מקדים ב-'+saMoney(gap)+'</span>'
         : '<span class="s '+(st==='mid' ? 'mid' : 'bad')+'">מאחור ב-'+saMoney(-gap)+'</span>');
-    const rows = saGlOrd(m, to || W.today);
     main = '<div class="sa-glm" data-k="sales"><span class="l">מתהליכי מכירה</span><b>'+Math.round(100 * act / goal)+'%</b><span class="v">'+saMoney(act)+' מתוך '+saMoney(goal)+'</span>'+s1+
-      (pj != null ? '<span class="pj">צפי לסוף החודש '+saMoney(pj)+'</span>' : '')+'</div>'+(rows ? saGlLine(m, W, goal, rows) : '');
+      (pj != null ? '<span class="pj">צפי לסוף החודש '+saMoney(pj)+'</span>' : '')+'</div>';
   }
   const sc = cuSegColors();
   const rings = sg.map(s=>saGlRing(mdPill(s, sc), segAct(s), G.seg[s], W, s)).join('')+(G.web > 0 ? saGlRing('אתר', +(bc.web||{}).net||0, G.web, W, 'web') : '');
