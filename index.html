@@ -2517,6 +2517,17 @@
   .plc-off .plc-img{ opacity:.45; }
   .plc-gh{ padding:var(--sp-2) var(--sp-4); font-size:var(--fs-xs); font-weight:800; color:var(--ink-3); background:var(--bg-subtle); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
   .pla-add .pla-in{ flex:1 1 150px; min-width:0; }
+  /* 7.111.1 plaretail: רשימת לקוחות הריטייל — בתוך הכרטיס מתחת לשורת ההוספה (.st-card חותך שכבה צפה), אריחים לפי הרוחב */
+  #pla-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(14rem, 1fr)); gap:var(--sp-1h); max-height:18rem; overflow:auto;
+    padding:var(--sp-2) var(--sp-4) var(--sp-3); background:var(--bg-subtle); border-bottom:1px solid var(--line-soft); }
+  #pla-list[hidden]{ display:none; }
+  #pla-list .pla-opt{ appearance:none; display:block; width:100%; box-sizing:border-box; text-align:start; font:inherit; color:inherit; cursor:pointer;
+    background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--r-md); padding:var(--sp-2) var(--sp-2h); }
+  #pla-list .pla-opt:hover, #pla-list .pla-opt[aria-selected="true"]{ border-color:var(--navy); }
+  #pla-list .pla-opt:focus-visible{ outline:none; box-shadow:var(--sh-focus); }
+  #pla-list .pla-opt b{ display:block; font-size:var(--fs-sm); font-weight:700; color:var(--ink-1); }
+  #pla-list .pla-opt small{ display:block; font-size:var(--fs-xs); color:var(--ink-3); }
+  #pla-list .pla-empty{ grid-column:1 / -1; font-size:var(--fs-xs); color:var(--ink-3); }
   .pla-off .st-l > b{ color:var(--ink-3); }
   .plc-sum{ display:flex; align-items:center; justify-content:space-between; gap:var(--sp-3); padding:var(--sp-2h) var(--sp-4); font-size:var(--fs-sm); color:var(--ink-2); flex-wrap:wrap; }
   /* plccompact (30/11/2026): כל קבוצה גריד של אריחים — כמה בשורה לפי הרוחב, במקום שורה ברוחב מלא לכל פריט */
@@ -4909,7 +4920,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.111.0</div>
+      <div class="ver">גרסה 7.111.1</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5065,7 +5076,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="prcprint-2026-11-30a">גרסה 7.111.0</div>
+    <div class="side-foot" title="plaretail-2026-11-30a">גרסה 7.111.1</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -17738,7 +17749,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'prcprint-2026-11-30a';
+const BUILD_ID = 'plaretail-2026-11-30a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -24052,17 +24063,67 @@ window.plaLoad = async ()=>{
 window.plaHint = ()=>{
   const el = document.getElementById('pla-num'), h = document.getElementById('pla-hint'); if(!el || !h) return;
   const v = el.value.trim(), k = v ? (CUSTS || []).find(x => x && x.priority_id === v) : null;
-  h.textContent = !v ? '' : k ? k.name : 'לא נמצא ברשימת הלקוחות שנטענה — ייבדק בשמירה';
+  h.textContent = !v ? '' : k ? k.name : /\d/.test(v) ? 'לא נמצא ברשימת הלקוחות שנטענה — ייבדק בשמירה' : 'בוחרים לקוח מהרשימה';
 };
+/* ═══ 7.111.1 — plaretail (רומן, 30/11/2026: "תאפשר לבחור לקוחות שמוגדרים ריטייל בחיפוש פה ותעשה מימין לשמאל") ═══════════════════
+   השדה של הלקוח הוא חיפוש: שם או מספר ⇒ לקוחות שסוג הלקוח שלהם "ריטייל" (custSeg — המחירון בפריוריטי, אותו סיווג של מסך הלקוחות).
+   בחירה מכניסה את מספר הלקוח לשדה, ולכן plaSet ו"סיסמה חדשה" לא השתנו. מספר שמוקלד ישירות — לכל לקוח, כמו קודם.
+   🔴 המספר נקרא מ-data-num של הכפתור (dataset), לא משורשר ל-onclick; הכול דרך esc. הרשימה בתוך הכרטיס (.st-card חותך שכבה צפה) */
+let PLA_HI = -1;
+function plaRetail(q){
+  const s = String(q || '').trim().toLowerCase(), has = new Set((PLA.rows || []).map(r => String(r.customer_number || '')));
+  return (CUSTS || []).filter(x => x && x.priority_id != null && custSeg(x) === 'ריטייל'
+      && (!s || String(x.name || '').toLowerCase().includes(s) || String(x.priority_id).toLowerCase().includes(s)))
+    .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'he'))
+    .slice(0, 24).map(x => ({ num:String(x.priority_id).trim(), name:String(x.name || ''), has:has.has(String(x.priority_id).trim()) }));
+}
+function plaListShow(on){
+  const l = document.getElementById('pla-list'), a = document.getElementById('pla-num'); if(!l || !a) return;
+  l.hidden = !on; a.setAttribute('aria-expanded', on ? 'true' : 'false');
+  if(!on){ PLA_HI = -1; a.removeAttribute('aria-activedescendant'); }
+}
+window.plaList = ()=>{
+  const l = document.getElementById('pla-list'), a = document.getElementById('pla-num'); if(!l || !a || !canEdit('set.crm')) return;
+  PLA_HI = -1; a.removeAttribute('aria-activedescendant');
+  if(!CPL_BY){   /* הסיווג נטען בעצלתיים (cplEnsure); אחרי כשל אין ניסיון חוזר 30 שניות, ולכן אין כאן לולאה */
+    const wasErr = !!CPL_ERR, p = cplEnsure();
+    l.innerHTML = '<div class="pla-empty">' + (wasErr ? 'סיווג הלקוחות לא נטען. אפשר להקליד מספר לקוח' : 'טוען את סיווג הלקוחות…') + '</div>'; plaListShow(true);
+    if(!wasErr && p && p.then) p.then(()=>{ if(document.activeElement === a) plaList(); });
+    return;
+  }
+  const xs = plaRetail(a.value);
+  l.innerHTML = xs.length ? xs.map((x, i) => `<button type="button" class="pla-opt" role="option" id="pla-o${i}" aria-selected="false" tabindex="-1" data-num="${esc(x.num)}" onmousedown="event.preventDefault()" onclick="plaChoose(this)"><b>${esc(x.name || x.num)}</b><small><bdi dir="ltr">${esc(x.num)}</bdi> · ריטייל${x.has ? ' · כבר יש כניסה' : ''}</small></button>`).join('')
+    : '<div class="pla-empty">' + (a.value.trim() ? 'אין לקוח ריטייל שמתאים לחיפוש. אפשר להקליד מספר לקוח' : 'אין לקוחות שמוגדרים ריטייל') + '</div>';
+  plaListShow(true);
+};
+window.plaChoose = btn=>{
+  const a = document.getElementById('pla-num'), p = document.getElementById('pla-pass'), n = btn && btn.dataset ? String(btn.dataset.num || '') : '';
+  if(!a || !n) return;
+  a.value = n; plaHint(); plaListShow(false); if(p) p.focus();
+};
+window.plaKey = ev=>{
+  const l = document.getElementById('pla-list'), a = document.getElementById('pla-num'); if(!l || !a || !ev) return;
+  if(ev.key === 'Escape'){ if(!l.hidden){ ev.preventDefault(); ev.stopPropagation(); plaListShow(false); } return; }
+  if(ev.key === 'ArrowDown' || ev.key === 'ArrowUp'){
+    ev.preventDefault(); if(l.hidden) plaList();
+    const xs = [...l.querySelectorAll('.pla-opt')]; if(!xs.length) return;
+    PLA_HI = ev.key === 'ArrowDown' ? (PLA_HI + 1) % xs.length : (PLA_HI <= 0 ? xs.length - 1 : PLA_HI - 1);
+    xs.forEach((o, i) => o.setAttribute('aria-selected', i === PLA_HI ? 'true' : 'false'));
+    a.setAttribute('aria-activedescendant', xs[PLA_HI].id); xs[PLA_HI].scrollIntoView({ block:'nearest' }); return;
+  }
+  if(ev.key === 'Enter' && !l.hidden && PLA_HI >= 0){ const o = l.querySelectorAll('.pla-opt')[PLA_HI]; if(o){ ev.preventDefault(); plaChoose(o); } }
+};
+window.plaBlur = ()=>{ setTimeout(()=>{ const a = document.getElementById('pla-num'); if(!a || document.activeElement !== a) plaListShow(false); }, 150); };
 function plaBodyHtml(){
   if(PLA.state === 'idle') setTimeout(plaLoad, 0);
   if(PLA.state === 'idle' || PLA.state === 'loading') return `<div class="st-rows"><div class="st-row"><div class="st-l"><b>טוען…</b></div></div></div>`;
   if(PLA.state === 'err') return `<div class="st-rows"><div class="st-row"><div class="st-l"><b>${esc(PLA.err)}</b></div><div class="st-c"><button type="button" class="st-save st-go" onclick="plaLoad()">ניסיון נוסף</button></div></div></div>`;
   const ed = canEdit('set.crm');
   const add = ed ? `<div class="st-row st-wide pla-add"><div class="st-l"><b>לקוח חדש, או סיסמה חדשה ללקוח קיים</b><small id="pla-hint"></small></div>
-      <div class="st-c"><input type="text" class="st-txt pla-in" id="pla-num" dir="ltr" placeholder="מספר לקוח" maxlength="20" autocomplete="off" aria-label="מספר לקוח" oninput="plaHint()">
-        <input type="text" class="st-txt pla-in" id="pla-pass" dir="ltr" placeholder="סיסמה, 6 תווים לפחות" maxlength="72" autocomplete="off" aria-label="סיסמה">
-        <button type="button" class="st-save st-go" onclick="plaSet()">שמירה</button></div></div>` : '';
+      <div class="st-c"><input type="text" class="st-txt pla-in" id="pla-num" dir="rtl" placeholder="לקוח ריטייל — חיפוש לפי שם או מספר" maxlength="60" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="pla-list" aria-expanded="false" aria-label="לקוח — חיפוש לקוח ריטייל לפי שם או מספר, או מספר לקוח" oninput="plaHint(); plaList()" onfocus="plaList()" onkeydown="plaKey(event)" onblur="plaBlur()">
+        <input type="text" class="st-txt pla-in" id="pla-pass" dir="rtl" placeholder="סיסמה, 6 תווים לפחות" maxlength="72" autocomplete="off" aria-label="סיסמה">
+        <button type="button" class="st-save st-go" onclick="plaSet()">שמירה</button></div></div>
+      <div id="pla-list" role="listbox" aria-label="לקוחות ריטייל" hidden></div>` : '';
   const rows = PLA.rows.map(r => {
     const num = String(r.customer_number || ''), st = !r.active ? 'מושבת' : r.locked ? 'נעול זמנית' : 'פעיל';
     return `<div class="st-row pla-row${r.active ? '' : ' pla-off'}" data-pla="${esc(num)}"><div class="st-l"><b>${esc(r.name || num)}</b><small><bdi dir="ltr">${esc(num)}</bdi> · מחירון ${esc(r.plname || '')} · ${r.last_login_at ? 'כניסה אחרונה ' + esc(fmtDT(r.last_login_at)) : 'עוד לא נכנס'}</small></div>
@@ -24073,7 +24134,7 @@ function plaBodyHtml(){
 function plaNum(btn){ const r = btn && btn.closest ? btn.closest('[data-pla]') : null; return r ? String(r.dataset.pla || '') : ''; }
 window.plaPick = btn=>{
   const n = plaNum(btn), a = document.getElementById('pla-num'), p = document.getElementById('pla-pass'); if(!n || !a || !p) return;
-  a.value = n; plaHint(); p.value = ''; p.focus();
+  a.value = n; plaHint(); plaListShow(false); p.value = ''; p.focus();
 };
 async function plaRun(fn, args, okMsg){
   if(PLA.busy || !canEdit('set.crm')) return false;
@@ -24089,6 +24150,7 @@ window.plaSet = async ()=>{
   const a = document.getElementById('pla-num'), p = document.getElementById('pla-pass'); if(!a || !p) return;
   const num = a.value.trim(), pass = p.value;
   if(!num){ toast('חסר מספר לקוח', 'err'); a.focus(); return; }
+  if(!/\d/.test(num) && !(CUSTS || []).some(x => x && x.priority_id === num)){ toast('בוחרים לקוח מהרשימה, או מקלידים מספר לקוח', 'err'); a.focus(); return; }   /* 7.111.1 */
   if(pass.length < 6){ toast('סיסמה: 6 תווים לפחות', 'err'); p.focus(); return; }
   await plaRun('planner_login_set', { p_customer:num, p_password:pass }, d => 'נשמר: ' + ((d && d.name) || num) + '. הסיסמה לא תוצג שוב');
 };
