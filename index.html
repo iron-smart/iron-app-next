@@ -322,6 +322,20 @@
   #paySheet .pc-beats{ width:100%; border-collapse:collapse; margin-top:var(--sp-1h); font-size:var(--fs-md) }
   #paySheet .pc-beats th{ text-align:start; font-size:var(--fs-xs); color:var(--ink-3); padding:4px 8px }
   #paySheet .pc-beats td{ padding:6px 8px; border-top:1px solid var(--line-soft) }
+  /* 7.113.0 — acccollect: לוח הפעימות בכרטיס התשלום — מה שולם (קבלה), מה הוצהר בפתיחה, ומה לעשות */
+  #paySheet .pcc-sum{ display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-1h) }
+  #paySheet .pcc-t{ flex:1 1 120px; min-width:0; border:1px solid var(--line); border-radius:var(--r-md); padding:var(--sp-1h) var(--sp-2h); background:var(--bg-subtle) }
+  #paySheet .pcc-t span{ display:block; font-size:var(--fs-xs); color:var(--ink-3) }
+  #paySheet .pcc-t b{ display:block; font-size:var(--fs-lg); font-variant-numeric:tabular-nums }
+  #paySheet .pcc-t.ok b{ color:var(--ok) }
+  #paySheet .pcc-t.todo{ border-color:var(--warn); background:var(--amber-bg) }
+  #paySheet .pcc-t.late b{ color:var(--red) }
+  #paySheet .pcc-wrap{ overflow-x:auto; max-width:100% }
+  #paySheet .pcc-tbl td{ vertical-align:top }
+  #paySheet .pcc-sub{ display:block; font-size:var(--fs-xs); color:var(--ink-3); white-space:nowrap }
+  #paySheet .pcc-act{ margin-top:var(--sp-1); font-size:var(--fs-xs); color:var(--ink-2); font-weight:600 }
+  #paySheet .pcc-tbl tr.pcc-todo td{ background-color:var(--amber-bg) }
+  .pay-st.todo{ background:var(--amber-bg); color:var(--warn-ink); border:1px solid var(--warn) }
   #paySheet .pc-legend{ margin-top:var(--sp-3); background:var(--bg-subtle); border:1px solid var(--line); border-radius:var(--r-md);
                         padding:var(--sp-2h) var(--sp-3); font-size:var(--fs-sm); color:var(--ink-2); line-height:1.85 }
   #paySheet .pc-legend b{ color:var(--ink-1) }
@@ -4920,7 +4934,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.112.0</div>
+      <div class="ver">גרסה 7.113.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5076,7 +5090,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="inst24-2026-12-01a">גרסה 7.112.0</div>
+    <div class="side-foot" title="acccollect-2026-12-02a">גרסה 7.113.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -7167,6 +7181,7 @@ async function afterLogin(){
   catch(e){ console.error('afterLogin render', e); }
   custPushStart();   /* 7.31.0 */
   dealPushStart();   /* 7.45.0 — dealpush */
+  finPushStart();    /* 7.113.0 — acccollect: קבלה מהוובהוק ⇒ כרטיס התשלום והלוח מתעדכנים */
   chatStart();       /* 7.107.0 — chat */
 }
 /* ═══ 7.31.0 — שם/סטטוס לקוח מתעדכן חי (רומן, 21/10/2026: "אי אפשר בכל וובהוק פשוט לרענן?") ═══════════
@@ -17749,7 +17764,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'inst24-2026-12-01a';
+const BUILD_ID = 'acccollect-2026-12-02a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -24345,6 +24360,12 @@ const NF_KINDS = [
   ['pay_link_twice','תשלומים','חיוב כפול אפשרי','שני תשלומים על אותו קישור','מי שהפיק את הקישור','sales'],
   /* 7.46.0 — predeliv: ord.predelivery_pay_tick (cron predelivery-pay-15m). קהל 'acc' = acc.pays עריכה (core.nf_audience). */
   ['pay_predelivery','תשלומים','דרישת תשלום לפני אספקה','שני ימי עבודה לפני האספקה המתואמת (או הצפי), כשהתשלום שלפני האספקה טרם שולם','הנהלת חשבונות ובעלי העסקה','acc'],
+  /* 7.113.0 — acccollect (שרת: acc_collect.20261202.sql). קהל 'acc' = acc.pays עריכה, לא admin (ord.acc_recipients).
+     הלחיצה על acc_* פותחת את כרטיס התשלום (nfGo), לא את כרטיס ההזמנה. */
+  ['acc_order_new','תשלומים','הזמנה חדשה לגבייה','איש מכירות פתח הזמנה מכרטיס העסקה — סה״כ, כמה לטיפולך, ומה הוצהר לכל תשלום','הנהלת חשבונות','acc'],
+  ['acc_link_paid','תשלומים','שולם בקישור — להנהלת חשבונות','תשלום בקישור אושר בטרנזילה בהזמנה שכבר פתוחה','הנהלת חשבונות','acc'],
+  ['acc_digest','תשלומים','גבייה — סיכום בוקר','א׳–ה׳ ב-08:30 — אסמכתא בלי קבלה, «התקבל» בלי קבלה, קישור בלי קבלה, הגיע המועד, ובלי אסמכתא','הנהלת חשבונות','acc'],
+  ['pay_nodoc_open','תשלומים','תשלום בלי אסמכתא עדיין פתוח','שלושה ימים אחרי פתיחה «בלי אסמכתא» ואין קבלה — פעם בשבוע לכל תשלום','מי שפתח את ההזמנה','sales'],
   ['order_done','לוגיסטיקה','הזמנה סומנה «בוצע»','טכנאי או לוגיסטיקה סגרו הזמנה','צוות הלוגיסטיקה, חוץ ממי שסגר','logi'],
   ['scall_done','לוגיסטיקה','קריאת שירות בוצעה','טכנאי סגר קריאת שירות','צוות הלוגיסטיקה, חוץ ממי שסגר','logi'],
   ['hook_silent','מערכת','וובהוקים מפריוריטי שותקים','שעות עבודה בלי אף וובהוק','מנהל המערכת','admin'],
@@ -31244,6 +31265,21 @@ async function paySyncRun(scope, on){
   }
 }
 
+/* 7.113.0 — acccollect: טבלת הכספים של כרטיס התשלום — אותו תוכן בדיוק שהיה בתוך payOpen, בפונקציה כדי שהעדכון החי
+   (finPushRun) יצייר אותה מחדש בלי mountCard, שמאפס את מחסנית "→ חזרה". */
+function payMoneyHtml(f, c){
+  const money = (l,v,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td><td>'+v+'</td></tr>';
+  return '<table class="pc-money">' +
+      money('הוזמן' + SRC_TAG, c.masked ? '—' : shekel(c.ordered)) +
+      money('חויב — חשבוניות מס' + SRC_TAG, shekel(finNum(f.invoiced))) +
+      (finNum(f.credited) ? money('זוכה — חשבוניות זיכוי' + SRC_TAG, shekel(finNum(f.credited))) : '') +
+      (finNum(f.credited) ? money('חויב נטו', shekel(c.inv)) : '') +
+      money('נגבה — קבלות' + SRC_TAG, c.rec ? shekel(c.rec) : '—') +
+      (finNum(f.offset_in) > 0 ? money('קיזוז מהזמנה אחרת של הלקוח', shekel(finNum(f.offset_in))) : '') +
+      (finNum(f.offset_out) > 0 ? money('קוזז להזמנות אחרות של הלקוח', '−' + shekel(finNum(f.offset_out))) : '') +
+      money('נותר לתשלום', finBalCell(c), 'tot') +
+    '</table>';
+}
 window.payOpen = on => {
   const f = FIN.find(x=>x.order_number===on); if(!f) return;
   const c = finCell(f);
@@ -31292,16 +31328,7 @@ window.payOpen = on => {
         ' — התיאום מסונכרן בין ההזמנות, ופתוח לגבייה יחד בביקור: <b>' + shekel(open) + '</b>.</div>';
     })() +
     '<h2 class="sec">כספים</h2>' +
-    '<table class="pc-money">' +
-      money('הוזמן' + SRC_TAG, c.masked ? '—' : shekel(c.ordered)) +
-      money('חויב — חשבוניות מס' + SRC_TAG, shekel(finNum(f.invoiced))) +
-      (finNum(f.credited) ? money('זוכה — חשבוניות זיכוי' + SRC_TAG, shekel(finNum(f.credited))) : '') +
-      (finNum(f.credited) ? money('חויב נטו', shekel(c.inv)) : '') +
-      money('נגבה — קבלות' + SRC_TAG, c.rec ? shekel(c.rec) : '—') +
-      (finNum(f.offset_in) > 0 ? money('קיזוז מהזמנה אחרת של הלקוח', shekel(finNum(f.offset_in))) : '') +
-      (finNum(f.offset_out) > 0 ? money('קוזז להזמנות אחרות של הלקוח', '−' + shekel(finNum(f.offset_out))) : '') +
-      money('נותר לתשלום', finBalCell(c), 'tot') +
-    '</table>' +
+    '<div id="pc-money">' + payMoneyHtml(f, c) + '</div>' +
     payOffsetBox(f) +
     (finNum(f.linked_cnt) ? '<div class="pc-legend">'+ico('link')+' ' + finNum(f.linked_cnt) +
         ' מסמכים שויכו להזמנה זו אצלנו ידנית' +
@@ -31860,6 +31887,155 @@ window.beSave = async () => {
 };
 /* הפעימות נטענות בפתיחה ולא נשמרות ב-FIN, כדי שכרטיס פתוח יציג תמיד את
    התאריכים המעודכנים — הם נגזרים ויכולים לזוז עם תאריך האספקה. */
+/* ===== 7.113.0 — acccollect: גבייה בכרטיס התשלום (רומן, 02/12/2026) =====
+   "אני רוצה שהיא תראה אצלה בכרטיס הנהלת חשבונות מה כבר שולם כי יצאה קבלה ויש לנו וובהוק מקבלה אז היא תראה מיידי."
+   מעיין לא הבינה את החלוקה באיבו וולנס: ord.order_beats_all_v (FIFO) "כיסתה" בקבלה של ₪4,239 (= תשלום 3, העברה)
+   את המקדמה של ₪36,716 (הוראת קבע בלנדר), וההצהרה של איש המכירות בפתיחה לא הגיעה לכרטיס בכלל.
+   ord.pay_card: קבלה ⇒ תשלום לפי סכום ואמצעי · הצהרת הפתיחה (crm.deal_order_opens) · קישור ששולם · מצב ופעולה.
+   ⚠️ השיוך כאן הוא לתצוגה בלבד; הלוח (pay_state, באיחור) ממשיך לפי order_beats_v — הסכומים הכוללים זהים. */
+async function pcLoad(on){
+  try{
+    const r = await sb.schema('ord').rpc('pay_card', { p_order: on });
+    const d = r && !r.error ? r.data : null;
+    return (d && Array.isArray(d.beats) && d.beats.length) ? d : null;
+  }catch(_e){ return null; }
+}
+const PCC_CLS = { paid:'done', todo:'todo', late:'late', wait:'part', future:'none' };
+function pcDeclHtml(d){
+  if(!d || !d.kind) return '<span class="fin-muted">—</span>';
+  const n = Number(d.installments) || 0;
+  if(d.kind === 'link'){
+    const l = d.link || {};
+    return 'שולם בקישור' + (l.paid_amount != null ? ' · ' + shekel(finNum(l.paid_amount)) : '')
+      + (Number(l.installments) > 1 ? ' · ' + Number(l.installments) + ' תשלומים' : '')
+      + (l.txn ? '<span class="pcc-sub">' + esc(l.txn) + '</span>' : '');
+  }
+  if(d.kind === 'received') return 'סומן «התקבל»' + (n > 1 ? ' · ' + n + ' תשלומים' : '')
+      + '<span class="pcc-sub">בלי מספר אישור</span>';
+  if(d.kind === 'doc') return 'אסמכתא צורפה' + (d.docs || []).map(f =>
+      '<span class="pcc-sub"><a href="#" onclick="event.preventDefault();pcDocOpen(\'' + jsq(f.id) + '\')">' + esc(f.name || 'קובץ') + '</a></span>').join('');
+  if(d.kind === 'waived') return 'בלי אסמכתא' + (d.reason ? '<span class="pcc-sub">' + esc(d.reason) + '</span>' : '');
+  return '<span class="fin-muted">—</span>';
+}
+function pcDueHtml(r){
+  return (r.due_is_est
+      ? '<span class="est-d">' + fmtD(r.due_show) + '</span><span class="est-tag">צפי</span>'
+      : (r.due_show ? fmtD(r.due_show) : '<span class="fin-muted">ממתין לאירוע</span>'))
+    + (r.due_src ? '<span class="led-why">לפי ' + esc(r.due_src) + '</span>' : '');
+}
+function pcCollectHtml(pc, hint){
+  const s = pc.summary || {}, op = pc.opened;
+  const tile = (lbl, v, cls) => '<div class="pcc-t' + (cls ? ' ' + cls : '') + '"><span>' + lbl + '</span><b>' + shekel(finNum(v)) + '</b></div>';
+  const head = '<div class="pcc-sum">' + tile('לפי הלוח', s.total) + tile('נגבה — קבלות', s.received, 'ok')
+    + (finNum(s.todo) > 1 ? tile('לטיפולך', s.todo, 'todo') : '')
+    + (finNum(s.late) > 1 ? tile('הגיע המועד', s.late, 'late') : '')
+    + (finNum(s.wait) > 1 ? tile('ממתין — בלי אסמכתא', s.wait) : '')
+    + (finNum(s.future) > 1 ? tile('בהמשך', s.future) : '') + '</div>';
+  const opened = op ? '<div class="pc-legend">נפתחה מ-CRM ' + (op.auto ? 'אוטומטית אחרי תשלום בקישור' : 'בידי ' + esc(op.by || ''))
+      + (op.at ? ' · ' + new Date(op.at).toLocaleString('he-IL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '')
+      + (op.quote ? ' · הצעה <span dir="ltr">' + esc(op.quote) + '</span>' : '')
+      + '. הקבלות משויכות לתשלום לפי סכום ואמצעי התשלום.</div>' : '';
+  const rows = (pc.beats || []).slice().sort((a, b) => (Number(a.seq) || 0) - (Number(b.seq) || 0)).map(r => {
+    const rc = (r.receipts || []).map(x => '<span class="pcc-sub"><span dir="ltr">' + esc(x.doc || '') + '</span>'
+        + (x.date ? ' · ' + fmtD(x.date) : '') + ' · ' + shekel(finNum(x.amt)) + '</span>').join('');
+    return '<tr class="pcc-r pcc-' + esc(r.cat || '') + '" data-seq="' + (Number(r.seq) || 0) + '" data-state="' + esc(r.state || '') + '">'
+      + '<td>' + (Number(r.seq) || 0) + '</td>'
+      + '<td>' + esc(r.notes || r.method || '') + '</td>'
+      + '<td>' + shekel(finNum(r.amount)) + '</td>'
+      + '<td>' + pcDueHtml(r) + '</td>'
+      + '<td class="pcc-rc">' + (rc || '<span class="fin-muted">—</span>') + '</td>'
+      + '<td class="pcc-dc">' + pcDeclHtml(r.decl) + '</td>'
+      + '<td><span class="pay-st ' + (PCC_CLS[r.cat] || 'none') + '">' + esc(r.text || '') + '</span>'
+      + (r.action ? '<div class="pcc-act">' + esc(r.action) + '</div>' : '') + '</td></tr>';
+  }).join('');
+  const other = Array.isArray(pc.decl_other) && pc.decl_other.length
+    ? '<div class="pc-legend">הוצהר בפתיחה ואינו בלוח הנוכחי (הלוח נערך אחרי הפתיחה): ' + pc.decl_other.map(x =>
+        'תשלום ' + (Number(x.seq) || 0) + ' — ' + esc(x.method || '') + ' · '
+        + (x.received ? 'סומן «התקבל»' : x.waived ? 'בלי אסמכתא' + (x.reason ? ' (' + esc(x.reason) + ')' : '') : 'אסמכתא צורפה')).join(' · ') + '</div>'
+    : '';
+  const sur = finNum(s.surplus) > 1 ? '<div class="pc-legend">עודף בקבלות ' + shekel(finNum(s.surplus)) + ' — מעבר לסכום הלוח.</div>' : '';
+  return hint + head + opened
+    + '<div class="pcc-wrap"><table class="pc-beats pcc-tbl"><thead><tr><th>#</th><th>תשלום</th><th>סכום</th><th>מועד</th>'
+    + '<th>קבלה</th><th>הוצהר בפתיחה</th><th>מצב</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + other + sur;
+}
+/* קובץ אסמכתא מהפתיחה (bucket docs, payment/…) — אותו דפוס של dlOoDocOpen: הלשונית נפתחת לפני ה-await (חוסם החלונות). */
+window.pcDocOpen = async (id)=>{
+  const tab = window.open('', '_blank');
+  try{
+    const r = await sb.schema('ord').from('doc_files').select('storage_path').eq('id', id).maybeSingle();
+    const path = r && r.data && r.data.storage_path;
+    if(!path) throw new Error('הקובץ לא נמצא');
+    const { data, error } = await sb.storage.from('docs').createSignedUrl(path, 300);
+    if(error || !data || !data.signedUrl) throw new Error((error && error.message) || 'אין הרשאה לקובץ');
+    tab.location.href = data.signedUrl;
+  }catch(e){ if(tab){ try{ tab.close(); }catch(_e){} } toast('פתיחת הקובץ נכשלה — ' + ((e && e.message) || ''), 'err'); }
+};
+/* פתיחת כרטיס התשלום מהפעמון: הזמנה שנפתחה אחרי הכניסה עוד אינה ב-FIN ⇒ נמשכת שורה אחת. */
+window.payOpenNo = async (on)=>{
+  if(!on) return;
+  if(!FIN.find(x => x.order_number === on)){
+    try{
+      const { data } = await sb.schema('ord').from('order_finance_v').select('*').eq('order_number', on).maybeSingle();
+      if(data) FIN.unshift(data);
+    }catch(_e){}
+  }
+  if(!FIN.find(x => x.order_number === on)){ toast('ההזמנה ' + on + ' עדיין לא בלוח התשלומים — נסו שוב בעוד דקה', 'err'); return; }
+  window.payOpen(on);
+};
+window.payOpenId = async (id)=>{
+  let on = null;
+  try{ const o = (typeof ORDS !== 'undefined' && Array.isArray(ORDS) ? ORDS : []).find(x => String(x.id) === String(id)); on = o && o.order_number; }catch(_e){}
+  if(!on){ try{ const r = await sb.schema('ord').rpc('pay_order_no', { p_id: id }); on = r && !r.error ? r.data : null; }catch(_e){} }
+  if(!on){ toast('לא נמצאה ההזמנה', 'err'); return; }
+  return window.payOpenNo(on);
+};
+/* עדכון חי — ערוץ 'iron-fin' {orders:[...]} | {all:true} (ord.zz_pri_docs_push · קישור ששולם · זריעת פעימות).
+   הכרטיס הפתוח: כספים + פעימות + כרטסת — בלי mountCard, ובלי לגעת בעורך פתוח. הלוח: payAutoRefresh כשאין כרטיס,
+   אחרת שורות FIN בלבד והטיקר מרענן אחרי הסגירה. רק למי שרואה acc.pays. */
+let FIN_PUSH = null, FPUSH_T = null;
+const FPUSH_Q = new Set(), FPUSH_WAIT = 700;
+function finPushStart(){
+  if(FIN_PUSH || !window.canView('acc.pays')) return;
+  try{
+    FIN_PUSH = sb.channel('iron-fin')
+      .on('broadcast', { event:'fin' }, p => finPushOn(p && p.payload))
+      .subscribe();
+  }catch(_e){ FIN_PUSH = null; }
+}
+function finPushOn(pl){
+  if(!pl) return;
+  if(pl.all === true) FPUSH_Q.add('*');
+  (Array.isArray(pl.orders) ? pl.orders : []).forEach(o => { if(typeof o === 'string' && /^SO[0-9]+$/.test(o)) FPUSH_Q.add(o); });
+  if(FPUSH_Q.size && !FPUSH_T) FPUSH_T = setTimeout(finPushRun, FPUSH_WAIT);
+}
+function beEditing(){ const e = document.getElementById('beEditor'); return !!(e && e.querySelector('input,select,textarea')); }
+async function finPushRun(){
+  FPUSH_T = null;
+  const q = Array.from(FPUSH_Q); FPUSH_Q.clear();
+  if(!q.length) return;
+  const all = q.includes('*'), list = q.filter(x => x !== '*').slice(0, 40);
+  const tab = document.getElementById('tab-pays');
+  const onBoard = !!tab && !tab.classList.contains('hidden');
+  const m = document.getElementById('payModal'), on = BE_ORD;
+  const cardOpen = !!(on && m && !m.classList.contains('hidden'));
+  try{
+    if(onBoard && !payAutoHeld()){ await payAutoRefresh(); }
+    else {
+      const want = list.slice(); if(cardOpen && all && !want.includes(on)) want.push(on);
+      if(want.length){
+        const { data, error } = await sb.schema('ord').from('order_finance_v').select('*').in('order_number', want);
+        if(!error && Array.isArray(data)) data.forEach(r => { const i = FIN.findIndex(x => x.order_number === r.order_number); if(i >= 0) FIN[i] = r; else FIN.unshift(r); });
+      }
+      if(onBoard) PAY_AUTO_AT = 1;   /* הטיקר הבא מרענן את הלוח (כשהכרטיס ייסגר) */
+    }
+  }catch(_e){}
+  if(cardOpen && (all || list.includes(on))){
+    const f = FIN.find(x => x.order_number === on), box = document.getElementById('pc-money');
+    if(f && box) box.innerHTML = payMoneyHtml(f, finCell(f));
+    if(!beEditing()) payLoadBeats(on);
+    payLoadLedger(on);
+  }
+}
 async function payLoadBeats(on){
   const _cl = finCloseOf(on);
   const box = $('#payBeats'); if(!box) return;
@@ -31867,8 +32043,13 @@ async function payLoadBeats(on){
     box.classList.add('beats-closed');
   } else { box.classList.remove('beats-closed'); }
   try{
-    const { data, error } = await sb.schema('ord').from('order_beats_v')
-      .select('seq,notes,amount,anchor,offset_days,due_date,due_is_final,due_eff,due_proj,due_show,due_is_est,due_src,is_paid,covered,beat_state,method,term_code').eq('order_number', on).order('seq');
+    /* 7.113.0 — acccollect: התצוגה מ-ord.pay_card (קבלה לפי סכום ואמצעי · הצהרת הפתיחה · מצב במילים); order_beats_v
+       נשאר מקור העורך (BE_ROWS). pcLoad אינו זורק לעולם — null ⇒ הטבלה הקודמת. */
+    const [bq, PC] = await Promise.all([   /* loadertest: שני שמות מול שתי כניסות — הפירוק של bq בשורה נפרדת */
+      sb.schema('ord').from('order_beats_v')
+      .select('seq,notes,amount,anchor,offset_days,due_date,due_is_final,due_eff,due_proj,due_show,due_is_est,due_src,is_paid,covered,beat_state,method,term_code').eq('order_number', on).order('seq'),
+      pcLoad(on) ]);
+    const { data, error } = bq;
     if(error) throw error;
     if(!box.isConnected) return;
     const rows = data || [];
@@ -31890,7 +32071,7 @@ async function payLoadBeats(on){
         ' בלי מועד ובלי צפי, כי להזמנה אין תאריך אספקה מתואם. ' +
         'קביעת "צפי אספקה" בכרטיס ההזמנה תייצר מועד משוער לכל הפעימות שתלויות באספקה או בחשבונית.</div>'
       : '';
-    box.innerHTML = etaHint + '<table class="pc-beats"><thead><tr><th>#</th><th>פעימה</th><th>סכום</th><th>מועד</th><th>נגבה</th><th>מצב</th></tr></thead><tbody>' +
+    box.innerHTML = PC ? pcCollectHtml(PC, etaHint) : etaHint + '<table class="pc-beats"><thead><tr><th>#</th><th>פעימה</th><th>סכום</th><th>מועד</th><th>נגבה</th><th>מצב</th></tr></thead><tbody>' +
       rows.map(r=>'<tr><td>' + (Number(r.seq)||0) + '</td><td>' + esc(r.notes||'') + '</td>' +
         '<td>' + shekel(finNum(r.amount)) + '</td>' +
         /* תאריך ודאי מוצג רגיל. תאריך צפי מסומן, כי אסור שיטושטש ההבדל
@@ -44230,6 +44411,15 @@ boot();
   /* 7.0.0 — הפתיחה עצמה, משותפת לפעמון ולפתיחה מהטלפון. quiet: רשומה שעוד לא נטענה ⇒ false בלי הודעה
      (הקורא ממתין ומנסה שוב), במקום "רענן את הדף" באמצע הטעינה הראשונה. */
   function nfGo(n, quiet){
+    /* 7.113.0 — acccollect: התראות הגבייה נפתחות בכרטיס התשלום של הנהלת חשבונות ולא בכרטיס ההזמנה (רומן, 02/12/2026:
+       "אל תגע בכרטיס ההזמנה"). השרת שולח linked_type 'order' כדי שלקוח ישן ייפתח בהזמנה ולא ב"אין הרשאה";
+       הסיכום (acc_digest) יוצא בלי קישור ⇒ הלוח, "באיחור". לפני nfLoaded: הזמנה חדשה עוד לא ב-ORDS. */
+    if(n && /^acc_/.test(String(n.kind || '')) && window.canView('acc.pays')){
+      var p0 = document.getElementById('nfPanel'); if(p0) p0.classList.add('hidden');
+      if(n.linked_type === 'order' && n.linked_id) window.payOpenId(n.linked_id);
+      else window.gotoPays('late');
+      return true;
+    }
     if(!n || !n.linked_type) return true;
     var fn = nfTarget(n);
     if(!fn){ toast('אין לך הרשאה לפתוח את הרשומה הזו'); return true; }
