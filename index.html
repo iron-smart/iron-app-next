@@ -4998,7 +4998,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.114.0</div>
+      <div class="ver">גרסה 7.115.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5154,7 +5154,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="paycardux-2026-12-02a">גרסה 7.114.0</div>
+    <div class="side-foot" title="shipannex-2026-12-02a">גרסה 7.115.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -17828,7 +17828,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'paycardux-2026-12-02a';
+const BUILD_ID = 'shipannex-2026-12-02a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -18392,6 +18392,30 @@ const PV_CSS = `
   white-space:nowrap; font-variant-numeric:tabular-nums }
 #tab-prc .pv-plfoot{ margin-top:9mm; padding-top:2.5mm; border-top:.5pt solid var(--pv-pl-line);
   font-size:8.5pt; color:var(--pv-pl-gray); line-height:1.6; text-align:center }
+/* 7.115.0 — מחירון משלוח והתקנה (shipannex). הכללים באים אחרי האיפוס #tab-prc .pv-pricelist * (1,1,0) ואחרי כללי
+   pv-plrow, ולכן גוברים באותה ספציפיות. אין תמונה בשורה ⇒ שורה של 10 מ״מ (שתי שורות שם). */
+#tab-prc .pv-shcat .pv-plrow{ height:10mm }
+#tab-prc .pv-plhead .pv-c-inst, #tab-prc .pv-plhead .pv-c-shz{ text-align:center }
+#tab-prc .pv-plrow .pv-c-inst, #tab-prc .pv-plrow .pv-c-shz, #tab-prc .pv-plrow .pv-c-shs{ text-align:center;
+  font-size:9.5pt; font-variant-numeric:tabular-nums; white-space:nowrap }
+#tab-prc .pv-plrow .pv-c-inst{ font-weight:700; color:var(--pv-pl-navy) }
+#tab-prc .pv-plrow .pv-sh-none{ font-size:8pt; font-weight:400; color:var(--pv-pl-gray) }
+#tab-prc .pv-plrow .pv-sh-miss{ font-size:8pt; font-weight:600; color:var(--red) }
+#tab-prc .pv-sh-zones{ margin-top:5mm; padding:2.5mm 3mm; border:.6pt solid var(--pv-pl-line); border-radius:1mm;
+  break-inside:avoid }
+#tab-prc .pv-sh-zh{ margin-bottom:1.5mm; font-size:9.5pt; font-weight:700; color:var(--pv-pl-navy) }
+#tab-prc .pv-sh-zr{ display:grid; grid-template-columns:18mm 1fr 32mm; column-gap:3mm; align-items:baseline;
+  font-size:9pt; line-height:1.7 }
+#tab-prc .pv-sh-zk{ font-weight:700 }
+#tab-prc .pv-sh-zp{ text-align:left; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap }
+#tab-prc .pv-sh-rules{ margin-top:7mm; font-size:8.5pt; line-height:1.7; break-inside:avoid }
+#tab-prc .pv-sh-rules > div{ margin-top:1mm }
+#tab-prc .pv-sh-rules b{ font-weight:700 }
+#tab-prc .pv-sh-warn{ margin-bottom:var(--sp-3); padding:var(--sp-2) var(--sp-3); border:1px solid var(--line);
+  border-inline-start:3px solid var(--red); border-radius:8px; background:#fff; font-size:var(--fs-sm);
+  color:var(--ink-2); line-height:1.6 }
+#tab-prc .pv-clientbar .pv-sh-terms{ margin:0 }
+body.pv-print #tab-prc .pv-plrow .pv-sh-miss{ color:var(--pv-pl-gray) }
 #tab-prc .pv-dbbar{ display:flex; gap:var(--sp-2h); align-items:center; margin-bottom:var(--sp-3); flex-wrap:wrap }
 #tab-prc .pv-addform{ background:#fff; border:1px solid var(--line); border-inline-start:3px solid var(--navy); border-radius:12px; padding:var(--sp-4) var(--sp-4); margin-bottom:var(--sp-3) }
 #tab-prc .pv-addform h3{ font-size:var(--fs-md); font-weight:800; margin-bottom:var(--sp-3); color:var(--navy) }
@@ -20095,7 +20119,7 @@ const PL_SYM  = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAsYAAAHCAQMAAADW3
 /* נייר המכתבים (6.77.0) — עוצב בשיתוף fable לפי PQ26000938.
    בלוק "לכבוד" נבנה תמיד ומוסתר כשאין שם, כדי ש-setCName יעדכן טקסט
    אחד ולא יבנה מחדש. השם יושב ב-span כי setCName כותב textContent. */
-function plHead(g){
+function plHead(g, ttl, extra){
   const today = new Date().toLocaleDateString('he-IL');
   const cust = (plCName||'').trim();
   return '<div class="pv-lh">'+
@@ -20122,10 +20146,10 @@ function plHead(g){
       '</div>'+
       '<div class="pv-lh-dates">'+
         '<div>תאריך המחירון: '+today+'</div>'+
-        '<div>תאריך הדפסה: '+today+'</div>'+
+        '<div>תאריך הדפסה: '+today+'</div>'+(extra||'')+
       '</div>'+
     '</div>'+
-    '<div class="pv-lh-title">מחירון '+esc(g)+'</div>'+
+    '<div class="pv-lh-title" id="pv-pl-title">'+esc(ttl || ('מחירון '+g))+'</div>'+
   '</div>';
 }
 
@@ -20379,7 +20403,226 @@ PV.ppAccToggle = async (uid, g) => {
   }
 };
 
+/* ===== מחירון משלוח והתקנה (7.115.0 shipannex) =====
+   רומן, 02/12/2026: נספח ב׳ להסכם המסגרת עם הולמס פלייס — "מחירון התקנות והובלות" כתבנית הדפסה נוספת.
+   🔴 אין כאן מחיר שמוקלד: הכול נקרא מ-ord.inv_items ומ-ord.settings — אותם נתונים שמהם deal-ship-apply מחשבת את
+      שורות המשלוח וההתקנה בהצעה. השורות הן plModel() — אותם מוצרים בדיוק כמו במחירון המוצרים של אותו מחירון.
+   🔴 העיגול כאן וב-deal-ship-apply v5 זהה (shR2 על מחיר ההתקנה ליחידה, על מחיר המשטח ועל השילוח הבודד). שינוי
+      בצד אחד בלבד = נספח חתום שאינו תואם להצעה. */
+let plDoc = 'price', plAnnex = '';
+let SHIPD = null, shipErr = null, shipPromise = null;
+const SH_LET = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ז׳','ח׳'];
+function shNum(v){ if(v==null || v==='') return null; const n = Number(v); return isFinite(n)? n : null; }
+/* 🔴 אותה נוסחה בדיוק כמו r2 ב-deal-ship-apply — בלי תיקון EPSILON, אחרת מקרה קצה יוצא באגורה אחרת מההצעה. */
+function shR2(v){ return Math.round(v*100)/100; }
+function shPct(v){ const n = shNum(v); return (n==null || n<0 || n>100)? null : n; }
+function shMoney(v){ return v==null? '' : Number(v).toLocaleString('he-IL',{minimumFractionDigits:0,maximumFractionDigits:2})+' ₪'; }
+function shLet(i){ return SH_LET[i] || String(i+1); }
+async function shipLoad(force){
+  if(SHIPD && !force) return;
+  if(shipPromise) return shipPromise;
+  shipErr = null;
+  shipPromise = (async ()=>{
+    try{
+      const items = {}; const PAGE = 1000;
+      for(let from=0; from<20000; from+=PAGE){
+        const r = await sb.schema('ord').from('inv_items')
+          .select('partname,needs_install,install_price_iron,ship_price_single,pallet_load_factor')
+          .order('partname',{ascending:true}).range(from, from+PAGE-1);
+        if(r.error) throw r.error;
+        const d = r.data||[];
+        d.forEach(x=>{ if(x && x.partname!=null) items[String(x.partname).trim()] = {
+          ni:(x.needs_install===true? true : (x.needs_install===false? false : null)),
+          ip:shNum(x.install_price_iron), ss:shNum(x.ship_price_single), pf:shNum(x.pallet_load_factor) }; });
+        if(d.length < PAGE) break;
+      }
+      const s = await sb.schema('ord').from('settings').select('key,value').in('key',['ship_zone_pallet_prices','ship_install_terms']);
+      if(s.error) throw s.error;
+      const raw = {}; (s.data||[]).forEach(x=>{ if(x && x.key) raw[x.key] = x.value; });
+      let zones = {}, terms = {}, bad = false;
+      try{ const z = JSON.parse(raw.ship_zone_pallet_prices || '{}'); if(z && typeof z==='object' && !Array.isArray(z)) zones = z; }catch(_e){ zones = {}; }
+      const tv = String(raw.ship_install_terms==null? '' : raw.ship_install_terms).trim();
+      if(tv){ try{ const t = JSON.parse(tv); if(t && typeof t==='object' && !Array.isArray(t)) terms = t; else bad = true; }catch(_e){ bad = true; } }
+      SHIPD = { items:items, zones:zones, terms:terms, bad:bad };
+    }catch(e){ shipErr = e; throw e; }
+    finally{ shipPromise = null; }
+  })();
+  return shipPromise;
+}
+/* הנחת ההסכם של המחירון — אחוזים 0–100. ערך שאינו מספר בטווח אינו "0 בשקט": bad נדלק והמסך מזהיר. */
+function shipTerms(g){
+  const D = SHIPD || {};
+  const t = (D.terms && D.terms[g] && typeof D.terms[g]==='object')? D.terms[g] : null;
+  let bad = !!D.bad, inst = 0, ship = 0;
+  if(t){
+    const a = shPct(t.install), b = shPct(t.ship);
+    if(t.install!=null && a==null) bad = true; else if(a!=null) inst = a;
+    if(t.ship!=null && b==null) bad = true; else if(b!=null) ship = b;
+  }
+  return { install:inst, ship:ship, bad:bad };
+}
+function shipModel(){
+  const M = plModel();
+  const D = SHIPD || { items:{}, zones:{} };
+  const t = shipTerms(M.group);
+  const byP = {}, order = [], noShip = [];
+  Object.keys(D.zones||{}).forEach(z=>{
+    const p = D.zones[z];
+    if(p==null){ noShip.push(z); return; }
+    const n = shNum(p); if(n==null || n<0) return;
+    if(!byP[n]){ byP[n] = []; order.push(n); }
+    byP[n].push(z);
+  });
+  const tiers = order.sort((a,b)=>a-b).map(p=>({ list:p, price:shR2(p*(1-t.ship/100)), zones:byP[p] }));
+  let miss = 0, n = 0, anySingle = false;
+  const cats = M.cats.map(cat=>({ name:cat.name, items:cat.items.map(it=>{
+    const x = D.items[String(it.sku).trim()] || {};
+    let inst = null, instKind = 'miss';
+    if(x.ni===false){ inst = 0; instKind = 'none'; }
+    else if(x.ni===true && x.ip!=null){ inst = shR2(x.ip*(1-t.install/100)); instKind = 'price'; }
+    let ship = null, shipKind = 'miss', single = null;
+    if(x.pf!=null && x.pf>0){ if(tiers.length){ shipKind = 'pallet'; ship = tiers.map(T=>x.pf*T.price); } }
+    else if(x.ss!=null){ shipKind = 'single'; single = shR2(x.ss*(1-t.ship/100)); anySingle = true; }
+    n++; if(instKind==='miss' || shipKind==='miss') miss++;
+    return { sku:it.sku, name:it.name, cat:it.cat, inst:inst, instKind:instKind, ship:ship, shipKind:shipKind, single:single };
+  }) }));
+  const sig = JSON.stringify([M.group, t.install, t.ship, tiers.map(T=>[T.price,T.zones]), noShip,
+    cats.map(k=>[k.name, k.items.map(i=>[i.sku, i.instKind, i.inst, i.shipKind, i.single, i.ship])])]);
+  return { group:M.group, cust:M.cust, cats:cats, tiers:tiers, noShip:noShip, terms:t, miss:miss, n:n,
+           anySingle:anySingle, id:ppHash(sig).slice(0,8).toUpperCase() };
+}
+PV.shipModel = shipModel;
+function shipTitle(){ const a = (plAnnex||'').trim(); return (a? a+' — ' : '')+'מחירון משלוח והתקנה'; }
+function plDocSel(){
+  return '<select id="pv-pldoc" onchange="prcV13.setPlDoc(this.value)" title="איזה מסמך יודפס: מחירון המוצרים, או מחירון המשלוח וההתקנה של אותם מוצרים">'+
+    '<option value="price"'+(plDoc==='ship'?'':' selected')+'>מחירון מוצרים</option>'+
+    '<option value="ship"'+(plDoc==='ship'?' selected':'')+'>משלוח והתקנה</option></select>';
+}
+function renderShipDoc(m){
+  const g = plGrp();
+  const barHead = plDocSel()+gtag(g)+
+    '<input type="text" id="pv-cname" placeholder="שם לקוח (אופציונלי)" value="'+esc(plCName)+'" oninput="prcV13.setCName(this.value)">'+
+    '<input type="text" id="pv-plannex" placeholder="כותרת נספח (למשל נספח ב׳)" value="'+esc(plAnnex)+'" oninput="prcV13.setAnnex(this.value)">'+
+    '<select onchange="prcV13.setPlGroup(this.value)" title="המחירון שממנו נגזרים המוצרים, וגם הנחת ההסכם על משלוח והתקנה.">'+
+      GROUPS.filter(x=>!hidGroups.has(x) || x===g).map(x=>'<option value="'+esc(x)+'"'+(x===g?' selected':'')+'>מחירון '+esc(x)+'</option>').join('')+
+    '</select>';
+  if(!SHIPD){
+    m.innerHTML = '<div class="pv-clientbar">'+barHead+'</div>'+
+      '<div class="pv-hint" id="pv-sh-load">'+(shipErr?
+        'טעינת נתוני המשלוח וההתקנה נכשלה. <button class="pv-btn ghost" onclick="prcV13.shipRetry()">נסה שוב</button>' :
+        'טוען נתוני משלוח והתקנה…')+'</div>';
+    if(!shipErr && !shipPromise) shipLoad().then(()=>{ try{ renderBody(); }catch(_e){} }, ()=>{ try{ renderBody(); }catch(_e){} });
+    return;
+  }
+  const S = shipModel(), T = S.terms;
+  const TN = Math.max(1, S.tiers.length);
+  const cols = '24mm 1fr 20mm repeat('+TN+',17mm)';
+  let body = '';
+  S.cats.forEach(cat=>{
+    body += '<div class="pv-plcat pv-shcat" style="--pv-pl-cols:'+cols+'">'+
+      '<div class="pv-plcap">'+
+        '<div class="pv-plcat-h">'+esc(cat.name)+'</div>'+
+        '<div class="pv-plr pv-plhead">'+
+          '<div class="pv-c-sku">מק״ט</div>'+
+          '<div class="pv-c-name">מוצר</div>'+
+          '<div class="pv-c-inst">התקנה</div>'+
+          (S.tiers.length? S.tiers.map((_t,i)=>'<div class="pv-c-shz">משלוח '+shLet(i)+'</div>').join('') : '<div class="pv-c-shz">משלוח</div>')+
+        '</div>'+
+      '</div>';
+    cat.items.forEach(it=>{
+      body += '<div class="pv-plr pv-plrow" data-shsku="'+esc(it.sku)+'">'+
+        '<div class="pv-c-sku">'+esc(it.sku)+'</div>'+
+        '<div class="pv-c-name">'+esc(it.name)+'</div>'+
+        '<div class="pv-c-inst'+(it.instKind==='miss'? ' pv-sh-miss' : (it.instKind==='none'? ' pv-sh-none' : ''))+'">'+
+          (it.instKind==='price'? shMoney(it.inst) : (it.instKind==='none'? 'לא נדרשת' : 'לפי הצעה'))+'</div>'+
+        (it.shipKind==='pallet'?
+          it.ship.map(v=>'<div class="pv-c-shz">'+shMoney(shR2(v))+'</div>').join('') :
+          '<div class="pv-c-shs'+(it.shipKind==='single'? '' : ' pv-sh-miss')+'" style="grid-column:span '+TN+'">'+
+            (it.shipKind==='single'? shMoney(it.single)+' *' : 'לפי הצעה')+'</div>')+
+      '</div>';
+    });
+    body += '</div>';
+  });
+  const zones = '<div class="pv-sh-zones">'+
+    '<div class="pv-sh-zh">אזורי המשלוח ומחיר למשטח</div>'+
+    S.tiers.map((z,i)=>'<div class="pv-sh-zr"><span class="pv-sh-zk">אזור '+shLet(i)+'</span>'+
+      '<span class="pv-sh-zn">'+esc(z.zones.join(' · '))+'</span><span class="pv-sh-zp">'+shMoney(z.price)+'</span></div>').join('')+
+    S.noShip.map(z=>'<div class="pv-sh-zr"><span class="pv-sh-zk">—</span><span class="pv-sh-zn">'+esc(z)+'</span>'+
+      '<span class="pv-sh-zp">לפי הצעת מחיר</span></div>').join('')+
+  '</div>';
+  const rules = '<div class="pv-sh-rules">'+
+    '<div><b>התקנה</b> — מחיר ליחידה. "לא נדרשת": המוצר מסופק מוכן לשימוש.</div>'+
+    '<div><b>משלוח</b> — המחיר ליחידה הוא חלקה של היחידה במשטח, לפי אזור היעד. דמי המשלוח להזמנה נקבעים לפי מספר המשטחים: '+
+      'סכום חלקי המשטח של כל היחידות בהזמנה, מעוגל כלפי מעלה למשטח שלם, כפול מחיר המשטח באזור.</div>'+
+    (S.anySingle? '<div><b>*</b> מוצר קטן שאינו תופס מקום במשטח. מחויב במחיר המצוין רק בהזמנה שאין בה מוצרים על משטח.</div>' : '')+
+    (S.miss? '<div><b>לפי הצעה</b> — המחיר ייקבע בהצעת המחיר.</div>' : '')+
+  '</div>';
+  const warns = [];
+  if(T.bad) warns.push('הגדרת "הנחת הסכם על משלוח והתקנה" אינה תקינה — בדוק אותה בהגדרות. ערך שאינו אחוז בין 0 ל-100 אינו מוחל.');
+  if(!S.tiers.length) warns.push('מחירי המשטח לפי אזור לא הוגדרו — אין עמודות משלוח לפי אזור.');
+  if(S.miss) warns.push(S.miss+' מתוך '+S.n+' מק״טים בלי נתוני משלוח או התקנה — מסומנים באדום ויודפסו "לפי הצעה". משלימים אותם בכרטיס הפריט.');
+  m.innerHTML =
+  '<div class="pv-clientbar">'+barHead+
+    '<span class="pv-hint pv-sh-terms" id="pv-sh-terms" title="נקבעת בהגדרות ← מתקדם ← הנחת הסכם על משלוח והתקנה, לפי שם המחירון">'+
+      ((T.install||T.ship)? 'הנחת הסכם: התקנה '+T.install+'% · משלוח '+T.ship+'%' : 'ללא הנחת הסכם')+'</span>'+
+    '<button class="pv-btn" onclick="prcV13.print()">🖨 הדפסה / PDF</button>'+
+    '<button class="pv-btn ghost" onclick="prcV13.exportShipXlsx()">⬇ ייצוא לאקסל</button>'+
+    '<button class="pv-btn ghost" onclick="prcV13.shipReload()" title="טוען מחדש את מחירי המשלוח וההתקנה ואת ההגדרות">↻ רענון</button>'+
+  '</div>'+
+  (warns.length? '<div class="pv-sh-warn" id="pv-sh-warn">'+warns.map(w=>'<div>'+esc(w)+'</div>').join('')+'</div>' : '')+
+  '<div class="pv-pricelist pv-shipdoc">'+
+    '<div class="pv-doc">'+
+    plHead(S.group, shipTitle(), '<div id="pv-sh-id">מזהה מסמך: '+esc(S.id)+'</div>')+
+    zones+
+    body+
+    rules+
+    '<div class="pv-plfoot">כל המחירים בשקלים חדשים, לפני מע״מ · איירון פיטנס</div>'+
+    '</div>'+
+  '</div>';
+}
+PV.setPlDoc = v => { plDoc = (v==='ship')? 'ship' : 'price'; renderBody(); };
+/* כמו setCName — מעדכן את הכותרת במקום, בלי ציור מחדש, כדי שהמיקוד יישאר בשדה בזמן ההקלדה. */
+PV.setAnnex = v => {
+  plAnnex = v;
+  const t = document.getElementById('pv-pl-title');
+  if(t && plDoc==='ship') t.textContent = shipTitle();
+};
+PV.shipRetry = () => { shipErr = null; renderBody(); };
+PV.shipReload = () => { SHIPD = null; shipErr = null; renderBody(); };
+PV.exportShipXlsx = ()=>{
+  if(!SHIPD){ toast('הנתונים עדיין נטענים'); return; }
+  const S = shipModel();
+  if(!S.n){ toast('אין מוצרים במחירון הנוכחי'); return; }
+  const TN = Math.max(1, S.tiers.length);
+  const head = ['מק״ט','מוצר','קטגוריה','התקנה']
+    .concat(S.tiers.length? S.tiers.map((z,i)=>'משלוח '+shLet(i)+' ('+z.zones.join(', ')+')') : ['משלוח'])
+    .concat(['הערה']);
+  const rows = [];
+  S.cats.forEach(k=>k.items.forEach(it=>{
+    const r = [String(it.sku), String(it.name||''), String(k.name||''),
+               it.instKind==='price'? it.inst : (it.instKind==='none'? 'לא נדרשת' : 'לפי הצעה')];
+    if(it.shipKind==='pallet') it.ship.forEach(v=>r.push(shR2(v)));
+    else for(let i=0;i<TN;i++) r.push(it.shipKind==='single'? it.single : 'לפי הצעה');
+    r.push(it.shipKind==='single'? 'מוצר קטן — מחויב רק בהזמנה שאין בה מוצרים על משטח' : '');
+    rows.push(r);
+  }));
+  const zr = S.tiers.map((z,i)=>['אזור '+shLet(i), z.zones.join(', '), z.price])
+    .concat(S.noShip.map(z=>['—', z, 'לפי הצעת מחיר']));
+  const nm = [shipTitle(), S.group, S.cust, new Date().toISOString().slice(0,10)]
+    .filter(Boolean).join('-').replace(/[\\\/:*?"<>|]/g,'') + '.xlsx';
+  const url = URL.createObjectURL(_xlsxBook([
+    { name:'משלוח והתקנה', head:head, rows:rows },
+    { name:'אזורים', head:['אזור','אזורי משלוח','מחיר למשטח'], rows:zr } ]));
+  const a = document.createElement('a');
+  a.href = url; a.download = nm;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 8000);
+  toast('קובץ אקסל ירד למחשב');
+};
+
 function renderClient(m){
+  /* 7.115.0 — מסמך שני מאותו סרגל: מחירון משלוח והתקנה. לא במצב "הדפסה בלבד". */
+  if(plDoc==='ship' && !PPO.on){ renderShipDoc(m); return; }
   const M = plModel(), round = plRound;
   let body='';
   /* עמודת ההנחה קיימת תמיד ב-DOM ומוסתרת ב-CSS כשאין הנחה במחירון, כדי
@@ -20422,7 +20665,7 @@ function renderClient(m){
   });
   m.innerHTML =
   '<div class="pv-clientbar">'+
-    '<span style="font-weight:700">ייצוא והדפסה</span> '+gtag(M.group)+
+    (PPO.on? '<span style="font-weight:700">ייצוא והדפסה</span> ' : plDocSel())+gtag(M.group)+
     '<input type="text" id="pv-cname" placeholder="שם לקוח (אופציונלי)" value="'+esc(plCName)+'" oninput="prcV13.setCName(this.value)">'+
     '<select onchange="prcV13.setRound(this.value)">'+
       '<option value="1" '+(round===1?'selected':'')+'>ללא עיגול</option>'+
@@ -23124,6 +23367,8 @@ const ST_REG = [
   ['leads_default_view','adv','adv','לידים: תצוגת ברירת מחדל (לא פעיל)','מ-7.2.0 הבורד נפתח תמיד ב"שלי" — הערך אינו קובע עוד את תצוגת הפתיחה.','txt',{ltr:1}],
   ['crm_source_of_truth','adv','adv','CRM: מקור האמת','"system" מדויק בלבד מציג את משיכת ההצעה מפריוריטי בכרטיס העסקה — אותו תנאי של השרת.','txt',{ltr:1}],
   ['supply_service_skus','adv','adv','מק"טי שירות','התקנה, משלוח וסבלות — אינם נספרים כפריטים פתוחים באספקה.','list'],
+  ['ship_install_terms','adv','adv','הנחת הסכם על משלוח והתקנה','JSON לפי שם המחירון, באחוזים: {"ה.פ":{"install":10,"ship":5}}. חל על "מחירון משלוח והתקנה" בייצוא וההדפסה של מסך התמחור, ועל שורות המשלוח וההתקנה שנוספות להצעה של לקוח מאותו מחירון.','json',{ltr:1}],
+  ['ship_zone_pallet_prices','adv','adv','מחיר משטח לפי אזור','JSON: אזור ⇐ מחיר למשטח לפני מע״מ. null = אין משלוח רגיל, תמחור פרטני.','json',{ltr:1}],
   ['strategic_customers','adv','adv','לקוחות אסטרטגיים','מערך JSON.','json',{ltr:1}],
   ['wa_allow','adv','adv','וואטסאפ — רשימת היתר (פילוט)','רק מספרים ברשימה מקבלים הודעות. ריק = אף הודעה אינה נשלחת.','list',{danger:'שינוי ברשימת ההיתר קובע מי מקבל הודעות וואטסאפ אמיתיות. לשמור?'}],
   ['wa_channel_id','adv','adv','וואטסאפ — ערוץ Heyy','','txt',{ltr:1}],
