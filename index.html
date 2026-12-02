@@ -336,6 +336,70 @@
   #paySheet .pcc-act{ margin-top:var(--sp-1); font-size:var(--fs-xs); color:var(--ink-2); font-weight:600 }
   #paySheet .pcc-tbl tr.pcc-todo td{ background-color:var(--amber-bg) }
   .pay-st.todo{ background:var(--amber-bg); color:var(--warn-ink); border:1px solid var(--warn) }
+  /* 7.114.0 — paycardux: כרטיס התשלום (רומן, 02/12/2026: "ברמה של מוצר SaaS"). מה לעשות למעלה, הכסף בבלוק אחד,
+     תשלום = כרטיס עם שלושה שלבים (הוצהר ← קבלה ← יתרה), ומה שנדיר מקופל למטה. */
+  #paySheet .pcx-meta{ display:flex; flex-wrap:wrap; gap:var(--sp-1h) var(--sp-4); margin:0 0 var(--sp-3); font-size:var(--fs-sm); color:var(--ink-3) }
+  #paySheet .pcx-meta b{ color:var(--ink-1); font-weight:700; margin-inline-start:var(--sp-1) }
+  #paySheet .pcx-meta #pc-opened{ flex-basis:100% }
+  #paySheet .pcx-meta #pc-opened:empty{ display:none }
+  #paySheet .pcx-hero{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--sp-2) var(--sp-4);
+                       border:1px solid var(--line); border-radius:var(--r-lg); padding:var(--sp-3) var(--sp-4); margin:0 0 var(--sp-3); background:var(--bg-subtle) }
+  #paySheet .pcx-hero.todo{ border-color:var(--warn); background:var(--amber-bg) }
+  #paySheet .pcx-hero.late{ border-color:var(--red); background:var(--red-bg) }
+  #paySheet .pcx-hero.ok{ border-color:color-mix(in srgb, var(--ok) 35%, transparent); background:color-mix(in srgb, var(--ok) 8%, transparent) }
+  #paySheet .pcx-hl{ font-size:var(--fs-xs); font-weight:700; color:var(--ink-2) }
+  #paySheet .pcx-hv{ font-size:var(--fs-xl); font-weight:800; line-height:1.25; font-variant-numeric:tabular-nums; color:var(--ink-1) }
+  #paySheet .pcx-hero.todo .pcx-hv{ color:var(--warn-ink) }
+  #paySheet .pcx-hero.late .pcx-hv{ color:var(--red) }
+  #paySheet .pcx-hero.ok .pcx-hv{ color:var(--ok) }
+  #paySheet .pcx-hw{ font-size:var(--fs-sm); color:var(--ink-2); margin-top:var(--sp-1); line-height:1.6 }
+  #paySheet .pcx-hx{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-1h) }
+  #paySheet .pcx-chip{ display:inline-block; font-size:var(--fs-xs); font-weight:600; color:var(--ink-2); background:var(--bg);
+                       border:1px solid var(--line); border-radius:var(--r-pill); padding:var(--sp-0h) var(--sp-2) }
+  #paySheet .pcx-btn{ width:auto; flex:none; min-height:var(--ctl-h-sm); padding:var(--sp-1) var(--sp-3); font-size:var(--fs-sm); background:var(--bg) }
+  #paySheet .pcx-money{ border:1px solid var(--line); border-radius:var(--r-lg); padding:var(--sp-3) var(--sp-4); margin:0 0 var(--sp-1h) }
+  #paySheet .pcx-bar{ display:flex; height:8px; border-radius:var(--r-pill); overflow:hidden; background:var(--bg-muted); margin:0 0 var(--sp-2h) }
+  #paySheet .pcx-bar > span{ display:block; height:100%; background:var(--ok) }
+  #paySheet .pcx-kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:var(--sp-2) var(--sp-3) }
+  #paySheet .pcx-k{ min-width:0 }
+  #paySheet .pcx-k > span{ display:block; font-size:var(--fs-xs); font-weight:600; color:var(--ink-3) }
+  #paySheet .pcx-k > b{ display:block; font-size:var(--fs-lg); font-weight:800; font-variant-numeric:tabular-nums }
+  #paySheet .pcx-k.ok > b{ color:var(--ok) }
+  #paySheet .pcx-xl{ display:flex; justify-content:space-between; gap:var(--sp-2); font-size:var(--fs-sm); color:var(--ink-2);
+                     border-top:1px solid var(--line-soft); padding:var(--sp-1h) 0 0; margin-top:var(--sp-1h) }
+  #paySheet .pcx-xl b{ font-variant-numeric:tabular-nums }
+  #paySheet .pcx-pay{ border:1px solid var(--line); border-radius:var(--r-md); margin-top:var(--sp-2); background:transparent }
+  #paySheet .pcx-pay.pcx-c-todo{ border-color:var(--warn) }
+  #paySheet .pcx-pay.pcx-c-late{ border-color:var(--red) }
+  #paySheet .pcx-ph{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-2) var(--sp-2h); padding:var(--sp-2h) var(--sp-3) }
+  #paySheet .pcx-n{ flex:none; width:26px; height:26px; border-radius:50%; background:var(--bg-muted); color:var(--ink-2);
+                    display:inline-flex; align-items:center; justify-content:center; font-size:var(--fs-xs); font-weight:800 }
+  #paySheet .pcx-pt{ flex:1 1 220px; min-width:0 }
+  #paySheet .pcx-pt > b{ display:block; font-size:var(--fs-md) }
+  #paySheet .pcx-pt > span{ display:block; font-size:var(--fs-xs); color:var(--ink-3); margin-top:var(--sp-0h) }
+  #paySheet .pcx-steps{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line-soft) }
+  #paySheet .pcx-s{ padding:var(--sp-2h) var(--sp-3); font-size:var(--fs-sm); min-width:0; overflow-wrap:anywhere }
+  #paySheet .pcx-s + .pcx-s{ border-inline-start:1px solid var(--line-soft) }
+  #paySheet .pcx-s > label{ display:flex; align-items:center; gap:var(--sp-1h); font-size:var(--fs-xs); font-weight:700; color:var(--ink-3); margin-bottom:var(--sp-1) }
+  #paySheet .pcx-s > label::before{ content:''; flex:none; width:8px; height:8px; border-radius:50%; background:var(--line-strong) }
+  #paySheet .pcx-s.ok > label::before{ background:var(--ok) }
+  #paySheet .pcx-s.warn > label::before{ background:var(--warn) }
+  #paySheet .pcx-s.bad > label::before{ background:var(--red) }
+  #paySheet .pcx-s .pcc-sub{ white-space:normal }
+  #paySheet .pcx-s > b{ font-variant-numeric:tabular-nums }
+  #paySheet details.pcx-more{ border:1px solid var(--line); border-radius:var(--r-md); margin-top:var(--sp-2) }
+  #paySheet details.pcx-more > summary{ display:flex; align-items:center; gap:var(--sp-2); padding:var(--sp-2h) var(--sp-3);
+                                        cursor:pointer; list-style:none; font-weight:700; color:var(--ink-1) }
+  #paySheet details.pcx-more > summary::-webkit-details-marker{ display:none }
+  #paySheet details.pcx-more > summary::after{ content:'▾'; color:var(--ink-3); transition:transform .15s }
+  #paySheet details.pcx-more[open] > summary::after{ transform:rotate(180deg) }
+  #paySheet .pcx-ss{ margin-inline-start:auto; font-size:var(--fs-xs); font-weight:600; color:var(--ink-3) }
+  #paySheet details.pcx-more > :not(summary){ margin:0 var(--sp-3) var(--sp-3) }
+  @media (max-width:560px){
+    #paySheet .pcx-steps{ grid-template-columns:minmax(0,1fr) }
+    #paySheet .pcx-s + .pcx-s{ border-inline-start:0; border-top:1px solid var(--line-soft) }
+    #paySheet .pcx-hero, #paySheet .pcx-money{ padding:var(--sp-2h) var(--sp-3) }
+  }
   #paySheet .pc-legend{ margin-top:var(--sp-3); background:var(--bg-subtle); border:1px solid var(--line); border-radius:var(--r-md);
                         padding:var(--sp-2h) var(--sp-3); font-size:var(--fs-sm); color:var(--ink-2); line-height:1.85 }
   #paySheet .pc-legend b{ color:var(--ink-1) }
@@ -4934,7 +4998,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.113.0</div>
+      <div class="ver">גרסה 7.114.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5090,7 +5154,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="acccollect-2026-12-02a">גרסה 7.113.0</div>
+    <div class="side-foot" title="paycardux-2026-12-02a">גרסה 7.114.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -17764,7 +17828,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'acccollect-2026-12-02a';
+const BUILD_ID = 'paycardux-2026-12-02a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -30609,21 +30673,23 @@ function payCloseBox(f){
   const on = f.order_number, m = finCloseOf(on);
   if(m.fin_close){
     const amt = finNum(m.fin_credit_amt);
-    return '<h2 class="sec">סגירה ידנית</h2><div class="pay-close is-on">' +
+    return '<details class="pcx-more" id="pc-closemore" open><summary>סגירה ידנית<span class="pcx-ss">' + esc(m.fin_close) + '</span></summary>' +
+      '<div class="pay-close is-on">' +
       '<span class="pay-closed">' + esc(m.fin_close) + (amt > 0 ? ' ' + shekel(amt) : '') + '</span>' +
       '<span class="pc-who">' + esc(m.fin_close_by || '') +
         (m.fin_close_at ? ' · ' + new Date(m.fin_close_at).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'}) : '') +
       '</span>' +
       (m.fin_close_note ? '<span class="pc-note">' + esc(m.fin_close_note) + '</span>' : '') +
       '<button type="button" class="tb-clear" onclick="payCloseClear(\'' + jsq(on) + '\')">ביטול הסימון</button>' +
-      '</div>';
+      '</div></details>';
   }
-  return '<h2 class="sec">סגירה ידנית</h2><div class="pay-close">' +
+  return '<details class="pcx-more" id="pc-closemore"><summary>סגירה ידנית<span class="pcx-ss">' + PAY_CLOSE_KINDS.join(' · ') + '</span></summary>' +
+    '<div class="pay-close">' +
     '<span class="pc-hint">הלוח מחשב יתרה לפי הזמנה. אם הלקוח מאופס בכרטסת — סמן כאן, וההזמנה תצא מהגבייה בלי להיעלם מהמסך.</span>' +
     '<input id="pc-note" placeholder="הערה — למה נסגר">' +
     '<input id="pc-cred" type="number" min="0" step="1" placeholder="סכום זכות">' +
     PAY_CLOSE_KINDS.map(k=>'<button type="button" class="ghost" onclick="payCloseSet(\'' + jsq(on) + '\',\'' + k + '\')">' + k + '</button>').join('') +
-    '</div>';
+    '</div></details>';
 }
 
 window.payCloseSet = async (on, kind) => {
@@ -31268,22 +31334,30 @@ async function paySyncRun(scope, on){
 /* 7.113.0 — acccollect: טבלת הכספים של כרטיס התשלום — אותו תוכן בדיוק שהיה בתוך payOpen, בפונקציה כדי שהעדכון החי
    (finPushRun) יצייר אותה מחדש בלי mountCard, שמאפס את מחסנית "→ חזרה". */
 function payMoneyHtml(f, c){
-  const money = (l,v,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td><td>'+v+'</td></tr>';
-  return '<table class="pc-money">' +
-      money('הוזמן' + SRC_TAG, c.masked ? '—' : shekel(c.ordered)) +
-      money('חויב — חשבוניות מס' + SRC_TAG, shekel(finNum(f.invoiced))) +
-      (finNum(f.credited) ? money('זוכה — חשבוניות זיכוי' + SRC_TAG, shekel(finNum(f.credited))) : '') +
-      (finNum(f.credited) ? money('חויב נטו', shekel(c.inv)) : '') +
-      money('נגבה — קבלות' + SRC_TAG, c.rec ? shekel(c.rec) : '—') +
-      (finNum(f.offset_in) > 0 ? money('קיזוז מהזמנה אחרת של הלקוח', shekel(finNum(f.offset_in))) : '') +
-      (finNum(f.offset_out) > 0 ? money('קוזז להזמנות אחרות של הלקוח', '−' + shekel(finNum(f.offset_out))) : '') +
-      money('נותר לתשלום', finBalCell(c), 'tot') +
-    '</table>';
+  /* 7.114.0 — paycardux: פס נגבה מתוך הוזמן + ארבעה מספרים; זיכוי וקיזוז כשורות מתחת (רק כשיש). אותם מקורות
+     ואותם תגי פריוריטי כמו בטבלה הקודמת. */
+  const k = (l, v, cls) => '<div class="pcx-k' + (cls ? ' ' + cls : '') + '"><span>' + l + '</span><b>' + v + '</b></div>';
+  const x = (l, v) => '<div class="pcx-xl"><span>' + l + '</span><b>' + v + '</b></div>';
+  const ord = c.masked ? 0 : finNum(c.ordered), rec = finNum(c.rec);
+  const pct = ord > 0 ? Math.max(0, Math.min(100, Math.round(rec / ord * 100))) : 0;
+  return '<div class="pcx-money">' +
+      (c.masked ? '' : '<div class="pcx-bar" title="נגבה ' + pct + '% מההזמנה"><span style="width:' + pct + '%"></span></div>') +
+      '<div class="pcx-kpis">' +
+        k('הוזמן' + SRC_TAG, c.masked ? '—' : shekel(c.ordered)) +
+        k('חויב — חשבוניות מס' + SRC_TAG, shekel(finNum(f.invoiced))) +
+        k('נגבה — קבלות' + SRC_TAG, c.rec ? shekel(c.rec) : '—', 'ok') +
+        k('נותר לתשלום', finBalCell(c), 'tot') +
+      '</div>' +
+      (finNum(f.credited) ? x('זוכה — חשבוניות זיכוי' + SRC_TAG, shekel(finNum(f.credited))) + x('חויב נטו', shekel(c.inv)) : '') +
+      (finNum(f.offset_in) > 0 ? x('קיזוז מהזמנה אחרת של הלקוח', shekel(finNum(f.offset_in))) : '') +
+      (finNum(f.offset_out) > 0 ? x('קוזז להזמנות אחרות של הלקוח', '−' + shekel(finNum(f.offset_out))) : '') +
+    '</div>';
 }
 window.payOpen = on => {
   const f = FIN.find(x=>x.order_number===on); if(!f) return;
   const c = finCell(f);
-  const fld = (l,v)=>'<div class="pc-f"><label>'+l+'</label><b>'+v+'</b></div>';
+  /* 7.114.0 — paycardux: פרטי ההזמנה בשורה דקה ולא בארבע תיבות; המקור (פריוריטי) ב-title. */
+  const fld = (l,v,src)=>'<span class="pcx-mi"' + (src ? ' title="מפריוריטי"' : '') + '>'+l+'<b>'+v+'</b></span>';
   const money = (l,v,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td><td>'+v+'</td></tr>';
   $('#paySheet').innerHTML =
     /* כותרת זהה בדיוק לזו של כרטיס ההזמנה: RTL, סטטוס פריוריטי בשבב הסגול
@@ -31308,14 +31382,14 @@ window.payOpen = on => {
       (f.order_status ? '<span class="pill pc-neutral">' + esc(f.order_status) + '</span>' : '') +
       (f.pay_state ? '<span class="pill pc-neutral">' + esc(f.pay_state) + '</span>' : '') +
       c.flags + '</div>' +
-    '<div class="pc-grid">' +
-      /* שדה שמקורו בפריוריטי נושא את תג המקור, בדיוק כמו בכרטיס ההזמנה.
-         "תנאי תשלום" הוא שלנו ולכן בלי תג — זה ההבדל שהתג נועד להראות. */
-      fld('ת. הזמנה' + SRC_TAG, f.order_date?fmtD(f.order_date):'—') +
+    '<div class="pcx-meta" id="pc-meta">' +
+      fld('ת. הזמנה', f.order_date?fmtD(f.order_date):'—', 1) +
       fld('אספקה מתואמת', f.scheduled_date ? (fmtD(f.scheduled_date) + (finNum(f.days_count)>1?' · '+finNum(f.days_count)+' ימים':'')) : '—') +
       fld('תנאי תשלום', esc(finTermName(f.pay_code) || '—')) +
-      fld('לטיפול' + SRC_TAG, esc(f.doer||'—')) +
+      fld('לטיפול', esc(f.doer||'—'), 1) +
+      '<span id="pc-opened"></span>' +
     '</div>' +
+    '<div id="pc-hero"></div>' +
     (function(){
       /* בביקור משותף הגבייה היא של הביקור, לא של ההזמנה. השורה מציגה את
          הסכום המצטבר ונותנת קפיצה לכרטיס השותפה — בלי לסכם ידנית. */
@@ -31327,7 +31401,6 @@ window.payOpen = on => {
           esc(m.order_number) + '</a>').join(', ') +
         ' — התיאום מסונכרן בין ההזמנות, ופתוח לגבייה יחד בביקור: <b>' + shekel(open) + '</b>.</div>';
     })() +
-    '<h2 class="sec">כספים</h2>' +
     '<div id="pc-money">' + payMoneyHtml(f, c) + '</div>' +
     payOffsetBox(f) +
     (finNum(f.linked_cnt) ? '<div class="pc-legend">'+ico('link')+' ' + finNum(f.linked_cnt) +
@@ -31339,11 +31412,13 @@ window.payOpen = on => {
         '. היא תיעלם מהמסך מעצמה ברגע שתסונכרן הזמנה באותו מספר.' +
         (canEdit('acc.pays') ? ' <a href="#" onclick="event.preventDefault();payManOpen(FIN.find(x=>x.order_number===\'' + jsq(f.order_number) + '\'))">עריכה</a>' : '') +
       '</div>' : '') +
-    payCloseBox(f) +
-    '<h2 class="sec">לוח פעימות</h2><div id="payBeats">' + crmLoading() + '</div>' +
+    '<h2 class="sec">תשלומים</h2><div id="payBeats">' + crmLoading() + '</div>' +
     '<div id="beEditor"></div>' +
     '<h2 class="sec">הערות</h2><div id="payNotes">' + crmLoading() + '</div>' +
-    '<h2 class="sec">כרטסת הלקוח</h2><div id="payLedger">' + crmLoading() + '</div>';
+    /* 7.114.0 — paycardux: מה שנדיר מקופל למטה, עם סיכום בשורה המקופלת */
+    '<details class="pcx-more" id="pc-ledmore"><summary>כרטסת הלקוח<span class="pcx-ss" id="pc-ledsum">טוען…</span></summary>' +
+      '<div id="payLedger">' + crmLoading() + '</div></details>' +
+    payCloseBox(f);
   mountCard('payModal', ()=>payOpen(on));
   BE_ORD = on; BE_ROWS = [];
   const be = $('#beEditor'); if(be) be.innerHTML = beBtn(on);
@@ -31525,7 +31600,7 @@ async function payLoadLedger(on){
   LED_ORD = on; LED = null;
   const f = FIN.find(x=>x.order_number===on) || {};
   const cust = f.customer_number;
-  if(!cust){ box.innerHTML = '<div class="items-empty">לשורה זו אין מספר לקוח בפריוריטי, ולכן אין כרטסת להצליב מולה.</div>'; return; }
+  if(!cust){ pcLedSum('אין מספר לקוח'); box.innerHTML = '<div class="items-empty">לשורה זו אין מספר לקוח בפריוריטי, ולכן אין כרטסת להצליב מולה.</div>'; return; }
   try{
     const [led, docs, sug] = await Promise.all([
       sb.schema('ord').from('cust_ledger_v').select('*').eq('customer_number', cust).maybeSingle(),
@@ -31542,7 +31617,7 @@ async function payLoadLedger(on){
     LED = { led: (led && led.data) || null, docs: (docs && docs.data) || [], sug: (sug && sug.data) || [] };
     ledRender();
   }catch(e){
-    if(box.isConnected) box.innerHTML = '<div class="items-empty">לא ניתן לטעון את הכרטסת: ' + esc(e && e.message ? e.message : String(e)) + '</div>';
+    if(box.isConnected){ pcLedSum('לא נטענה'); box.innerHTML = '<div class="items-empty">לא ניתן לטעון את הכרטסת: ' + esc(e && e.message ? e.message : String(e)) + '</div>'; }
   }
 }
 function ledRender(){
@@ -31617,7 +31692,13 @@ function ledRender(){
       ).join(' | ') + '</div>';
   }
   box.innerHTML = h;
+  /* 7.114.0 — paycardux: הסיכום בשורה המקופלת; קבלות שאינן משויכות ⇒ נפתחת לבד (פעם אחת לכל פתיחת כרטיס) */
+  const nu = finNum(L.unlinked_receipts);
+  pcLedSum(open.length ? open.length + ' מסמכים לא משויכים' + (nu ? ' · ' + nu + ' קבלות ' + shekel(finNum(L.unlinked_amt)) : '') : 'כל המסמכים משויכים');
+  const dd = document.getElementById('pc-ledmore');
+  if(dd && nu && !dd.dataset.auto){ dd.open = true; dd.dataset.auto = '1'; }
 }
+function pcLedSum(t){ const e = document.getElementById('pc-ledsum'); if(e) e.textContent = t; }
 window.ledLink = async (kind, docNo, force) => {
   if(!canEdit('acc.pays')) return finNoEdit();
   const on = LED_ORD; if(!on) return;
@@ -31918,35 +31999,44 @@ function pcDeclHtml(d){
   return '<span class="fin-muted">—</span>';
 }
 function pcDueHtml(r){
-  return (r.due_is_est
-      ? '<span class="est-d">' + fmtD(r.due_show) + '</span><span class="est-tag">צפי</span>'
-      : (r.due_show ? fmtD(r.due_show) : '<span class="fin-muted">ממתין לאירוע</span>'))
-    + (r.due_src ? '<span class="led-why">לפי ' + esc(r.due_src) + '</span>' : '');
+  /* בשורה אחת: התאריך, "צפי" כשהוא משוער, וממה הוא נגזר */
+  const d = r.due_show ? esc(fmtD(r.due_show)) : 'ממתין לאירוע';
+  return 'מועד ' + (r.due_is_est ? '<span class="est-d">' + d + '</span><span class="est-tag">צפי</span>' : d)
+    + (r.due_src ? ' · לפי ' + esc(r.due_src) : '');
 }
+/* 7.114.0 — paycardux: שם התשלום הוא החלק הראשון בתיאור ("מקדמה", "תשלום 2"); השאר (אמצעי, הצהרה) מוצג במקומו. */
+function pcTitle(r){ const n = String(r.notes || '').split(' · ')[0].trim(); return n || ('תשלום ' + (Number(r.seq) || 0)); }
+/* סטטוס קצר לשבב — המשפט המלא (r.text) נשאר בשלב "יתרה" וב-title. */
+function pcShort(r){
+  const rem = finNum(r.remaining), cov = finNum(r.covered);
+  if(r.cat === 'paid') return 'שולם';
+  if(r.cat === 'todo') return (rem > 1 && cov > 1) ? 'חסרה קבלה ' + shekel(rem)
+    : (r.state === 'received' ? '«התקבל» — אין קבלה' : (r.state === 'link' ? 'שולם בקישור — אין קבלה' : 'אסמכתא — אין קבלה'));
+  if(r.cat === 'late') return 'הגיע המועד';
+  if(r.cat === 'wait') return 'בלי אסמכתא';
+  return r.state === 'event' ? 'ממתין לאירוע' : 'בהמשך';
+}
+function pcSeq(a, b){ return (Number(a.seq) || 0) - (Number(b.seq) || 0); }
 function pcCollectHtml(pc, hint){
-  const s = pc.summary || {}, op = pc.opened;
-  const tile = (lbl, v, cls) => '<div class="pcc-t' + (cls ? ' ' + cls : '') + '"><span>' + lbl + '</span><b>' + shekel(finNum(v)) + '</b></div>';
-  const head = '<div class="pcc-sum">' + tile('לפי הלוח', s.total) + tile('נגבה — קבלות', s.received, 'ok')
-    + (finNum(s.todo) > 1 ? tile('לטיפולך', s.todo, 'todo') : '')
-    + (finNum(s.late) > 1 ? tile('הגיע המועד', s.late, 'late') : '')
-    + (finNum(s.wait) > 1 ? tile('ממתין — בלי אסמכתא', s.wait) : '')
-    + (finNum(s.future) > 1 ? tile('בהמשך', s.future) : '') + '</div>';
-  const opened = op ? '<div class="pc-legend">נפתחה מ-CRM ' + (op.auto ? 'אוטומטית אחרי תשלום בקישור' : 'בידי ' + esc(op.by || ''))
-      + (op.at ? ' · ' + new Date(op.at).toLocaleString('he-IL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '')
-      + (op.quote ? ' · הצעה <span dir="ltr">' + esc(op.quote) + '</span>' : '')
-      + '. הקבלות משויכות לתשלום לפי סכום ואמצעי התשלום.</div>' : '';
-  const rows = (pc.beats || []).slice().sort((a, b) => (Number(a.seq) || 0) - (Number(b.seq) || 0)).map(r => {
+  const s = pc.summary || {};
+  const rows = (pc.beats || []).slice().sort(pcSeq).map(r => {
     const rc = (r.receipts || []).map(x => '<span class="pcc-sub"><span dir="ltr">' + esc(x.doc || '') + '</span>'
         + (x.date ? ' · ' + fmtD(x.date) : '') + ' · ' + shekel(finNum(x.amt)) + '</span>').join('');
-    return '<tr class="pcc-r pcc-' + esc(r.cat || '') + '" data-seq="' + (Number(r.seq) || 0) + '" data-state="' + esc(r.state || '') + '">'
-      + '<td>' + (Number(r.seq) || 0) + '</td>'
-      + '<td>' + esc(r.notes || r.method || '') + '</td>'
-      + '<td>' + shekel(finNum(r.amount)) + '</td>'
-      + '<td>' + pcDueHtml(r) + '</td>'
-      + '<td class="pcc-rc">' + (rc || '<span class="fin-muted">—</span>') + '</td>'
-      + '<td class="pcc-dc">' + pcDeclHtml(r.decl) + '</td>'
-      + '<td><span class="pay-st ' + (PCC_CLS[r.cat] || 'none') + '">' + esc(r.text || '') + '</span>'
-      + (r.action ? '<div class="pcc-act">' + esc(r.action) + '</div>' : '') + '</td></tr>';
+    const rem = finNum(r.remaining), paid = r.cat === 'paid', sh = pcShort(r);
+    const restCls = paid ? ' ok' : (r.cat === 'todo' ? ' warn' : (r.cat === 'late' ? ' bad' : ''));
+    return '<div class="pcx-pay pcc-r pcx-c-' + esc(r.cat || '') + '" data-seq="' + (Number(r.seq) || 0) + '" data-state="' + esc(r.state || '') + '">'
+      + '<div class="pcx-ph"><span class="pcx-n">' + (Number(r.seq) || 0) + '</span>'
+        + '<div class="pcx-pt"><b>' + esc(pcTitle(r)) + ' · ' + shekel(finNum(r.amount)) + '</b>'
+        + '<span>' + (r.method ? esc(r.method) + ' · ' : '') + pcDueHtml(r) + '</span></div>'
+        + '<span class="pay-st ' + (PCC_CLS[r.cat] || 'none') + '" title="' + esc(r.text || '') + '">' + esc(sh) + '</span></div>'
+      + '<div class="pcx-steps">'
+        + '<div class="pcx-s pcc-dc' + (r.decl && r.decl.kind ? ' ok' : '') + '"><label>הוצהר בפתיחה</label>' + pcDeclHtml(r.decl) + '</div>'
+        + '<div class="pcx-s pcc-rc' + (rc ? ' ok' : '') + '"><label>קבלה</label>' + (rc || '<span class="fin-muted">עדיין אין</span>') + '</div>'
+        + '<div class="pcx-s pcx-rest' + restCls + '"><label>יתרה</label>'
+          + (paid ? 'שולם במלואו' : '<b>' + shekel(rem > 0 ? rem : finNum(r.amount)) + '</b>')
+          + (!paid && r.text && r.text !== sh ? '<span class="pcc-sub">' + esc(r.text) + '</span>' : '')
+          + (r.action ? '<div class="pcc-act">' + esc(r.action) + '</div>' : '') + '</div>'
+      + '</div></div>';
   }).join('');
   const other = Array.isArray(pc.decl_other) && pc.decl_other.length
     ? '<div class="pc-legend">הוצהר בפתיחה ואינו בלוח הנוכחי (הלוח נערך אחרי הפתיחה): ' + pc.decl_other.map(x =>
@@ -31954,9 +32044,44 @@ function pcCollectHtml(pc, hint){
         + (x.received ? 'סומן «התקבל»' : x.waived ? 'בלי אסמכתא' + (x.reason ? ' (' + esc(x.reason) + ')' : '') : 'אסמכתא צורפה')).join(' · ') + '</div>'
     : '';
   const sur = finNum(s.surplus) > 1 ? '<div class="pc-legend">עודף בקבלות ' + shekel(finNum(s.surplus)) + ' — מעבר לסכום הלוח.</div>' : '';
-  return hint + head + opened
-    + '<div class="pcc-wrap"><table class="pc-beats pcc-tbl"><thead><tr><th>#</th><th>תשלום</th><th>סכום</th><th>מועד</th>'
-    + '<th>קבלה</th><th>הוצהר בפתיחה</th><th>מצב</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + other + sur;
+  return hint + '<div class="pcx-list">' + rows + '</div>' + other + sur;
+}
+/* "מה לעשות" בראש הכרטיס, ומי פתח — מאותה תשובה של ord.pay_card. בלי pay_card (שרת ישן/שגיאה) ⇒ ריק, והכרטיס כמו קודם. */
+function pcHeroPaint(on, pc){
+  const op = document.getElementById('pc-opened'), h = document.getElementById('pc-hero');
+  if(op){
+    const o = pc && pc.opened;
+    op.innerHTML = o ? 'נפתחה מ-CRM ' + (o.auto ? '<b>אוטומטית אחרי תשלום בקישור</b>' : 'בידי <b>' + esc(o.by || '') + '</b>')
+      + (o.at ? ' · ' + new Date(o.at).toLocaleString('he-IL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '')
+      + (o.quote ? ' · הצעה <span dir="ltr">' + esc(o.quote) + '</span>' : '') : '';
+  }
+  if(!h) return;
+  if(!pc){ h.innerHTML = ''; return; }
+  const s = pc.summary || {}, cl = finCloseOf(on);
+  const chip = (l, v) => finNum(v) > 1 ? '<span class="pcx-chip">' + l + ' ' + shekel(finNum(v)) + '</span>' : '';
+  const todo = finNum(s.todo) + finNum(s.late);
+  let cls = '', lbl, val = '', lines = '', acts = '';
+  if(cl.fin_close){
+    lbl = 'נסגרה ידנית'; val = esc(cl.fin_close);
+    lines = '<div>ההזמנה מחוץ לגבייה. הסימון וביטולו — למטה, ב"סגירה ידנית".</div>';
+  } else if(todo > 1){
+    cls = finNum(s.late) > 1 ? 'late' : 'todo'; lbl = 'לטיפולך'; val = shekel(todo);
+    const act = (pc.beats || []).filter(r => r.cat === 'todo' || r.cat === 'late').sort(pcSeq);
+    lines = act.map(r => '<div><b>תשלום ' + (Number(r.seq) || 0) + ' · ' + esc(pcShort(r)) + '</b>'
+      + (r.action ? ' — ' + esc(r.action) : '') + '</div>').join('');
+    const d = act.map(r => r.decl).find(x => x && x.kind === 'doc' && Array.isArray(x.docs) && x.docs.length);
+    if(d) acts = '<button type="button" class="ghost pcx-btn" onclick="pcDocOpen(\'' + jsq(d.docs[0].id) + '\')">פתח אסמכתא</button>';
+  } else if(finNum(s.wait) + finNum(s.future) > 1){
+    lbl = 'אין כרגע מה לגבות';
+    lines = '<div>היתרה ממתינה — הפירוט בתשלומים למטה.</div>';
+  } else {
+    cls = 'ok'; lbl = 'נגבה במלואו'; val = shekel(finNum(s.received));
+  }
+  const chips = chip('ממתין — בלי אסמכתא', s.wait) + chip('בהמשך', s.future) + chip('עודף בקבלות', s.surplus);
+  h.innerHTML = '<div class="pcx-hero' + (cls ? ' ' + cls : '') + '" data-state="' + (cls || (cl.fin_close ? 'closed' : 'idle')) + '">'
+    + '<div><div class="pcx-hl">' + lbl + '</div>' + (val ? '<div class="pcx-hv">' + val + '</div>' : '')
+    + (lines ? '<div class="pcx-hw">' + lines + '</div>' : '') + '</div>'
+    + ((chips || acts) ? '<div class="pcx-hx">' + chips + acts + '</div>' : '') + '</div>';
 }
 /* קובץ אסמכתא מהפתיחה (bucket docs, payment/…) — אותו דפוס של dlOoDocOpen: הלשונית נפתחת לפני ה-await (חוסם החלונות). */
 window.pcDocOpen = async (id)=>{
@@ -32062,7 +32187,7 @@ async function payLoadBeats(on){
       anchor: (r.due_is_final || _late) ? 'fixed' : (r.anchor==='install' ? 'delivery' : (r.anchor||'order')),
       offset_days: _late ? 0 : (Number(r.offset_days)||0),
       due_date: r.due_is_final ? (r.due_date||'') : (_late ? (r.due_show || r.due_eff || '') : '') }; }) : beDefault(2);
-    if(!rows.length){ box.innerHTML = '<div class="items-empty">אין לוח פעימות. אפשר לבנות אותו כאן, או לבחור תנאי תשלום בטבלה.</div>'; return; }
+    if(!rows.length){ pcHeroPaint(on, null); box.innerHTML = '<div class="items-empty">אין לוח פעימות. אפשר לבנות אותו כאן, או לבחור תנאי תשלום בטבלה.</div>'; return; }
     /* פעימה בלי תאריך ובלי צפי אינה שאלה תיאורטית: היא חור בתזרים. מפנים
        למקום היחיד שסוגר אותו — צפי האספקה בכרטיס ההזמנה. */
     const noDate = rows.filter(r=>!r.due_show && !r.is_paid).length;
@@ -32071,6 +32196,7 @@ async function payLoadBeats(on){
         ' בלי מועד ובלי צפי, כי להזמנה אין תאריך אספקה מתואם. ' +
         'קביעת "צפי אספקה" בכרטיס ההזמנה תייצר מועד משוער לכל הפעימות שתלויות באספקה או בחשבונית.</div>'
       : '';
+    pcHeroPaint(on, PC);   /* 7.114.0 — paycardux */
     box.innerHTML = PC ? pcCollectHtml(PC, etaHint) : etaHint + '<table class="pc-beats"><thead><tr><th>#</th><th>פעימה</th><th>סכום</th><th>מועד</th><th>נגבה</th><th>מצב</th></tr></thead><tbody>' +
       rows.map(r=>'<tr><td>' + (Number(r.seq)||0) + '</td><td>' + esc(r.notes||'') + '</td>' +
         '<td>' + shekel(finNum(r.amount)) + '</td>' +
