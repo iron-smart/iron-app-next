@@ -1784,6 +1784,7 @@
   .sku-box.install .bx-t{ margin-bottom:var(--sp-1); }
   .sku-box.install .ig{ display:grid; grid-template-columns:repeat(auto-fit,minmax(132px,1fr)); gap:var(--sp-1h) var(--sp-1h); }
   .sku-box.sku-zone .ig{ display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); gap:var(--sp-1h); }
+  .sku-box.sku-agr .agr-r{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,9rem); gap:var(--sp-1h); align-items:end; margin-bottom:var(--sp-1h); }
   .sku-box.install .field{ margin-bottom:0; }
   .sku-box.install .field label{ font-size:var(--fs-label); font-weight:600; color:var(--ink-2); line-height:1.25; margin-bottom:var(--sp-1); }
   .sku-box.install .field input, .sku-box.install .field select{ width:100%; box-sizing:border-box; padding:5px 8px; font-size:var(--fs-sm); border-radius:var(--r-sm); border:1px solid var(--field-bd); font-family:inherit; }
@@ -4995,7 +4996,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.117.7</div>
+      <div class="ver">גרסה 7.117.8</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5152,7 +5153,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="plnotes-2026-12-06a">גרסה 7.117.7</div>
+    <div class="side-foot" title="instagr-2026-12-06a">גרסה 7.117.8</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -13191,6 +13192,11 @@ ${canView('inv.stock')?`
       </div>`}
     </div>
 
+    ${shipV?`<div class="sku-box sku-agr">
+      <div class="bx-t">מחירי התקנה בהסכם</div>
+      <div id="sku-agr-box" data-pn="${esc(s.partname)}">${crmLoading('טוען…')}</div>
+    </div>
+`:''}
     <div class="sku-box sku-zone">
       <div class="bx-t">אזור תפעולי בתכנון האולם</div>
       <div id="sku-zone-box" data-pn="${esc(s.partname)}">${crmLoading('טוען…')}</div>
@@ -13206,6 +13212,7 @@ ${canView('inv.stock')?`
   skuPlFill(pn);
   skuCovFill(pn);   /* 7.100.0 — invplan */
   skuZoneFill(pn);  /* 7.116.0 — skuzone */
+  skuAgrFill(pn);   /* 7.117.8 — instagr */
 }
 /* ── מחירונים בכרטיס הפריט (6.19.5) — קריאה נקודתית מ-ord.price_list_items שסונכרן מראש;
      אפס משיכות יזומות מפריוריטי. אותו מקור שמזין את "פריטים במחירון" ואת הפורטל. ── */
@@ -13227,6 +13234,86 @@ async function skuPlFill(pn){
       + '</tbody></table></div><div class="note">מסונכרן ממחירוני פריוריטי פעם ביום ב-07:00 — אותו מקור שמזין את מסך "פריטים במחירון" ואת פורטל הלקוחות.</div>';
   }catch(e){ if(tok !== SKU_PL_REQ) return; box.innerHTML = '<div class="note">טעינת המחירונים נכשלה: ' + esc((e && e.message) || String(e)) + '</div>'; }
 }
+/* ===== 7.117.8 — instagr: מחירי התקנה בהסכם, לפי מחירון =====
+   רומן, 06/12/2026: "אם אני רושם לך מחירי התקנה להולמס פלייס בלבד איפה אתה שומר את זה אם אתה לא מעדכן בכרטיס פריט?" ⇒
+   ord.sku_install_agreements. מחיר כאן גובר — בנספח (shipModel) ובהצעה (deal-ship-apply v6) — על "התקנה איירון" ועל אחוז
+   ההנחה של המחירון. קריאה: sku_install_agreements_get (sku.ship ≥1; מחזיר גם את רשימת המחירונים, כי prc_groups חסומה
+   למי שאין לו prc.pricing). כתיבה: sku_install_agreement_set (sku.ship=2) — רק שורות שהשתנו מול מה שהוצג (data-snap).
+   ריק = מחיקה ⇒ חוזרים למחיר שבכרטיס. */
+let SKU_AGR_REQ = 0, SKU_AGR_BUSY = false;
+const skuAgrOk = t => /^\d{1,6}(\.\d{1,2})?$/.test(t);
+async function skuAgrFill(pn){
+  const box = document.getElementById('sku-agr-box'); if(!box) return;
+  const tok = ++SKU_AGR_REQ;
+  let r;
+  try{ r = await sb.schema('ord').rpc('sku_install_agreements_get', { p_sku: String(pn) }); }
+  catch(e){ r = { error: e }; }
+  if(tok !== SKU_AGR_REQ) return;   /* כרטיס אחר כבר נפתח */
+  const b2 = document.getElementById('sku-agr-box'); if(!b2 || b2.dataset.pn !== String(pn)) return;
+  if(!r || r.error || !r.data){ b2.innerHTML = '<div class="note">טעינת מחירי ההסכם נכשלה: ' + esc(String((r && r.error && r.error.message) || 'לא התקבלה תשובה')) + '</div>'; return; }
+  skuAgrPaint(r.data);
+}
+function skuAgrPaint(d){
+  const box = document.getElementById('sku-agr-box'); if(!box) return;
+  const rows = Array.isArray(d.rows) ? d.rows.filter(x => x && x.pl != null) : [];
+  const pls = Array.isArray(d.pls) ? d.pls.map(String) : [];
+  const fmt = v => { const n = Number(v); return Number.isFinite(n) ? String(Math.round(n * 100) / 100) : ''; };
+  const hint = '<div class="note">מחיר התקנה ללקוח ליחידה (לפני מע"מ) למחירון מסוים. גובר על "התקנה איירון" ועל אחוז ההנחה — '
+    + 'בנספח המשלוח וההתקנה ובשורת ההתקנה (IN-2) שנוספת להצעה בפריוריטי. מחירון בלי שורה כאן מקבל את המחיר שבכרטיס.</div>';
+  if(d.can_edit !== true){
+    box.innerHTML = (rows.length
+      ? '<div class="sku-grid">' + rows.map(x => '<div class="sku-kpi"><span class="kl">מחירון ' + esc(x.pl) + '</span><span class="kv">' + esc(fmt(x.price)) + ' ₪</span></div>').join('') + '</div>'
+      : '<div class="note">אין מחיר התקנה בהסכם למוצר הזה — כל המחירונים מקבלים את המחיר שבכרטיס.</div>') + hint;
+    return;
+  }
+  box.dataset.snap = JSON.stringify(rows.map(x => [String(x.pl), fmt(x.price)]));
+  const used = new Set(rows.map(x => String(x.pl)));
+  const free = pls.filter(p => !used.has(p));
+  box.innerHTML = rows.map((x, i) => '<div class="agr-r"><div class="field"><label>מחירון</label><input class="ro" readonly value="' + esc(x.pl) + '"></div>'
+      + '<div class="field"><label for="sk-agr-' + i + '">מחיר (לפני מע"מ)</label><input id="sk-agr-' + i + '" data-pl="' + esc(x.pl) + '" type="text" inputmode="decimal" dir="ltr" value="' + esc(fmt(x.price)) + '" placeholder="ריק = מחיר הכרטיס"></div></div>').join('')
+    + (free.length ? '<div class="agr-r"><div class="field"><label for="sk-agr-npl">מחירון נוסף</label><select id="sk-agr-npl"><option value="">— בחר מחירון —</option>'
+        + free.map(p => '<option value="' + esc(p) + '">' + esc(p) + '</option>').join('') + '</select></div>'
+        + '<div class="field"><label for="sk-agr-npr">מחיר (לפני מע"מ)</label><input id="sk-agr-npr" type="text" inputmode="decimal" dir="ltr" value=""></div></div>' : '')
+    + hint
+    + '<div class="modal-actions"><button type="button" class="btn green" id="sk-agr-save" data-pn="' + esc(box.dataset.pn || '') + '" onclick="skuAgrSave(this.dataset.pn)">שמירת מחירי ההסכם</button></div>'
+    + '<div class="err" id="sk-agr-err"></div>';
+}
+window.skuAgrSave = async (pn)=>{
+  const box = document.getElementById('sku-agr-box'), err = document.getElementById('sk-agr-err'), btn = document.getElementById('sk-agr-save');
+  if(!box || SKU_AGR_BUSY || box.dataset.pn !== String(pn)) return;
+  let snap = []; try{ snap = JSON.parse(box.dataset.snap || '[]'); }catch(_e){ snap = []; }
+  const was = new Map(snap.map(([p, v]) => [p, v]));
+  const calls = [];
+  for(const el of box.querySelectorAll('input[data-pl]')){
+    const pl = el.dataset.pl, t = String(el.value || '').trim();
+    if(t !== '' && !skuAgrOk(t)){ if(err) err.textContent = 'מחירון ' + pl + ': מחיר לא תקין (מספר, עד שתי ספרות אחרי הנקודה)'; return; }
+    if(t === (was.get(pl) ?? '')) continue;
+    calls.push({ pl: pl, price: t === '' ? null : Number(t) });
+  }
+  const npl = String((document.getElementById('sk-agr-npl') || {}).value || ''), npr = String((document.getElementById('sk-agr-npr') || {}).value || '').trim();
+  if(npl || npr){
+    if(!npl){ if(err) err.textContent = 'בחר מחירון למחיר החדש'; return; }
+    if(!skuAgrOk(npr)){ if(err) err.textContent = 'מחירון ' + npl + ': מחיר לא תקין (מספר, עד שתי ספרות אחרי הנקודה)'; return; }
+    calls.push({ pl: npl, price: Number(npr) });
+  }
+  if(err) err.textContent = '';
+  if(!calls.length){ toast('לא היה שינוי'); return; }
+  SKU_AGR_BUSY = true; if(btn) btn.disabled = true;
+  const fails = [];
+  for(const x of calls){
+    let r;
+    try{ r = await sb.schema('ord').rpc('sku_install_agreement_set', { p_sku: String(pn), p_pl: x.pl, p_price: x.price }); }
+    catch(e){ r = { error: e }; }
+    if(!r || r.error || !r.data || r.data.ok !== true) fails.push(x.pl + ': ' + String((r && r.error && r.error.message) || 'לא התקבלה תשובה'));
+  }
+  SKU_AGR_BUSY = false;
+  const b2 = document.getElementById('sku-agr-box'); if(!b2 || b2.dataset.pn !== String(pn)) return;   /* הכרטיס התחלף */
+  /* מודול התמחור הוא IIFE (prcV13) — SHIPD אינו נגיש מכאן. הנספח יטען את המחירים מחדש בפתיחה הבאה. */
+  if(window.prcV13 && typeof window.prcV13.shipStale === 'function') window.prcV13.shipStale();
+  await skuAgrFill(pn);
+  if(fails.length){ const e2 = document.getElementById('sk-agr-err'); if(e2) e2.textContent = 'השמירה נכשלה — ' + fails.join(' · '); }
+  else toast('מחירי ההסכם נשמרו');
+};
 /* ===== 7.116.0 — skuzone: אזור תפעולי בתכנון האולם =====
    רומן, 03/12/2026: "הריבוע ייצג את האיזור התפעולי הנדרש לעבודה … שידעו מה מותר למקם ליד מה ומה אסור" ·
    "להגדרה בכל מוצר בהגדרות מוצר במערכת. אם לא הוגדר ישאר ללא ויוגדר רק על ידי".
@@ -17913,7 +18000,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'plnotes-2026-12-06a';
+const BUILD_ID = 'instagr-2026-12-06a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -20573,7 +20660,18 @@ async function shipLoad(force){
       try{ const z = JSON.parse(raw.ship_zone_pallet_prices || '{}'); if(z && typeof z==='object' && !Array.isArray(z)) zones = z; }catch(_e){ zones = {}; }
       const tv = String(raw.ship_install_terms==null? '' : raw.ship_install_terms).trim();
       if(tv){ try{ const t = JSON.parse(tv); if(t && typeof t==='object' && !Array.isArray(t)) terms = t; else bad = true; }catch(_e){ bad = true; } }
-      SHIPD = { items:items, zones:zones, terms:terms, bad:bad };
+      /* 7.117.8 — מחירי התקנה בהסכם, לפי מחירון (ord.sku_install_agreements; RLS: sku.ship או prc.pricing) */
+      const agr = {};
+      for(let from=0; from<20000; from+=PAGE){
+        const r = await sb.schema('ord').from('sku_install_agreements').select('pl,sku,price')
+          .order('pl',{ascending:true}).order('sku',{ascending:true}).range(from, from+PAGE-1);
+        if(r.error) throw r.error;
+        const d = r.data||[];
+        d.forEach(x=>{ const p = shNum(x && x.price); if(x && x.pl!=null && x.sku!=null && p!=null && p>=0){
+          const k = String(x.pl); (agr[k] = agr[k] || {})[String(x.sku).trim()] = shR2(p); } });
+        if(d.length < PAGE) break;
+      }
+      SHIPD = { items:items, zones:zones, terms:terms, bad:bad, agr:agr };
     }catch(e){ shipErr = e; throw e; }
     finally{ shipPromise = null; }
   })();
@@ -20607,12 +20705,16 @@ function shipModel(){
     byP[n].push(z);
   });
   const tiers = order.sort((a,b)=>a-b).map(p=>({ list:p, price:shR2(p*(1-t.ship/100)), zones:byP[p] }));
-  let miss = 0, n = 0, shown = 0;
+  let miss = 0, n = 0, shown = 0, agrN = 0;
+  /* 7.117.8 — מחיר בהסכם למחירון הזה גובר: בלי אחוז ההנחה ובלי needs_install (כמו deal-ship-apply v6) */
+  const AG = (D.agr && D.agr[M.group]) || {};
   const cats = M.cats.map(cat=>{
     const items = [];
     cat.items.forEach(it=>{
       const x = D.items[String(it.sku).trim()] || {};
       n++;
+      const ag = AG[String(it.sku).trim()];
+      if(ag!=null){ if(ag > 0){ items.push({ sku:it.sku, name:it.name, cat:it.cat, inst:ag, agr:true }); shown++; agrN++; } return; }
       if(x.ni===false) return;                                   /* לא נדרשת התקנה */
       if(x.ni!==true || x.ip==null){ miss++; return; }           /* אין נתוני התקנה בכרטיס הפריט */
       if(!(x.ip > 0)) return;                                    /* מחיר התקנה 0 — אין עלות */
@@ -20623,7 +20725,7 @@ function shipModel(){
   }).filter(k=>k.items.length);
   const sig = JSON.stringify([M.group, t.install, t.ship, tiers.map(T=>[T.price,T.zones]), noShip,
     cats.map(k=>[k.name, k.items.map(i=>[i.sku, i.inst])])]);
-  return { group:M.group, cust:M.cust, cats:cats, tiers:tiers, noShip:noShip, terms:t, miss:miss, n:n, shown:shown,
+  return { group:M.group, cust:M.cust, cats:cats, tiers:tiers, noShip:noShip, terms:t, miss:miss, n:n, shown:shown, agrN:agrN,
            id:ppHash(sig).slice(0,8).toUpperCase() };
 }
 PV.shipModel = shipModel;
@@ -20691,6 +20793,8 @@ function renderShipDoc(m){
   '<div class="pv-clientbar">'+barHead+
     '<span class="pv-hint pv-sh-terms" id="pv-sh-terms" title="נקבעת בהגדרות ← מתקדם ← הנחת הסכם על משלוח והתקנה, לפי שם המחירון">'+
       ((T.install||T.ship)? 'הנחת הסכם: התקנה '+T.install+'% · משלוח '+T.ship+'%' : 'ללא הנחת הסכם')+'</span>'+
+    (S.agrN? '<span class="pv-hint pv-sh-terms" id="pv-sh-agr" title="מחיר התקנה בהסכם למחירון הזה — נקבע בכרטיס הפריט ← מחירי התקנה בהסכם. גובר על מחיר הכרטיס ועל אחוז ההנחה.">'+
+      'מחיר התקנה בהסכם: '+S.agrN+' מק״טים</span>' : '')+
     '<button class="pv-btn" onclick="prcV13.print()">🖨 הדפסה / PDF</button>'+
     '<button class="pv-btn ghost" onclick="prcV13.exportShipXlsx()">⬇ ייצוא לאקסל</button>'+
     '<button class="pv-btn ghost" onclick="prcV13.shipReload()" title="טוען מחדש את מחירי המשלוח וההתקנה ואת ההגדרות">↻ רענון</button>'+
@@ -20715,6 +20819,7 @@ PV.setAnnex = v => {
 };
 PV.shipRetry = () => { shipErr = null; renderBody(); };
 PV.shipReload = () => { SHIPD = null; shipErr = null; renderBody(); };
+PV.shipStale = () => { SHIPD = null; shipErr = null; };   /* 7.117.8 — כרטיס הפריט אחרי שמירת מחיר בהסכם */
 PV.exportShipXlsx = ()=>{
   if(!SHIPD){ toast('הנתונים עדיין נטענים'); return; }
   const S = shipModel();
