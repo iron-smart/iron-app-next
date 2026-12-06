@@ -4995,7 +4995,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.117.6</div>
+      <div class="ver">גרסה 7.117.7</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5152,7 +5152,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="shipcats-2026-12-06a">גרסה 7.117.6</div>
+    <div class="side-foot" title="plnotes-2026-12-06a">גרסה 7.117.7</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -12782,7 +12782,8 @@ function _plXlsx(M){
         S_TTL=xf({f:F_CO,h:'center',v:'center',ro:2}),
         S_RULE=xf({b:B_RULE}),
         S_BAND=xf({f:F_BAND,fill:FILL_NAVY,h:'right',v:'center',ind:1,ro:2}),
-        S_FOOT=xf({f:F_FOOT,b:B_FOOT,h:'center',v:'center',wrap:1,ro:2});
+        S_FOOT=xf({f:F_FOOT,b:B_FOOT,h:'center',v:'center',wrap:1,ro:2}),
+        S_NOTE=xf({f:F_NAME,h:'right',v:'top',wrap:1,ro:2});   /* 7.117.7 */
   /* מרכוז כל העמודות חוץ משם המוצר (רומן, 15/08/2026) — זהה למסמך המודפס */
   const S_HEAD=[{h:'center'},{h:'center'},{h:'right'},{h:'center'},{h:'center'},{h:'center'},{h:'center'},{h:'center'}]
     .slice(0,NCT).map(s=>xf({f:F_HEAD,b:B_NAVY,h:s.h,v:'bottom',ro:2}));
@@ -12886,6 +12887,14 @@ function _plXlsx(M){
     });
     blank(6);
   });
+  /* 7.117.7 — "הערות": כותרת ושורה ממוזגת אחת עם גלישה; הגובה לפי מספר השורות (שורה ≈ 110 תווים) */
+  if(M.notes){
+    const L = String(M.notes).split(String.fromCharCode(10));
+    const n = L.reduce((a,x)=>a + Math.max(1, Math.ceil(x.length/110)), 0);
+    band('הערות',S_LBL,20);
+    band(M.notes,S_NOTE,Math.min(409, 15*n + 8));
+    blank(6);
+  }
   band('המחירים בתוקף למועד הפקת המחירון בלבד וניתנים לשינוי ללא הודעה מוקדמת · '+
        'אספקה, הובלה והתקנה יתומחרו בנפרד · איירון פיטנס',S_FOOT,34);
 
@@ -17904,7 +17913,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'shipcats-2026-12-06a';
+const BUILD_ID = 'plnotes-2026-12-06a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -18474,6 +18483,12 @@ const PV_CSS = `
   display:flex; flex-direction:column; align-items:flex-start; gap:var(--sp-1); min-width:14rem; max-height:22rem; overflow:auto;
   padding:var(--sp-2); background:var(--bg); border:1px solid var(--line); border-radius:var(--r-md); box-shadow:var(--sh-pop) }
 #tab-prc .pv-plcats-pop small{ color:var(--ink-3) }
+#tab-prc .pv-plnotes{ margin-top:var(--sp-4); padding-top:var(--sp-2); border-top:1px solid var(--line) }
+#tab-prc .pv-plnotes-h{ font-weight:700; color:var(--navy); margin-bottom:var(--sp-1) }
+#tab-prc .pv-plnotes-ed{ display:block; width:100%; box-sizing:border-box; min-height:4.5rem; resize:vertical; font:inherit; color:var(--ink-1);
+  border:1px dashed var(--field-bd); border-radius:var(--r-md); padding:var(--sp-2); background:var(--bg) }
+#tab-prc .pv-plnotes-ed:focus{ border-style:solid; border-color:var(--navy); outline:none; box-shadow:var(--sh-focus) }
+#tab-prc .pv-plnotes-out{ display:none; white-space:pre-wrap; line-height:1.6; color:var(--ink-1) }
 #tab-prc .pv-plcats-note{ font-size:var(--fs-xs); color:var(--ink-3); white-space:normal; line-height:1.5; margin-bottom:var(--sp-1) }
 #tab-prc .pv-plrow .pv-p-inc{ font-size:7.5pt; color:var(--pv-pl-gray);
   white-space:nowrap; font-variant-numeric:tabular-nums }
@@ -18562,6 +18577,11 @@ body.pv-print #tab-prc .pv-plrow .pv-sh-miss{ color:var(--pv-pl-gray) }
   body.pv-print #tab-prc .pv-plcat{ break-inside:auto }
   /* שורת התנאים היא שורה משפטית אחת — לא נשברת בין עמודים */
   body.pv-print #tab-prc .pv-plfoot{ break-inside:avoid }
+/* 7.117.7 — "הערות": בהדפסה הטקסט במקום התיבה; הערה ריקה אינה מודפסת */
+body.pv-print #tab-prc .pv-plnotes-ed{ display:none !important }
+body.pv-print #tab-prc .pv-plnotes-out{ display:block !important }
+body.pv-print #tab-prc .pv-plnotes.pv-plnotes-empty{ display:none !important }
+body.pv-print #tab-prc .pv-plnotes{ break-inside:avoid }
 }
 
 /* ---- כרטיס המק״ט (6.73.0) ----
@@ -18696,6 +18716,11 @@ function plHidKey(g){ return (plDoc==='ship'? 'ship:' : '') + g; }
 function plHidCats(g){ const a = PLHID[plHidKey(g)]; return new Set(Array.isArray(a)? a.map(x=>String(x??'')) : []); }
 function plHidSave(){ try{ localStorage.setItem(PLHID_KEY, JSON.stringify(PLHID)); }catch(_e){} }
 let plCatsOpen = false;
+/* 7.117.7 — "הערות" בתחתית המחירון (רומן, 06/12/2026). לכל מחירון בנפרד, במחשב הזה; localStorage שזורק ⇒ ריק. */
+const PLNOTE_KEY = 'iron_pl_notes_v1';
+let PLNOTE = (()=>{ try{ const o = JSON.parse(localStorage.getItem(PLNOTE_KEY)||'{}');
+  return (o && typeof o==='object' && !Array.isArray(o))? o : {}; }catch(_e){ return {}; } })();
+function plNoteOf(g){ const v = PLNOTE[g]; return (typeof v==='string')? v : ''; }
 /* המחירון שיודפס. עד 6.81.1 הוא נגזר ממצב המסך, וכשמסך ההשוואה היה פעיל
    הוא נכפה ל'מסחרי' — כך שמסמך שיוצא ללקוח סונן לפי רשימת ההחרגות של
    מחירון אחר לגמרי (7 מחירונים בפרודקשן, 33 החרגות במסחרי מול 11 בעסקי).
@@ -20306,6 +20331,7 @@ function plModel(){
      המוצר הראשון שנתקלו בו בכל קטגוריה — כלומר שרירותי מבחינת הקורא. */
   return { group:g, cust:(plCName||'').trim(), anyDisc:anyDisc, showBase:showBase, showDisc:showDisc, logo:PL_LOGO,
     allCats: Object.keys(allC).sort((a,b)=>String(a).localeCompare(String(b),'he')).map(k=>({ name:k, n:allC[k], hidden:hidC.has(k) })),
+    notes: plNoteOf(g).trim(),
     cats: Object.keys(cats).sort((a,b)=>String(a).localeCompare(String(b),'he')).map(k=>({
       name:k,
       items: cats[k].map(p=>{
@@ -20781,6 +20807,7 @@ function renderClient(m){
     '<div class="pv-doc">'+
     plHead(M.group)+
     body+
+    plNotesHtml(M)+
     '<div class="pv-plfoot">המחירים בתוקף למועד הפקת המחירון בלבד וניתנים לשינוי ללא הודעה מוקדמת · אספקה, הובלה והתקנה יתומחרו בנפרד · איירון פיטנס</div>'+
     '</div>'+
   '</div>';
@@ -20868,6 +20895,25 @@ PV.setPlCat = (cat, on) => {
 };
 PV.plCatsAll = () => { delete PLHID[plHidKey(plGrp())]; plHidSave(); plCatsOpen = true; plCatsPaint(); };
 PV.plCatsTog = v => { plCatsOpen = !!v; };
+/* 7.117.7 — "הערות". התיבה מוצגת על המסך גם כשהיא ריקה (כדי שיהיה איפה לכתוב); בהדפסה רק הטקסט, ורק אם יש. */
+function plNotesHtml(M){
+  const raw = plNoteOf(M.group), has = !!raw.trim();
+  return '<div class="pv-plnotes'+(has?'':' pv-plnotes-empty')+'" id="pv-plnotes">'+
+    '<div class="pv-plnotes-h">הערות</div>'+
+    '<textarea class="pv-plnotes-ed" id="pv-plnotes-ed" rows="3" placeholder="הערות כלליות למחירון '+esc(M.group)+' — יופיעו בתחתית ההדפסה ובאקסל" '+
+      'oninput="prcV13.setPlNote(this.value)">'+esc(raw)+'</textarea>'+
+    '<div class="pv-plnotes-out" id="pv-plnotes-out">'+esc(raw.trim())+'</div>'+
+  '</div>';
+}
+/* בלי ציור מחדש — אחרת המיקוד והסמן קופצים בכל הקשה. מעדכנים את טקסט ההדפסה ואת סימון הריק בלבד. */
+PV.setPlNote = v => {
+  const g = plGrp(), s = String(v??'');
+  if(s.trim()) PLNOTE[g] = s; else delete PLNOTE[g];
+  try{ localStorage.setItem(PLNOTE_KEY, JSON.stringify(PLNOTE)); }catch(_e){}
+  const o = document.getElementById('pv-plnotes-out'), w = document.getElementById('pv-plnotes');
+  if(o) o.textContent = s.trim();
+  if(w) w.classList.toggle('pv-plnotes-empty', !s.trim());
+};
 PV.setPlGroup = v => { plGroup = v; if(PPO.on) return ppLoad(v); renderBody(); };
 /* 7.76.0 — מחירי האתר נטענים בעצלתיים (siteLoad). בלי הטעינה כאן כל עמודת
    "מחיר באתר" הייתה "—" בפתיחה הראשונה, בלי סימן שמשהו חסר. */
