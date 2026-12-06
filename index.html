@@ -964,6 +964,9 @@
   .submenu{ display:none; position:fixed; background:#0b3552; background-image:linear-gradient(180deg,#0e3d5f,#0a3050); border:1px solid rgba(255,255,255,.18); border-radius:var(--r-md); min-width:186px; padding:6px 0; box-shadow:0 14px 40px rgba(0,0,0,.55); z-index:60; isolation:isolate; }
   /* 6.2.0 — הפתיחה מנוהלת ב-JS עם השהיית סגירה; ה-hover נשאר כגיבוי ללא JS */
   .nav-wrap:hover .submenu, .nav-wrap.open .submenu{ display:block; }
+  /* 7.117.3 — תת-תפריט בלי אף כפתור גלוי אינו נפתח. תומר (prc.print בלבד) ראה פס כחול ריק מעל המחירון:
+     שני הכפתורים של "תמחור ומחירונים" מוסתרים לו, והמסגרת נפתחה בריחוף בכל זאת. */
+  .nav-wrap:hover .submenu:not(:has(button:not([hidden]))), .nav-wrap.open .submenu:not(:has(button:not([hidden]))){ display:none; }
   .submenu button{ display:block; width:100%; text-align:start; background:none; border:none; color:#cfd8e3; font-size:var(--fs-md); font-family:inherit; padding:9px 16px; cursor:pointer; white-space:nowrap; }
   .submenu button:hover{ color:#fff; background:rgba(255,255,255,.08); }
   .submenu button.on{ color:#fff; background:rgba(255,255,255,.10); font-weight:700; box-shadow:inset 3px 0 0 var(--green); }
@@ -4992,7 +4995,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.117.2</div>
+      <div class="ver">גרסה 7.117.3</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5149,7 +5152,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="buildlogo-2026-12-06a">גרסה 7.117.2</div>
+    <div class="side-foot" title="cpreset-2026-12-06a">גרסה 7.117.3</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -17901,7 +17904,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'buildlogo-2026-12-06a';
+const BUILD_ID = 'cpreset-2026-12-06a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -18628,7 +18631,8 @@ window.prcGate = function(){
     if(!n) return;
     n.hidden = !(prcAdmin() || prcLists() || prcPrintOnly());
     const bPrc = n.querySelector('.submenu button[onclick*="gotoTab"]');
-    if(bPrc) bPrc.hidden = !prcAdmin();
+    /* 7.117.3 — הדפסה בלבד: הכפתור גלוי ונקרא "הדפסת מחירון" (עד כאן שני הכפתורים הוסתרו ונשאר תפריט ריק) */
+    if(bPrc){ bPrc.hidden = !(prcAdmin() || prcPrintOnly()); bPrc.textContent = prcAdmin()? 'תמחור' : 'הדפסת מחירון'; }
     const bLst = n.querySelector('.submenu button[onclick*="openPLBrowser"]');
     if(bLst) bLst.hidden = !prcLists();
   }catch(e){}
@@ -20578,7 +20582,7 @@ function plDocSel(){
 }
 function renderShipDoc(m){
   const g = plGrp();
-  const barHead = plDocSel()+gtag(g)+
+  const barHead = plDocSel()+gtag(g)+cpreSel(g)+
     '<input type="text" id="pv-cname" placeholder="שם לקוח (אופציונלי)" value="'+esc(plCName)+'" oninput="prcV13.setCName(this.value)">'+
     '<input type="text" id="pv-plannex" placeholder="כותרת נספח (למשל נספח ב׳)" value="'+esc(plAnnex)+'" oninput="prcV13.setAnnex(this.value)">'+
     '<select onchange="prcV13.setPlGroup(this.value)" title="המחירון שממנו נגזרים המוצרים, וגם הנחת ההסכם על משלוח והתקנה.">'+
@@ -20725,7 +20729,7 @@ function renderClient(m){
   });
   m.innerHTML =
   '<div class="pv-clientbar">'+
-    (PPO.on? '<span style="font-weight:700">ייצוא והדפסה</span> ' : plDocSel())+gtag(M.group)+
+    (PPO.on? '<span style="font-weight:700">ייצוא והדפסה</span> ' : plDocSel())+gtag(M.group)+cpreSel(M.group)+
     '<input type="text" id="pv-cname" placeholder="שם לקוח (אופציונלי)" value="'+esc(plCName)+'" oninput="prcV13.setCName(this.value)">'+
     '<select onchange="prcV13.setRound(this.value)">'+
       '<option value="1" '+(round===1?'selected':'')+'>ללא עיגול</option>'+
@@ -20754,8 +20758,57 @@ function renderClient(m){
   '</div>';
 }
 
+/* 7.117.3 — לקוחות מוכנים למחירון ריטייל (רומן, 06/12/2026: "presetים של כל הלקוחות שמוגדרים כבר ריטייל").
+   המקור: הלקוחות שהמחירון שלהם בפריוריטי הוא ריטייל (ord.customer_price_lists), דרך ord.prc_print_customers —
+   RPC בשער של prc_print_get, כי למשתמש "הדפסה בלבד" אין prc.lists. נטען פעם אחת לכל מחירון; כשל ⇒ אין בורר,
+   וניסיון חוזר רק אחרי דקה (אין לולאה). הבחירה רק ממלאת את שם הלקוח — כמו הקלדה, והשדה נשאר חופשי. */
+const CPRE_GRPS = ['ריטייל'];
+const CPRE = {};
+function cpreLoad(g){
+  const e0 = CPRE[g];
+  if(e0 && !(e0.err && Date.now() - e0.at > 60000)) return;
+  const e = CPRE[g] = { list:null, err:false, at:0 };
+  (async()=>{
+    try{
+      const { data, error } = await sb.schema('ord').rpc('prc_print_customers', { p_grp: g });
+      if(error) throw error;
+      e.list = (Array.isArray(data)? data : []).filter(r => r && String(r.name||'').trim());
+    }catch(_e){ e.err = true; e.at = Date.now(); }
+    const w = document.getElementById('pv-cpre');
+    if(w && w.dataset.g === g) w.outerHTML = cpreSel(g);
+  })();
+}
+function cpreSel(g){
+  if(!CPRE_GRPS.includes(g)) return '';
+  cpreLoad(g);
+  const e = CPRE[g], cur = (plCName||'').trim();
+  let inner = '';
+  if(e && !e.list && !e.err) inner = '<select id="pv-cpreset" disabled><option>טוען לקוחות…</option></select>';
+  else if(e && e.list && e.list.length)
+    inner = '<select id="pv-cpreset" onchange="prcV13.setCPreset(this.value)" title="לקוחות שהמחירון שלהם בפריוריטי הוא '+esc(g)+' — בחירה ממלאת את שם הלקוח במחירון">'+
+      '<option value="">לקוח '+esc(g)+'…</option>'+
+      e.list.map((r,i)=>'<option value="'+i+'"'+(String(r.name).trim()===cur?' selected':'')+'>'+esc(String(r.name).trim())+'</option>').join('')+
+    '</select>';
+  return '<span id="pv-cpre" data-g="'+esc(g)+'">'+inner+'</span>';
+}
+PV.cpre = CPRE;
+PV.setCPreset = i => {
+  const w = document.getElementById('pv-cpre'), e = w && CPRE[w.dataset.g];
+  const r = i === '' ? null : (e && e.list && e.list[+i]);
+  const n = r? String(r.name).trim() : '';
+  const inp = document.getElementById('pv-cname');
+  if(inp) inp.value = n;
+  PV.setCName(n);
+};
 PV.setCName = v => {
   plCName = v;
+  { /* 7.117.3 — הבורר עוקב אחרי השדה: הקלדה של שם אחר מחזירה אותו ל"לקוח ריטייל…" */
+    const sel = document.getElementById('pv-cpreset'), w = document.getElementById('pv-cpre'), e = w && CPRE[w.dataset.g];
+    if(sel && !sel.disabled && e && e.list){
+      const k = e.list.findIndex(r => String(r.name).trim() === (v||'').trim());
+      sel.value = k < 0 ? '' : String(k);
+    }
+  }
   const t = document.getElementById('pv-pl-cname');
   const b = document.getElementById('pv-pl-cust');
   const s = (plCName||'').trim();
