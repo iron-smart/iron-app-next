@@ -4996,7 +4996,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.117.8</div>
+      <div class="ver">גרסה 7.117.9</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5153,7 +5153,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="instagr-2026-12-06a">גרסה 7.117.8</div>
+    <div class="side-foot" title="plhide-2026-12-06a">גרסה 7.117.9</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -18000,7 +18000,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'instagr-2026-12-06a';
+const BUILD_ID = 'plhide-2026-12-06a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -18570,6 +18570,16 @@ const PV_CSS = `
   display:flex; flex-direction:column; align-items:flex-start; gap:var(--sp-1); min-width:14rem; max-height:22rem; overflow:auto;
   padding:var(--sp-2); background:var(--bg); border:1px solid var(--line); border-radius:var(--r-md); box-shadow:var(--sh-pop) }
 #tab-prc .pv-plcats-pop small{ color:var(--ink-3) }
+/* 7.117.9 — עין בשורה */
+#tab-prc .pv-eye{ display:inline-flex; align-items:center; justify-content:center; vertical-align:middle; margin-inline-end:var(--sp-1);
+  padding:var(--sp-0h); border:0; border-radius:var(--r-sm); background:none; color:var(--ink-3); cursor:pointer; opacity:.4 }
+#tab-prc .pv-plrow:hover .pv-eye, #tab-prc .pv-eye:focus-visible{ opacity:1 }
+#tab-prc .pv-eye:hover{ color:var(--navy); background:var(--bg-subtle) }
+#tab-prc .pv-plrow.pv-plrow-hid{ background:var(--bg-muted) }
+#tab-prc .pv-plrow.pv-plrow-hid > :not(.pv-c-sku){ opacity:.4 }
+#tab-prc .pv-plrow.pv-plrow-hid .pv-c-sku, #tab-prc .pv-plrow.pv-plrow-hid .pv-c-sku .pv-skulink{ color:var(--ink-3); text-decoration:line-through }
+#tab-prc .pv-plrow.pv-plrow-hid .pv-eye{ opacity:1; color:var(--red) }
+#tab-prc .pv-plhidbar{ display:flex; align-items:center; gap:var(--sp-2); margin:0 0 var(--sp-2) }
 #tab-prc .pv-plnotes{ margin-top:var(--sp-4); padding-top:var(--sp-2); border-top:1px solid var(--line) }
 #tab-prc .pv-plnotes-h{ font-weight:700; color:var(--navy); margin-bottom:var(--sp-1) }
 #tab-prc .pv-plnotes-ed{ display:block; width:100%; box-sizing:border-box; min-height:4.5rem; resize:vertical; font:inherit; color:var(--ink-1);
@@ -18669,6 +18679,10 @@ body.pv-print #tab-prc .pv-plnotes-ed{ display:none !important }
 body.pv-print #tab-prc .pv-plnotes-out{ display:block !important }
 body.pv-print #tab-prc .pv-plnotes.pv-plnotes-empty{ display:none !important }
 body.pv-print #tab-prc .pv-plnotes{ break-inside:avoid }
+/* 7.117.9 — עין בשורה: המוסתר אינו מודפס, וגם לא העין עצמה */
+body.pv-print #tab-prc .pv-eye{ display:none !important }
+body.pv-print #tab-prc .pv-plrow.pv-plrow-hid{ display:none !important }
+body.pv-print #tab-prc .pv-plcat.pv-plcat-allhid{ display:none !important }
 }
 
 /* ---- כרטיס המק״ט (6.73.0) ----
@@ -18807,6 +18821,12 @@ let plCatsOpen = false;
 const PLNOTE_KEY = 'iron_pl_notes_v1';
 let PLNOTE = (()=>{ try{ const o = JSON.parse(localStorage.getItem(PLNOTE_KEY)||'{}');
   return (o && typeof o==='object' && !Array.isArray(o))? o : {}; }catch(_e){ return {}; } })();
+/* 7.117.9 — מוצרים מוסתרים בעין, לכל מחירון ולכל מסמך (plHidKey). localStorage שזורק ⇒ כלום מוסתר. */
+const PLHSKU_KEY = 'iron_pl_hidskus_v1';
+let PLHSKU = (()=>{ try{ const o = JSON.parse(localStorage.getItem(PLHSKU_KEY)||'{}');
+  return (o && typeof o==='object' && !Array.isArray(o))? o : {}; }catch(_e){ return {}; } })();
+function plHidSkus(g){ const a = PLHSKU[plHidKey(g)]; return new Set(Array.isArray(a)? a.map(x=>String(x??'')) : []); }
+function plHidSkuSave(){ try{ localStorage.setItem(PLHSKU_KEY, JSON.stringify(PLHSKU)); }catch(_e){} }
 function plNoteOf(g){ const v = PLNOTE[g]; return (typeof v==='string')? v : ''; }
 /* המחירון שיודפס. עד 6.81.1 הוא נגזר ממצב המסך, וכשמסך ההשוואה היה פעיל
    הוא נכפה ל'מסחרי' — כך שמסמך שיוצא ללקוח סונן לפי רשימת ההחרגות של
@@ -20378,7 +20398,7 @@ function plPct(d){
   return (Math.abs(x-h) <= 0.05 + 1e-9 ? h : Math.round(x*10)/10) / 100;
 }
 PV.plPct = plPct;
-function plModel(){
+function plModel(opt){
   const g = plGrp();
   /* סעיף 14.3 — רכיב פנימי אינו מוצג במחירון ללקוח, גם אם לא הוחרג ידנית. */
   /* 7.111.0 — שני מקורות לאותו מחירון: המודול (finalInc) או, למשתמש "הדפסה בלבד", התמונה מהשרת (ppRows).
@@ -20405,7 +20425,11 @@ function plModel(){
   /* 7.117.4 — "קטגוריות במסמך": allCats נספר לפני ההסתרה, כדי שקטגוריה מוסתרת תישאר בבורר ואפשר יהיה להחזיר אותה */
   const hidC = plHidCats(g), allC = {};
   rows0.forEach(p=>{ const k = String(p.cat||''); allC[k] = (allC[k]||0) + 1; });
-  const rows = rows0.filter(p=>!hidC.has(String(p.cat||'')));
+  const rowsC = rows0.filter(p=>!hidC.has(String(p.cat||'')));
+  /* 7.117.9 — עין בשורה: על המסך (opt.screen) המוסתר נשאר עם hid; לכל צרכן אחר — מסונן */
+  const hidS = plHidSkus(g), scr = !!(opt && opt.screen);
+  const hidN = rowsC.filter(p=>hidS.has(String(p.sku))).length;
+  const rows = scr? rowsC : rowsC.filter(p=>!hidS.has(String(p.sku)));
   const anyDisc = rows.some(p=>p.disc!=null);
   /* 7.76.0 — מחיר האתר הוא sitePrice (ord.inv_items.price_vat — מה שהלקוח רואה היום),
      ולא המחיר שהמודל מחשב ל'אתר': ריטייל נגזר ממחיר הבסיס בפריוריטי, וכך ההנחה
@@ -20418,14 +20442,14 @@ function plModel(){
      המוצר הראשון שנתקלו בו בכל קטגוריה — כלומר שרירותי מבחינת הקורא. */
   return { group:g, cust:(plCName||'').trim(), anyDisc:anyDisc, showBase:showBase, showDisc:showDisc, logo:PL_LOGO,
     allCats: Object.keys(allC).sort((a,b)=>String(a).localeCompare(String(b),'he')).map(k=>({ name:k, n:allC[k], hidden:hidC.has(k) })),
-    notes: plNoteOf(g).trim(),
+    notes: plNoteOf(g).trim(), hidN:hidN,
     cats: Object.keys(cats).sort((a,b)=>String(a).localeCompare(String(b),'he')).map(k=>({
       name:k,
       items: cats[k].map(p=>{
         const inc = rnd(p.raw);
         const sp = (showBase||showDisc)? p.site() : null;
         const site = (sp>0)? sp : null;
-        return { sku:p.sku, name:p.name, cat:p.cat, prod:p.prod, img:p.img,
+        return { sku:p.sku, name:p.name, cat:p.cat, prod:p.prod, img:p.img, hid:hidS.has(String(p.sku)),
                  disc:plPct(p.disc), inc:inc, ex:(inc==null? null : inc/(1+vatEff())),
                  site:site, siteEx:(site==null? null : site/(1+vatEff())),
                  siteDisc:((site==null || inc==null)? null : plPct(1 - inc/site)) };
@@ -20689,11 +20713,11 @@ function shipTerms(g){
   }
   return { install:inst, ship:ship, bad:bad };
 }
-function shipModel(){
+function shipModel(opt){
   /* 7.116.1 — רומן, 05/12/2026: "משטחים זה מספיק מעבר לזה תציג רק מקטים שיש להם עלות התקנה".
      המשלוח מוצג רק כמחיר משטח לפי אזור (tiers); שורה = מוצר עם מחיר התקנה > 0. מוצר בלי נתוני התקנה אינו מודפס
      ונספר ב-miss (פס האזהרה שעל המסך בלבד). */
-  const M = plModel();
+  const M = plModel(opt);
   const D = SHIPD || { items:{}, zones:{} };
   const t = shipTerms(M.group);
   const byP = {}, order = [], noShip = [];
@@ -20714,18 +20738,22 @@ function shipModel(){
       const x = D.items[String(it.sku).trim()] || {};
       n++;
       const ag = AG[String(it.sku).trim()];
-      if(ag!=null){ if(ag > 0){ items.push({ sku:it.sku, name:it.name, cat:it.cat, inst:ag, agr:true }); shown++; agrN++; } return; }
+      if(ag!=null){ if(ag > 0){ items.push({ sku:it.sku, name:it.name, cat:it.cat, inst:ag, agr:true, hid:!!it.hid }); if(!it.hid) agrN++; } return; }
       if(x.ni===false) return;                                   /* לא נדרשת התקנה */
       if(x.ni!==true || x.ip==null){ miss++; return; }           /* אין נתוני התקנה בכרטיס הפריט */
       if(!(x.ip > 0)) return;                                    /* מחיר התקנה 0 — אין עלות */
-      items.push({ sku:it.sku, name:it.name, cat:it.cat, inst:shR2(x.ip*(1-t.install/100)) });
+      items.push({ sku:it.sku, name:it.name, cat:it.cat, inst:shR2(x.ip*(1-t.install/100)), hid:!!it.hid });
       shown++;
     });
     return { name:cat.name, items:items };
   }).filter(k=>k.items.length);
+  /* 7.117.9 — שורה מוסתרת בעין: על המסך נשארת עם hid; במזהה המסמך, ב-shown ובהדפסה — לא */
+  const vis = cats.map(k=>({ name:k.name, items:k.items.filter(i=>!i.hid) })).filter(k=>k.items.length);
+  const hidN = cats.reduce((a,k)=>a + k.items.filter(i=>i.hid).length, 0);
+  shown = vis.reduce((a,k)=>a + k.items.length, 0);
   const sig = JSON.stringify([M.group, t.install, t.ship, tiers.map(T=>[T.price,T.zones]), noShip,
-    cats.map(k=>[k.name, k.items.map(i=>[i.sku, i.inst])])]);
-  return { group:M.group, cust:M.cust, cats:cats, tiers:tiers, noShip:noShip, terms:t, miss:miss, n:n, shown:shown, agrN:agrN,
+    vis.map(k=>[k.name, k.items.map(i=>[i.sku, i.inst])])]);
+  return { group:M.group, cust:M.cust, cats:((opt && opt.screen)? cats : vis), hidN:hidN, tiers:tiers, noShip:noShip, terms:t, miss:miss, n:n, shown:shown, agrN:agrN,
            id:ppHash(sig).slice(0,8).toUpperCase() };
 }
 PV.shipModel = shipModel;
@@ -20751,11 +20779,11 @@ function renderShipDoc(m){
     if(!shipErr && !shipPromise) shipLoad().then(()=>{ try{ renderBody(); }catch(_e){} }, ()=>{ try{ renderBody(); }catch(_e){} });
     return;
   }
-  const S = shipModel(), T = S.terms;
+  const S = shipModel({screen:true}), T = S.terms;
   const cols = '26mm 1fr 30mm';
   let body = '';
   S.cats.forEach(cat=>{
-    body += '<div class="pv-plcat pv-shcat" style="--pv-pl-cols:'+cols+'">'+
+    body += '<div class="pv-plcat pv-shcat'+(cat.items.every(it=>it.hid)? ' pv-plcat-allhid' : '')+'" style="--pv-pl-cols:'+cols+'">'+
       '<div class="pv-plcap">'+
         '<div class="pv-plcat-h">'+esc(cat.name)+'</div>'+
         '<div class="pv-plr pv-plhead">'+
@@ -20765,15 +20793,15 @@ function renderShipDoc(m){
         '</div>'+
       '</div>';
     cat.items.forEach(it=>{
-      body += '<div class="pv-plr pv-plrow" data-shsku="'+esc(it.sku)+'">'+
-        '<div class="pv-c-sku">'+esc(it.sku)+'</div>'+
+      body += '<div class="pv-plr pv-plrow'+(it.hid? ' pv-plrow-hid' : '')+'" data-shsku="'+esc(it.sku)+'">'+
+        '<div class="pv-c-sku">'+plEye(it)+esc(it.sku)+'</div>'+
         '<div class="pv-c-name">'+esc(it.name)+'</div>'+
         '<div class="pv-c-inst">'+shMoney(it.inst)+'</div>'+
       '</div>';
     });
     body += '</div>';
   });
-  if(!S.shown) body = '<div class="pv-sh-rules" id="pv-sh-none">אין במחירון '+esc(S.group)+' מוצרים עם עלות התקנה.</div>';
+  if(!S.shown && !S.hidN) body = '<div class="pv-sh-rules" id="pv-sh-none">אין במחירון '+esc(S.group)+' מוצרים עם עלות התקנה.</div>';
   const zones = '<div class="pv-sh-zones">'+
     '<div class="pv-sh-zh">משלוח — מחיר למשטח לפי אזור</div>'+
     S.tiers.map((z,i)=>'<div class="pv-sh-zr"><span class="pv-sh-zk">אזור '+shLet(i)+'</span>'+
@@ -20800,6 +20828,7 @@ function renderShipDoc(m){
     '<button class="pv-btn ghost" onclick="prcV13.shipReload()" title="טוען מחדש את מחירי המשלוח וההתקנה ואת ההגדרות">↻ רענון</button>'+
   '</div>'+
   (warns.length? '<div class="pv-sh-warn" id="pv-sh-warn">'+warns.map(w=>'<div>'+esc(w)+'</div>').join('')+'</div>' : '')+
+  plHidBar(S)+
   '<div class="pv-pricelist pv-shipdoc">'+
     '<div class="pv-doc">'+
     plHead(S.group, shipTitle(), '<div id="pv-sh-id">מזהה מסמך: '+esc(S.id)+'</div>')+
@@ -20844,7 +20873,7 @@ PV.exportShipXlsx = ()=>{
 function renderClient(m){
   /* 7.115.0 — מסמך שני מאותו סרגל: מחירון משלוח והתקנה. לא במצב "הדפסה בלבד". */
   if(plDoc==='ship' && !PPO.on){ renderShipDoc(m); return; }
-  const M = plModel(), round = plRound;
+  const M = plModel({screen:true}), round = plRound;
   let body='';
   /* עמודת ההנחה קיימת תמיד ב-DOM ומוסתרת ב-CSS כשאין הנחה במחירון, כדי
      שכותרת השורה והשורות עצמן יישארו רשת אחת עם אותן עמודות בדיוק. */
@@ -20852,7 +20881,7 @@ function renderClient(m){
   const sDisc = M.showDisc && !M.showBase;
   const catCls = 'pv-plcat'+((M.anyDisc||M.showBase||M.showDisc)? ' pv-has-disc' : '')+(M.showBase? ' pv-has-base' : '')+(sDisc? ' pv-has-sdisc' : '');
   M.cats.forEach(cat=>{
-    body += '<div class="'+catCls+'">'+
+    body += '<div class="'+catCls+(cat.items.every(it=>it.hid)? ' pv-plcat-allhid' : '')+'">'+
       '<div class="pv-plcap">'+
         '<div class="pv-plcat-h">'+esc(cat.name)+'</div>'+
         '<div class="pv-plr pv-plhead">'+
@@ -20866,9 +20895,9 @@ function renderClient(m){
         '</div>'+
       '</div>';
     cat.items.forEach(it=>{
-      body += '<div class="pv-plr pv-plrow">'+
+      body += '<div class="pv-plr pv-plrow'+(it.hid? ' pv-plrow-hid' : '')+'">'+
         '<div class="pv-c-img">'+imgCell(it.prod, 45, true)+'</div>'+
-        '<div class="pv-c-sku">'+skuInner(it.sku)+'</div>'+
+        '<div class="pv-c-sku">'+plEye(it)+skuInner(it.sku)+'</div>'+
         '<div class="pv-c-name">'+esc(it.name)+'</div>'+
         '<div class="pv-c-cat">'+esc(it.cat)+'</div>'+
         '<div class="pv-c-site">'+(it.site==null? '—' :
@@ -20908,6 +20937,7 @@ function renderClient(m){
     /* 7.117.4 — כשיש "קטגוריות" ההערה עוברת לתוך החלון שלו: הסרגל היה נשבר לשתי שורות ב-1185px (prctest, נמדד: 9px פנויים) */
     (plCatSel(M)? '' : '<span class="pv-hint" style="margin:0" title="הסינון והחיפוש בסרגל העליון חלים גם כאן — סנן לפני הדפסה.">הסינון למעלה חל גם כאן</span>'))+
   '</div>'+
+  plHidBar(M)+
   '<div class="pv-pricelist">'+
     '<div class="pv-doc">'+
     plHead(M.group)+
@@ -21000,6 +21030,44 @@ PV.setPlCat = (cat, on) => {
 };
 PV.plCatsAll = () => { delete PLHID[plHidKey(plGrp())]; plHidSave(); plCatsOpen = true; plCatsPaint(); };
 PV.plCatsTog = v => { plCatsOpen = !!v; };
+/* 7.117.9 — עין בשורה. ה-SVG בלי צבע משלו (currentColor) ובלי אמוג׳י בתוכן (polishtest). */
+const PL_EYE_ON = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const PL_EYE_OFF = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>';
+function plEye(it){
+  const h = !!it.hid;
+  return '<button type="button" class="pv-eye" data-sku="'+esc(it.sku)+'" aria-pressed="'+(h?'true':'false')+'" '+
+    'aria-label="'+(h? 'החזרה להדפסה' : 'הסתרה מההדפסה')+'" '+
+    'title="'+(h? 'מוסתר מההדפסה ומהאקסל — לחיצה מחזירה' : 'הסתרה מההדפסה ומהאקסל (נשאר במחירון)')+'" '+
+    'onclick="prcV13.togglePlSku(this.dataset.sku)">'+(h? PL_EYE_OFF : PL_EYE_ON)+'</button>';
+}
+function plHidBar(M){
+  const n = (M && M.hidN) || 0;
+  if(!n) return '';
+  return '<div class="pv-hint pv-plhidbar" id="pv-plhidbar">'+(n===1? 'מוצר אחד מוסתר' : n+' מוצרים מוסתרים')+
+    ' מההדפסה ומהאקסל — מוצגים כאן באפור. '+
+    '<button type="button" class="pv-btn ghost" id="pv-plskus-all" onclick="prcV13.plSkusAll()">הצג הכול</button></div>';
+}
+/* ציור מחדש בלי לקפוץ: שומרים את הגלילה של המכל שגולל את המסמך (או של הדף) */
+function plKeepScroll(fn){
+  let el = document.getElementById('prc-body');
+  while(el && el !== document.body){
+    const cs = getComputedStyle(el);
+    if(/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight) break;
+    el = el.parentElement;
+  }
+  const sc = (el && el !== document.body)? el : (document.scrollingElement || document.documentElement);
+  const y = sc.scrollTop;
+  fn();
+  sc.scrollTop = y;
+}
+PV.togglePlSku = sku => {
+  const k = plHidKey(plGrp()), s = String(sku??'');
+  const a = new Set(Array.isArray(PLHSKU[k])? PLHSKU[k].map(x=>String(x??'')) : []);
+  if(a.has(s)) a.delete(s); else a.add(s);
+  if(a.size) PLHSKU[k] = [...a]; else delete PLHSKU[k];
+  plHidSkuSave(); plKeepScroll(plCatsPaint);
+};
+PV.plSkusAll = () => { delete PLHSKU[plHidKey(plGrp())]; plHidSkuSave(); plKeepScroll(plCatsPaint); };
 /* 7.117.7 — "הערות". התיבה מוצגת על המסך גם כשהיא ריקה (כדי שיהיה איפה לכתוב); בהדפסה רק הטקסט, ורק אם יש. */
 function plNotesHtml(M){
   const raw = plNoteOf(M.group), has = !!raw.trim();
