@@ -5013,7 +5013,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.124.1</div>
+      <div class="ver">גרסה 7.125.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5170,7 +5170,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="unappsplit-2026-12-17a">גרסה 7.124.1</div>
+    <div class="side-foot" title="costgate-2026-12-17a">גרסה 7.125.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -18188,7 +18188,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'unappsplit-2026-12-17a';
+const BUILD_ID = 'costgate-2026-12-17a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -18983,6 +18983,41 @@ body.pv-print #tab-prc .pv-plcat.pv-plcat-allhid{ display:none !important }
 body.pv-print #tab-prc #prc-body{ display:block }
 /* 6.208.0 — H7: יעדי מגע בתמחור. כאן ולא בגיליון הראשי — PV_CSS מוזרק ל-<style id="pv-css"> אחריו, ובאותה ספציפיות המאוחר מנצח (נמדד: 36 נשאר 36) */
 @media (max-width:1024px){ #tab-prc .pv-vbtn, #tab-prc .pv-btn, #tab-prc input[type=search].pv-q{ min-height:var(--ctl-h-touch) } #tab-prc .pv-chip{ min-height:var(--ctl-h-touch-sm) } #tab-prc input[type=checkbox]{ width:22px; height:22px } }
+/* 7.125.0 costgate — חלון "לשמור מחיר או לדרוס". יושב ב-body ולא ב-#tab-prc, ולכן הכול תחת #cgModal. */
+#cgModal .sheet{ max-width:min(860px, calc(100vw - 48px)) }
+#cgModal h3{ margin:0 0 var(--sp-1) }
+#cgModal .cg-sub{ color:var(--ink-2); font-size:var(--fs-md); margin-bottom:var(--sp-3) }
+#cgModal .cg-opts{ display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-2h); margin-bottom:var(--sp-3) }
+#cgModal .cg-opt{ display:block; border:1px solid var(--line-strong); border-radius:var(--r-md); padding:var(--sp-2h) var(--sp-3); cursor:pointer }
+#cgModal .cg-opt b{ font-size:var(--fs-lg) }
+#cgModal .cg-opt small{ display:block; color:var(--ink-3); font-size:var(--fs-sm); margin-top:var(--sp-0h) }
+#cgModal .cg-opt.on{ border-color:var(--navy); box-shadow:var(--sh-focus) }
+#cgModal .cg-opt.off{ opacity:.55; cursor:not-allowed }
+#cgModal .cg-list{ overflow:auto; max-height:46vh; border:1px solid var(--line); border-radius:var(--r-md) }
+#cgModal details.cg-sku + details.cg-sku{ border-top:1px solid var(--line) }
+#cgModal details.cg-sku > summary{ cursor:pointer; padding:var(--sp-2) var(--sp-3); font-size:var(--fs-md); background:var(--bg-subtle) }
+#cgModal .cg-cost{ color:var(--ink-3); font-size:var(--fs-sm); margin-inline-start:var(--sp-2) }
+#cgModal .cg-flag{ color:var(--red); font-size:var(--fs-sm); font-weight:700; margin-inline-start:var(--sp-1) }
+#cgModal table.cg-t{ width:100%; border-collapse:collapse; table-layout:fixed }
+#cgModal .cg-t th, #cgModal .cg-t td{ padding:var(--sp-1h) var(--sp-3); text-align:start; border-top:1px solid var(--line-soft); font-size:var(--fs-md); vertical-align:top }
+#cgModal .cg-t th{ color:var(--ink-3); font-size:var(--fs-sm); font-weight:600 }
+#cgModal .cg-t th:first-child{ width:19% }
+#cgModal .cg-g{ font-weight:600 }
+#cgModal .cg-g small{ display:block; color:var(--ink-3); font-size:var(--fs-xs); font-weight:400 }
+#cgModal .cg-p{ font-weight:600; font-variant-numeric:tabular-nums; unicode-bidi:isolate }
+#cgModal .cg-m{ color:var(--ink-2); font-size:var(--fs-sm); font-variant-numeric:tabular-nums }
+#cgModal .cg-m.warn{ color:var(--amber) }
+#cgModal .cg-m.bad{ color:var(--red); font-weight:700 }
+#cgModal .cg-d{ color:var(--ink-3); unicode-bidi:isolate; direction:ltr; display:inline-block }
+#cgModal .cg-na{ color:var(--ink-3) }
+#cgModal .sheet[data-c="keep"] .cg-k, #cgModal .sheet[data-c="over"] .cg-o{ background:var(--new-bg) }
+#cgModal .cg-more{ padding:var(--sp-2) var(--sp-3); color:var(--ink-3); font-size:var(--fs-sm); border-top:1px solid var(--line) }
+#cgModal .cg-note{ color:var(--ink-3); font-size:var(--fs-sm); margin-top:var(--sp-2h) }
+@media (max-width:560px){
+  #cgModal .cg-opts{ grid-template-columns:1fr }
+  #cgModal .cg-t th, #cgModal .cg-t td{ padding-inline:var(--sp-1h) }
+  #cgModal .cg-cost{ display:block; margin-inline-start:0 }
+}
 `;
 
 function pvInjectCss(){
@@ -22265,7 +22300,10 @@ const meNow = () => { try{ return (typeof ME!=='undefined' && ME && ME.email)? M
 const nowIso = () => new Date().toISOString();
 const today10 = () => new Date().toISOString().slice(0,10);
 
+/* 7.125.0 costgate — כשהשער אוסף (CG_CAP), הכתיבה נדחית עד להכרעה בחלון ואינה מתבצעת כאן. */
+let CG_CAP = null, CG_BUSY = false;
 async function dbw(fn, okMsg){
+  if(CG_CAP){ CG_CAP.q.push({ fn:fn, okMsg:okMsg }); return true; }
   try{
     const r = await fn();
     if(r && r.error) throw r.error;
@@ -23217,6 +23255,229 @@ PV.setLF = async (k, v) => {
   S.loadFactors[k] = n; renderBody();
   await saveSettings({ [col]:n });
 };
+/* ===== שער שינוי עלות (7.125.0 costgate) =====
+   רומן (17/12/2026): כל שינוי עלות שמזיז מחיר שואל — לשמור מחיר ולעדכן שולי רווח, או לדרוס מחיר ולשמור שולי רווח —
+   ומראה מראש את שולי הרווח בכל מחירון שהמק״ט משויך אליו.
+   המסלולים שברשימה רצים כרגיל על הזיכרון; dbw אוסף את הכתיבות (CG_CAP) והן מתבצעות רק אחרי ההכרעה. כך המסלול
+   עצמו לא שוכפל ולא שונה, ו"ביטול" אינו משאיר דבר במסד.
+   🔴 מסלול חדש שכותב עלות (prc_item_ext · prc_bom · prc_mfg_tiers · prc_settings) נכנס ל-CG_GATED, או לרשימת הפטורים
+   ב-mk עם נימוק — הבנייה נופלת על מסלול שאינו באף אחת מהן. */
+const CG_GATED = ['saveEdit','mfgPick','mfgSet','mfgDel','mfgAdd','mfgSupplier','bomQty','bomDel','bomAdd','setUsd','setUsdFloor','setUsdFloorOn','setLF'];
+const CG_EPS = 0.005;
+const CG_MAX = 150;
+function cgGroups(sku){ return isPart(sku)? [] : GROUPS.filter(g=>isIncluded(sku, g)); }
+function cgSnap(){
+  const m = {};
+  DATA.products.forEach(p=>{
+    const r = {};
+    GROUPS.forEach(g=>{ r[g] = { ex: finalEx(p.sku, g), mg: finalMargin(p.sku, g) }; });
+    m[p.sku] = { ca: costAfter(p.sku), g: r };
+  });
+  return m;
+}
+function cgSame(a, b){ return (a==null && b==null) || (a!=null && b!=null && Math.abs(a-b) < CG_EPS); }
+function cgMoved(B, A){
+  const out = [];
+  Object.keys(A).forEach(sku=>{
+    const x = B[sku], y = A[sku]; if(!x) return;
+    if(cgGroups(sku).some(g=> x.g[g] && y.g[g] && !cgSame(x.g[g].ex, y.g[g].ex))) out.push(sku);
+  });
+  return out;
+}
+/* התוכנית של "לשמור מחיר". מחילה את שולי הרווח על DATA.overrides ומחזירה undo — התצוגה המקדימה קוראת ומבטלת,
+   השמירה קוראת ומשאירה. קודם 'אתר' (בסיס ההנחות), ואז המחירונים שהמק״ט משויך אליהם: מחירון שההנחה קובעת בו חוזר
+   לבד עם מחיר האתר ואינו מקבל כתיבה. מחיר שנמוך מהעלות החדשה אינו ניתן לשמירה — kept=false. */
+function cgPlan(B, skus){
+  const saved = [], writes = [];
+  const setOv = (sku, g, m)=>{
+    const o = DATA.overrides[sku];
+    saved.push([sku, g, !!(o && Object.prototype.hasOwnProperty.call(o, g)), o? o[g] : undefined]);
+    (DATA.overrides[sku] ||= {})[g] = m;
+    writes.push({ sku:sku, g:g, m:m });
+  };
+  skus.forEach(sku=>{
+    const b = B[sku]; if(!b) return;
+    const ca = costAfter(sku, true); if(ca==null) return;
+    const inc = cgGroups(sku);
+    const order = (GROUPS.indexOf(DISC_BASE_GRP)>=0? [DISC_BASE_GRP] : []).concat(inc.filter(g=>g!==DISC_BASE_GRP));
+    order.forEach(g=>{
+      const old = b.g[g]? b.g[g].ex : null;
+      if(old==null || !(old>0)) return;
+      if(cgSame(finalEx(sku, g), old)) return;
+      if(finalSrc(sku, g)!=='mg') return;
+      const m = 1 - ca/old;
+      if(!(m>0 && m<1)) return;
+      setOv(sku, g, m);
+    });
+  });
+  const keep = {};
+  skus.forEach(sku=>{
+    const r = {};
+    GROUPS.forEach(g=>{ const ex = finalEx(sku, g); r[g] = { ex:ex, mg: finalMargin(sku, g), kept: cgSame(ex, B[sku].g[g]? B[sku].g[g].ex : null) }; });
+    keep[sku] = r;
+  });
+  const undo = ()=>{
+    for(let i=saved.length-1; i>=0; i--){
+      const s = saved[i];
+      if(s[2]) DATA.overrides[s[0]][s[1]] = s[3];
+      else if(DATA.overrides[s[0]]) delete DATA.overrides[s[0]][s[1]];
+    }
+  };
+  return { writes:writes, keep:keep, undo:undo };
+}
+function cgTitle(name, a){
+  const s = (a && a[0]!=null)? String(a[0]) : '';
+  if(name==='saveEdit') return 'עדכון המק״ט '+s;
+  if(name==='mfgSupplier') return 'החלפת הספק הפעיל של '+s;
+  if(name.indexOf('mfg')===0) return 'מדרגות הייצור של '+s;
+  if(name.indexOf('bom')===0) return 'עץ המוצר של '+s;
+  if(name==='setUsd') return 'שער הדולר';
+  if(name==='setLF') return 'מקדם ההעמסה של המקור "'+s+'"';
+  return 'רצפת שער הדולר';
+}
+function cgSigned(v, d){ return (v<0? '−' : '+')+fmt(Math.abs(v), d); }
+function cgCell(cls, ex, mg, extra, flag){
+  return '<td class="'+cls+'">'+
+    (ex==null? '<span class="cg-na">אין מחיר</span>' : '<span class="cg-p">'+fmt(ex)+' ₪</span>')+
+    (flag? ' <span class="cg-flag">'+flag+'</span>' : '')+
+    '<div class="cg-m '+(mgLevel(mg)||'')+'">'+(mg==null? '' : pc(mg))+(extra||'')+'</div></td>';
+}
+function cgSkuHtml(sku, B, A, K, open){
+  const p = byy[sku] || {};
+  const inc = cgGroups(sku);
+  const rows = GROUPS.filter(g=> inc.indexOf(g)>=0 || (g===DISC_BASE_GRP && !cgSame(B[sku].g[g].ex, A[sku].g[g].ex)));
+  let bad = false;
+  const body = rows.map(g=>{
+    const b = B[sku].g[g], a = A[sku].g[g], k = K[sku][g];
+    if(b.ex==null && a.ex==null) return '';
+    const lost = (b.ex!=null && !k.kept);
+    if(lost && inc.indexOf(g)>=0) bad = true;
+    const dK = (k.mg!=null && b.mg!=null && Math.abs(k.mg-b.mg) > 5e-5)? ' <span class="cg-d">('+cgSigned((k.mg-b.mg)*100, 2)+')</span>' : '';
+    const dO = (a.ex!=null && b.ex!=null && !cgSame(a.ex, b.ex))? ' <span class="cg-d">'+cgSigned(a.ex-b.ex, 2)+' ₪</span>' : '';
+    return '<tr data-g="'+esc(g)+'"><td class="cg-g">'+esc(g)+(inc.indexOf(g)<0? '<small>בסיס ההנחות</small>' : '')+'</td>'+
+      cgCell('cg-b', b.ex, b.mg, '', '')+
+      cgCell('cg-k', k.ex, k.mg, dK, lost? 'לא ניתן לשמור' : '')+
+      cgCell('cg-o', a.ex, a.mg, dO, '')+'</tr>';
+  }).join('');
+  const cb = B[sku].ca, ca = A[sku].ca;
+  const cost = (cb==null && ca==null)? '' :
+    '<span class="cg-cost">עלות אחרי העמסה '+(cb==null? '—' : fmt(cb))+' ← '+(ca==null? '—' : fmt(ca))+' ₪'+
+    ((cb!=null && ca!=null && cb>0)? ' ('+cgSigned((ca/cb-1)*100, 1)+'%)' : '')+'</span>';
+  return '<details class="cg-sku" data-sku="'+esc(sku)+'"'+(open? ' open' : '')+'><summary><b>'+esc(sku)+'</b> '+esc(p.name||'')+cost+
+    (bad? '<span class="cg-flag">יש מחיר שלא ניתן לשמור</span>' : '')+'</summary>'+
+    '<table class="cg-t"><thead><tr><th>מחירון</th><th>היום</th><th class="cg-k">אם שומרים מחיר</th><th class="cg-o">אם דורסים מחיר</th></tr></thead>'+
+    '<tbody>'+body+'</tbody></table></details>';
+}
+function cgAsk(title, skus, B, A, first){
+  const plan = cgPlan(B, skus), K = plan.keep, nW = plan.writes.length;
+  plan.undo();
+  const canKeep = nW > 0;
+  const auto = window.PRC_CG_AUTO;
+  if(auto==='keep' || auto==='over') return Promise.resolve((auto==='keep' && canKeep)? 'keep' : 'over');
+  let minK = null, nBad = 0;
+  const rank = {};
+  skus.forEach(sku=>{
+    let lo = null, bad = false;
+    cgGroups(sku).forEach(g=>{
+      const k = K[sku][g], b = B[sku].g[g];
+      if(b.ex!=null && !k.kept) bad = true;
+      if(k.mg!=null && (lo==null || k.mg<lo)) lo = k.mg;
+    });
+    if(bad) nBad++;
+    if(lo!=null && (minK==null || lo<minK)) minK = lo;
+    rank[sku] = (sku===first? -2 : (bad? -1 : (lo==null? 9 : lo)));
+  });
+  const list = skus.slice().sort((x, y)=> rank[x]-rank[y] || String(x).localeCompare(String(y)));
+  const shown = list.slice(0, CG_MAX);
+  let d = document.getElementById('cgModal');
+  if(!d){
+    d = document.createElement('div');
+    d.id = 'cgModal'; d.className = 'modal modal-over hidden'; d.dataset.must = '1';
+    document.body.insertBefore(d, document.body.firstChild);
+  }
+  d.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cg-ttl" data-c="'+(canKeep? 'keep' : 'over')+'">'+
+    '<h3 id="cg-ttl">השינוי מזיז מחירים</h3>'+
+    '<div class="cg-sub">'+esc(title)+' · '+(skus.length===1? 'מק״ט אחד מושפע' : fmt(skus.length, 0)+' מק״טים מושפעים')+
+      (skus.length>1 && minK!=null? ' · שולי הרווח הנמוכים ביותר אם שומרים מחיר: <b class="cg-m '+(mgLevel(minK)||'')+'">'+pc(minK)+'</b>' : '')+
+      (nBad? ' · <span class="cg-flag">ב-'+fmt(nBad, 0)+' מק״טים יש מחיר שלא ניתן לשמור</span>' : '')+'</div>'+
+    '<div class="cg-opts" role="radiogroup" aria-label="מה לעשות עם המחיר">'+
+      '<label class="cg-opt'+(canKeep? '' : ' off')+'" data-o="keep"><input type="radio" name="cg-c" value="keep"'+(canKeep? ' checked' : ' disabled')+'> <b>לשמור מחיר</b>'+
+        '<small>'+(canKeep? 'המחירים נשארים, שולי הרווח מתעדכנים' : 'אי אפשר — המחיר הקודם אינו מעל העלות החדשה')+'</small></label>'+
+      '<label class="cg-opt" data-o="over"><input type="radio" name="cg-c" value="over"'+(canKeep? '' : ' checked')+'> <b>לדרוס מחיר</b>'+
+        '<small>שולי הרווח נשארים, המחירים מחושבים מחדש</small></label>'+
+    '</div>'+
+    '<div class="cg-list">'+shown.map((sku, i)=>cgSkuHtml(sku, B, A, K, list.length<=3 || i===0)).join('')+
+      (list.length>shown.length? '<div class="cg-more">מוצגים '+fmt(shown.length, 0)+' מתוך '+fmt(list.length, 0)+' מק״טים. ההכרעה חלה על כולם.</div>' : '')+'</div>'+
+    '<div class="cg-note" id="cg-note"></div>'+
+    '<div class="actions"><button type="button" class="btn" id="cg-go"></button><button type="button" class="ghost" id="cg-cancel">ביטול השינוי</button></div>'+
+  '</div>';
+  const sheet = d.querySelector('.sheet'), go = d.querySelector('#cg-go'), note = d.querySelector('#cg-note');
+  const paint = ()=>{
+    const k = sheet.dataset.c==='keep';
+    d.querySelectorAll('.cg-opt').forEach(o=>o.classList.toggle('on', o.dataset.o===sheet.dataset.c));
+    go.textContent = k? 'שמירה — המחיר נשאר' : 'שמירה — המחיר מתעדכן';
+    note.textContent = k
+      ? 'מה יישמר: השינוי, ושולי רווח ידניים ב-'+fmt(nW, 0)+(nW===1? ' תא (מק״ט במחירון).' : ' תאים (מק״ט במחירון).')+' אחוזי ההנחה אינם משתנים.'+(nBad? ' מחיר שלא ניתן לשמור יחושב מחדש.' : '')
+      : 'מה יישמר: השינוי בלבד. שולי הרווח וההנחות אינם משתנים, והמחירים מחושבים מחדש.';
+  };
+  d.querySelectorAll('input[name="cg-c"]').forEach(r=>{ r.onchange = ()=>{ if(r.checked){ sheet.dataset.c = r.value; paint(); } }; });
+  paint();
+  return new Promise(resolve=>{
+    let done = false;
+    const end = v=>{ if(done) return; done = true; d.classList.add('hidden'); d.innerHTML = ''; resolve(v); };
+    go.onclick = ()=> end(sheet.dataset.c==='keep'? 'keep' : 'over');
+    d.querySelector('#cg-cancel').onclick = ()=> end(null);
+    d.classList.remove('hidden');
+    setTimeout(()=>{ try{ go.focus(); }catch(_e){} }, 30);
+  });
+}
+async function cgKeep(B, skus){
+  const plan = cgPlan(B, skus);
+  if(!plan.writes.length) return;
+  renderBody();
+  const by = finMe(), at = finNowIso();
+  const rows = plan.writes.map(w=>({ partname:w.sku, grp:w.g, margin:w.m, updated_by:by, updated_at:at }));
+  const n = new Set(plan.writes.map(w=>w.sku)).size;
+  for(let i=0; i<rows.length; i+=400){
+    const part = rows.slice(i, i+400), last = (i+400 >= rows.length);
+    const ok = await dbw(()=>O().from('prc_overrides').upsert(part, {onConflict:'partname,grp'}),
+      last? ('המחיר נשמר · שולי הרווח עודכנו ב-'+(n===1? 'מק״ט אחד' : fmt(n, 0)+' מק״טים')) : null);
+    if(!ok) return;
+  }
+}
+async function cgRevert(name, a){
+  try{ await prcLoad(true); }catch(_e){ toast('הטעינה מחדש נכשלה — יש לרענן את הדף'); }
+  fillCatFilter(); renderPrcInner();
+  toast('השינוי בוטל — לא נשמר דבר');
+  if(name==='saveEdit' && a && a[0] && byy[a[0]]) PV.edCard(a[0]);
+}
+const CG_ORIG = {};
+async function cgRun(name, self, args){
+  const orig = CG_ORIG[name];
+  if(CG_CAP) return orig.apply(self, args);
+  if(CG_BUSY){ toast('יש שינוי שממתין להכרעה'); return; }
+  const B = cgSnap();
+  const cap = CG_CAP = { q:[] };
+  let ret;
+  try{ ret = await orig.apply(self, args); } finally { CG_CAP = null; }
+  if(!cap.q.length) return ret;
+  const A = cgSnap();
+  const skus = cgMoved(B, A);
+  let choice = 'over';
+  if(skus.length){
+    CG_BUSY = true;
+    try{ choice = await cgAsk(cgTitle(name, args), skus, B, A, args[0]); } finally { CG_BUSY = false; }
+    if(choice==null){ await cgRevert(name, args); return; }
+  }
+  for(let i=0; i<cap.q.length; i++){ if(!(await dbw(cap.q[i].fn, cap.q[i].okMsg))) return ret; }
+  if(choice==='keep') await cgKeep(B, skus);
+  return ret;
+}
+CG_GATED.forEach(n=>{
+  CG_ORIG[n] = PV[n];
+  PV[n] = function(){ return cgRun(n, this, Array.prototype.slice.call(arguments)); };
+});
+
 PV.setG = async (i, v) => {
   if(!prcEdit()) return noEdit();
   const g = DATA.groups[i]; if(!g) return;
