@@ -805,6 +805,9 @@
   .gs-row.nolink{ cursor:default; opacity:.7 }
   .gs-row b{ display:block; font-size:var(--fs-md); color:var(--ink-1); font-weight:700 }
   .gs-row .gs-sub{ font-size:var(--fs-sm); color:var(--ink-3); margin-top:1px }
+  /* 7.126.0 cucont — טלפון · דוא"ל בשורת איש קשר */
+  .gs-row .gs-cnt{ display:flex; flex-wrap:wrap; gap:var(--sp-1); font-size:var(--fs-sm); color:var(--ink-2); margin-top:1px }
+  .gs-row .gs-cnt .gs-dot{ color:var(--ink-3) }
   .gs-row mark{ background:#fde68a; color:inherit; border-radius:3px; padding:0 1px }
   .gs-tags{ margin-top:var(--sp-1); display:flex; flex-wrap:wrap; gap:var(--sp-1) }
   .gs-tag{ font-size:var(--fs-2xs); border-radius:var(--r-pill); padding:1px 8px; background:var(--bg-muted); color:var(--ink-2); unicode-bidi:isolate }
@@ -859,6 +862,19 @@
     .csite-cd{ font-weight:400; color:#6366f1; font-size:var(--fs-sm); margin-inline-start:var(--sp-1); }
     .csite-ad{ color:var(--ink-2); text-align:end; font-size:var(--fs-md); }
     .csite-no{ color:var(--warn-ink); font-size:var(--fs-sm); font-weight:600; }
+    /* 7.126.0 cucont — אנשי הקשר בכרטיס הלקוח: שם · טלפון · דוא"ל באותן עמודות לכל השורות. */
+    .cuct-row{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.3fr); gap:var(--sp-2h);
+               align-items:center; padding:var(--sp-2) 0; border-bottom:1px solid var(--line); font-size:var(--fs-md); }
+    .cuct-row:last-child{ border-bottom:0; }
+    .cuct-nm b{ color:var(--ink-1); font-weight:700; }
+    .cuct-role{ display:block; color:var(--ink-3); font-size:var(--fs-sm); }
+    .cuct-ph{ color:var(--ink-1); }
+    .cuct-ph .ph-group{ margin-inline-start:var(--sp-1); }
+    .cuct-em{ color:var(--ink-2); overflow-wrap:anywhere; text-align:start; }
+    .cuct-no, .cuct-op{ color:var(--ink-3); font-size:var(--fs-sm); }
+    .cuct-op{ display:block; }
+    .cuct-none{ color:var(--ink-3); font-size:var(--fs-sm); padding:var(--sp-1) 0; }
+    @media (max-width:759.98px){ .cuct-row{ grid-template-columns:minmax(0,1fr); gap:var(--sp-1); } }
     /* כוכבית שדה חובה (6.82.0). מחלקה חדשה — לא .note, שהיא קופסת
        הודעה בגובה 39px ומקפיצה את התווית. */
     .req{ color:var(--red); font-weight:800; margin-inline-start:var(--sp-0h); }
@@ -5013,7 +5029,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.125.0</div>
+      <div class="ver">גרסה 7.126.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5170,7 +5186,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="costgate-2026-12-17a">גרסה 7.125.0</div>
+    <div class="side-foot" title="cucont-2026-12-20a">גרסה 7.126.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -18188,7 +18204,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'costgate-2026-12-17a';
+const BUILD_ID = 'cucont-2026-12-20a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -31993,6 +32009,24 @@ function renderCustomers(){
   const list=base;
   paintKeep('#customers-list', wideScreen() ? custTable(list) : capped(list, custRow, crmEmptyMsg('לקוחות')));
 }
+/* 7.126.0 cucont — רומן (20/12/2026): "גם אימייל וגם טלפון בצורה מסודרת של כל האנשי קשר ורצוי מעל משימות ופגישות".
+   עד כאן השורה הייתה `phone || email` — למי שיש טלפון המייל לא הוצג כלל. הדוא"ל טקסט (אין mailto בקוד — סינק href
+   חדש מחייב את xsstest). ראשי קודם, ואז לפי שם. */
+function cuContsHtml(list){
+  const L = (list||[]).slice().sort((a,b)=> (b.is_primary?1:0)-(a.is_primary?1:0)
+    || String(a.full_name||'').localeCompare(String(b.full_name||''), 'he'));
+  if(!L.length) return '<div class="cuct-none">אין אנשי קשר</div>';
+  return L.map(p=>{
+    const ph = String(p.phone||'').trim(), op = String(p.office_phone||'').trim(), em = String(p.email||'').trim();
+    return `<div class="cuct-row">`
+      + `<div class="cuct-nm"><b>${esc(p.full_name||'ללא שם')}</b>${p.is_primary?'<span class="csite-main">ראשי</span>':''}`
+      + `${p.role?`<span class="cuct-role">${esc(p.role)}</span>`:''}</div>`
+      + `<div class="cuct-ph">${ph?`<span dir="ltr">${esc(ph)}</span>${phBtns(ph)}`:'<span class="cuct-no">אין טלפון</span>'}`
+      + `${op && op!==ph?`<span class="cuct-op">משרד <span dir="ltr">${esc(op)}</span></span>`:''}</div>`
+      + `<div class="cuct-em">${em?`<span dir="ltr">${esc(em)}</span>`:'<span class="cuct-no">אין דוא"ל</span>'}</div>`
+      + `</div>`;
+  }).join('');
+}
 window.openCust = async (id)=>{
   /* 6.189.0 — עד כאן ההגנה היחידה הייתה ש-CUSTS ריק ל-RLS. שער מפורש. */
   if(!window.canView('crm.customers')) return;
@@ -32054,6 +32088,9 @@ window.openCust = async (id)=>{
       <div class="span2"><label>כתובת</label>${roIn([c.address,c.city].filter(Boolean).join(', ') + (c.region ? ' · אזור ' + c.region : ''))}</div>
       ${c.logistics_notes?`<div class="span4"><div class="note">לוגיסטיקה: ${esc(c.logistics_notes)}</div></div>`:''}
 
+      <div class="form-sep">אנשי קשר (${(contacts||[]).length})</div>
+      <div class="span4" id="cu-conts">${cuContsHtml(contacts)}</div>
+
       <div class="form-sep">משימות ופגישות</div>
       <div class="span4">${lbTmBlock(cuTasks, cuMeets, cuTmActs(id))}</div>
     </div>
@@ -32073,10 +32110,6 @@ window.openCust = async (id)=>{
 
     ${ordOpen.length?`<section class="ob-card"><h2 class="sec">הזמנות פתוחות (${ordOpen.length})</h2>${ordOpen.map(ordRow).join('')}</section>`:''}
     ${cs.length?`<section class="ob-card"><h2 class="sec">קריאות שירות (${cs.length})</h2>${cs.slice(0,15).map(s=>`<div class="row" style="cursor:pointer" onclick="goCard(()=>openScall('${jsq(s.id)}'))"><span class="k">${esc(s.call_number||'')}${s.opened_date?' · '+fmtD(s.opened_date):''}${s.product?' · '+esc(String(s.product).slice(0,26)):''}</span><span class="v"><span class="pill ${scStClass(s.status)}">${esc(s.status||'—')}</span></span></div>`).join('')}</section>`:''}
-
-    <section class="ob-card"><h2 class="sec">אנשי קשר (${(contacts||[]).length})</h2>
-      ${(contacts||[]).map(p=>`<div class="row"><span class="k">${esc(p.full_name)}</span><span class="v">${esc(p.phone||p.email||'—')}</span></div>`).join('')||'<div class="empty" style="padding:var(--sp-2h)">אין אנשי קשר</div>'}
-    </section>
 
     ${ss.length?`<section class="ob-card"><h2 class="sec">אתרי הלקוח (${ss.length})</h2>${ss.map(s=>{
         const ad = siteAddr(s);
@@ -47129,6 +47162,18 @@ boot();
   }
 
   /* הדגשת הקטע שהתאים. הבריחה נעשית לפני ההזרקה, ולכן ה-mark אינו נתיב הזרקה. */
+  /* 7.126.0 cucont — רומן (20/12/2026): טלפון ודוא"ל גם בשורת איש קשר בחיפוש. מ-CONTS (phone,email נטענים בכניסה);
+     לא נמצא שם ⇒ בלי השורה, כמו קודם. השרת (core.gs_related) לא שונה. */
+  function gsContLine(r, q){
+    if(!r || r.entity_type !== 'contact') return '';
+    var src = (typeof CONTS !== 'undefined' ? CONTS : []), k = null;
+    for(var i=0;i<src.length;i++){ if(src[i].id === r.entity_id){ k = src[i]; break; } }
+    if(!k) return '';
+    var ph = String(k.phone || '').trim(), em = String(k.email || '').trim();
+    if(!ph && !em) return '';
+    return '<div class="gs-cnt">' + (ph ? '<span dir="ltr">' + gsMark(ph, q) + '</span>' : '') +
+           (ph && em ? '<span class="gs-dot">·</span>' : '') + (em ? '<span dir="ltr">' + gsMark(em, q) + '</span>' : '') + '</div>';
+  }
   function gsMark(txt, q){
     var s = esc(String(txt == null ? '' : txt));
     var needle = String(q || '').trim();
@@ -47213,7 +47258,7 @@ boot();
         h += '<button type="button" class="gs-row' + (linked ? '' : ' nolink') + '" data-i="' + it.i + '"' +
              (linked ? ' onclick="GS.pick(' + it.i + ')"' : ' disabled aria-disabled="true"') + '>' +
              '<b>' + gsMark(r.title, q) + '</b>' +
-             (r.subtitle ? '<div class="gs-sub">' + gsMark(r.subtitle, q) + '</div>' : '') +
+             (r.subtitle ? '<div class="gs-sub">' + gsMark(r.subtitle, q) + '</div>' : '') + gsContLine(r, q) +
              '<div class="gs-tags">' + tags + '</div></button>';
         n++;
       });
@@ -47314,7 +47359,7 @@ boot();
           if(!linked) tags += '<span class="gs-tag" title="אין לך הרשאה לפתוח את הכרטיס של הרשומה הזו">אין הרשאה</span>';
           h += '<button type="button" class="gs-row' + (linked ? '' : ' nolink') + '" data-r="' + it.i + '"' +
                (linked ? ' onclick="GS.pickRel(+this.dataset.r)"' : ' disabled aria-disabled="true"') + '>' +
-               '<b>' + esc(r.title || '') + '</b>' + (r.subtitle ? '<div class="gs-sub">' + esc(r.subtitle) + '</div>' : '') +
+               '<b>' + esc(r.title || '') + '</b>' + (r.subtitle ? '<div class="gs-sub">' + esc(r.subtitle) + '</div>' : '') + gsContLine(r, '') +
                (tags ? '<div class="gs-tags">' + tags + '</div>' : '') + '</button>';
         });
         h += '</div>';
