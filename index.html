@@ -5035,7 +5035,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.127.0</div>
+      <div class="ver">גרסה 7.127.1</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5151,8 +5151,8 @@ tr.lb-on td{ background-color:#eef5fd !important; }
         <button data-view="calls"  onclick="gotoLogi('calls')">קריאות שירות</button>
         <button data-view="cal"    onclick="gotoLogi('cal')">לוח שנה</button>
         <!-- 7.127.0 — בונוסים לטכנאים (רומן, 20/12/2026). מסכים אמיתיים (data-tab), לא תצוגות של הלוגיסטיקה -->
-        <button data-tab="tbon" onclick="gotoTab('tbon')">בונוסים לטכנאים</button>
-        <button data-tab="tbmy" onclick="gotoTab('tbmy')">הבונוסים שלי</button>
+        <button data-tab="tbon" onclick="gotoTab('tbon')">עמלות התקנה וסבלות</button>
+        <button data-tab="tbmy" onclick="gotoTab('tbmy')">עמלות שלי</button>
       </div>
     </div>
     <!-- מסמכים / מק״טים — "ממתינים לחתימה", "נחתמו", "תצוגות שמורות" הם פילטרים על
@@ -5195,7 +5195,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="tbonus-2026-12-21a">גרסה 7.127.0</div>
+    <div class="side-foot" title="tbcomm-2026-12-21a">גרסה 7.127.1</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -18244,7 +18244,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'tbonus-2026-12-21a';
+const BUILD_ID = 'tbcomm-2026-12-21a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -44492,6 +44492,10 @@ window.rrEditName = async function(order, ev){
    🔴 אין from() על ord.tb_* / ord.order_item_prices — אין להן GRANT ל-authenticated (מחיר שורה הוא מידע מסחרי). */
 const TB_CSS = `
 #tab-tbon .tb-bar, #tab-tbmy .tb-bar{ display:flex; gap:var(--sp-2); align-items:center; flex-wrap:wrap; margin:0 0 var(--sp-3); }
+/* 7.127.1 — בלי גלילה פנימית: הכלל הגלובלי .tbl-wrap:has(> table.tbl){max-height:calc(100vh - 215px)} יצר גלילה בתוך גלילה */
+#tab-tbon .tbl-wrap:has(> table.tbl), #tab-tbmy .tbl-wrap:has(> table.tbl){ max-height:none; }
+.tb-elig{ display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:var(--sp-1) var(--sp-3); margin:0 0 var(--sp-3); }
+.tb-elig label{ display:flex; gap:var(--sp-1h); align-items:center; font-size:var(--fs-md); cursor:pointer; }
 #tab-tbon .tb-flt{ display:contents; }
 #tab-tbon .tb-flt.hidden{ display:none; }
 #tab-tbon .tb-dl{ display:inline-flex; align-items:center; gap:var(--sp-1h); font-size:var(--fs-sm); color:var(--ink-2); font-weight:600; white-space:nowrap; }
@@ -44564,13 +44568,22 @@ const TB_CSS = `
 .tb-ordblk{ margin-top:var(--sp-4); padding:var(--sp-3); border:1px solid var(--line); border-radius:var(--r-lg); background-color:var(--bg-subtle); }
 .tb-ordblk .tb-oh{ font-weight:800; font-size:var(--fs-md); margin-bottom:var(--sp-2); display:flex; gap:var(--sp-2); align-items:center; flex-wrap:wrap; }
 .tb-ordblk .tb-oh .ghost{ margin-inline-start:auto; }
-#tab-tbmy .tb-mchips{ display:flex; gap:var(--sp-1h); flex-wrap:wrap; margin:0 0 var(--sp-3); }
-#tab-tbmy .tb-mchips .chip{ cursor:pointer; }
-#tab-tbmy .tb-mrow{ background-color:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:var(--sp-2h) var(--sp-3);
-  margin:0 0 var(--sp-2); display:grid; grid-template-columns:1fr auto; gap:var(--sp-1) var(--sp-3); align-items:center; }
-#tab-tbmy .tb-mrow .tb-mc{ font-weight:700; }
-#tab-tbmy .tb-mrow .tb-md{ font-size:var(--fs-sm); color:var(--ink-3); }
-#tab-tbmy .tb-mrow .tb-mt{ font-weight:800; font-size:var(--fs-lg); text-align:left; font-variant-numeric:tabular-nums; }
+/* 7.127.1 — "העמלות שלי": עמודה צרה, רשימה אחת עם קווים — הלקוח והסכום קרובים (רומן: "השורות מאוד ארוכות") */
+#tbm-body{ max-width:560px; }
+#tab-tbmy .tb-mhd{ display:flex; align-items:center; justify-content:space-between; gap:var(--sp-2); margin:0 0 var(--sp-3); }
+#tab-tbmy .tb-mhd .tb-h{ margin:0; }
+#tab-tbmy .tb-mhd select{ width:auto; min-height:var(--ctl-h-md); padding:var(--sp-1) var(--sp-2); border:1px solid var(--field-bd); border-radius:var(--r-md);
+  font:inherit; font-size:var(--fs-md); background-color:#fff; }
+#tab-tbmy .tb-msum{ background-color:#fff; border:1px solid var(--line); border-radius:var(--r-lg); padding:var(--sp-3); margin:0 0 var(--sp-3); }
+#tab-tbmy .tb-msum b{ display:block; font-size:var(--fs-xl); font-weight:800; font-variant-numeric:tabular-nums; }
+#tab-tbmy .tb-msum span{ font-size:var(--fs-sm); color:var(--ink-3); }
+#tab-tbmy .tb-mlist{ background-color:#fff; border:1px solid var(--line); border-radius:var(--r-lg); }
+#tab-tbmy .tb-mrow{ display:grid; grid-template-columns:1fr auto; gap:var(--sp-1) var(--sp-3); align-items:center; padding:var(--sp-2) var(--sp-3);
+  border-bottom:1px solid var(--line-soft); }
+#tab-tbmy .tb-mrow:last-child{ border-bottom:0; }
+#tab-tbmy .tb-mrow .tb-mc{ font-weight:600; }
+#tab-tbmy .tb-mrow .tb-md{ font-size:var(--fs-xs); color:var(--ink-3); }
+#tab-tbmy .tb-mrow .tb-mt{ font-weight:700; text-align:left; font-variant-numeric:tabular-nums; }
 #tab-tbmy .tb-mrow .tb-ms{ font-size:var(--fs-xs); color:var(--ink-3); text-align:left; }
 #tab-tbmy details.tb-how{ background-color:var(--bg-muted); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--sp-2h) var(--sp-3);
   margin:var(--sp-3) 0; font-size:var(--fs-sm); line-height:1.7; color:var(--ink-2); }
@@ -44591,15 +44604,13 @@ function tbInjectCss(){
 }
 /* ההסבר לכל חריג — אותם קודים ש-ord.tb_recalc_order כותב ל-exceptions */
 const TB_EXC = {
-  cancelled:'ההזמנה בוטלה', not_completed:'התאריך עבר וההזמנה לא סומנה כהושלמה ולא סופקה בפריוריטי',
-  missing_price:'חסר מחיר של שורת השירות מפריוריטי', negative:'סכום שלילי או זיכוי', no_schedule:'אין שיבוץ צוות ביום העבודה',
-  contractor_team:'צוות קבלן — לבדוק מי ביצע', multi_visit:'כמה ימים או השלמה בהרכב צוות שונה — לבדוק מי ביצע',
-  zero_amount:'שורת השירות בסכום 0', no_performers:'יש סכום ואין מבצעים', unknown_eligibility:'עובד בלי הגדרת זכאות',
-  changed_after_approval:'נתוני ההזמנה השתנו אחרי האישור'
+  cancelled:'בוטלה', not_completed:'לא הושלמה', missing_price:'חסר מחיר', negative:'זיכוי', no_schedule:'אין שיבוץ',
+  contractor_team:'צוות קבלן', multi_visit:'כמה ביקורים', zero_amount:'סכום 0', no_performers:'אין מבצעים',
+  unknown_eligibility:'עובד לא מוגדר', changed_after_approval:'השתנתה אחרי אישור'
 };
 const TB_ST_CLS = { 'ממתין לאישור':'pend', 'דורש בדיקה':'rev', 'מאושר':'ok', 'היסטוריה מיובאת':'hist', 'בוטל':'void' };
 const TB_STATUSES = ['ממתין לאישור','דורש בדיקה','מאושר','היסטוריה מיובאת','חודש נעול','בוטל'];
-const TB_MODE_HE = { paid:'מקבל בונוס', share_only:'נספר בחלוקה, בלי תשלום', none:'לא משתתף' };
+const TB_MODE_HE = { paid:'משתתף', share_only:'נספר בלי תשלום', none:'לא משתתף' };
 const TB_COMP_HE = { haul:'סבלות', inst:'התקנה' };
 let TB = { from:'', to:'', prof:'', st:'', q:'', view:'report', data:null, err:'', seq:0, sel:new Set(), open:null, job:null, jobErr:'', set:null, setErr:'', edit:null, busy:false };
 const tbMoney = v => spiMoney(v == null ? 0 : v);
@@ -44625,12 +44636,12 @@ function tbAmt(j, comp){
   const bonus = Number(j[comp + '_bonus'] || 0), ov = j[comp + '_override'], base = ov != null ? ov : j[comp + '_base'], rate = j[comp + '_rate'];
   if(j.source === 'excel') return bonus ? '<div class="tb-amt"><b>' + tbMoney(bonus) + '</b></div>' : '—';
   if(!bonus && !Number(base || 0)) return '—';
-  return '<div class="tb-amt"><b>' + tbMoney(bonus) + '</b><small>' + (ov != null ? 'בסיס ידני ' : 'מתוך ') + tbMoney(base) + (rate != null && Number(rate) !== 100 ? ' · ' + Number(rate) + '%' : '') + '</small></div>';
+  return '<div class="tb-amt"><b>' + tbMoney(bonus) + '</b>' + (ov != null ? '<small>ידני</small>' : '') + '</div>';
 }
 window.tbOrd = (num, ev) => {
   if(ev) ev.stopPropagation();
   const o = (typeof ORDS !== 'undefined' && ORDS || []).find(x => x.order_number === num);
-  if(!o){ toast('ההזמנה אינה זמינה במסך — ייתכן שאינה בטווח שנטען'); return; }
+  if(!o){ toast('ההזמנה לא נטענה במסך'); return; }
   openOrd(o.id, 'logi');
 };
 function tbOrdLink(num){
@@ -44649,9 +44660,9 @@ function tbBarInit(){
     +   '<label class="tb-dl">עד<input type="date" id="tb-to"></label>'
     +   '<select id="tb-prof" aria-label="עובד"><option value="">כל העובדים</option></select>'
     +   '<select id="tb-st" aria-label="סטטוס"><option value="">כל הסטטוסים</option>' + TB_STATUSES.map(s => '<option>' + esc(s) + '</option>').join('') + '</select>'
-    +   '<input id="tb-q" class="tb-q" type="search" placeholder="חיפוש — הזמנה או לקוח" aria-label="חיפוש">'
+    +   '<input id="tb-q" class="tb-q" type="search" placeholder="הזמנה או לקוח" aria-label="חיפוש">'
     +   '<span class="tb-sp"></span>'
-    +   '<button type="button" class="ghost tb-ed" id="tb-sync" onclick="tbSync()" title="משיכת מחירי שורות השירות מפריוריטי וחישוב מחדש">עדכון מפריוריטי</button>'
+    +   '<button type="button" class="ghost tb-ed" id="tb-sync" onclick="tbSync()">עדכון מפריוריטי</button>'
     +   '<button type="button" class="ghost tb-ex" onclick="tbXlsx()">ייצוא לאקסל</button>'
     +   '<button type="button" class="ghost tb-ex" onclick="tbPrint()">הדפסה</button>'
     + '</span>';
@@ -44711,7 +44722,7 @@ function tbPaint(){
   tbBarSync();
   if(TB.view === 'settings') return;
   if(TB.open != null){ if(tiles) tiles.innerHTML = ''; if(note) note.innerHTML = ''; b.innerHTML = tbCardHtml(); return; }
-  if(note) note.innerHTML = TB.err ? '<div class="tb-warn">לא ניתן לטעון את הבונוסים: ' + esc(TB.err) + '</div>' : '';
+  if(note) note.innerHTML = TB.err ? '<div class="tb-warn">שגיאה בטעינה: ' + esc(TB.err) + '</div>' : '';
   const d = TB.data; if(!d){ b.innerHTML = ''; if(tiles) tiles.innerHTML = ''; return; }
   tbTiles();
   b.innerHTML = tbMonthsNote() + tbWorkersHtml() + tbJobsHtml();
@@ -44719,32 +44730,32 @@ function tbPaint(){
 function tbTiles(){
   const el = $('#tb-tiles'); if(!el) return;
   const s = (TB.data && TB.data.summary) || {};
-  const t = (k, cls, n, lab, a, tip) => '<button type="button" class="payt ' + cls + (k && TB.st === k ? ' active' : '') + '" title="' + esc(tip) + '"'
+  const t = (k, cls, n, lab, a) => '<button type="button" class="payt ' + cls + (k && TB.st === k ? ' active' : '') + '"'
     + ' onclick="tbSetSt(\'' + (k || '') + '\')"><span class="payt-n">' + n + '</span><span class="payt-l">' + esc(lab) + '</span><span class="payt-a">' + a + '</span></button>';
-  el.innerHTML = t('', 'payt-open', tbMoney(s.total), 'סה״כ בונוסים בטווח', (s.jobs || 0) + ' עבודות', 'סבלות + התקנה, לכל העובדים שמקבלים בונוס (בלי עבודות שבוטלו)')
-    + t('', 'payt-open', tbMoney(s.haul), 'סבלות', '100% מהסכום', 'שורת 012 — כל הסכום מתחלק בין המבצעים')
-    + t('', 'payt-open', tbMoney(s.inst), 'התקנה', '7.5% מהסכום', 'שורת IN-2 — 7.5% מהסכום מתחלקים בין המבצעים')
-    + t('מאושר', 'payt-open', tbMoney(s.approved), 'מאושר', 'כולל היסטוריה', 'עבודות שאושרו, והיסטוריה מהאקסל')
-    + t('ממתין לאישור', 'payt-week', tbMoney(s.pending), 'ממתין לאישור', 'כולל חריגים', 'עבודות שטרם אושרו')
-    + t('דורש בדיקה', 'payt-late', String(s.exceptions || 0), 'חריגים לבדיקה', 'לא מאושרים אוטומטית', 'עבודות שדורשות החלטה — לא מאושרות במרוכז');
+  el.innerHTML = t('', 'payt-open', tbMoney(s.total), 'סה״כ', (s.jobs || 0) + ' עבודות')
+    + t('', 'payt-open', tbMoney(s.haul), 'סבלות', '')
+    + t('', 'payt-open', tbMoney(s.inst), 'התקנה', '')
+    + t('מאושר', 'payt-open', tbMoney(s.approved), 'מאושר', '')
+    + t('ממתין לאישור', 'payt-week', tbMoney(s.pending), 'ממתין לאישור', '')
+    + t('דורש בדיקה', 'payt-late', String(s.exceptions || 0), 'לבדיקה', '');
 }
 function tbMonthsNote(){
   const ms = (TB.data && TB.data.months) || [];
   const lk = ms.filter(m => m.status === 'locked').map(m => tbMonthHe(m.month)), hs = ms.filter(m => m.status === 'history').map(m => tbMonthHe(m.month));
   let h = '';
-  if(hs.length) h += '<div class="tb-info">היסטוריה מיובאת מהאקסל (' + esc(hs.join(' · ')) + '): התוצאות כפי שחושבו באקסל, בלי חישוב מחדש. אינה מעידה שהסכום שולם.</div>';
-  if(lk.length) h += '<div class="tb-info">חודש נעול (' + esc(lk.join(' · ')) + '): אין בו שינוי אוטומטי וידני.</div>';
+  if(hs.length) h += '<div class="tb-info">היסטוריה מהאקסל: ' + esc(hs.join(' · ')) + '</div>';
+  if(lk.length) h += '<div class="tb-info">נעול: ' + esc(lk.join(' · ')) + '</div>';
   return h;
 }
 function tbWorkersHtml(){
   const ws = ((TB.data && TB.data.workers) || []).slice().sort((a, b) => Number(b.total || 0) - Number(a.total || 0) || String(a.label).localeCompare(String(b.label), 'he'));
   if(!ws.length) return '';
   const tot = k => ws.reduce((s, w) => s + Number(w[k] || 0), 0);
-  return '<h3 class="tb-h">סיכום לפי עובד <small>לחיצה על עובד מסננת את העבודות שלו</small></h3>'
+  return '<h3 class="tb-h">לפי עובד</h3>'
     + '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>עובד</th><th>עבודות</th><th class="num">סבלות</th><th class="num">התקנה</th><th class="num">סה״כ</th><th class="num">מאושר</th><th class="num">ממתין</th></tr></thead><tbody>'
     + ws.map(w => { const k = w.profile_id || w.member_id || '';
         return '<tr class="tb-wrow' + (k && k === TB.prof ? ' on' : '') + '"' + (k ? ' onclick="tbSetProf(\'' + jsq(k) + '\')"' : '') + '><td><b>' + esc(w.label) + '</b>'
-          + (w.share_only ? ' <span class="tb-st hist" title="נספר בחלוקה ואינו מקבל תשלום">חלוקה בלבד</span>' : '') + '</td><td>' + (w.jobs || 0) + '</td>'
+          + (w.share_only ? ' <span class="tb-st hist">בלי תשלום</span>' : '') + '</td><td>' + (w.jobs || 0) + '</td>'
           + '<td class="num">' + tbMoney(w.haul) + '</td><td class="num">' + tbMoney(w.inst) + '</td><td class="num"><b>' + tbMoney(w.total) + '</b></td>'
           + '<td class="num">' + tbMoney(w.approved) + '</td><td class="num">' + tbMoney(w.pending) + '</td></tr>'; }).join('')
     + '</tbody><tfoot><tr><td>סה״כ</td><td></td><td class="num">' + tbMoney(tot('haul')) + '</td><td class="num">' + tbMoney(tot('inst')) + '</td><td class="num">' + tbMoney(tot('total'))
@@ -44753,21 +44764,19 @@ function tbWorkersHtml(){
 function tbCanSel(j){ return !!(TB.data && TB.data.can_edit) && j.source === 'auto' && j.status === 'ממתין לאישור' && j.month_status === 'open' && !(j.exceptions || []).length; }
 function tbJobsHtml(){
   const js = (TB.data && TB.data.jobs) || [];
-  if(!js.length) return '<h3 class="tb-h">עבודות</h3><div class="tb-info">אין עבודות בטווח ובסינון שנבחרו.</div>';
+  if(!js.length) return '<h3 class="tb-h">עבודות</h3><div class="tb-info">אין עבודות.</div>';
   const ed = !!(TB.data && TB.data.can_edit), selectable = js.filter(tbCanSel);
-  const head = '<thead><tr>' + (ed ? '<th></th>' : '') + '<th>תאריך</th><th>הזמנה</th><th>לקוח</th><th>צוות</th><th>סבלות</th><th>התקנה</th><th>משתתפים</th><th>סטטוס</th></tr></thead>';
+  const head = '<thead><tr>' + (ed ? '<th></th>' : '') + '<th>תאריך</th><th>הזמנה</th><th>לקוח</th><th>סבלות</th><th>התקנה</th><th>משתתפים</th><th>סטטוס</th></tr></thead>';
   const body = js.map(j => '<tr class="tb-row" onclick="tbOpen(' + Number(j.id) + ')">'
     + (ed ? '<td onclick="event.stopPropagation()">' + (tbCanSel(j) ? '<input type="checkbox" class="tb-sel" aria-label="סימון לאישור" data-id="' + Number(j.id) + '"' + (TB.sel.has(Number(j.id)) ? ' checked' : '') + ' onchange="tbSelOne(this)">' : '') + '</td>' : '')
     + '<td>' + tbDate(j.work_date) + '</td>'
     + '<td>' + (j.source === 'excel' ? '<span class="tb-st hist">אקסל</span>' : tbOrdLink(j.order_number)) + '</td>'
     + '<td>' + esc(j.customer_name || '') + '</td>'
-    + '<td>' + esc(j.team_label || '') + '</td>'
     + '<td>' + tbAmt(j, 'haul') + '</td><td>' + tbAmt(j, 'inst') + '</td>'
     + '<td>' + tbPpHtml(j) + '</td>'
     + '<td>' + tbStPill(j.status, j.month_status) + tbExcHtml(j.exceptions) + '</td></tr>').join('');
   const bulk = ed && selectable.length ? '<div class="tb-bulk"><button type="button" class="btn" id="tb-appr" onclick="tbApproveSel()" disabled>אישור מסומנים</button>'
-    + '<button type="button" class="ghost" onclick="tbSelAll()">סימון כל הממתינים (' + selectable.length + ')</button>'
-    + '<span class="tb-hint">חריגים אינם מאושרים במרוכז — רק מתוך כרטיס העבודה, עם סיבה.</span></div>' : '';
+    + '<button type="button" class="ghost" onclick="tbSelAll()">סימון הכול (' + selectable.length + ')</button></div>' : '';
   return '<h3 class="tb-h">עבודות <small>' + js.length + '</small></h3>' + bulk + '<div class="tbl-wrap"><table class="tbl">' + head + '<tbody>' + body + '</tbody></table></div>';
 }
 function tbSelBtn(){ const b = $('#tb-appr'); if(b){ b.disabled = !TB.sel.size || TB.busy; b.textContent = 'אישור מסומנים' + (TB.sel.size ? ' (' + TB.sel.size + ')' : ''); } }
@@ -44777,10 +44786,10 @@ window.tbSelAll = () => { ((TB.data && TB.data.jobs) || []).filter(tbCanSel).for
 window.tbApproveSel = async () => {
   if(!TB.sel.size || TB.busy) return;
   const ids = [...TB.sel];
-  if(!(await sysConfirm('לאשר ' + ids.length + ' עבודות? הבונוס ייכנס לדוח השכר של החודש.'))) return;
+  if(!(await sysConfirm('לאשר ' + ids.length + ' עבודות?'))) return;
   TB.busy = true; tbSelBtn();
   try{ const r = await tbRpc('tb_approve', { p_ids: ids, p_reason: null });
-    toast('אושרו ' + (r.approved || 0) + (r.skipped ? ' · דולגו ' + r.skipped + ' (השתנו בינתיים)' : ''));
+    toast('אושרו ' + (r.approved || 0) + (r.skipped ? ' · דולגו ' + r.skipped : ''));
   }catch(e){ toast('האישור נכשל: ' + tbErr(e), 'err'); }
   TB.busy = false; await tbReload();
 };
@@ -44808,7 +44817,7 @@ window.tbOpen = async id => {
 };
 window.tbBack = () => { TB.open = null; TB.job = null; TB.edit = null; tbBarSync(); tbReload(); };
 function tbCardHtml(){
-  const back = '<button type="button" class="tb-back" onclick="tbBack()">→ חזרה לדוח</button>';
+  const back = '<button type="button" class="tb-back" onclick="tbBack()">→ חזרה</button>';
   if(TB.jobErr) return back + '<div class="tb-warn">' + esc(TB.jobErr) + '</div>';
   const j = TB.job; if(!j) return back + '<div class="tb-warn">העבודה לא נמצאה.</div>';
   const ed = canEdit('tbonus') && j.source === 'auto' && j.month_status === 'open';
@@ -44817,61 +44826,59 @@ function tbCardHtml(){
   if((j.exceptions || []).length) h += '<div class="tb-warn"><b>לבדיקה:</b> ' + (j.exceptions || []).map(x => esc(TB_EXC[x] || x)).join(' · ') + '</div>';
   if(j.pending){
     const p = j.pending;
-    h += '<div class="tb-warn"><b>נתוני ההזמנה השתנו אחרי האישור.</b> הבונוס המאושר נשאר עד הכרעה.<br>'
-      + 'מאושר: סבלות ' + tbMoney(j.haul_base) + ' · התקנה ' + tbMoney(j.inst_base) + ' (בסיס) — חדש: סבלות ' + tbMoney(p.haul_base) + ' · התקנה ' + tbMoney(p.inst_base)
-      + (p.cancelled ? ' · <b>ההזמנה בוטלה</b>' : '') + '</div>'
-      + (ed ? '<div class="tb-act"><button type="button" class="btn" onclick="tbResolve(\'recalc\')">לחשב מחדש</button><button type="button" class="ghost" onclick="tbResolve(\'keep\')">להשאיר את המאושר</button></div>' : '');
+    h += '<div class="tb-warn"><b>השתנתה אחרי האישור.</b> בסיס מאושר: סבלות ' + tbMoney(j.haul_base) + ' · התקנה ' + tbMoney(j.inst_base)
+      + ' — חדש: סבלות ' + tbMoney(p.haul_base) + ' · התקנה ' + tbMoney(p.inst_base) + (p.cancelled ? ' · <b>בוטלה</b>' : '') + '</div>'
+      + (ed ? '<div class="tb-act"><button type="button" class="btn" onclick="tbResolve(\'recalc\')">חישוב מחדש</button><button type="button" class="ghost" onclick="tbResolve(\'keep\')">השארת המאושר</button></div>' : '');
   }
-  h += '<dl class="tb-kv"><dt>תאריך עבודה</dt><dd>' + tbDate(j.work_date) + '</dd><dt>חודש</dt><dd>' + esc(tbMonthHe(j.month)) + '</dd>'
+  h += '<dl class="tb-kv"><dt>תאריך</dt><dd>' + tbDate(j.work_date) + '</dd>'
     + (j.team_label ? '<dt>צוות</dt><dd>' + esc(j.team_label) + '</dd>' : '')
     + (j.approved_at ? '<dt>אושר</dt><dd>' + esc(j.approved_name || '') + ' · ' + tbDate(j.approved_at) + '</dd>' : '')
     + (j.notes ? '<dt>הערות</dt><dd>' + esc(j.notes) + '</dd>' : '') + '</dl>';
   if(j.source === 'excel'){
     const raw = j.excel_raw || {};
-    h += '<h3 class="tb-h">היסטוריה מהאקסל <small>' + esc(j.excel_sheet || '') + ' · שורה ' + esc(j.excel_row || '') + '</small></h3>'
-      + '<div class="tb-info">התוצאה כפי שחושבה באקסל — בלי חישוב מחדש ובלי הנחה שהסכום שולם.</div>'
+    h += '<h3 class="tb-h">מהאקסל <small>' + esc(j.excel_sheet || '') + ' · שורה ' + esc(j.excel_row || '') + '</small></h3>'
       + '<dl class="tb-kv">' + Object.keys(raw).map(k => '<dt>' + esc(k) + '</dt><dd>' + esc(raw[k] == null ? '' : (typeof raw[k] === 'object' ? JSON.stringify(raw[k]) : raw[k])) + '</dd>').join('') + '</dl>'
       + '<h3 class="tb-h">חלוקה</h3>' + tbPpHtml(j);
     return h + tbAuditHtml(j) + '</div>';
   }
   /* החישוב */
   const lines = calc.lines || [];
-  h += '<h3 class="tb-h">החישוב <small>מחיר שורת השירות בפריוריטי, אחרי הנחת השורה' + (calc.apply_hdr && Number(calc.hdr_pct || 0) ? ' ואחרי הנחה כללית ' + Number(calc.hdr_pct) + '%' : '') + ', לפני מע״מ</small></h3>';
-  if(lines.length) h += '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>מק״ט</th><th>רכיב</th><th class="num">כמות</th><th class="num">מחיר</th><th class="num">הנחת שורה</th><th class="num">סה״כ שורה</th><th class="num">יתרה לאספקה</th></tr></thead><tbody>'
+  h += '<h3 class="tb-h">חישוב <small>לפני מע״מ' + (calc.apply_hdr && Number(calc.hdr_pct || 0) ? ' · הנחה כללית ' + Number(calc.hdr_pct) + '%' : '') + '</small></h3>';
+  if(lines.length) h += '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>מק״ט</th><th>רכיב</th><th class="num">כמות</th><th class="num">מחיר</th><th class="num">הנחה</th><th class="num">סה״כ</th></tr></thead><tbody>'
     + lines.map(l => '<tr><td dir="ltr">' + esc(l.part) + '</td><td>' + esc(TB_COMP_HE[l.comp] || l.comp) + '</td><td class="num">' + esc(l.qty == null ? '' : l.qty) + '</td><td class="num">' + tbMoney(l.price)
-      + '</td><td class="num">' + (Number(l.line_pct || 0) ? Number(l.line_pct) + '%' : '—') + '</td><td class="num">' + tbMoney(l.qprice) + '</td><td class="num">' + esc(l.bal == null ? '' : l.bal) + '</td></tr>').join('')
+      + '</td><td class="num">' + (Number(l.line_pct || 0) ? Number(l.line_pct) + '%' : '—') + '</td><td class="num">' + tbMoney(l.qprice) + '</td></tr>').join('')
     + '</tbody></table></div>';
-  else h += '<div class="tb-info">אין שורות שירות עם מחיר. ' + (calc.missing ? 'חסר מחיר עבור ' + esc([].concat(calc.missing).join(', ')) + ' — "עדכון מפריוריטי" ימשוך אותו.' : '') + '</div>';
+  else h += '<div class="tb-info">אין שורת שירות עם מחיר' + (calc.missing ? ' · חסר: ' + esc([].concat(calc.missing).join(', ')) : '') + '</div>';
   h += '<div class="tb-grid">' + ['haul','inst'].map(comp => {
       const ov = j[comp + '_override'];
       return '<div class="tb-comp"><h4>' + TB_COMP_HE[comp] + ' ' + tbAmt(j, comp).replace('<div class="tb-amt">', '<span class="tb-amt">').replace('</div>', '</span>') + '</h4>'
-        + '<dl class="tb-kv"><dt>בסיס מהשורות</dt><dd>' + tbMoney(j[comp + '_base']) + '</dd>'
+        + '<dl class="tb-kv"><dt>בסיס</dt><dd>' + tbMoney(j[comp + '_base']) + '</dd>'
         + (ov != null ? '<dt>בסיס ידני</dt><dd>' + tbMoney(ov) + '</dd>' : '')
-        + '<dt>שיעור</dt><dd>' + (j[comp + '_rate'] == null ? '—' : Number(j[comp + '_rate']) + '%') + '</dd><dt>בונוס</dt><dd>' + tbMoney(j[comp + '_bonus']) + '</dd></dl>'
+        + '<dt>שיעור</dt><dd>' + (j[comp + '_rate'] == null ? '—' : Number(j[comp + '_rate']) + '%') + '</dd><dt>עמלה</dt><dd>' + tbMoney(j[comp + '_bonus']) + '</dd></dl>'
         + tbPartsBlock(j, comp, ed) + '</div>'; }).join('') + '</div>';
-  if(j.override_reason) h += '<div class="tb-info">סיבת התיקון הידני: ' + esc(j.override_reason) + '</div>';
+  if(j.override_reason) h += '<div class="tb-info">סיבת התיקון: ' + esc(j.override_reason) + '</div>';
   /* ביקורים ושיבוץ */
   const vis = calc.visits || [], crew = calc.crew || [];
-  h += '<h3 class="tb-h">ביקורים ושיבוץ</h3><div class="tb-grid"><div>'
-    + (vis.length ? vis.map(v => '<div>' + tbDate(v.date) + ' · ' + esc(v.team || '—') + (v.kind === 'followup' ? ' · השלמה' : '') + (v.team_kind === 'contractor' ? ' · קבלן' : '') + '</div>').join('') : '<div class="tb-info">אין ביקור משובץ</div>')
-    + '</div><div>' + (crew.length ? crew.map(p => '<div>' + esc(p.label) + ' — <span class="tb-pc">' + esc(TB_MODE_HE[p.mode] || 'בלי הגדרת זכאות') + '</span></div>').join('') : '<div class="tb-info">אין צוות בשיבוץ היומי</div>') + '</div></div>';
+  h += '<h3 class="tb-h">שיבוץ</h3><div class="tb-grid"><div>'
+    + (vis.length ? vis.map(v => '<div>' + tbDate(v.date) + ' · ' + esc(v.team || '—') + (v.kind === 'followup' ? ' · השלמה' : '') + (v.team_kind === 'contractor' ? ' · קבלן' : '') + '</div>').join('') : '<div class="tb-info">אין ביקור</div>')
+    + '</div><div>' + (crew.length ? crew.map(p => '<div>' + esc(p.label) + (p.mode === 'paid' ? '' : ' <span class="tb-pc">' + esc(TB_MODE_HE[p.mode] || 'לא מוגדר') + '</span>') + '</div>').join('') : '<div class="tb-info">אין צוות</div>') + '</div></div>';
   /* פעולות */
   if(ed){
-    h += '<h3 class="tb-h">תיקון ידני לבסיס <small>ריק = לפי שורות פריוריטי · 0 = החרגה · סיבה חובה</small></h3>'
-      + '<div class="tb-adj"><label>סבלות (₪, לפני מע״מ)<input type="number" step="0.01" min="0" id="tb-ov-haul" value="' + esc(j.haul_override == null ? '' : j.haul_override) + '"></label>'
-      + '<label>התקנה (₪, לפני מע״מ)<input type="number" step="0.01" min="0" id="tb-ov-inst" value="' + esc(j.inst_override == null ? '' : j.inst_override) + '"></label>'
-      + '<button type="button" class="ghost" onclick="tbAdjust()">שמירת תיקון</button></div>';
+    h += '<h3 class="tb-h">תיקון בסיס <small>ריק = לפי פריוריטי · 0 = החרגה</small></h3>'
+      + '<div class="tb-adj"><label>סבלות ₪<input type="number" step="0.01" min="0" id="tb-ov-haul" value="' + esc(j.haul_override == null ? '' : j.haul_override) + '"></label>'
+      + '<label>התקנה ₪<input type="number" step="0.01" min="0" id="tb-ov-inst" value="' + esc(j.inst_override == null ? '' : j.inst_override) + '"></label>'
+      + '<button type="button" class="ghost" onclick="tbAdjust()">שמירה</button></div>';
     const acts = [];
     if(j.status === 'ממתין לאישור' && !(j.exceptions || []).length) acts.push('<button type="button" class="btn" onclick="tbApproveOne(false)">אישור</button>');
-    if(j.status === 'דורש בדיקה' && !(j.exceptions || []).includes('changed_after_approval')) acts.push('<button type="button" class="btn" onclick="tbApproveOne(true)">אישור חריג (עם סיבה)</button>');
+    if(j.status === 'דורש בדיקה' && !(j.exceptions || []).includes('changed_after_approval')) acts.push('<button type="button" class="btn" onclick="tbApproveOne(true)">אישור חריג</button>');
     if(j.status === 'מאושר') acts.push('<button type="button" class="ghost" onclick="tbUnapprove()">ביטול אישור</button>');
     if(acts.length) h += '<div class="tb-act">' + acts.join('') + '</div>';
-  }else if(j.month_status === 'locked'){ h += '<div class="tb-info">החודש נעול — אין שינויים.</div>'; }
+  }else if(j.month_status === 'locked'){ h += '<div class="tb-info">חודש נעול</div>'; }
   return h + tbAuditHtml(j) + '</div>';
 }
 function tbPartsBlock(j, comp, ed){
   const a = tbParts(j, comp);
-  let h = a.length ? a.map(p => '<div>' + esc(p.label) + ' — ' + (p.mode === 'share_only' ? '<span class="tb-pc">חלק ' + tbMoney(p.share) + ', בלי תשלום</span>' : '<b>' + tbMoney(p.pay) + '</b>')
+  let h = a.length ? a.map(p => '<div>' + esc(p.label) + ' — ' + (p.mode === 'share_only' ? '<span class="tb-pc">בלי תשלום</span>' : '<b>' + tbMoney(p.pay) + '</b>')
       + (p.origin === 'manual' ? ' <span class="tb-pc">(ידני)</span>' : '') + '</div>').join('') : '<div class="tb-pc">אין משתתפים</div>';
   if(!ed) return h;
   if(TB.edit === comp){
@@ -44879,10 +44886,10 @@ function tbPartsBlock(j, comp, ed){
     const ppl = ((TB.set && TB.set.people) || []).filter(p => p.active !== false || cur[p.profile_id || p.member_id]);
     h += '<div class="tb-pick" id="tb-pick">' + ppl.map(p => { const k = p.profile_id || p.member_id;
         return '<label><input type="checkbox" data-k="' + esc(k) + '" data-t="' + (p.profile_id ? 'p' : 'm') + '"' + (cur[k] ? ' checked' : '') + '>' + esc(p.label)
-          + ' <span class="tb-pm">' + esc(TB_MODE_HE[p.mode] || '') + '</span></label>'; }).join('') + '</div>'
-      + '<div class="tb-act"><button type="button" class="btn" onclick="tbPartsSave(\'' + comp + '\')">שמירת משתתפים</button><button type="button" class="ghost" onclick="tbPartsEdit(null)">ביטול</button></div>';
+          + (p.mode === 'paid' ? '' : ' <span class="tb-pm">' + esc(TB_MODE_HE[p.mode] || 'לא מוגדר') + '</span>') + '</label>'; }).join('') + '</div>'
+      + '<div class="tb-act"><button type="button" class="btn" onclick="tbPartsSave(\'' + comp + '\')">שמירה</button><button type="button" class="ghost" onclick="tbPartsEdit(null)">ביטול</button></div>';
   }else{
-    h += '<div class="tb-act"><button type="button" class="ghost" onclick="tbPartsEdit(\'' + comp + '\')">עריכת משתתפים</button>'
+    h += '<div class="tb-act"><button type="button" class="ghost" onclick="tbPartsEdit(\'' + comp + '\')">עריכה</button>'
       + (j.parts_manual ? '<button type="button" class="ghost" onclick="tbPartsReset()">חזרה לשיבוץ</button>' : '') + '</div>';
   }
   return h;
@@ -44894,7 +44901,7 @@ function tbAuditHtml(j){
     if(x.action === 'INSERT') return 'נוצרה';
     const ch = []; ['status','haul_bonus','inst_bonus','haul_override','inst_override'].forEach(k => { if(JSON.stringify(n[k]) !== JSON.stringify(o[k])) ch.push(k === 'status' ? 'סטטוס: ' + esc(n[k] || '') : esc(k) + ': ' + esc(n[k] == null ? '—' : n[k])); });
     return ch.join(' · ') || 'עודכנה'; };
-  return '<h3 class="tb-h">יומן שינויים</h3><div class="tb-log">' + a.slice(0, 60).map(x => '<div><b>' + tbDate(x.at) + ' ' + esc(String(x.at || '').slice(11, 16)) + '</b> · '
+  return '<h3 class="tb-h">יומן</h3><div class="tb-log">' + a.slice(0, 60).map(x => '<div><b>' + tbDate(x.at) + ' ' + esc(String(x.at || '').slice(11, 16)) + '</b> · '
     + esc(x.who || 'מערכת') + ' · ' + what(x) + (x.reason ? ' · <i>' + esc(x.reason) + '</i>' : '') + '</div>').join('') + '</div>';
 }
 async function tbAct(fn, args, okMsg){
@@ -44907,39 +44914,39 @@ async function tbReason(msg){ const r = await sysPrompt(msg, ''); return r == nu
 window.tbPartsEdit = comp => { TB.edit = comp; const b = $('#tb-body'); if(b) b.innerHTML = tbCardHtml(); };
 window.tbPartsSave = async comp => {
   const people = [...document.querySelectorAll('#tb-pick input:checked')].map(el => el.dataset.t === 'p' ? { profile_id: el.dataset.k } : { member_id: el.dataset.k });
-  const why = await tbReason('סיבת השינוי במשתתפים (חובה):'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
+  const why = await tbReason('סיבה:'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
   TB.edit = null;
   await tbAct('tb_set_parts', { p_job: TB.open, p_component: comp, p_people: people, p_reason: why }, 'המשתתפים נשמרו ✓');
 };
 window.tbPartsReset = async () => {
-  const why = await tbReason('החזרת המשתתפים לפי השיבוץ היומי — סיבה (חובה):'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
+  const why = await tbReason('חזרה לשיבוץ — סיבה:'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
   await tbAct('tb_reset_parts', { p_job: TB.open, p_reason: why }, 'הוחזר לשיבוץ ✓');
 };
 window.tbAdjust = async () => {
   const rd = s => { const el = $(s); const v = el ? String(el.value).trim() : ''; return v === '' ? null : Number(v); };
   const hv = rd('#tb-ov-haul'), iv = rd('#tb-ov-inst');
   if((hv != null && !(hv >= 0)) || (iv != null && !(iv >= 0))){ toast('סכום לא תקין', 'err'); return; }
-  const why = await tbReason('סיבת התיקון הידני (חובה):'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
+  const why = await tbReason('סיבה:'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
   await tbAct('tb_adjust', { p_job: TB.open, p_haul: hv, p_inst: iv, p_reason: why }, 'התיקון נשמר ✓');
 };
 window.tbApproveOne = async exc => {
   let why = null;
-  if(exc){ why = await tbReason('אישור חריג — מה נבדק ולמה מאושר (חובה):'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; } }
-  else if(!(await sysConfirm('לאשר את הבונוס של העבודה הזאת?'))) return;
+  if(exc){ why = await tbReason('אישור חריג — סיבה:'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; } }
+  else if(!(await sysConfirm('לאשר?'))) return;
   if(TB.busy) return; TB.busy = true;
   try{ const r = await tbRpc('tb_approve', { p_ids: [TB.open], p_reason: why });
-    if(r.approved) toast('אושר ✓'); else toast('לא אושר — ' + (exc ? 'חסר בסיס ידני למחיר החסר, או שהנתונים השתנו' : 'העבודה השתנתה'), 'err');
+    if(r.approved) toast('אושר ✓'); else toast(exc ? 'לא אושר — חסר בסיס ידני' : 'לא אושר — העבודה השתנתה', 'err');
     TB.job = await tbRpc('tb_job_get', { p_id: TB.open });
   }catch(e){ toast(tbErr(e), 'err'); }
   TB.busy = false; const b = $('#tb-body'); if(b) b.innerHTML = tbCardHtml();
 };
 window.tbUnapprove = async () => {
-  const why = await tbReason('ביטול האישור — סיבה (חובה):'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
+  const why = await tbReason('ביטול אישור — סיבה:'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
   await tbAct('tb_unapprove', { p_id: TB.open, p_reason: why }, 'האישור בוטל');
 };
 window.tbResolve = async act => {
-  const why = await tbReason(act === 'keep' ? 'השארת הבונוס המאושר — סיבה (חובה):' : 'חישוב מחדש לפי הנתונים החדשים — סיבה (חובה):'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
-  await tbAct('tb_resolve', { p_id: TB.open, p_action: act, p_reason: why }, act === 'keep' ? 'נשאר המאושר ✓' : 'חושב מחדש — ממתין לאישור');
+  const why = await tbReason('סיבה:'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
+  await tbAct('tb_resolve', { p_id: TB.open, p_action: act, p_reason: why }, act === 'keep' ? 'נשאר המאושר ✓' : 'חושב מחדש ✓');
 };
 
 /* ── הגדרות ── */
@@ -44952,36 +44959,37 @@ async function tbSetLoad(){
   if(TB.view === 'settings') b.innerHTML = tbSetHtml();
 }
 function tbSetHtml(){
-  if(TB.setErr) return '<div class="tb-warn">לא ניתן לטעון את ההגדרות: ' + esc(TB.setErr) + '</div>';
+  if(TB.setErr) return '<div class="tb-warn">שגיאה בטעינה: ' + esc(TB.setErr) + '</div>';
   const s = TB.set || {}, ad = !!s.can_admin;
-  const ro = ad ? '' : '<div class="tb-info">צפייה בלבד — שינוי שיעורים, מק״טים, זכאות ונעילת חודשים שמור לרומן.</div>';
+  const ro = ad ? '' : '<div class="tb-info">צפייה בלבד</div>';
   let h = '<div class="tb-set">' + ro;
-  h += '<h3 class="tb-h">שיעורים <small>שינוי חל מתאריך התחולה ואילך, לא על חודש נעול</small></h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>בתוקף מ־</th><th class="num">סבלות</th><th class="num">התקנה</th><th>הנחה כללית בהזמנה</th><th>הערה</th></tr></thead><tbody>'
-    + (s.rates || []).map(r => '<tr><td>' + tbDate(r.eff_from) + '</td><td class="num">' + Number(r.haul_pct) + '%</td><td class="num">' + Number(r.inst_pct) + '%</td><td>' + (r.apply_hdr_disc ? 'מנוכה מהבסיס' : 'לא מנוכה') + '</td><td>' + esc(r.note || '') + '</td></tr>').join('')
+  h += '<h3 class="tb-h">שיעורים</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>בתוקף מ־</th><th class="num">סבלות</th><th class="num">התקנה</th><th>הנחה כללית</th></tr></thead><tbody>'
+    + (s.rates || []).map(r => '<tr><td>' + tbDate(r.eff_from) + '</td><td class="num">' + Number(r.haul_pct) + '%</td><td class="num">' + Number(r.inst_pct) + '%</td><td>' + (r.apply_hdr_disc ? 'מנוכה' : 'לא מנוכה') + '</td></tr>').join('')
     + '</tbody></table></div>';
   if(ad) h += '<div class="tb-row2"><label>בתוקף מ־<input type="date" id="tbs-r-from"></label><label>סבלות %<input type="number" step="0.01" id="tbs-r-haul" value="100"></label>'
-    + '<label>התקנה %<input type="number" step="0.01" id="tbs-r-inst" value="7.5"></label><label>הנחה כללית<select id="tbs-r-hdr"><option value="1">מנוכה מהבסיס</option><option value="0">לא מנוכה</option></select></label>'
-    + '<button type="button" class="btn" onclick="tbRateSave()">שמירת שיעור</button></div>';
-  h += '<h3 class="tb-h">מק״טים מזכים <small>רק מק״ט פעיל נכנס לחישוב</small></h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>מק״ט</th><th>רכיב</th><th>פעיל</th><th>הערה</th>' + (ad ? '<th></th>' : '') + '</tr></thead><tbody>'
-    + (s.skus || []).map(k => '<tr><td dir="ltr">' + esc(k.partname) + '</td><td>' + esc(TB_COMP_HE[k.component] || k.component) + '</td><td>' + (k.active ? 'כן' : 'לא') + '</td><td>' + esc(k.note || '') + '</td>'
+    + '<label>התקנה %<input type="number" step="0.01" id="tbs-r-inst" value="7.5"></label><label>הנחה כללית<select id="tbs-r-hdr"><option value="1">מנוכה</option><option value="0">לא מנוכה</option></select></label>'
+    + '<button type="button" class="btn" onclick="tbRateSave()">שמירה</button></div>';
+  h += '<h3 class="tb-h">מק״טים</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>מק״ט</th><th>רכיב</th><th>פעיל</th>' + (ad ? '<th></th>' : '') + '</tr></thead><tbody>'
+    + (s.skus || []).map(k => '<tr><td dir="ltr">' + esc(k.partname) + '</td><td>' + esc(TB_COMP_HE[k.component] || k.component) + '</td><td>' + (k.active ? 'כן' : 'לא') + '</td>'
       + (ad ? '<td><button type="button" class="ghost" onclick="tbSkuToggle(\'' + jsq(k.partname) + '\',\'' + jsq(k.component) + '\',' + (k.active ? 'false' : 'true') + ')">' + (k.active ? 'השבתה' : 'הפעלה') + '</button></td>' : '') + '</tr>').join('')
     + '</tbody></table></div>';
   if(ad) h += '<div class="tb-row2"><label>מק״ט<input type="text" id="tbs-s-pn" dir="ltr" autocomplete="off"></label><label>רכיב<select id="tbs-s-comp"><option value="inst">התקנה</option><option value="haul">סבלות</option></select></label>'
-    + '<button type="button" class="btn" onclick="tbSkuAdd()">הוספת מק״ט</button></div>';
-  h += '<h3 class="tb-h">זכאות לפי עובד <small>שינוי חל מתאריך התחולה; חודשים נעולים לא משתנים</small></h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>עובד</th><th>תפקיד</th><th>היום</th><th>היסטוריה</th>' + (ad ? '<th>שינוי</th>' : '') + '</tr></thead><tbody>'
-    + (s.people || []).map((p, i) => '<tr><td><b>' + esc(p.label) + '</b></td><td>' + esc(p.job || '') + '</td><td>' + esc(TB_MODE_HE[p.mode] || 'לא הוגדר') + '</td><td class="tb-pc">'
-      + (p.history || []).map(x => esc(TB_MODE_HE[x.mode] || x.mode) + ' מ־' + tbDate(x.eff_from)).join(' · ') + '</td>'
-      + (ad ? '<td><select id="tbs-e-m-' + i + '" aria-label="מצב">' + Object.keys(TB_MODE_HE).map(m => '<option value="' + m + '"' + (m === p.mode ? ' selected' : '') + '>' + esc(TB_MODE_HE[m]) + '</option>').join('')
-        + '</select> <input type="date" id="tbs-e-d-' + i + '" aria-label="בתוקף מ־"> <button type="button" class="ghost" onclick="tbEligSave(' + i + ')">שמירה</button></td>' : '') + '</tr>').join('')
-    + '</tbody></table></div>';
-  h += '<h3 class="tb-h">חודשים</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>חודש</th><th>מצב</th><th>ננעל</th>' + (ad ? '<th></th>' : '') + '</tr></thead><tbody>'
-    + (s.months || []).map(m => '<tr><td>' + esc(tbMonthHe(m.month)) + '</td><td>' + (m.status === 'locked' ? '<span class="tb-st lock">נעול</span>' : m.status === 'history' ? '<span class="tb-st hist">היסטוריה מהאקסל</span>' : '<span class="tb-st pend">פתוח</span>')
-      + (m.reopen_reason ? ' <span class="tb-pc">נפתח מחדש: ' + esc(m.reopen_reason) + '</span>' : '') + '</td><td>' + (m.locked_at ? tbDate(m.locked_at) : '') + '</td>'
-      + (ad ? '<td>' + (m.status === 'open' ? '<button type="button" class="ghost" onclick="tbMonthLock(\'' + esc(m.month) + '\')">נעילה</button>' : m.status === 'locked' ? '<button type="button" class="ghost" onclick="tbMonthReopen(\'' + esc(m.month) + '\')">פתיחה מחדש</button>' : '') + '</td>' : '') + '</tr>').join('')
+    + '<button type="button" class="btn" onclick="tbSkuAdd()">הוספה</button></div>';
+  /* 7.127.1 — רומן: "תאפשר לי לבחור מי מהעובדים". מסומן = משתתף (paid), לא מסומן = לא משתתף (none) ואינו נספר בחלוקה.
+     השינוי חל מתחילת החודש הנוכחי (חודש נעול ⇒ השרת דוחה). share_only מוצג כלא מסומן עם התווית. */
+  const ppl = (s.people || []).slice().sort((a, b) => (a.mode === 'paid' ? 0 : 1) - (b.mode === 'paid' ? 0 : 1) || String(a.label).localeCompare(String(b.label), 'he'));
+  h += '<h3 class="tb-h">משתתפים</h3>' + (ad
+    ? '<div class="tb-elig">' + ppl.map(p => { const i = (s.people || []).indexOf(p);
+        return '<label><input type="checkbox"' + (p.mode === 'paid' ? ' checked' : '') + ' onchange="tbEligToggle(' + i + ', this)">' + esc(p.label)
+          + (p.mode === 'share_only' ? ' <span class="tb-pm">' + esc(TB_MODE_HE.share_only) + '</span>' : '') + '</label>'; }).join('') + '</div>'
+    : '<div class="tb-info">' + (ppl.filter(p => p.mode === 'paid').map(p => esc(p.label)).join(' · ') || 'אין') + '</div>');
+  h += '<h3 class="tb-h">חודשים</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>חודש</th><th>מצב</th>' + (ad ? '<th></th>' : '') + '</tr></thead><tbody>'
+    + (s.months || []).map(m => '<tr><td>' + esc(tbMonthHe(m.month)) + '</td><td>' + (m.status === 'locked' ? '<span class="tb-st lock">נעול</span>' : m.status === 'history' ? '<span class="tb-st hist">היסטוריה</span>' : '<span class="tb-st pend">פתוח</span>') + '</td>'
+      + (ad ? '<td>' + (m.status === 'open' ? '<button type="button" class="ghost" onclick="tbMonthLock(\'' + esc(m.month) + '\')">נעילה</button>' : m.status === 'locked' ? '<button type="button" class="ghost" onclick="tbMonthReopen(\'' + esc(m.month) + '\')">פתיחה</button>' : '') + '</td>' : '') + '</tr>').join('')
     + '</tbody></table></div>';
   const lg = s.log || [];
-  if(lg.length) h += '<h3 class="tb-h">היסטוריית שינויים בהגדרות</h3><div class="tb-log">' + lg.slice(0, 100).map(x => '<div><b>' + tbDate(x.at) + '</b> · ' + esc(x.who || 'מערכת') + ' · '
-      + esc({ tb_rates:'שיעור', tb_skus:'מק״ט', tb_eligibility:'זכאות', tb_months:'חודש' }[x.entity] || x.entity) + ' · ' + esc(x.action) + (x.reason ? ' · <i>' + esc(x.reason) + '</i>' : '') + '</div>').join('') + '</div>';
+  if(lg.length) h += '<h3 class="tb-h">יומן</h3><div class="tb-log">' + lg.slice(0, 100).map(x => '<div><b>' + tbDate(x.at) + '</b> · ' + esc(x.who || 'מערכת') + ' · '
+      + esc({ tb_rates:'שיעור', tb_skus:'מק״ט', tb_eligibility:'משתתף', tb_months:'חודש' }[x.entity] || x.entity) + ' · ' + esc(x.action) + (x.reason ? ' · <i>' + esc(x.reason) + '</i>' : '') + '</div>').join('') + '</div>';
   return h + '</div>';
 }
 async function tbSetAct(fn, args, okMsg){
@@ -44993,39 +45001,39 @@ async function tbSetAct(fn, args, okMsg){
 window.tbRateSave = async () => {
   const d = ($('#tbs-r-from') || {}).value, hp = Number(($('#tbs-r-haul') || {}).value), ip = Number(($('#tbs-r-inst') || {}).value), hd = ($('#tbs-r-hdr') || {}).value === '1';
   if(!d || !(hp >= 0) || !(ip >= 0)){ toast('חסר תאריך או שיעור לא תקין', 'err'); return; }
-  const why = await tbReason('סיבת השינוי בשיעור (חובה):'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
+  const why = await tbReason('סיבה:'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
   await tbSetAct('tb_rate_set', { p_eff_from: d, p_haul: hp, p_inst: ip, p_apply_hdr: hd, p_reason: why });
 };
 window.tbSkuToggle = async (pn, comp, on) => {
-  const why = await tbReason((on ? 'הפעלת ' : 'השבתת ') + pn + ' — סיבה (חובה):'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
+  const why = await tbReason((on ? 'הפעלת ' : 'השבתת ') + pn + ' — סיבה:'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
   await tbSetAct('tb_sku_set', { p_partname: pn, p_component: comp, p_active: !!on, p_reason: why });
 };
 window.tbSkuAdd = async () => {
   const pn = String(($('#tbs-s-pn') || {}).value || '').trim(), comp = ($('#tbs-s-comp') || {}).value;
   if(!pn){ toast('חסר מק״ט', 'err'); return; }
-  const why = await tbReason('הוספת ' + pn + ' — סיבה (חובה):'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
+  const why = await tbReason('הוספת ' + pn + ' — סיבה:'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
   await tbSetAct('tb_sku_set', { p_partname: pn, p_component: comp, p_active: true, p_reason: why });
 };
-window.tbEligSave = async i => {
-  const p = ((TB.set && TB.set.people) || [])[i]; if(!p) return;
-  const m = ($('#tbs-e-m-' + i) || {}).value, d = ($('#tbs-e-d-' + i) || {}).value;
-  if(!d){ toast('חסר תאריך תחולה', 'err'); return; }
-  const why = await tbReason('זכאות ' + p.label + ' — סיבה (חובה):'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
-  await tbSetAct('tb_elig_set', { p_profile: p.profile_id || null, p_member: p.member_id || null, p_mode: m, p_eff_from: d, p_reason: why });
+window.tbEligToggle = async (i, el) => {
+  const p = ((TB.set && TB.set.people) || [])[i]; if(!p){ return; }
+  const on = !!el.checked, t = new Date(), d = isoD(new Date(t.getFullYear(), t.getMonth(), 1));
+  if(TB.busy){ el.checked = !on; return; }
+  await tbSetAct('tb_elig_set', { p_profile: p.profile_id || null, p_member: p.member_id || null, p_mode: on ? 'paid' : 'none', p_eff_from: d,
+    p_reason: (on ? 'נבחר' : 'הוסר') + ' — משתתפים' }, on ? p.label + ' משתתף ✓' : p.label + ' הוסר');
 };
 window.tbMonthLock = async m => {
-  if(!(await sysConfirm('לנעול את ' + tbMonthHe(m) + '? אחרי הנעילה אין שינוי אוטומטי וידני, ונשמר צילום מצב.'))) return;
+  if(!(await sysConfirm('לנעול את ' + tbMonthHe(m) + '? אחרי הנעילה אין שינויים.'))) return;
   await tbSetAct('tb_month_lock', { p_month: m }, 'החודש ננעל ✓');
 };
 window.tbMonthReopen = async m => {
-  const why = await tbReason('פתיחה מחדש של ' + tbMonthHe(m) + ' — סיבה (חובה):'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
+  const why = await tbReason('פתיחת ' + tbMonthHe(m) + ' — סיבה:'); if(!why){ if(why === '') toast('נדרשת סיבה'); return; }
   await tbSetAct('tb_month_reopen', { p_month: m, p_reason: why }, 'החודש נפתח מחדש');
 };
 
 /* ── ייצוא והדפסה (tbonus.export): המאושרים וההיסטוריה של החודש — ord.tb_export ── */
 async function tbExportData(){
   const m = tbYm(TB.from);
-  if(tbYm(TB.to) !== m) toast('הייצוא הוא לחודש אחד — ' + tbMonthHe(m));
+  if(tbYm(TB.to) !== m) toast('ייצוא ל' + tbMonthHe(m));
   return await tbRpc('tb_export', { p_month: m + '-01' });
 }
 function tbExportRows(d){
@@ -45043,21 +45051,21 @@ window.tbXlsx = async () => {
   g.forEach(w => { w.rows.forEach(r => rows.push([w.label, TB_MODE_HE[r.mode] || r.mode, r.work_date || '', r.order_number || '', r.customer || '', TB_COMP_HE[r.component] || r.component,
       r.base == null ? '' : r2(r.base), r2(r.share), r2(r.pay), r.status || '']));
     rows.push(['סה״כ ' + w.label, '', '', '', '', 'סבלות ' + r2(w.haul) + ' · התקנה ' + r2(w.inst), '', '', r2(w.total), '']); });
-  if(d.not_approved) rows.push(['שים לב: ' + d.not_approved + ' עבודות בחודש טרם אושרו ואינן בקובץ', '', '', '', '', '', '', '', '', '']);
+  if(d.not_approved) rows.push([d.not_approved + ' עבודות טרם אושרו ואינן בקובץ', '', '', '', '', '', '', '', '', '']);
   const url = URL.createObjectURL(_skuXlsx(head, rows));
-  const a = document.createElement('a'); a.href = url; a.download = 'בונוסים-לטכנאים-' + tbYm(TB.from) + '.xlsx';
+  const a = document.createElement('a'); a.href = url; a.download = 'עמלות-התקנה-וסבלות-' + tbYm(TB.from) + '.xlsx';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 8000);
 };
 window.tbPrint = async () => {
   let d; try{ d = await tbExportData(); }catch(e){ toast('ההדפסה נכשלה: ' + tbErr(e), 'err'); return; }
   const g = tbExportRows(d);
-  const html = '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>בונוסים לטכנאים ' + esc(tbYm(TB.from)) + '</title><style>'
+  const html = '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>עמלות התקנה וסבלות ' + esc(tbYm(TB.from)) + '</title><style>'
     + 'body{font-family:Arial,sans-serif;font-size:12px;color:#111;margin:16px}h1{font-size:18px;margin:0 0 4px}h2{font-size:14px;margin:16px 0 4px}'
     + 'table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:3px 6px;text-align:right}td.n{text-align:left;direction:ltr}tfoot td{font-weight:bold}.s{color:#555}'
-    + '</style></head><body><h1>בונוסים לטכנאים — ' + esc(tbMonthHe(tbYm(TB.from))) + '</h1><div class="s">מאושרים והיסטוריה בלבד · הופק ' + esc(new Date().toLocaleString('he-IL'))
-    + (d.not_approved ? ' · ' + d.not_approved + ' עבודות טרם אושרו ואינן בדוח' : '') + '</div>'
+    + '</style></head><body><h1>עמלות התקנה וסבלות — ' + esc(tbMonthHe(tbYm(TB.from))) + '</h1><div class="s">מאושרים בלבד · ' + esc(new Date().toLocaleString('he-IL'))
+    + (d.not_approved ? ' · ' + d.not_approved + ' עבודות טרם אושרו' : '') + '</div>'
     + '<h2>סיכום</h2><table><thead><tr><th>עובד</th><th>סבלות</th><th>התקנה</th><th>לתשלום</th></tr></thead><tbody>'
-    + g.map(w => '<tr><td>' + esc(w.label) + (w.share_only ? ' (חלוקה בלבד)' : '') + '</td><td class="n">' + tbMoney(w.haul) + '</td><td class="n">' + tbMoney(w.inst) + '</td><td class="n"><b>' + tbMoney(w.total) + '</b></td></tr>').join('')
+    + g.map(w => '<tr><td>' + esc(w.label) + (w.share_only ? ' (בלי תשלום)' : '') + '</td><td class="n">' + tbMoney(w.haul) + '</td><td class="n">' + tbMoney(w.inst) + '</td><td class="n"><b>' + tbMoney(w.total) + '</b></td></tr>').join('')
     + '</tbody><tfoot><tr><td>סה״כ</td><td class="n">' + tbMoney(g.reduce((s, w) => s + w.haul, 0)) + '</td><td class="n">' + tbMoney(g.reduce((s, w) => s + w.inst, 0)) + '</td><td class="n">' + tbMoney(g.reduce((s, w) => s + w.total, 0)) + '</td></tr></tfoot></table>'
     + g.map(w => '<h2>' + esc(w.label) + '</h2><table><thead><tr><th>תאריך</th><th>הזמנה</th><th>לקוח</th><th>רכיב</th><th>לתשלום</th></tr></thead><tbody>'
       + w.rows.map(r => '<tr><td>' + tbDate(r.work_date) + '</td><td>' + esc(r.order_number || '') + '</td><td>' + esc(r.customer || '') + '</td><td>' + esc(TB_COMP_HE[r.component] || '') + '</td><td class="n">' + tbMoney(r.pay) + '</td></tr>').join('')
@@ -45083,37 +45091,30 @@ window.tbMyRender = async function(){
 window.tbMyMonth = m => { TBM.month = m; tbMyPaint(); };
 function tbMyPaint(){
   const b = $('#tbm-body'); if(!b) return;
-  if(TBM.err){ b.innerHTML = '<div class="tb-warn">לא ניתן לטעון: ' + esc(TBM.err) + '</div>'; return; }
+  if(TBM.err){ b.innerHTML = '<div class="tb-warn">שגיאה בטעינה: ' + esc(TBM.err) + '</div>'; return; }
   const d = TBM.data || {}, rows = d.rows || [], months = d.months || [];
   const cur = isoD(new Date()).slice(0, 7);
   if(!TBM.month) TBM.month = (months.find(m => String(m.month).slice(0, 7) === cur) || months[0] || { month: cur }).month.slice(0, 7);
   const mr = rows.filter(r => String(r.month || '').slice(0, 7) === TBM.month).sort((a, b) => String(b.work_date || '').localeCompare(String(a.work_date || '')));
-  const sum = k => mr.reduce((s, r) => s + Number(r[k] || 0), 0);
-  const ap = mr.filter(r => ['מאושר','היסטוריה מיובאת'].includes(r.status)).reduce((s, r) => s + Number(r.haul || 0) + Number(r.inst || 0), 0);
-  let h = '<h2 class="tb-h">הבונוסים שלי' + (d.name ? ' <small>' + esc(d.name) + '</small>' : '') + '</h2>';
-  if(d.mode === 'share_only') h += '<div class="tb-info">אתה נספר בחלוקה של הבונוס, אבל אינך מקבל בונוס בתשלום.</div>';
-  h += '<div class="tb-mchips">' + (months.length ? months : [{ month: cur }]).map(m => { const k = String(m.month).slice(0, 7);
-      return '<button type="button" class="chip' + (k === TBM.month ? ' on' : '') + '" onclick="tbMyMonth(\'' + esc(k) + '\')">' + esc(tbMonthHe(k)) + '</button>'; }).join('') + '</div>';
-  h += '<div class="pay-tiles"><div class="payt payt-open"><span class="payt-n">' + tbMoney(sum('haul') + sum('inst')) + '</span><span class="payt-l">סה״כ צבור בחודש</span><span class="payt-a">' + mr.length + ' עבודות</span></div>'
-    + '<div class="payt payt-open"><span class="payt-n">' + tbMoney(ap) + '</span><span class="payt-l">מאושר</span></div>'
-    + '<div class="payt payt-week"><span class="payt-n">' + tbMoney(sum('haul') + sum('inst') - ap) + '</span><span class="payt-l">ממתין לאישור</span></div>'
-    + '<div class="payt payt-open"><span class="payt-n">' + tbMoney(sum('haul')) + '</span><span class="payt-l">סבלות</span></div>'
-    + '<div class="payt payt-open"><span class="payt-n">' + tbMoney(sum('inst')) + '</span><span class="payt-l">התקנה</span></div></div>';
-  h += mr.length ? mr.map(r => '<div class="tb-mrow"><div><div class="tb-mc">' + esc(r.customer || '') + '</div><div class="tb-md">' + tbDate(r.work_date)
-        + (r.order_number ? ' · <span dir="ltr">' + esc(r.order_number) + '</span>' : '') + ' · ' + tbStPill(r.status, r.month_status) + '</div></div>'
-        + '<div><div class="tb-mt">' + tbMoney(Number(r.haul || 0) + Number(r.inst || 0)) + '</div><div class="tb-ms">'
-        + (Number(r.haul || 0) ? 'סבלות ' + tbMoney(r.haul) : '') + (Number(r.haul || 0) && Number(r.inst || 0) ? ' · ' : '') + (Number(r.inst || 0) ? 'התקנה ' + tbMoney(r.inst) : '') + '</div></div></div>').join('')
-    : '<div class="tb-info">אין עבודות עם בונוס בחודש הזה.</div>';
-  if(months.length > 1) h += '<h3 class="tb-h">היסטוריה לפי חודש</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>חודש</th><th class="num">סה״כ</th><th class="num">מאושר</th><th class="num">ממתין</th></tr></thead><tbody>'
-    + months.map(m => '<tr><td>' + esc(tbMonthHe(String(m.month).slice(0, 7))) + '</td><td class="num">' + tbMoney(m.total) + '</td><td class="num">' + tbMoney(m.approved) + '</td><td class="num">' + tbMoney(m.pending) + '</td></tr>').join('')
-    + '</tbody></table></div>';
-  const rt = d.rates || {}, sk = (d.skus || []);
-  h += '<details class="tb-how"><summary>איך מחושב הבונוס?</summary>'
-    + '<div>הבונוס מחושב מהסכום של שורת השירות בהזמנה בפריוריטי, אחרי הנחות ולפני מע״מ.</div>'
-    + '<div>סבלות: ' + esc(rt.haul_pct == null ? '100' : Number(rt.haul_pct)) + '% מהסכום · התקנה: ' + esc(rt.inst_pct == null ? '7.5' : Number(rt.inst_pct)) + '% מהסכום.'
-    + (sk.length ? ' (' + sk.map(x => esc(x.label || '')).filter(Boolean).join(' · ') + ')' : '') + '</div>'
-    + '<div>הסכום מתחלק שווה בשווה בין מי ששובץ לעבודה ביום הביצוע, לפי השיבוץ היומי.</div>'
-    + '<div>"ממתין לאישור" — העבודה נבדקת בידי מנהל הלוגיסטיקה. "מאושר" — נכנס לדוח השכר של החודש.</div></details>';
+  const amt = r => Number(r.haul || 0) + Number(r.inst || 0);
+  const tot = mr.reduce((s, r) => s + amt(r), 0);
+  const ap = mr.filter(r => ['מאושר','היסטוריה מיובאת'].includes(r.status)).reduce((s, r) => s + amt(r), 0);
+  const ms = (months.length ? months : [{ month: cur }]).map(m => String(m.month).slice(0, 7));
+  let h = '<div class="tb-mhd"><h2 class="tb-h">עמלות שלי</h2><select aria-label="חודש" onchange="tbMyMonth(this.value)">'
+    + ms.map(k => '<option value="' + esc(k) + '"' + (k === TBM.month ? ' selected' : '') + '>' + esc(tbMonthHe(k)) + '</option>').join('') + '</select></div>';
+  if(d.mode && d.mode !== 'paid') h += '<div class="tb-info">אינך משתתף בעמלות כרגע.</div>';
+  h += '<div class="tb-msum"><b>' + tbMoney(tot) + '</b><span>' + mr.length + ' עבודות' + (tot - ap > 0.004 ? ' · ממתין לאישור ' + tbMoney(tot - ap) : '') + '</span></div>';
+  const comp = r => [Number(r.haul || 0) ? 'סבלות' : '', Number(r.inst || 0) ? 'התקנה' : ''].filter(Boolean).join(' + ');
+  /* סטטוס רק כשצריך לדעת אותו — מאושר/היסטוריה הם המצב הרגיל ואינם מוצגים */
+  const stOf = r => ['מאושר','היסטוריה מיובאת'].includes(r.status) ? '' : ' · ' + tbStPill(r.status === 'דורש בדיקה' ? 'ממתין לאישור' : r.status, r.month_status);
+  h += mr.length ? '<div class="tb-mlist">' + mr.map(r => '<div class="tb-mrow"><div><div class="tb-mc">' + esc(r.customer || '') + '</div><div class="tb-md">' + tbDate(r.work_date)
+        + (r.order_number ? ' · <span dir="ltr">' + esc(r.order_number) + '</span>' : '') + stOf(r) + '</div></div>'
+        + '<div><div class="tb-mt">' + tbMoney(amt(r)) + '</div><div class="tb-ms">' + comp(r) + '</div></div></div>').join('') + '</div>'
+    : '<div class="tb-info">אין עבודות בחודש.</div>';
+  const rt = d.rates || {};
+  h += '<details class="tb-how"><summary>איך מחושב?</summary>'
+    + '<div>סבלות ' + esc(rt.haul_pct == null ? '100' : Number(rt.haul_pct)) + '% · התקנה ' + esc(rt.inst_pct == null ? '7.5' : Number(rt.inst_pct)) + '% מהסכום בהזמנה, לפני מע״מ.</div>'
+    + '<div>מתחלק שווה בין מי ששובץ לעבודה.</div></details>';
   b.innerHTML = h;
 }
 
@@ -45127,8 +45128,8 @@ async function tbOrdBlock(id){
   if(!j || !(sheet.textContent || '').includes(o.order_number)) return;   // אין בונוס, או שנפתח בינתיים כרטיס אחר
   tbInjectCss();
   const d = document.createElement('div'); d.id = 'tbblk'; d.className = 'tb-ordblk';
-  d.innerHTML = '<div class="tb-oh">בונוס לטכנאים ' + tbStPill(j.status, j.month_status)
-      + '<button type="button" class="ghost" onclick="tbFromOrd(' + Number(j.id) + ')">פתיחה במסך הבונוסים</button></div>'
+  d.innerHTML = '<div class="tb-oh">עמלות התקנה וסבלות ' + tbStPill(j.status, j.month_status)
+      + '<button type="button" class="ghost" onclick="tbFromOrd(' + Number(j.id) + ')">פתיחה</button></div>'
     + '<div class="tb-grid"><div>סבלות: ' + tbAmt(j, 'haul') + '</div><div>התקנה: ' + tbAmt(j, 'inst') + '</div></div>'
     + tbPpHtml(j) + tbExcHtml(j.exceptions);
   sheet.appendChild(d);
