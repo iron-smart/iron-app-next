@@ -5035,7 +5035,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.127.3</div>
+      <div class="ver">גרסה 7.127.4</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5195,7 +5195,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="tbmyux-2026-12-21a">גרסה 7.127.3</div>
+    <div class="side-foot" title="tbmysys-2026-12-21a">גרסה 7.127.4</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -9728,6 +9728,17 @@ function mdEventsOn(ds){
   /* 6.193.0 — הטכנאי של הצוות הנוסף רואה את ההזמנה כמו זה של הצוות הראשי (רומן) */
   return evs.filter(e=> mine.includes(e.o.team||'') || (!!e.o.team2 && mine.includes(e.o.team2)));
 }
+/* 7.127.4 — אייקונים קוויים (בסגנון Lucide) לכרטיס הביקור, בלי אמוג'י */
+const MD_IC = {
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  pin:'<path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  box:'<path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+  nav:'<path d="m3 11 19-9-9 19-2-8-8-2z"/>',
+  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+  cam:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+  file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6M9 13h6M9 17h6"/>'
+};
+function mdIc(k){ return '<svg class="md-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + MD_IC[k] + '</svg>'; }
 function mdCard(e){
   const o = e.o, svc = e.kind==='svc';
   const addr = [o.address||o.customer_address||'', o.city||''].filter(Boolean).join(', ');
@@ -9745,21 +9756,21 @@ function mdCard(e){
   /* הכרטיס עצמו לחיץ (רומן: "כפתור כרטיס למה נחוץ?"); כל כפתור בתוכו
      עוצר את הבעבוע, אחרת לחיצה על "חיוג" פותחת גם את הכרטיס. */
   return '<div class="md-card'+(svc?' svc':'')+(o.__fup?' fup':'')+'" role="button" tabindex="0" onclick="'+openCard+'" onkeydown="if(event.key===\'Enter\'){'+openCard+'}">'+
-    '<div class="md-hd"><b>'+esc(o.time_slot||'ללא שעה')+'</b>'+
+    '<div class="md-hd"><b class="md-time">'+mdIc('clock')+esc(o.time_slot||'ללא שעה')+'</b>'+
       (svc?'<span class="pill '+(o.urgency==='משביתה'?'p-red':'p-gray')+'">'+esc(o.urgency||'קריאת שירות')+'</span>':'')+
       (o.__fup?'<span class="pill" style="background:#fae8ff;color:#86198f">השלמה</span>':'')+
       (stDone?'<span class="pill p-green">הושלם ✓</span>':'')+
       ((e.dayTotal||1)>1?'<span class="pill p-gray">יום '+e.dayIdx+' מתוך '+e.dayTotal+'</span>':'')+
     '</div>'+
     '<div class="md-nm">'+esc(o.customer_name||'')+'</div>'+
-    (addr?'<div class="md-meta">'+esc(addr)+'</div>':'')+
-    (items?'<div class="md-meta">'+esc(items)+'</div>':'')+
+    (addr?'<div class="md-meta">'+mdIc('pin')+'<span>'+esc(addr)+'</span></div>':'')+
+    (items?'<div class="md-meta">'+mdIc('box')+'<span>'+esc(items)+'</span></div>':'')+
     (note?'<div class="md-note"><b>'+(svc?'הערות':'הערות מחסן')+'</b>'+esc(note)+'</div>':'')+
     '<div class="md-act">'+
-      (addr?'<a class="chip" target="_blank" rel="noopener" href="'+wazeUrl(addr)+'" onclick="event.stopPropagation()">ניווט</a>':'')+
-      (phone?'<a class="chip" href="tel:'+esc(String(phone))+'" onclick="event.stopPropagation()">חיוג</a>':'')+
-      (window.canEdit('docs.media.upload')?'<button type="button" class="chip" data-up="'+o.id+'" onclick="event.stopPropagation();uploadMedia(\''+(svc?'call':'order')+'\',\''+o.id+'\')">תמונות'+(mdPhotoN(svc?'call':'order', o.id)?' ('+mdPhotoN(svc?'call':'order', o.id)+')':'')+'</button>':'')+
-      (window.canEdit('docs.reports')?'<button type="button" class="chip" onclick="event.stopPropagation();mdReport(\''+o.id+'\',\''+(svc?'call':'order')+'\')">'+repName(svc?'call':'order')+(mdRepSigned(svc?'call':'order', o.id)?' ✓':'')+'</button>':'')+
+      (addr?'<a class="chip" target="_blank" rel="noopener" href="'+wazeUrl(addr)+'" onclick="event.stopPropagation()">'+mdIc('nav')+'ניווט</a>':'')+
+      (phone?'<a class="chip" href="tel:'+esc(String(phone))+'" onclick="event.stopPropagation()">'+mdIc('phone')+'חיוג</a>':'')+
+      (window.canEdit('docs.media.upload')?'<button type="button" class="chip" data-up="'+o.id+'" onclick="event.stopPropagation();uploadMedia(\''+(svc?'call':'order')+'\',\''+o.id+'\')">'+mdIc('cam')+'תמונות'+(mdPhotoN(svc?'call':'order', o.id)?' ('+mdPhotoN(svc?'call':'order', o.id)+')':'')+'</button>':'')+
+      (window.canEdit('docs.reports')?'<button type="button" class="chip" onclick="event.stopPropagation();mdReport(\''+o.id+'\',\''+(svc?'call':'order')+'\')">'+mdIc('file')+repName(svc?'call':'order')+(mdRepSigned(svc?'call':'order', o.id)?' ✓':'')+'</button>':'')+
       (canDone?'<button type="button" class="chip chip-done" onclick="event.stopPropagation();mdDone(\''+o.id+'\',\''+(svc?'call':'order')+'\')">✓ בוצע</button>':'')+
     '</div></div>';
 }
@@ -9847,7 +9858,7 @@ function noRepAsk(kind){
 async function renderMyDay(){
   const secEl = document.querySelector('.dash-sec[data-sec="myday"]');
   const el = $('#db-myday'); if(!el || !secEl) return;
-  try{ if(typeof tbDashMine === 'function') tbDashMine(); }catch(_e){}   /* 7.127.2 — "העמלות שלי החודש" */
+  try{ if(typeof tbInjectCss === 'function') tbInjectCss(); if(typeof tbDashMine === 'function') tbDashMine(); }catch(_e){}   /* 7.127.2 — "העמלות שלי החודש"; 7.127.4 — העיצוב של "היום שלי" ב-TB_CSS */
   if(!canView('dash.myday')){ el.innerHTML=''; return; }
   const from = isoD(new Date()), to = addDaysIso(from, 7);
   /* 7.10.0 — _mdAt נחתם רק אחרי טעינה מוצלחת; כשל = מצב מוצהר עם "נסה שוב" (mdFailHtml) */
@@ -9860,13 +9871,12 @@ async function renderMyDay(){
   const hide = window.canEdit('logi.cal') && !myDays.length && !tdFail;
   if(hide !== window.MD_HIDE){ window.MD_HIDE = hide; applyDashboard(); }
   if(hide){ el.innerHTML=''; return; }
-  const tog = '<div class="md-tog">'+
-    '<button type="button" class="chip '+(MD_VIEW==='day'?'active':'')+'" onclick="mdView(\'day\')">היום</button>'+
-    '<button type="button" class="chip '+(MD_VIEW==='week'?'active':'')+'" onclick="mdView(\'week\')">השבוע</button>'+
-    '<button type="button" class="chip '+(MD_VIEW==='hist'?'active':'')+'" onclick="mdView(\'hist\')">היסטוריה</button>'+
+  /* 7.127.4 — כותרת "היום שלי" + בורר מקטעים (התאריך כבר בראש הדשבורד, ב-#dash-date) */
+  const mdTab = (v, t) => '<button type="button" class="chip '+(MD_VIEW===v?'active':'')+'" aria-pressed="'+(MD_VIEW===v)+'" onclick="mdView(\''+v+'\')">'+t+'</button>';
+  const tog = '<div class="md-top"><div class="md-ttl"><h2>היום שלי</h2><div class="md-sub">'+
     (myTeams(from).length?'<span class="pill p-gray">'+esc(myTeams(from).join(' · '))+'</span>':'')+
-    '<span id="md-fresh"></span>'+
-    '</div>';
+    '<span id="md-fresh"></span></div></div>'+
+    '<div class="md-tog" role="group" aria-label="תצוגה">'+mdTab('day','היום')+mdTab('week','השבוע')+mdTab('hist','היסטוריה')+'</div></div>';
   if(MD_VIEW === 'hist'){
     /* 7.77.0 — השיבוץ של העבר נטען לפי דרישה. תאריך שנכשל נטען שוב בציור הבא (נסה שוב / רענון אוטומטי). */
     const tok = ++_mdHistTok;
@@ -18245,7 +18255,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'tbmyux-2026-12-21a';
+const BUILD_ID = 'tbmysys-2026-12-21a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -44570,39 +44580,36 @@ const TB_CSS = `
 .tb-ordblk .tb-oh{ font-weight:800; font-size:var(--fs-md); margin-bottom:var(--sp-2); display:flex; gap:var(--sp-2); align-items:center; flex-wrap:wrap; }
 .tb-ordblk .tb-oh .ghost{ margin-inline-start:auto; }
 /* 7.127.3 — tbmyux: "העמלות שלי" (רומן, 21/12/2026): "מתקין שנכנס למסך יבין תוך 3 שניות כמה צבר, כמה אושר, כמה ממתין ואיך חושבה העמלה".
-   פלטה ייעודית בתוך המסך בלבד, Heebo (כבר נטען), בהיר תמיד (color-scheme:light). כל הכללים תחת #tab-tbmy — אין השפעה על מסכים אחרים. */
-#tab-tbmy{ --tbm-bg:#F2F6FA; --tbm-card:#FFFFFF; --tbm-ink:#092941; --tbm-ink2:#486176; --tbm-line:#DBE4EC; --tbm-soft:#F7F9FC;
-  --tbm-teal:#006A61; --tbm-teal-bg:#E6F6F2; --tbm-org:#984C03; --tbm-org-bg:#FFF2DC;
-  --tbm-sh:0 1px 2px rgba(9,41,65,.04), 0 6px 18px rgba(9,41,65,.05);
+   מ-7.127.4 על טוקני המערכת (--navy, --line, --ink-2, --r-lg, --sh-card), בהיר תמיד (color-scheme:light). כל הכללים תחת #tab-tbmy — אין השפעה על מסכים אחרים. */
+#tab-tbmy{ --tbm-card:#fff; --tbm-ink:var(--dark); --tbm-ink2:var(--ink-2); --tbm-line:var(--line); --tbm-soft:var(--bg-subtle);
+  --tbm-acc:var(--navy); --tbm-acc-bg:#EEF3F7; --tbm-sh:var(--sh-card);   /* 7.127.4 — טוקני המערכת (רומן: "תיישר למערכת") */
   --tbm-cols:76px minmax(0,1fr) 190px 150px 24px;
-  color-scheme:light; color:var(--tbm-ink); font-family:'Heebo','Rubik',-apple-system,'Segoe UI',Arial,sans-serif; }
-/* הרקע על כל אזור העבודה, רק כשהמסך הזה מוצג — בלי מסגרת בין רקע המסך לרקע האפליקציה */
-main:has(> #tab-tbmy:not(.hidden)), .content:has(#tab-tbmy:not(.hidden)){ background-color:#F2F6FA; }
+  color-scheme:light; color:var(--tbm-ink); }
 #tbm-body{ max-width:1100px; margin-inline:auto; padding:8px 0 40px; }
 #tab-tbmy .tbm-ic{ width:18px; height:18px; flex:none; }
 #tab-tbmy .tbm-ic.sm{ width:16px; height:16px; }
 #tab-tbmy .tbm-ic.lg{ width:30px; height:30px; color:var(--tbm-ink2); }
-#tab-tbmy .tbm-ic.org{ color:var(--tbm-org); }
-#tab-tbmy .tbm-ic.teal{ color:var(--tbm-teal); }
+#tab-tbmy .tbm-ic.org{ color:#9a3412; }
+#tab-tbmy .tbm-ic.teal{ color:#166534; }
 #tab-tbmy bdi{ unicode-bidi:isolate; }
 /* כותרת + בורר חודש */
 #tab-tbmy .tbm-hd{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 18px; }
-#tab-tbmy .tbm-hd h2{ margin:0; font-size:28px; font-weight:800; line-height:1.2; color:var(--tbm-ink); letter-spacing:-.01em; }
+#tab-tbmy .tbm-hd h2{ margin:0; font-size:28px; font-weight:800; line-height:1.2; color:var(--navy); letter-spacing:-.01em; }
 #tab-tbmy .tbm-pick{ position:relative; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; flex:none;
-  background-color:var(--tbm-card); border:1px solid var(--tbm-line); border-radius:12px; color:var(--tbm-ink); font-size:15px; font-weight:600; cursor:pointer; }
-#tab-tbmy .tbm-pick:hover{ border-color:#BFCDD9; }
-#tab-tbmy .tbm-pick:focus-within{ border-color:var(--tbm-teal); box-shadow:0 0 0 3px rgba(0,106,97,.14); }
+  background-color:var(--tbm-card); border:1px solid var(--tbm-line); border-radius:var(--r-md); color:var(--tbm-ink); font-size:var(--fs-lg); font-weight:600; cursor:pointer; }
+#tab-tbmy .tbm-pick:hover{ border-color:#cbd5e1; }
+#tab-tbmy .tbm-pick:focus-within{ border-color:var(--tbm-acc); box-shadow:var(--sh-focus); }
 #tab-tbmy .tbm-pick .tbm-ic{ color:var(--tbm-ink2); }
 #tab-tbmy .tbm-pick select{ position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; border:0; }
 #tab-tbmy .tbm-note{ margin:-6px 0 14px; font-size:14px; color:var(--tbm-ink2); }
 /* כרטיס הסיכום */
 #tab-tbmy .tbm-sum{ display:grid; grid-template-columns:41fr 29.5fr 29.5fr; background-color:var(--tbm-card); border:1px solid var(--tbm-line);
-  border-radius:16px; overflow:hidden; box-shadow:var(--tbm-sh); margin:0 0 28px; }
+  border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--tbm-sh); margin:0 0 28px; }
 #tab-tbmy .tbm-z{ display:flex; flex-direction:column; justify-content:center; gap:6px; padding:22px 26px; min-width:0; }
 #tab-tbmy .tbm-z + .tbm-z{ border-inline-start:1px solid var(--tbm-line); }
-#tab-tbmy .tbm-z.main{ position:relative; background-image:linear-gradient(135deg,#DAF2F0,#EDF7FC); }
+#tab-tbmy .tbm-z.main{ position:relative; background-image:linear-gradient(135deg,#E6EEF4,#F8FAFC); }
 #tab-tbmy .tbm-z.main::before{ content:''; position:absolute; inset:0; pointer-events:none;
-  background-image:repeating-linear-gradient(-58deg, rgba(0,106,97,.07) 0 2px, transparent 2px 18px);
+  background-image:repeating-linear-gradient(-58deg, rgba(0,45,72,.06) 0 2px, transparent 2px 18px);
   -webkit-mask-image:linear-gradient(to left, #000 0, transparent 46%); mask-image:linear-gradient(to left, #000 0, transparent 46%); }
 #tab-tbmy .tbm-z > *{ position:relative; }
 #tab-tbmy .tbm-z .k{ display:flex; align-items:center; gap:8px; font-size:15px; font-weight:700; color:var(--tbm-ink2); }
@@ -44612,33 +44619,33 @@ main:has(> #tab-tbmy:not(.hidden)), .content:has(#tab-tbmy:not(.hidden)){ backgr
 #tab-tbmy .tbm-z .s{ display:flex; align-items:center; gap:6px; font-size:14px; color:var(--tbm-ink2); }
 /* פירוט העבודות */
 #tab-tbmy .tbm-sec{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 10px; }
-#tab-tbmy .tbm-sec h3{ margin:0; font-size:20px; font-weight:800; color:var(--tbm-ink); }
+#tab-tbmy .tbm-sec h3{ margin:0; font-size:20px; font-weight:800; color:var(--navy); }
 #tab-tbmy .tbm-help{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 4px; background:none; border:0; cursor:pointer;
-  font:inherit; font-size:15px; font-weight:600; color:var(--tbm-teal); }
+  font:inherit; font-size:15px; font-weight:600; color:var(--tbm-acc); }
 #tab-tbmy .tbm-help:hover{ text-decoration:underline; }
-#tab-tbmy .tbm-how{ margin:0 0 14px; padding:14px 18px; background-color:var(--tbm-card); border:1px solid var(--tbm-line); border-inline-start:3px solid var(--tbm-teal);
-  border-radius:12px; font-size:14px; line-height:1.75; color:var(--tbm-ink2); }
+#tab-tbmy .tbm-how{ margin:0 0 14px; padding:14px 18px; background-color:var(--tbm-card); border:1px solid var(--tbm-line); border-inline-start:3px solid var(--tbm-acc);
+  border-radius:var(--r-lg); font-size:14px; line-height:1.75; color:var(--tbm-ink2); }
 #tab-tbmy .tbm-how b{ color:var(--tbm-ink); }
 #tab-tbmy .tbm-tools{ display:flex; gap:10px; margin:0 0 12px; }
 #tab-tbmy .tbm-search{ position:relative; flex:1; min-width:0; display:block; }
 #tab-tbmy .tbm-search .tbm-ic{ position:absolute; inset-inline-start:14px; top:50%; transform:translateY(-50%); color:var(--tbm-ink2); pointer-events:none; }
 #tab-tbmy .tbm-search input{ width:100%; min-height:44px; padding-inline-start:44px; padding-inline-end:14px; box-sizing:border-box;
-  background-color:var(--tbm-card); border:1px solid var(--tbm-line); border-radius:12px; font:inherit; font-size:15px; color:var(--tbm-ink); }
-#tab-tbmy .tbm-search input::placeholder{ color:#7A8EA0; }
-#tab-tbmy .tbm-search input:focus{ outline:0; border-color:var(--tbm-teal); box-shadow:0 0 0 3px rgba(0,106,97,.14); }
+  background-color:var(--tbm-card); border:1px solid var(--tbm-line); border-radius:var(--r-md); font:inherit; font-size:var(--fs-lg); color:var(--tbm-ink); }
+#tab-tbmy .tbm-search input::placeholder{ color:var(--ink-3); }
+#tab-tbmy .tbm-search input:focus{ outline:0; border-color:var(--tbm-acc); box-shadow:var(--sh-focus); }
 #tab-tbmy .tbm-found{ margin:0 0 10px; font-size:14px; color:var(--tbm-ink2); }
 #tab-tbmy .tbm-found b{ color:var(--tbm-ink); font-weight:700; }
 /* הרשימה */
-#tab-tbmy .tbm-list{ background-color:var(--tbm-card); border:1px solid var(--tbm-line); border-radius:16px; overflow:hidden; box-shadow:var(--tbm-sh); }
+#tab-tbmy .tbm-list{ background-color:var(--tbm-card); border:1px solid var(--tbm-line); border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--tbm-sh); }
 #tab-tbmy .tbm-head{ display:grid; grid-template-columns:var(--tbm-cols); gap:0 16px; align-items:center; min-height:46px; padding:0 22px;
-  background-color:var(--tbm-soft); border-bottom:1px solid var(--tbm-line); font-size:13px; font-weight:700; color:var(--tbm-ink2); }
+  background-color:var(--navy); font-size:var(--fs-sm); font-weight:700; color:#fff; }
 #tab-tbmy .tbm-head .num, #tab-tbmy .tbm-amtw{ text-align:left; }
 #tab-tbmy .tbm-item + .tbm-item{ border-top:1px solid var(--tbm-line); }
 #tab-tbmy .tbm-row{ display:grid; grid-template-columns:var(--tbm-cols); gap:0 16px; align-items:center; width:100%; min-height:72px; padding:12px 22px;
   background-color:var(--tbm-card); border:0; margin:0; cursor:pointer; font:inherit; color:inherit; text-align:start; transition:background-color .15s; }
 @media (hover:hover){ #tab-tbmy .tbm-row:hover{ background-color:var(--tbm-soft); } }
-#tab-tbmy .tbm-row:focus-visible{ outline:2px solid var(--tbm-teal); outline-offset:-2px; }
-#tab-tbmy .tbm-item.open .tbm-row{ background-color:var(--tbm-teal-bg); box-shadow:inset -3px 0 0 var(--tbm-teal); }
+#tab-tbmy .tbm-row:focus-visible{ outline:2px solid var(--tbm-acc); outline-offset:-2px; }
+#tab-tbmy .tbm-item.open .tbm-row{ background-color:var(--tbm-acc-bg); box-shadow:inset -3px 0 0 var(--tbm-acc); }
 #tab-tbmy .tbm-date{ font-size:15px; font-weight:600; color:var(--tbm-ink2); font-variant-numeric:tabular-nums; }
 #tab-tbmy .tbm-cust{ display:flex; flex-direction:column; gap:2px; min-width:0; }
 #tab-tbmy .tbm-cn{ font-size:16px; font-weight:700; line-height:1.35; color:var(--tbm-ink); overflow-wrap:anywhere; }
@@ -44647,41 +44654,41 @@ main:has(> #tab-tbmy:not(.hidden)), .content:has(#tab-tbmy:not(.hidden)){ backgr
 #tab-tbmy .tbm-mseg{ white-space:nowrap; }
 #tab-tbmy .tbm-type{ display:inline-flex; align-items:center; gap:6px; font-size:15px; color:var(--tbm-ink2); }
 #tab-tbmy .tbm-type .tbm-ic{ width:17px; height:17px; }
-#tab-tbmy .tbm-type.both{ color:var(--tbm-teal); font-weight:700; }
+#tab-tbmy .tbm-type.both{ color:var(--tbm-acc); font-weight:700; }
 #tab-tbmy .tbm-amtw{ display:flex; flex-direction:column; align-items:flex-end; gap:4px; min-width:0; }
 #tab-tbmy .tbm-amt{ font-size:18px; font-weight:800; color:var(--tbm-ink); font-variant-numeric:tabular-nums; white-space:nowrap; }
 #tab-tbmy .tbm-chev{ justify-self:end; color:var(--tbm-ink2); transition:transform .2s ease; }
-#tab-tbmy .tbm-item.open .tbm-chev{ transform:rotate(180deg); color:var(--tbm-teal); }
+#tab-tbmy .tbm-item.open .tbm-chev{ transform:rotate(180deg); color:var(--tbm-acc); }
 #tab-tbmy .tbm-st{ display:inline-flex; align-items:center; gap:4px; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap; }
 #tab-tbmy .tbm-st .tbm-ic{ width:13px; height:13px; }
-#tab-tbmy .tbm-st.pend{ color:var(--tbm-org); background-color:var(--tbm-org-bg); }
-#tab-tbmy .tbm-st.ok{ color:var(--tbm-teal); background-color:var(--tbm-teal-bg); }
-#tab-tbmy .tbm-st.void{ color:var(--tbm-ink2); background-color:#EBF0F5; }
+#tab-tbmy .tbm-st.pend{ color:#9a3412; background-color:#ffedd5; }   /* .p-orange */
+#tab-tbmy .tbm-st.ok{ color:#166534; background-color:#dcfce7; }   /* .p-green */
+#tab-tbmy .tbm-st.void{ color:var(--ink-2); background-color:var(--bg-muted); }   /* .p-gray */
 /* פירוט — accordion */
 #tab-tbmy .tbm-det{ display:grid; grid-template-rows:0fr; background-color:var(--tbm-soft); transition:grid-template-rows .22s ease; }
 #tab-tbmy .tbm-det > div{ overflow:hidden; min-height:0; visibility:hidden; transition:visibility .22s; }
-#tab-tbmy .tbm-item.open .tbm-det{ grid-template-rows:1fr; box-shadow:inset -3px 0 0 var(--tbm-teal); }
+#tab-tbmy .tbm-item.open .tbm-det{ grid-template-rows:1fr; box-shadow:inset -3px 0 0 var(--tbm-acc); }
 #tab-tbmy .tbm-item.open .tbm-det > div{ visibility:visible; }
 #tab-tbmy .tbm-dg{ display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:14px 28px; padding:16px 22px 18px; padding-inline-start:116px;
   border-top:1px solid var(--tbm-line); }
 #tab-tbmy .tbm-dv{ display:flex; flex-direction:column; gap:4px; min-width:0; }
 #tab-tbmy .tbm-dv .k{ font-size:13px; color:var(--tbm-ink2); }
 #tab-tbmy .tbm-dv .v{ font-size:16px; font-weight:600; color:var(--tbm-ink); font-variant-numeric:tabular-nums; }
-#tab-tbmy .tbm-dv.fin .v{ font-size:20px; font-weight:800; color:var(--tbm-teal); }
+#tab-tbmy .tbm-dv.fin .v{ font-size:20px; font-weight:800; color:var(--tbm-acc); }
 #tab-tbmy .tbm-dn{ grid-column:1 / -1; padding-top:10px; border-top:1px dashed var(--tbm-line); font-size:13px; line-height:1.6; color:var(--tbm-ink2); }
 #tab-tbmy .tbm-more{ display:flex; justify-content:center; padding:14px 0 0; }
-#tab-tbmy .tbm-btn{ min-height:44px; padding:0 22px; background-color:var(--tbm-card); border:1px solid var(--tbm-line); border-radius:12px; cursor:pointer;
-  font:inherit; font-size:15px; font-weight:700; color:var(--tbm-teal); }
-#tab-tbmy .tbm-btn:hover{ border-color:var(--tbm-teal); }
+#tab-tbmy .tbm-btn{ min-height:44px; padding:0 22px; background-color:var(--tbm-card); border:1px solid var(--tbm-line); border-radius:var(--r-md); cursor:pointer;
+  font:inherit; font-size:var(--fs-lg); font-weight:700; color:var(--tbm-acc); }
+#tab-tbmy .tbm-btn:hover{ border-color:var(--tbm-acc); }
 #tab-tbmy .tbm-empty{ display:flex; flex-direction:column; align-items:center; gap:10px; padding:44px 20px; text-align:center; font-size:16px; font-weight:600; color:var(--tbm-ink2); }
 /* טעינה */
-#tab-tbmy .tbm-sk{ display:block; border-radius:10px; background-image:linear-gradient(90deg,#E6EDF3 0,#F3F6F9 50%,#E6EDF3 100%); background-size:200% 100%;
+#tab-tbmy .tbm-sk{ display:block; border-radius:10px; background-image:linear-gradient(90deg,var(--bg-muted) 0,var(--bg-subtle) 50%,var(--bg-muted) 100%); background-size:200% 100%;
   animation:tbmsk 1.2s ease-in-out infinite; }
 @keyframes tbmsk{ from{ background-position:100% 0; } to{ background-position:-100% 0; } }
 @media (prefers-reduced-motion:reduce){ #tab-tbmy .tbm-sk{ animation:none; } #tab-tbmy .tbm-det, #tab-tbmy .tbm-chev{ transition:none; } }
 #tab-tbmy .tbm-sk.sk-t{ width:190px; height:32px; }
-#tab-tbmy .tbm-sk.sk-m{ width:150px; height:44px; border-radius:12px; }
-#tab-tbmy .tbm-sk.sk-sum{ height:132px; border-radius:16px; margin:0 0 28px; }
+#tab-tbmy .tbm-sk.sk-m{ width:150px; height:44px; border-radius:var(--r-md); }
+#tab-tbmy .tbm-sk.sk-sum{ height:132px; border-radius:var(--r-lg); margin:0 0 28px; }
 #tab-tbmy .tbm-skr{ display:grid; grid-template-columns:60px 1fr 110px; gap:16px; align-items:center; padding:22px; }
 #tab-tbmy .tbm-skr + .tbm-skr{ border-top:1px solid var(--tbm-line); }
 #tab-tbmy .tbm-sk.sk-a{ height:14px; } #tab-tbmy .tbm-sk.sk-b{ height:18px; width:60%; } #tab-tbmy .tbm-sk.sk-c{ height:18px; }
@@ -44731,11 +44738,75 @@ main:has(> #tab-tbmy:not(.hidden)), .content:has(#tab-tbmy:not(.hidden)){ backgr
 .tb-set .tbl-wrap, #tab-tbon .tbl-wrap.tb-fit{ width:fit-content; max-width:100%; }
 .tb-set .tbl td, .tb-set .tbl th, #tab-tbon .tb-fit .tbl td, #tab-tbon .tb-fit .tbl th{ padding-inline:var(--sp-4); }
 .tb-set .tb-pn{ color:var(--ink-3); font-size:var(--fs-sm); }
-.tb-dash{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--sp-0h); width:100%; background:none; border:0; padding:0; font:inherit; color:inherit; cursor:pointer; text-align:start; }
-.tb-dash .tb-dash-l{ font-size:var(--fs-md); font-weight:800; color:var(--navy); }
-.tb-dash b{ font-size:var(--fs-xl); font-weight:800; font-variant-numeric:tabular-nums; }
-.tb-dash .tb-dash-s{ font-size:var(--fs-sm); color:var(--ink-3); }
+/* 7.127.4 — הדשבורד של הטכנאי באותה שפה של "העמלות שלי" (רומן: "באותו שפה עיצובית תעצב גם את הדשבורד של הטכנאים").
+   כרטיס העמלות = הסיכום של המסך בשלושה אזורים; "היום שלי" = כותרת, בורר מקטעים, כרטיסי ביקור עם אייקונים. הכול תחת
+   #db-tbmine / #db-myday — כרטיס ביקור שמצויר מחוץ להם (בדיקות, מסכים אחרים) נשאר כמו שהיה. */
+#db-tbmine{ grid-column:1 / -1; }
+#db-tbmine.db-block{ padding:0; overflow:hidden; }
+#dash-secs:not(:has(.dash-sec:not([data-sec="myday"]):not([hidden]))) #db-tbmine,
+#dash-secs:not(:has(.dash-sec:not([data-sec="myday"]):not([hidden]))) #db-myday{ width:100%; max-width:1100px; justify-self:center; }
+.tb-dash{ position:relative; display:grid; grid-template-columns:41fr 29.5fr 29.5fr; width:100%; margin:0; padding:0; border:0;
+  background-color:#fff; font:inherit; color:var(--dark); cursor:pointer; text-align:start; }
+.tb-dash .tbd-z{ display:flex; flex-direction:column; gap:4px; padding:16px 20px; min-width:0; }
+.tb-dash .tbd-z.main{ background-image:linear-gradient(135deg,#E6EEF4,#F8FAFC); }
+.tb-dash .tbd-z + .tbd-z{ border-inline-start:1px solid var(--line); }
+.tb-dash .k{ display:flex; align-items:center; gap:6px; font-size:var(--fs-md); font-weight:700; color:var(--ink-2); }
+.tb-dash .main .k{ font-weight:800; color:var(--navy); }
+.tb-dash .v{ font-size:22px; font-weight:800; line-height:1.15; font-variant-numeric:tabular-nums; }
+.tb-dash .main .v{ font-size:28px; color:var(--navy); }
+.tb-dash .s{ display:flex; align-items:center; gap:6px; font-size:var(--fs-sm); color:var(--ink-2); }
+.tb-dash .tbm-ic{ width:16px; height:16px; flex:none; }
+.tb-dash .pend .tbm-ic{ color:#9a3412; }
+.tb-dash .ok .tbm-ic{ color:#166534; }
+.tb-dash .tbd-go{ position:absolute; top:16px; inset-inline-end:16px; display:inline-flex; align-items:center; gap:2px; font-size:var(--fs-sm); font-weight:700; color:var(--navy); }
+.tb-dash .tbd-go .tbm-ic{ transform:rotate(90deg); }
+.tb-dash:hover .tbd-go{ text-decoration:underline; }
+.tb-dash:focus-visible{ outline:none; box-shadow:inset 0 0 0 2px var(--navy); }
+#db-myday.db-block{ padding:0; border:0; background-color:transparent; box-shadow:none; }
+#db-myday .md-ic{ width:16px; height:16px; flex:none; }
+#db-myday .md-top{ display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:12px 16px; margin:6px 0 14px; }
+#db-myday .md-top h2{ margin:0; font-size:22px; font-weight:800; line-height:1.2; color:var(--navy); }
+#db-myday .md-sub{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:6px; font-size:var(--fs-sm); color:var(--ink-2); }
+#db-myday .md-sub:empty{ display:none; }
+#db-myday .md-tog{ display:inline-flex; gap:2px; margin:0; padding:3px; background-color:var(--bg-muted); border:1px solid var(--line); border-radius:var(--r-md); }
+#db-myday .md-tog .chip{ min-height:38px; padding:0 18px; border:0; border-radius:var(--r-sm); background-color:transparent;
+  color:var(--ink-2); font-size:var(--fs-md); font-weight:600; cursor:pointer; }
+#db-myday .md-tog .chip.active{ background-color:#fff; color:var(--navy); font-weight:800; box-shadow:var(--sh-card); }
+#db-myday .md-tog .chip:focus-visible{ outline:none; box-shadow:var(--sh-focus); }
+#db-myday .md-card{ padding:14px 16px; margin-bottom:10px; background-color:#fff; border:1px solid var(--line); border-radius:var(--r-lg);
+  box-shadow:var(--sh-card); transition:border-color .12s, box-shadow .12s; }
+#db-myday .md-card:hover{ border-color:#cbd5e1; box-shadow:0 2px 8px rgba(6,24,39,.08); }
+#db-myday .md-card:focus-visible{ outline:none; border-color:var(--navy); box-shadow:var(--sh-focus); }
+#db-myday .md-card.svc{ border-inline-start:3px solid var(--amber); }
+#db-myday .md-card.fup{ border-inline-start:3px solid #c026d3; }
+#db-myday .md-hd{ gap:8px; margin-bottom:6px; }
+#db-myday .md-time{ display:inline-flex; align-items:center; gap:6px; font-size:var(--fs-md); font-weight:700; color:var(--navy); }
+#db-myday .md-nm{ margin:0 0 6px; font-size:17px; font-weight:800; line-height:1.3; color:var(--dark); }
+#db-myday .md-meta{ display:flex; align-items:flex-start; gap:8px; margin-bottom:4px; font-size:var(--fs-md); line-height:1.45; color:var(--ink-2); }
+#db-myday .md-meta .md-ic{ margin-top:2px; color:var(--ink-3); }
+#db-myday .md-note{ margin:8px 0 2px; padding:8px 12px; }
+#db-myday .md-act{ gap:8px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line-soft); }
+#db-myday .md-act .chip{ display:inline-flex; flex-direction:row; align-items:center; justify-content:center; gap:7px; min-height:44px; padding:0 16px; border-radius:var(--r-md); direction:rtl; }
+#db-myday .md-day{ margin:20px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--line); font-size:var(--fs-lg); }
+#db-myday .md-top + .md-day{ margin-top:4px; }
+#db-myday .empty{ padding:32px 16px; background-color:#fff; border:1px dashed var(--line); border-radius:var(--r-lg); color:var(--ink-2); }
+#db-myday .md-hrow{ min-height:52px; padding:8px 14px; background-color:#fff; border-color:var(--line); border-radius:var(--r-md); }
 @media (max-width:759.98px){
+  .tb-dash{ grid-template-columns:1fr 1fr; }
+  .tb-dash .tbd-z{ padding:14px 16px; }
+  .tb-dash .tbd-z.main{ grid-column:1 / -1; }
+  .tb-dash .tbd-z + .tbd-z{ border-top:1px solid var(--line); }
+  .tb-dash .tbd-z.pend{ border-inline-start:0; }
+  .tb-dash .v{ font-size:clamp(19px, 6vw, 22px); }
+  .tb-dash .main .v{ font-size:clamp(26px, 8vw, 28px); }
+  #db-myday .md-top{ flex-direction:column; align-items:stretch; }
+  #db-myday .md-top h2{ font-size:20px; }
+  #db-myday .md-tog{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); }
+  #db-myday .md-tog .chip{ justify-content:center; padding:0 6px; }
+  #db-myday .md-card{ padding:14px; }
+  #db-myday .md-act{ display:grid; grid-template-columns:repeat(auto-fit, minmax(86px, 1fr)); }
+  #db-myday .md-act .chip{ padding:0 8px; }
+  #db-myday .md-act .chip.chip-done{ grid-column:1 / -1; }
   #tab-tbon .tb-sp{ display:none; }
   #tab-tbon .tb-q{ flex:1 1 100%; }
   #tab-tbon .tb-dl{ flex:1 1 40%; min-width:0; flex-direction:column; align-items:stretch; }
@@ -45384,11 +45455,11 @@ function tbmItem(r, mixed){
 function tbmDet(r, s){
   const it = (k, v, cls) => '<div class="tbm-dv' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>';
   let h = it('סטטוס', tbmStTag(s));
-  if(r.haul != null) h += it('סבלות — החלק שלך', tbmMoney(r.haul));
-  if(r.inst != null) h += it('התקנה — החלק שלך', tbmMoney(r.inst));
+  if(r.haul != null) h += it('סבלות', tbmMoney(r.haul));
+  if(r.inst != null) h += it('התקנה', tbmMoney(r.inst));
   h += it('העמלה שלך', tbmMoney(tbmAmt(r)), 'fin');
   h += '<div class="tbm-dn">' + (r.waived ? 'העבודה אושרה בלי עמלה. לפרטים — מנהל הלוגיסטיקה.'
-         : 'העמלה של העבודה מתחלקת שווה בין מי ששובץ אליה; זה החלק שלך.') + (r.source === 'excel' ? ' העבודה הועברה מטבלת המעקב הקודמת.' : '') + '</div>';
+         : 'העמלה של העבודה מתחלקת שווה בין מי ששובץ אליה.') + (r.source === 'excel' ? ' העבודה הועברה מטבלת המעקב הקודמת.' : '') + '</div>';
   return h;
 }
 
@@ -45405,11 +45476,16 @@ async function tbDashMine(){
     catch(_e){ if(seq === TBD.seq){ el.hidden = true; el.innerHTML = ''; } return; }
   }
   const cur = isoD(new Date()).slice(0, 7), rows = ((TBD.d && TBD.d.rows) || []).filter(r => String(r.month || '').slice(0, 7) === cur);
-  const amt = r => Number(r.haul || 0) + Number(r.inst || 0), tot = rows.reduce((s, r) => s + amt(r), 0);
-  const pend = rows.filter(r => !['מאושר','היסטוריה מיובאת'].includes(r.status)).reduce((s, r) => s + amt(r), 0);
+  /* 7.127.4 — אותו סיכום כמו במסך (tbmSt): סה״כ · ממתין לאישור · אושר */
+  const sum = a => a.reduce((s, r) => s + tbmAmt(r), 0);
+  const pend = rows.filter(r => tbmSt(r) === 'pend'), ok = rows.filter(r => tbmSt(r) === 'ok');
   el.hidden = false;
-  el.innerHTML = '<button type="button" class="tb-dash" onclick="gotoTab(\'tbmy\')"><span class="tb-dash-l">העמלות שלי החודש</span><b>' + tbMoney(tot) + '</b>'
-    + '<span class="tb-dash-s">' + rows.length + ' עבודות' + (pend > 0.004 ? ' · ממתין לאישור ' + tbMoney(pend) : '') + '</span></button>';
+  el.innerHTML = '<button type="button" class="tb-dash" onclick="gotoTab(\'tbmy\')" aria-label="העמלות שלי החודש — לפירוט">'
+    + '<span class="tbd-z main"><span class="k">העמלות שלי החודש</span><span class="v">' + tbmMoney(sum(rows)) + '</span>'
+    + '<span class="s">' + tbmIc('bag') + tbmJobs(rows.length) + '</span></span>'
+    + '<span class="tbd-z pend"><span class="k">' + tbmIc('clock') + 'ממתין לאישור</span><span class="v">' + tbmMoney(sum(pend)) + '</span><span class="s">' + tbmJobs(pend.length) + '</span></span>'
+    + '<span class="tbd-z ok"><span class="k">' + tbmIc('ok') + 'אושר</span><span class="v">' + tbmMoney(sum(ok)) + '</span><span class="s">' + tbmJobs(ok.length) + '</span></span>'
+    + '<span class="tbd-go">לפירוט' + tbmIc('chev') + '</span></button>';
 }
 
 /* ── כרטיס ההזמנה: בלוק הבונוס (tbonus) ── */
