@@ -2620,7 +2620,6 @@
   .ppm-tbl td:first-child b{ display:block; color:var(--ink-1); }
   .ppm-tbl td:first-child small{ display:block; font-size:var(--fs-xs); color:var(--ink-3); }
   .ppm-tbl select{ min-width:6rem; }
-  .ppm-na{ color:var(--ink-3); }
   .plc-l{ display:flex; align-items:center; gap:var(--sp-3); }
   .plc-img{ width:var(--ctl-h-lg); height:var(--ctl-h-lg); flex:none; object-fit:contain; background:#fff; border:1px solid var(--line-soft); border-radius:var(--r-md); }
   .plc-t{ min-width:0; }
@@ -5044,7 +5043,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.128.6</div>
+      <div class="ver">גרסה 7.128.7</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5204,7 +5203,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="uxfix-2026-12-22a">גרסה 7.128.6</div>
+    <div class="side-foot" title="buildretail-2026-12-22a">גרסה 7.128.7</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -18277,7 +18276,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'uxfix-2026-12-22a';
+const BUILD_ID = 'buildretail-2026-12-22a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -24946,7 +24945,7 @@ const ST_GROUPS = {
   planprice:['קובץ הסל לאנשי מכירות','"אקסל להצעה" בסל של BUILD (כניסת צוות בלבד): מק״ט, תיאור וכמות לכל שורה. מחיר מופיע רק במק״טים שכאן — מוצרים שאין להם מחיר אוטומטי בהצעה בפריוריטי, כמו צביעה'],
   planhelp:['כרטיס עזרה לגולש','כרטיס קטן בפינה של BUILD שמציע ייעוץ תכנון בחינם. מופיע פעם אחת בביקור, רק לגולש שלא מחובר ועוד לא הוסיף לסל — לא לצוות ולא ללקוח עם כניסה. כותרת, טקסט או כפתור ריקים = נוסח ברירת המחדל'],
   planinst:['שרטוט התקנה','"להורדה" ← "שרטוט התקנה" ב-BUILD: קובץ PDF עם החלקים, מיקום המדפים בחורים וסדר עבודה — למתקין. כרגע לפתרונות אחסנה'],
-  planperm:['הרשאות לפי סוג משתמש','מה כל סוג משתמש יכול לעשות ב-BUILD. ריטייל = לקוח שנכנס עם מחירון ריטייל · עסקיים = כל לקוח מחובר אחר · גולשים = בלי כניסה. ההדמיה המציאותית נאכפת גם בשרת'],
+  planperm:['הרשאות לפי סוג משתמש','מה כל סוג משתמש יכול לעשות ב-BUILD. פנימיים = העובדים שלנו · ריטייל = לקוח שנכנס עם מספר לקוח וסיסמה. בלי כניסה אין גישה ל-BUILD. ההדמיה המציאותית נאכפת גם בשרת'],
   planhall:['תכנון אולם — מי רואה','מי שמסומן רואה ב-BUILD את "תכנון אולם" ואת פרויקטי האולם — בתנאי שהוא נכנס ל-BUILD עם מחירים (הרשאת עריכה ב"BUILD" במסך ההרשאות). מי שנכנס במצב "מול לקוח" אינו רואה תכנון אולם גם כשהוא מסומן. מי שלא מסומן — גם השרת חוסם'],
   planrender:['הדמיה מציאותית — עלות וחיבור','ההדמיות ב-BUILD רצות בענן (RunPod) ונספרות מול תקציב חודשי. ערך שאינו מספר היה מפיל כל הדמיה — לכן השדות נבדקים לפני שמירה'],
   plancat:['מוצרים ואביזרים במודל','קטגוריה או דגם שאינם מאושרים אינם מופיעים בתפריט של המודל. אביזר שאינו מאושר אינו מוצע, אינו מצויר ואינו נכנס למחיר'],
@@ -25974,17 +25973,18 @@ function plannerSetHtml(){
 /* ═══ 7.121.0 — buildperm: הרשאות BUILD לפי סוג משתמש (רומן, 12/12/2026) ═══════════════════════════════════════════════════
    "כרגע תרשה רק לעובדים ולריטייל והיתר שנכנסים רק hd, וכמובן תבנה לי אפשרות לפתוח הרשאות אם ארצה לשנות" ·
    "תפיק הרשאות לכל מה שנדרש במסך הגדרות ל: משתמשים פנימיים שלנו, ריטייל ועסקיים".
-   ord.settings.planner_perms = {יכולת: {staff, retail, business, guest}}. render: none|hd|4k (guest תמיד none); השאר true/false.
+   7.128.7 (רומן, 22/12/2026): "עסקיים" ו"גולשים" ירדו — נכנסים ל-BUILD רק צוות וריטייל (planner_retail_only.20261222.sql).
+   ord.settings.planner_perms = {יכולת: {staff, retail}}. render: none|hd|4k; השאר true/false. guest חסר ⇒ השרת משלים none/false.
    🔴 PPM_DEF זהה לברירות המחדל ב-ord.planner_perms (planner_perms_render.20261212.sql): תא חסר/פגום ⇒ אותו ערך בשני הצדדים.
    🔴 שמירה = הטבלה כולה אחרי ניקוי, דרך stSave בלבד (כותב יחיד ל-ord.settings). הערכים נקראים מ-dataset, לא משורשרים ל-onchange. */
-const PPM_KEY = 'planner_perms', PPM_AUD = [['staff','פנימיים'],['retail','ריטייל'],['business','עסקיים'],['guest','גולשים']];
+const PPM_KEY = 'planner_perms', PPM_AUD = [['staff','פנימיים'],['retail','ריטייל']];
 const PPM_ROWS = [['render','הדמיה מציאותית','"להורדה" ← הדמיה בענן. HD = ‏1920 פיקסלים, 4K = ‏3840'],
   ['install','שרטוט התקנה','"להורדה" ← שרטוט התקנה (PDF למתקין)'],
   ['parts_xlsx','אקסל חלקים','רשימת החלקים לקובץ אקסל'],
   ['quote_xlsx','אקסל להצעה עם מחירים','"אקסל להצעה" בסל, עם המחירים של המק״טים שבהגדרה "מק״טים שעוברים עם מחיר"']];
 const PPM_RQ = [['none','ללא'],['hd','HD'],['4k','עד 4K']];
-const PPM_DEF = { render:{staff:'4k',retail:'4k',business:'hd',guest:'none'}, install:{staff:true,retail:false,business:false,guest:false},
-  parts_xlsx:{staff:true,retail:false,business:false,guest:false}, quote_xlsx:{staff:true,retail:false,business:false,guest:false} };
+const PPM_DEF = { render:{staff:'4k',retail:'4k'}, install:{staff:true,retail:false},
+  parts_xlsx:{staff:true,retail:false}, quote_xlsx:{staff:true,retail:false} };
 let PPM_BUSY = false;
 function ppmVal(){
   let s = null; try{ s = JSON.parse(stVal(PPM_KEY) || 'null'); }catch(_e){ s = null; }
@@ -25992,16 +25992,15 @@ function ppmVal(){
   const o = {};
   for(const [f] of PPM_ROWS){ o[f] = {};
     for(const [a] of PPM_AUD){ const v = s[f] && typeof s[f] === 'object' ? s[f][a] : undefined;
-      o[f][a] = f === 'render' ? (a !== 'guest' && PPM_RQ.some(q => q[0] === v) ? v : PPM_DEF[f][a]) : (typeof v === 'boolean' ? v : PPM_DEF[f][a]); } }
+      o[f][a] = f === 'render' ? (PPM_RQ.some(q => q[0] === v) ? v : PPM_DEF[f][a]) : (typeof v === 'boolean' ? v : PPM_DEF[f][a]); } }
   return o;
 }
 function ppmPaint(){ const b = document.getElementById('ppm-body'); if(b) b.innerHTML = ppmBodyHtml(plnHall()); }
 function ppmBodyHtml(ed){
-  if(stIdx(PPM_KEY) < 0) return `<div class="st-row st-miss"><div class="st-l"><b>לא מוגדר</b><small>BUILD משתמש בברירות המחדל: הדמיה לעובדים ולריטייל עד 4K ולעסקיים HD, והשאר לעובדים בלבד.</small></div></div>`;
+  if(stIdx(PPM_KEY) < 0) return `<div class="st-row st-miss"><div class="st-l"><b>לא מוגדר</b><small>BUILD משתמש בברירות המחדל: הדמיה לעובדים ולריטייל עד 4K, והשאר לעובדים בלבד.</small></div></div>`;
   const v = ppmVal(), dis = ed && !PPM_BUSY ? '' : 'disabled';
   const cell = (f, a, lbl) => {
     if(f === 'render'){
-      if(a === 'guest') return `<td class="ppm-na" title="גולש בלי כניסה אינו מקבל הדמיה מציאותית">—</td>`;
       return `<td><select class="ctl" data-ppm-f="${f}" data-ppm-a="${a}" ${dis} aria-label="${esc(lbl)}" onchange="ppmSet(this.dataset.ppmF, this.dataset.ppmA, this.value)">${PPM_RQ.map(([k, t]) => `<option value="${k}" ${v[f][a] === k ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></td>`;
     }
     return `<td><input type="checkbox" class="st-sw" data-ppm-f="${f}" data-ppm-a="${a}" ${v[f][a] ? 'checked' : ''} ${dis} aria-label="${esc(lbl)}" onchange="ppmSet(this.dataset.ppmF, this.dataset.ppmA, this.checked)"></td>`;
@@ -26013,7 +26012,7 @@ function ppmBodyHtml(ed){
 window.ppmSet = async (f, a, val) => {
   const el = document.getElementById('stv-' + PPM_KEY);
   if(PPM_BUSY || !el || !plnHall() || !PPM_ROWS.some(r => r[0] === f) || !PPM_AUD.some(x => x[0] === a)){ ppmPaint(); return; }
-  if(f === 'render' && (a === 'guest' || !PPM_RQ.some(q => q[0] === val))){ ppmPaint(); return; }
+  if(f === 'render' && !PPM_RQ.some(q => q[0] === val)){ ppmPaint(); return; }
   PPM_BUSY = true; document.querySelectorAll('#ppm-body select, #ppm-body .st-sw').forEach(i => { i.disabled = true; });
   try{
     if(!(await stFresh(PPM_KEY))){ toast(ST_FRESH_ERR, 'err'); return; }   /* סקירה #90 */
