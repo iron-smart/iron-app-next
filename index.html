@@ -5035,7 +5035,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.128.4</div>
+      <div class="ver">גרסה 7.128.5</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5195,7 +5195,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="closedfresh-2026-12-22a">גרסה 7.128.4</div>
+    <div class="side-foot" title="instfirst-2026-12-22a">גרסה 7.128.5</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -18267,7 +18267,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'closedfresh-2026-12-22a';
+const BUILD_ID = 'instfirst-2026-12-22a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -37669,24 +37669,29 @@ const DL_PP = {};                     /* id ⇒ { term, beats:[{pct,anchor,offse
 const DL_PL = {};
 let PAYL = [];                        /* 7.25.0 — crm.deal_pay_links: נטען ב-loadLeads (סוף המערך) וברענון האוטומטי; לכרטיס ולמסך «קישורי תשלום» */
 /* 7.25.0 — פירוט תשלומי האשראי (רומן: "100 ש״ח ב-2 תשלומים ⇒ 50 ש״ח תשלום 1 ותשלום 2 עוד 50"). סכום שווה לכל תשלום,
-   האחרון סופג את העיגול — אותה חלוקה בדף החתימה (sign v26) ובדף התשלום (pay-go v4): מה שהלקוח רואה הוא מה שאיש המכירות רואה. */
+   הראשון סופג את העיגול — מה שהלקוח רואה הוא מה שאיש המכירות רואה.
+   instfirst (רומן, 22/12/2026: "תיישר. לא ספציפית בעסקה הזאת אלא בכללי במערכת"): עד כאן האחרון ספג את העיגול, בעוד
+   טרנזילה מחייבת את השארית בתשלום הראשון (fpay) וכל השאר שווים (spay) — נמדד PQ26001532: ₪4,487.50 ב-4 ⇒
+   1,121.89 + 3 × 1,121.87. אותה נוסחה, באגורות שלמות, כמו splitInst (pay-go), splitRows (pay.html), sign v39
+   ו-signed-copy (signedpdf v10). שינוי כאן = שינוי בארבעתם. */
 function dlInstRows(amount, n){
-  n = Math.max(1, Math.floor(Number(n)||1)); const a = Math.round(Number(amount)*100)/100;
-  if(n===1) return [a];
-  const each = Math.floor((a/n)*100)/100; const rows = Array.from({length:n}, ()=>each);
-  rows[n-1] = Math.round((a - each*(n-1))*100)/100; return rows;
+  n = Math.max(1, Math.floor(Number(n)||1)); const a = Math.round(Number(amount)*100);
+  if(n===1) return [a/100];
+  const sp = Math.floor(a/n); const rows = Array.from({length:n}, ()=>sp/100);
+  rows[0] = (a - sp*(n-1))/100; return rows;
 }
 function dlInstLine(amount, b){
   const n = +((b||{}).installments) || 0;
   if((b||{}).method!=='אשראי' || n < 2 || !(Number(amount) > 0)) return '';
   const f = x => '₪' + Number(x).toLocaleString('he-IL', { minimumFractionDigits: Number.isInteger(Number(x)) ? 0 : 2, maximumFractionDigits:2 });
   const rows = dlInstRows(amount, n);
-  /* 7.28.0 — קומפקטי (רומן: "3 תשלומים · ₪20,795.66 × 2 + ₪20,795.68"). אותם סכומים בדיוק — dlInstRows, האחרון
-     סופג את העיגול — רק ההצגה השתנתה. יחידות שאינן נשברות, כך שהשבירה נופלת רק בין חלקים. */
+  /* 7.28.0 — קומפקטי (רומן: "3 תשלומים · ₪20,795.66 × 2 + ₪20,795.68"). אותם סכומים בדיוק — dlInstRows — רק ההצגה
+     השתנתה. יחידות שאינן נשברות, כך שהשבירה נופלת רק בין חלקים.
+     instfirst — הראשון (a0) הוא זה שנושא את השארית, ולכן הוא מוצג ראשון: "3 תשלומים · ₪20,795.68 + ₪20,795.66 × 2". */
   const a0 = rows[0], z = rows[n-1];
   const html = '<span class="dl-pp-i">' + esc(n + ' תשלומים') + '</span> · ' + (z === a0
       ? '<span class="dl-pp-i">' + esc(f(a0) + ' × ' + n) + '</span>'
-      : '<span class="dl-pp-i">' + esc(f(a0) + ' × ' + (n-1)) + '</span> + <span class="dl-pp-i">' + esc(f(z)) + '</span>');
+      : '<span class="dl-pp-i">' + esc(f(a0)) + '</span> + <span class="dl-pp-i">' + esc(f(z) + ' × ' + (n-1)) + '</span>');
   return `<div class="dl-pp-inst" title="פירוט התשלומים באשראי">${html}</div>`;
 }                     /* `${id}:${seq}` ⇒ { url, amount, installments, ready } — קישור תשלום שהופק */
 let DL_NTID = {};                     /* 7.22.1 — deal_id ⇒ task_id של המשימה הבאה (dlTable), לעורך המועד בטבלה */
