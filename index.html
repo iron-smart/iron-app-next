@@ -5177,7 +5177,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.133.0</div>
+      <div class="ver">גרסה 7.133.1</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5337,7 +5337,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="custplset-2026-12-23a">גרסה 7.133.0</div>
+    <div class="side-foot" title="ppsave-2026-12-23a">גרסה 7.133.1</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -18706,7 +18706,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'custplset-2026-12-23a';
+const BUILD_ID = 'ppsave-2026-12-23a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -23637,7 +23637,7 @@ PV.saveEdit = async (sku)=>{
   const okw = await dbw(()=>O().from('prc_item_ext').update(row).eq('partname',sku), 'המק״ט עודכן ונשמר ✓');
   if(okw) flashRow(sku); else edPut();
 };
-/* 7.132.0 — הכרטיס נסגר לפני הכתיבה, ושמירה שנכשלה (או "ביטול" בשאלת המחיר) מחקה את כל מה שהוקלד. הערכים נשמרים בצד
+/* 7.132.0 — הכרטיס נסגר לפני הכתיבה, ושמירה שנכשלה מחקה את כל מה שהוקלד. הערכים נשמרים בצד
    והכרטיס נפתח שוב איתם. ⚠️ CG_CAP (שער העלות) מחזיר true בלי לכתוב — שם cgRun הוא שמחזיר את הטופס. */
 let ED_KEEP = null;
 function edGrab(sku){
@@ -23987,8 +23987,9 @@ async function cgKeep(B, skus){
 async function cgRevert(name, a){
   try{ await prcLoad(true); }catch(_e){ toast('הטעינה מחדש נכשלה — יש לרענן את הדף'); }
   fillCatFilter(); renderPrcInner();
-  toast(name==='saveEdit' ? 'לא נשמר דבר — מה שהוקלד נשאר בטופס' : 'השינוי בוטל — לא נשמר דבר');
-  if(name==='saveEdit' && a && a[0] && byy[a[0]] && !edPut()) PV.edCard(a[0]);
+  ED_KEEP = null;   /* 7.133.1 — ביטול מחזיר לערך השמור; ההקלדה נשמרת רק בשמירה שנכשלה */
+  toast('השינוי בוטל — לא נשמר דבר');
+  if(name==='saveEdit' && a && a[0] && byy[a[0]]) PV.edCard(a[0]);
 }
 const CG_ORIG = {};
 async function cgRun(name, self, args){
@@ -50075,8 +50076,9 @@ boot();
 })();
 /* ═══ 7.132.0 — onceFn: לחיצה נוספת על "שמירה" בזמן שהקודמת באוויר מחזירה את אותה שמירה ═══
    נמדד 23/12/2026: 9 כפילויות אמיתיות ב-90 ימים (עדכונים, לידים, משימות). הכפתורים לא ננעלו בזמן השליחה.
-   המפתח = שם הפונקציה + הארגומנט הראשון (מזהה, או השדה והערך שלו), ולכן שתי שמירות שונות אינן חוסמות זו את זו.
-   שחרור: כשהפעולה מסתיימת, ולכל היותר 45 שניות. ⚠️ פונקציה שקוראת לעצמה (dlPayLink) אינה ברשימה — היא הייתה ממתינה לעצמה. */
+   המפתח = שם הפונקציה + כל הארגומנטים (מזהה, או השדה והערך שלו), ולכן שתי שמירות שונות אינן חוסמות זו את זו.
+   שחרור: כשהפעולה מסתיימת, ולכל היותר 45 שניות. ⚠️ פונקציה שקוראת לעצמה (dlPayLink) אינה ברשימה — היא הייתה ממתינה לעצמה.
+   🔴 7.133.1 — וגם לא פונקציה שנשמרת אוטומטית אחרי כל שינוי (dlPpSave, ieSave): שינוי שני בזמן שהראשון באוויר היה נבלע בשקט. */
 (function(){
   const BUSY = new Map(), IDS = new WeakMap(); let seq = 0;
   const keyOf = a => {
@@ -50087,7 +50089,7 @@ boot();
   function wrap(host, name){
     const f = host && host[name]; if(typeof f !== 'function' || f._once) return;
     const w = function(){
-      const k = name + '|' + keyOf(arguments[0]), cur = BUSY.get(k);
+      const k = name + '|' + Array.prototype.map.call(arguments, keyOf).join('|'), cur = BUSY.get(k);
       if(cur) return cur;
       const btn = btnNow(), r = f.apply(this, arguments);
       if(!r || typeof r.then !== 'function') return r;
@@ -50101,8 +50103,8 @@ boot();
     w._once = true; w.toString = ()=>f.toString();
     host[name] = w;
   }
-  ['ieSave','remSave','remPaid','saveSkuView','poSsSave','poCntNew','createReport','createProtocol','srlAdd','tmAdd','saveUser','saveTask','saveLead',
-   'lbAddUpdate','lbUpdSave','lqSave','finAddNote','payAddNote','payManSave','ptSave','beSave','dlPpSave','spiSave','spiApprove','bookSave',
+  ['remSave','remPaid','saveSkuView','poSsSave','poCntNew','createReport','createProtocol','srlAdd','tmAdd','saveUser','saveTask','saveLead',
+   'lbAddUpdate','lbUpdSave','lqSave','finAddNote','payAddNote','payManSave','ptSave','beSave','spiSave','spiApprove','bookSave',
    'saveSku','skuBomAdd','saveOrd','saveScall','mtLinkSave','chkSave','rrSend','doneTask','ordQuickDone','scQuickDone'].forEach(n=>wrap(window, n));
   ['saveEdit','addSku','mfgAdd','bomAdd'].forEach(n=>wrap(window.prcV13, n));
   ['t-save','a-save','fu-save','lur-save','lm-save','mt-cx-go','mt-rs-save','sao-save'].forEach(id=>{ const b = document.getElementById(id); if(b && b.onclick) wrap(b, 'onclick'); });
