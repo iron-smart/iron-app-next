@@ -3768,20 +3768,20 @@ td.lb-today .lb-dt{ background-color:transparent; }
 .lb-cxrow span{ font-size:var(--fs-xs); color:var(--ink-3); }
 /* 6.252.0 — בחירת לקוח קיים לפני ההמרה (#cvPickModal). מעוגן במזהה המודאל: (1,1,0) גובר על
    button{} ועל .btn{width:100%} בלי תלות במיקום בגיליון. */
-:is(#cvPickModal,#cvContModal,#cvTypeModal) .sheet{ max-width:640px; }   /* שלושת הכפתורים בשורה אחת ב-1440 (ב-580 "ביטול" ירד שורה) */
-:is(#cvPickModal,#cvContModal,#cvTypeModal) .cvp-list{ display:flex; flex-direction:column; gap:var(--sp-1h); margin-top:var(--sp-3); max-height:50vh; overflow:auto; }
-:is(#cvPickModal,#cvContModal,#cvTypeModal) .cvp-row{ display:flex; flex-direction:column; align-items:stretch; gap:var(--sp-0h); width:100%; text-align:start;
+:is(#cvPickModal,#cvContModal,#cvTypeModal,#cuPlModal) .sheet{ max-width:640px; }   /* שלושת הכפתורים בשורה אחת ב-1440 (ב-580 "ביטול" ירד שורה) */
+:is(#cvPickModal,#cvContModal,#cvTypeModal,#cuPlModal) .cvp-list{ display:flex; flex-direction:column; gap:var(--sp-1h); margin-top:var(--sp-3); max-height:50vh; overflow:auto; }
+:is(#cvPickModal,#cvContModal,#cvTypeModal,#cuPlModal) .cvp-row{ display:flex; flex-direction:column; align-items:stretch; gap:var(--sp-0h); width:100%; text-align:start;
   padding:var(--sp-2h) var(--sp-3); border:1px solid var(--line); border-radius:var(--r-md); background-color:#fff; color:var(--dark); font-size:var(--fs-md); }
 /* ⚠️ :not(.on) — בלעדיו (1,3,0) של הריחוף גובר על (1,2,0) של הבחירה, והשורה הנבחרת מאבדת את הרקע
    בדיוק כשהעכבר עליה (נמדד ב-custpicktest: rgb(244,247,251) במקום rgb(238,244,249)). */
-:is(#cvPickModal,#cvContModal,#cvTypeModal) .cvp-row:hover:not(:disabled):not(.on){ background-color:#f4f7fb; }
-:is(#cvPickModal,#cvContModal,#cvTypeModal) .cvp-row.on{ border-color:var(--navy); background-color:#eef4f9; box-shadow:inset -4px 0 0 var(--navy); }
-:is(#cvPickModal,#cvContModal,#cvTypeModal) .cvp-row:disabled{ opacity:.55; cursor:not-allowed; }
-:is(#cvPickModal,#cvContModal,#cvTypeModal) .cvp-main{ display:flex; align-items:center; gap:var(--sp-2); flex-wrap:wrap; }
-:is(#cvPickModal,#cvContModal,#cvTypeModal) .cvp-pid{ font-size:var(--fs-xs); font-weight:700; color:var(--navy); background-color:#eef2f5; border-radius:var(--r-pill); padding:1px var(--sp-2); }
-:is(#cvPickModal,#cvContModal,#cvTypeModal) .cvp-st{ font-size:var(--fs-xs); font-weight:600; color:#92400e; background-color:var(--amber-bg); border-radius:var(--r-pill); padding:1px var(--sp-2); }
-:is(#cvPickModal,#cvContModal,#cvTypeModal) .cvp-meta{ font-size:var(--fs-xs); color:var(--ink-3); }
-:is(#cvPickModal,#cvContModal,#cvTypeModal) .btn:disabled{ opacity:.45; cursor:not-allowed; }
+:is(#cvPickModal,#cvContModal,#cvTypeModal,#cuPlModal) .cvp-row:hover:not(:disabled):not(.on){ background-color:#f4f7fb; }
+:is(#cvPickModal,#cvContModal,#cvTypeModal,#cuPlModal) .cvp-row.on{ border-color:var(--navy); background-color:#eef4f9; box-shadow:inset -4px 0 0 var(--navy); }
+:is(#cvPickModal,#cvContModal,#cvTypeModal,#cuPlModal) .cvp-row:disabled{ opacity:.55; cursor:not-allowed; }
+:is(#cvPickModal,#cvContModal,#cvTypeModal,#cuPlModal) .cvp-main{ display:flex; align-items:center; gap:var(--sp-2); flex-wrap:wrap; }
+:is(#cvPickModal,#cvContModal,#cvTypeModal,#cuPlModal) .cvp-pid{ font-size:var(--fs-xs); font-weight:700; color:var(--navy); background-color:#eef2f5; border-radius:var(--r-pill); padding:1px var(--sp-2); }
+:is(#cvPickModal,#cvContModal,#cvTypeModal,#cuPlModal) .cvp-st{ font-size:var(--fs-xs); font-weight:600; color:#92400e; background-color:var(--amber-bg); border-radius:var(--r-pill); padding:1px var(--sp-2); }
+:is(#cvPickModal,#cvContModal,#cvTypeModal,#cuPlModal) .cvp-meta{ font-size:var(--fs-xs); color:var(--ink-3); }
+:is(#cvPickModal,#cvContModal,#cvTypeModal,#cuPlModal) .btn:disabled{ opacity:.45; cursor:not-allowed; }
 .lb-cxgo{ cursor:pointer; }
 .lb-cxgo:hover{ filter:brightness(.94); text-decoration:underline; }
 /* ---- שלוש עמודות תת-הסטטוס ---- */
@@ -5177,7 +5177,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.132.0</div>
+      <div class="ver">גרסה 7.133.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5337,7 +5337,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="iphonefix-2026-12-23a">גרסה 7.132.0</div>
+    <div class="side-foot" title="custplset-2026-12-23a">גרסה 7.133.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -6055,6 +6055,20 @@ tr.lb-on td{ background-color:#eef5fd !important; }
     <div class="actions">
       <button type="button" class="btn green" id="cvt-go" disabled onclick="cvTypeGo()">המשך עם המחירון שנבחר</button>
       <button type="button" class="ghost" onclick="CV_TYPE=null;document.getElementById('cvTypeModal').classList.add('hidden')">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<!-- 7.133.0 — שינוי המחירון של לקוח בפריוריטי, מכרטיס הלקוח. modal-over: Esc/רקע = ביטול, לא נשלח דבר. -->
+<div class="modal modal-over hidden" id="cuPlModal">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="שינוי מחירון ללקוח">
+    <h3>שינוי מחירון ללקוח</h3>
+    <div class="note" id="cpl-note"></div>
+    <div class="cvp-list" id="cpl-list" role="radiogroup" aria-label="מחירונים"></div>
+    <div class="err" id="cpl-err" role="alert"></div>
+    <div class="actions">
+      <button type="button" class="btn green" id="cpl-go" disabled onclick="cuPlSave()">שמירה בפריוריטי</button>
+      <button type="button" class="ghost" onclick="CU_PLE=null;document.getElementById('cuPlModal').classList.add('hidden')">ביטול</button>
     </div>
   </div>
 </div>
@@ -18692,7 +18706,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'iphonefix-2026-12-23a';
+const BUILD_ID = 'custplset-2026-12-23a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -32621,6 +32635,7 @@ const CU_SEG_OF = { 'בסיס':'פרטי', 'פ.ע':'פרטי', 'עסקי':'עס�
 const CU_SEGS = new Set([...Object.values(CU_SEG_OF), 'לא מסווג', 'אחר']);
 const CPL_TTL = 5*60*1000;
 let CPL_BY = null, CPL_AT = 0, CPL_P = null, CPL_ERR = '', CPL_ERR_AT = 0;
+const CPL_LATE = new Map();   /* 7.133.0 — שורות שנקראו בזמן שהטעינה המלאה באוויר: הן חדשות ממנה */
 const cuIsWP = c => /^wp/i.test(String((c && c.priority_id) || ''));
 function cplOf(c){
   if(!CPL_BY || !c || c.priority_id == null) return '';
@@ -32649,6 +32664,7 @@ function cplEnsure(){
   const now = Date.now();
   if(CPL_BY && now - CPL_AT < CPL_TTL) return Promise.resolve(CPL_BY);
   if(CPL_ERR && now - CPL_ERR_AT < 30000) return Promise.resolve(CPL_BY);
+  CPL_LATE.clear();
   CPL_P = (async()=>{
     let changed = false;
     try{
@@ -32656,6 +32672,7 @@ function cplEnsure(){
       if(!r || r.error || !Array.isArray(r.data)) throw new Error((r && r.error && r.error.message) || 'אין תשובה');
       const m = new Map();
       r.data.forEach(x=>{ if(x && x.customer_number != null) m.set(String(x.customer_number).trim(), String(x.plname || '')); });
+      CPL_LATE.forEach((v,k)=>{ if(v) m.set(k, v); else m.delete(k); });
       changed = !CPL_BY || !!CPL_ERR || cplSig(m) !== cplSig(CPL_BY);
       CPL_BY = m; CPL_AT = Date.now(); CPL_ERR = '';
       /* מחירון שנשמר בברירת המחדל ואינו קיים עוד — יורד, אחרת הוא מסנן החוצה הכל בלי שבורר ייראה מסומן. */
@@ -32670,6 +32687,108 @@ function cplEnsure(){
   })();
   return CPL_P;
 }
+/* ═══ 7.133.0 — custplset: סוג הלקוח מתעדכן יחד עם המחירון ═══
+   רומן, 23/12/2026: שינה מחירון בפריוריטי; הכרטיס הציג "מחירון בסיס" ו"סוג לקוח: עסקי". המחירון נקרא מהשרת בפתיחת
+   הכרטיס, והסוג — מהמפה CPL_BY, שמתרעננת רק בציור מסך הלקוחות או בטעינה, ולא לפני 5 דקות.
+   🔴 כל קריאה של מחירון של לקוח אחד חייבת לעבור ב-cplPut — אחרת שני השדות שוב יחלקו זה על זה. */
+function cplPut(num, pl){
+  const k = String(num == null ? '' : num).trim(), v = String(pl || '');
+  if(!k) return;
+  if(CPL_P) CPL_LATE.set(k, v);
+  if(!CPL_BY){ cplEnsure(); return; }
+  if((CPL_BY.get(k) || '') === v) return;
+  if(v) CPL_BY.set(k, v); else CPL_BY.delete(k);
+  cplRepaint();
+}
+async function cplFresh(num){
+  try{
+    const r = await sb.schema('ord').from('customer_price_lists').select('plname').eq('customer_number', num).maybeSingle();
+    if(!r || r.error) return;   /* כשל אינו "אין מחירון" — מה שמוצג נשאר */
+    cplPut(num, r.data && r.data.plname);
+  }catch(e){ console.warn('cplFresh', e); }
+}
+/* כרטיס ליד/עסקה שנפתח — מושך את השורה של הלקוח שלו. פעם ב-3 שניות ללקוח, ולכן הציור שאחריה אינו לולאה. */
+const CPL_SOON = new Map();
+function cplSoon(c){
+  const k = String((c && c.priority_id) || '').trim(); if(!k) return;
+  if(Date.now() - (CPL_SOON.get(k) || 0) < 3000) return;
+  CPL_SOON.set(k, Date.now()); cplFresh(k);
+}
+/* חזרה ללשונית אחרי שינוי בפריוריטי: מה שגלוי על המסך נמשך מחדש, ושוב אחרי 5 שניות (הוובהוק מגיע תוך 1–2 שניות). */
+let CPL_BACK_AT = 0;
+function cplVisible(){
+  const cu = document.querySelector('#custModal:not(.hidden) #cu-pl-slot');
+  if(cu && cu.dataset.cust && window.cuPlSync) window.cuPlSync(cu.dataset.cust, true);
+  const seen = new Set();
+  document.querySelectorAll('.modal:not(.hidden):not(#custModal) [data-cpl-pid]').forEach(el=>{ const k = (el.getAttribute('data-cpl-pid') || '').trim(); if(k) seen.add(k); });
+  const lk = document.querySelector('#leadModal:not(.hidden) #lb-ctype-lock'), l = lk && (LEADS||[]).find(x=>x.id === lk.getAttribute('data-lead')), kc = l && lbTypeLocked(l);
+  if(kc) seen.add(String(kc.priority_id).trim());
+  [...seen].slice(0, 5).forEach(cplFresh);
+  const t = document.getElementById('tab-customers');
+  if(t && !t.classList.contains('hidden') && CPL_BY && Date.now() - CPL_AT > 30000){ CPL_AT = 0; cplEnsure(); }
+}
+function cplBack(){
+  if(document.hidden || !CPL_BY || Date.now() - CPL_BACK_AT < 4000) return;
+  CPL_BACK_AT = Date.now(); cplVisible();
+  setTimeout(()=>{ if(!document.hidden) cplVisible(); }, 5000);
+}
+document.addEventListener('visibilitychange', cplBack);
+window.addEventListener('focus', cplBack);
+
+/* ═══ שינוי המחירון מכרטיס הלקוח ═══
+   הכתיבה בפונקציית הקצה customer-pricelist-set: פריוריטי ⇐ קריאה חוזרת ⇐ המראה שלנו. שם גם ההרשאה (admin); כאן רק
+   לא מציגים כפתור שייכשל. expect = מה שהמשתמש ראה: אם המחירון השתנה בינתיים בפריוריטי — לא נשמר דבר, ומוצג החדש. */
+const CU_PL_LISTS = ['בסיס','פ.ע','עסקי','ארגוני','מוסדי','מסחרי','סטונאי','ריטייל'];   /* = PRICE_LISTS בפונקציה */
+const cuPlCan = c => !!(c && String(c.priority_id || '').trim() && typeof ME !== 'undefined' && ME && ME.role === 'admin');
+const cuPlLabel = c => '<label>מחירון' + (cuPlCan(c) ? ' <span class="ph-group"><button type="button" class="ph-btn call" id="cu-pl-ed" onclick="cuPlOpen(\'' + jsq(c.id) + '\')" title="שינוי המחירון של הלקוח בפריוריטי">שינוי</button></span>' : '') + '</label>';
+let CU_PLE = null;   /* { id, num, name, cur, sel } */
+function cuPlPaint(){
+  const s = CU_PLE; if(!s) return;
+  $('#cpl-note').innerHTML = 'הלקוח: <b>' + esc(s.name) + '</b>. המחירון היום: <b>' + esc(s.cur || 'לא שויך') + '</b>.<br>'
+    + 'השינוי נשמר בפריוריטי וקובע את המחירים בהצעות חדשות ואת סוג הלקוח. הצעות והזמנות שכבר נפתחו לא משתנות.';
+  $('#cpl-list').innerHTML = CU_PL_LISTS.map(p=>{ const now = p === s.cur, on = p === s.sel;
+    return '<button type="button" class="cvp-row' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '"' + (now ? ' disabled' : '') + ' data-pl="' + esc(p) + '" onclick="cuPlSel(this.dataset.pl)">'
+      + '<span class="cvp-main"><b>' + esc(p) + '</b>' + (now ? '<span class="cvp-pid">המחירון היום</span>' : '') + '</span>'
+      + '<span class="cvp-meta">סוג לקוח: ' + esc(CU_SEG_OF[p] || '') + '</span></button>'; }).join('');
+  $('#cpl-go').disabled = !s.sel;
+}
+window.cuPlOpen = id=>{
+  const c = (CUSTS||[]).find(x=>x.id === id); if(!cuPlCan(c)) return;
+  if(!CPL_BY){ cplEnsure(); toast('המחירון עוד נטען. נסו שוב בעוד רגע', 'warn'); return; }
+  CU_PLE = { id, num:String(c.priority_id).trim(), name:c.name || '', cur:cplOf(c), sel:'' };
+  $('#cpl-err').textContent = ''; cuPlPaint();
+  $('#cuPlModal').classList.remove('hidden');
+};
+window.cuPlSel = pl=>{
+  const s = CU_PLE; if(!s || pl === s.cur || !CU_PL_LISTS.includes(pl)) return;
+  s.sel = pl; $('#cpl-err').textContent = '';
+  document.querySelectorAll('#cpl-list .cvp-row').forEach(b=>{ const on = b.dataset.pl === pl; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+  $('#cpl-go').disabled = false;
+};
+window.cuPlSave = async ()=>{
+  const s = CU_PLE; if(!s || !s.sel || s.busy) return;
+  s.busy = true; $('#cpl-go').disabled = true; $('#cpl-err').textContent = '';
+  busyShow('שומר את המחירון בפריוריטי…\nזה עשוי לקחת כמה שניות.');
+  let d = null, msg = '';
+  try{
+    const r = await sb.functions.invoke('customer-pricelist-set', { body:{ customer_id:s.id, plname:s.sel, expect:s.cur } });
+    d = r && r.data; const e = r && r.error;
+    if(e){ d = null; msg = e.message || ''; try{ d = await e.context.json(); }catch(_e){} }
+  }catch(e){ msg = String((e && e.message) || e); }
+  finally{ s.busy = false; busyHide(); }
+  if(d && d.ok){
+    cplPut(s.num, d.plname);
+    if(window.cuPlSync) window.cuPlSync(s.id, true);
+    if(CU_PLE === s){ CU_PLE = null; $('#cuPlModal').classList.add('hidden'); }
+    if(d.warn) toast('המחירון נשמר בפריוריטי. ' + d.warn, 'warn', 8000);
+    else toast('✓ המחירון שונה ל«' + d.plname + '»', 'ok', 3000);
+    return;
+  }
+  if(d && d.stale){ s.cur = String(d.current || ''); s.sel = ''; cplPut(s.num, s.cur); if(window.cuPlSync) window.cuPlSync(s.id, true); }
+  if(CU_PLE !== s) return;
+  cuPlPaint();
+  $('#cpl-err').textContent = (d && d.error) || ('לא התקבלה תשובה מהשרת. בדקו את המחירון בפריוריטי לפני ניסיון נוסף.' + (msg ? ' (' + msg + ')' : ''));
+};
 function cplRepaint(){
   try{
     const t = document.getElementById('tab-customers');
@@ -32955,7 +33074,7 @@ window.openCust = async (id)=>{
            לקוחות (2.4%, נמדד 25/11/2026) ⇒ עבר לסוף הכתובת כשהוא קיים, במקום תא ריק ב-97.6% מהכרטיסים.
            2 שורות מלאות (4+4) במקום 3; cu-pl-slot מקבל "מחירון" מיד מהמראה, והקישור מגיע מ-onCard כמו קודם. -->
       <div id="cu-seg" data-cpl-pid="${esc(c.priority_id||'')}" title="לפי המחירון של הלקוח בפריוריטי"><label>סוג לקוח</label>${roIn(custSegTxt(c))}</div>
-      <div id="cu-pl-slot"><label>מחירון</label>${roIn(cplOf(c))}</div>
+      <div id="cu-pl-slot" data-cust="${esc(c.id)}">${cuPlLabel(c)}${roIn(cplOf(c))}</div>
       <div class="span2"><label>כתובת</label>${roIn([c.address,c.city].filter(Boolean).join(', ') + (c.region ? ' · אזור ' + c.region : ''))}</div>
       ${c.logistics_notes?`<div class="span4"><div class="note">לוגיסטיקה: ${esc(c.logistics_notes)}</div></div>`:''}
 
@@ -37545,7 +37664,7 @@ window.dlCustCells = (lead, cust, contact, d)=>{
        ⇒ כתובת (חצי שורה) ועיר בתאים נפרדים, ו"(כרטיס הלקוח)" עבר לריחוף — .note בתוך label צויר כקופסה אפורה. */
     `<div class="span2" id="dl-cc-ad" title="מכרטיס הלקוח"><label>כתובת חיוב</label>${roIn((cust&&cust.address)||'')}</div>`,
     `<div id="dl-cc-ac" title="מכרטיס הלקוח"><label>עיר</label>${roIn((cust&&cust.city)||'')}</div>`,
-    `<div id="dl-cc-ty"${cust?` data-cpl-pid="${esc(cust.priority_id||'')}"`:''} title="לפי המחירון של הלקוח בפריוריטי"><label>סוג לקוח</label>${roIn(custSegTxt(cust))}</div>`,   /* 7.89.0 */
+    `<div id="dl-cc-ty"${cust?` data-cpl-pid="${esc(cust.priority_id||'')}"`:''} title="לפי המחירון של הלקוח בפריוריטי"><label>סוג לקוח</label>${roIn((cplSoon(cust), custSegTxt(cust)))}</div>`,   /* 7.89.0 */
     dlShipHtml(d)
   ];
 };
@@ -41775,7 +41894,7 @@ window.openLead = (id)=>{
       <div title="כשיש שם לקוח / חברה — השם המלא חובה (הוא איש הקשר)"><label>שם לקוח / חברה</label><input id="lb-company" value="${esc(l.company||'')}"></div>
       <div><label>תפקיד</label><input id="lb-position" value="${esc(l.position||'')}"></div>
       <div><label>עיר</label><input id="lb-city" value="${esc(l.city||'')}"></div>
-      ${(k=>k ? `<div id="lb-ctype-lock" data-lead="${esc(l.id)}" title="המחירון נקבע בכרטיס הלקוח בפריוריטי. שינוי שם מתעדכן כאן לבד."><label>סוג לקוח (לפי כרטיס הלקוח)</label>${roIn(lbTypeShown(l,k))}</div>`
+      ${(k=>k ? `<div id="lb-ctype-lock" data-lead="${esc(l.id)}" title="המחירון נקבע בכרטיס הלקוח בפריוריטי. שינוי שם מתעדכן כאן לבד."><label>סוג לקוח (לפי כרטיס הלקוח)</label>${roIn((cplSoon(k), lbTypeShown(l,k)))}</div>`
         : `<div><label>סוג לקוח</label>${selHtml('lb-ctype',LEAD_TYPES,l.customer_type,true,'','leadtype')}</div>`)(lbTypeLocked(l))}
       <div><label>מקור הגעה${srcHelp()}</label>${selHtml('lb-source',LEAD_SOURCES,l.source,true,'','leadsrc')}</div>
       <div><label>לשלוח קטלוג בוואטסאפ?</label>${selHtml('lb-wacat',['כן','לא'],l.send_whatsapp_catalog===true?'כן':(l.send_whatsapp_catalog===false?'לא':null),true)}</div>
@@ -48130,16 +48249,20 @@ boot();
   }
 
   /* --- מחירון בכרטיס הלקוח --- */
-  window.onCard('cust', async function(id){
+  /* 7.133.0 — force: גם כשהמשבצת כבר צוירה (חזרה ללשונית · אחרי שינוי מחירון). התוצאה נכנסת גם ל"סוג לקוח" (cplPut). */
+  window.onCard('cust', function(id){ return window.cuPlSync(id); });
+  window.cuPlSync = async function(id, force){
       try{
         var c = (typeof CUSTS !== 'undefined' && CUSTS || []).find(function(x){ return x.id === id; });
         var sheet = document.querySelector('#custSheet');
         if(!sheet || sheet.querySelector('#cust-pl-row')) return;
         var _sl0 = sheet.querySelector('#cu-pl-slot');
-        if(_sl0 && _sl0.dataset.plDone) return;
+        if(_sl0 && _sl0.dataset.plDone && !force) return;
         var plname = null, pldes = null, assigned = false;
         if(c && c.priority_id){
           var lr = await sb.schema('ord').from('customer_price_lists').select('plname').eq('customer_number', String(c.priority_id).trim()).maybeSingle();
+          if(lr.error) throw lr.error;   /* 7.133.0 — כשל אינו "לא שויך": המשבצת נשארת עם מה שבזיכרון */
+          cplPut(c.priority_id, lr.data && lr.data.plname);
           if(lr.data && lr.data.plname){
             plname = lr.data.plname; assigned = true;
             var pr = await sb.schema('ord').from('price_lists').select('pldes').eq('plname', plname).maybeSingle();
@@ -48162,7 +48285,7 @@ boot();
         var slot = sheet.querySelector('#cu-pl-slot');
         if(slot && slot.dataset.cust && slot.dataset.cust !== String(id)) return;
         if(slot){ slot.dataset.plDone = '1';
-                  slot.innerHTML = '<label>מחירון</label><div class="tk-lnk">' + (assigned && typeof cuPlDot === 'function' ? cuPlDot(plname) : '') + lnk + '</div>'; }
+                  slot.innerHTML = cuPlLabel(c) + '<div class="tk-lnk">' + (assigned && typeof cuPlDot === 'function' ? cuPlDot(plname) : '') + lnk + '</div>'; }
         else {
           var row = document.createElement('div');
           row.className = 'row'; row.id = 'cust-pl-row';
@@ -48172,7 +48295,7 @@ boot();
           else sheet.appendChild(row);
         }
       }catch(e){ console.error('cust pricelist', e); }
-  });
+  };
 })();
 </script>
 <script>
