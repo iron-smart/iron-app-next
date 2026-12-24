@@ -5177,7 +5177,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.133.1</div>
+      <div class="ver">גרסה 7.133.2</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5337,7 +5337,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="ppsave-2026-12-23a">גרסה 7.133.1</div>
+    <div class="side-foot" title="loginnet-2026-12-24a">גרסה 7.133.2</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -7329,6 +7329,22 @@ async function doSetPassword(){
   }
 }
 
+/* 7.133.2 — loginnet (רומן, 24/12/2026): עד כאן כל כישלון בכניסה הציג "בדקו דוא"ל וסיסמה", גם כשהבקשה לא הגיעה לשרת.
+   נמדד: מהמחשב של עובד לא נרשם ביומני האימות אף ניסיון, והמסך אמר לו שהסיסמה שגויה — ואופסה סיסמה תקינה.
+   supabase-js אינו זורק על כשל רשת: הוא מחזיר error בשם AuthRetryableFetchError (status 0, או 502–504 מהשער).
+   🔴 "בדקו דוא"ל וסיסמה" נאמר רק כשהשרת ענה. שגיאה בלי status ובלי code = לא התקבלה תשובה מהשרת. */
+function authNetFail(error){
+  const st = +(error && error.status) || 0;
+  return !!error && (error.name === 'AuthRetryableFetchError' || st >= 500 || (!st && !error.code));
+}
+function loginErrText(error){
+  if(authNetFail(error)) return (typeof navigator !== 'undefined' && navigator.onLine === false)
+    ? 'אין חיבור לאינטרנט — הסיסמה לא נבדקה. התחברו לרשת ונסו שוב'
+    : 'אין חיבור לשרת המערכת — הסיסמה לא נבדקה. אם האינטרנט תקין, ייתכן שאנטי-וירוס או סינון ברשת חוסם את המערכת';
+  if(+error.status === 429 || /rate_limit/.test(String(error.code || ''))) return 'יותר מדי ניסיונות — המתינו דקה ונסו שוב';
+  return 'התחברות נכשלה — בדקו דוא"ל וסיסמה';
+}
+
 $('#loginBtn').onclick = async ()=>{
   const btn = $('#loginBtn');
   if(btn.disabled) return;                       /* מניעת שליחה כפולה */
@@ -7339,7 +7355,7 @@ $('#loginBtn').onclick = async ()=>{
   btn.disabled = true; btn.textContent = 'מתחבר…';
   try{
     const { error } = await sb.auth.signInWithPassword({ email, password });
-    if(error){ $('#loginErr').textContent = 'התחברות נכשלה — בדקו דוא"ל וסיסמה'; return; }
+    if(error){ console.warn('login', error.name, error.status, error.code); $('#loginErr').textContent = loginErrText(error); return; }
     try{
       if($('#rememberMe') && $('#rememberMe').checked) localStorage.setItem(RMB_KEY,'1');
       else localStorage.removeItem(RMB_KEY);
@@ -7407,7 +7423,7 @@ $('#forgotBtn').onclick = async ()=>{
   fb.disabled = true;
   try{
     const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-    if(error) $('#loginErr').textContent = 'שליחת הקישור נכשלה — פנו למנהל המערכת';
+    if(error) $('#loginErr').textContent = authNetFail(error) ? 'אין חיבור לשרת המערכת — הקישור לא נשלח. בדקו את החיבור ונסו שוב' : 'שליחת הקישור נכשלה — פנו למנהל המערכת';
     else $('#loginOk').textContent = 'נשלח קישור לאיפוס סיסמה לכתובת שהוזנה';
   }catch(e){
     $('#loginErr').textContent = 'שליחת הקישור נכשלה — נסו שוב';
@@ -18706,7 +18722,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'ppsave-2026-12-23a';
+const BUILD_ID = 'loginnet-2026-12-24a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
