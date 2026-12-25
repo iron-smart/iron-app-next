@@ -45548,7 +45548,7 @@ function oppForm(){ const o = {}; ['notes','next_step'].concat(OPP_EDIT.map(f =>
 function oppDiff(){ const o = oppForm(), d = {}; Object.keys(o).forEach(k => { if(o[k] !== OPP_SNAP[k]) d[k] = o[k].trim() || null; }); return d; }
 window.oppDirty = () => { const t = $('#opp-f-notes'), a = document.querySelector('#opp-nt .opp-acts'), n = document.querySelector('#opp-nx button'), d = oppDiff();
   if(a) a.classList.toggle('hidden', !('notes' in d)); if(n) n.classList.toggle('hidden', !('next_step' in d));
-  [t, $('#opp-f-next_step')].forEach(x => { if(x && x.scrollHeight){ x.style.height = 'auto'; x.style.height = x.scrollHeight + 2 + 'px'; } }); };
+  [t, $('#opp-f-next_step')].forEach(x => { if(x && x.scrollHeight){ x.style.height = 'auto'; x.style.height = x.scrollHeight + 3 + 'px'; } }); };      // +3 ולא +2: גובה השורה הוא 20.25px, scrollHeight מעוגל למטה, והשארית ציירה פס גלילה בשדה ריק
 function oppHeadPaint(){ const r = oppCur(), el = $('#opp-hd'); if(r && el) el.innerHTML = oppHeadHtml(r); }
 /* אחרי סיכום, קובץ, סטטוס או שמירה: הכול מתעדכן חוץ ממה שמקלידים. שדה שלא נגעו בו מקבל את הערך החדש במקומו */
 function oppCardFresh(){
