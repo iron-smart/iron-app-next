@@ -5179,7 +5179,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.134.0</div>
+      <div class="ver">גרסה 7.135.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5271,6 +5271,14 @@ tr.lb-on td{ background-color:#eef5fd !important; }
         <!-- 7.117.0 — "מודל תכנון" ירד מכאן ל-#sideBuild (BUILD, מעל שורת המשתמש). רומן, 05/12/2026: "אל תציג אותו בCRM אלא בפאנל הימני מעל המשתמש" -->
       </div>
     </div>
+    <!-- 7.135.0 — פיתוח עסקי (רומן, 25/12/2026: "אני לא רוצה את זה תחת הcrm. אני רוצה קטגוריה נפרדת עם הרשאות שכרגע רק יהיו לי...
+         כרגע מכרזים בהמשך אולי קבלנים ויזמים ושותפים וריטייל ועוד מאגרים"). מאגר נוסף = כפתור נוסף כאן, מסך משלו ומפתח בן של biz. -->
+    <div class="nav-wrap" data-tabs="opps">
+      <button class="nav-item" data-tab="opps" aria-expanded="false">פיתוח עסקי <span class="nav-arrow"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></button>
+      <div class="submenu">
+        <button data-tab="opps" onclick="(CUR_TAB === 'opps' ? oppBack() : Promise.resolve(true)).then(ok => { if(ok) gotoTab('opps'); })">מכרזים</button>
+      </div>
+    </div>
     <!-- 7.51.0 — מחשבונים (רומן, 31/10/2026: "אולי נפתח כרטיס חדש בתפריט ״מחשבונים״?"): כלים שאינם רשומה אחת.
          7.51.2 — "ניתוחים ודוחות" (רומן, 31/10/2026: "תעביר את ניתוח מכירות למסך ״מחשבונים״. את מסך מחשבונים תשנה
          ל״ניתוחים ודוחות״" · "גם את דשבורד שיווק תעביר לשם"). ההרשאות לא זזו: מי שיש לו רק crm.deals רואה כאן את
@@ -5339,7 +5347,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="newown-2026-12-24a">גרסה 7.134.0</div>
+    <div class="side-foot" title="bizdev-2026-12-25a">גרסה 7.135.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -5654,6 +5662,19 @@ tr.lb-on td{ background-color:#eef5fd !important; }
         <div id="rr-bulk" class="rr-bulk hidden"></div>
       </div>
       <div id="rr-body"></div>
+    </section>
+
+    <!-- 7.135.0 — פיתוח עסקי · מכרזים (biz.tenders). הסרגל סטטי: ציור הרשימה אינו נוגע בו, ולכן המיקוד בחיפוש נשמר.
+         שם המסך בכותרת העליונה ("פיתוח עסקי · מכרזים", מהתפריט), ולכן אין כאן שורת לשוניות. -->
+    <section id="tab-opps" class="hidden">
+      <div class="opp-bar" id="opp-bar">
+        <input id="opp-q" type="search" placeholder="חיפוש: שם, מזמין או מספר" aria-label="חיפוש מכרז">
+        <span class="opp-run" id="opp-run" role="status"></span>
+        <button type="button" class="btn opp-ed hidden" onclick="oppPick()" title="פותח מכרז חדש מהקובץ. למכרז שכבר ברשימה מעלים קובץ מתוך הכרטיס שלו">מכרז חדש מקובץ</button>
+        <input type="file" id="opp-file" accept="application/pdf" aria-label="קובצי מכרז, PDF" multiple hidden>
+      </div>
+      <div id="opp-prog" role="status"></div>
+      <div id="opp-body"></div>
     </section>
 
     <!-- הגדרות — כלליות לכל המערכת -->
@@ -6970,6 +6991,9 @@ window.TAB_PERM = {
      בן של crm עם 0 מפורש לכל משתמש — בלי השורות האלה חמשת אנשי המכירות (crm=2) היו יורשים את הלשונית.
      אותו מפתח בשורה הראשונה של ord.review_req_*. */
   revreq:'crm.review',
+  /* 7.135.0 — פיתוח עסקי · מכרזים. biz הוא שורש חדש (לא בן של crm: בן של crm היה נפתח בירושה לכל מי שיש לו crm≥1), ו-biz.tenders בן שלו.
+     בלי שורות ⇒ 0 לכולם, admin עוקף. אותו מפתח ב-RLS של הטבלה crm.tenders ובשתי פונקציות הקצה. */
+  opps:'biz.tenders',
   /* 6.199.0 — דשבורד השיווק. mkt.dash הוא בן של שורש חדש (mkt) ולא של crm: בן של crm היה
      נפתח בירושה לכל מי שיש לו crm≥1. השרת (crm.mkt_dash) בודק את אותו מפתח בשורה הראשונה. */
   mkt:'mkt.dash',
@@ -7011,7 +7035,7 @@ window.navCanTab = t=>{
   const k = TAB_PERM[t];
   return k ? canView(k) : true;
 };
-window.NAV_LAND_ORDER = ['today','tasks','leads','deals','customers','contacts','meets','paylinks','logi','revreq','docs','skus','inv','po','pays','sup','sinv','checks','prc','set','mkt','sana','comm','tbon','tbmy','calc','chat'];
+window.NAV_LAND_ORDER = ['today','tasks','leads','deals','customers','contacts','meets','paylinks','logi','revreq','opps','docs','skus','inv','po','pays','sup','sinv','checks','prc','set','mkt','sana','comm','tbon','tbmy','calc','chat'];
 window.navLanding = ()=> NAV_LAND_ORDER.find(t=>navCanTab(t)) || null;
 /* 7.101.0 — הקישור למודל התכנון: מצב איש מכירות (בלי מחירים ובלי סל). כתובת קבועה — לא מהמסד ולא מהמשתמש */
 const PLANNER_URL = 'https://build.ironfitness.co.il/?mode=sales';
@@ -7756,7 +7780,7 @@ $('#logoutBtn').onclick = async ()=>{
    עד 6.1.0 הניווט התבצע דרך b.click() על כפתור התפריט, ולכן כל מסך היה חייב
    כפתור ראשי משלו בסרגל. משנכנסו שבעת מסכי ה-CRM תחת קטגוריית אב אחת, אין
    לכל מסך כפתור ראשי — ולכן הניווט עבר לפונקציה אחת שאינה תלויה ב-DOM. */
-const NAV_TABS = ['today','leads','deals','paylinks','meets','customers','contacts','comm','pays','sup','sinv','checks','tasks','logi','revreq','skus','inv','po','prc','docs','set','mkt','sana','tbon','tbmy','calc','chat'];
+const NAV_TABS = ['today','leads','deals','paylinks','meets','customers','contacts','comm','pays','sup','sinv','checks','tasks','logi','revreq','opps','skus','inv','po','prc','docs','set','mkt','sana','tbon','tbmy','calc','chat'];
 let CUR_TAB = 'today';
 /* התצוגה הפנימית הנוכחית של כל מסך שיש לו תתי-קטגוריות — לצורך סימון הפריט הפעיל */
 const NAV_VIEW = {
@@ -7861,6 +7885,7 @@ window.gotoTab = t=>{
   if(t==='tbon') tbRender();      /* 7.127.0 */
   if(t==='tbmy') tbMyRender();    /* 7.127.0 */
   if(t==='revreq') rrRender();    /* 7.81.0 */
+  if(t==='opps') oppRender();     /* 7.135.0 */
   if(t==='set') renderSettings();
   if(t==='today') dashLoad();
   if(t==='mkt') renderMkt();
@@ -18724,7 +18749,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'newown-2026-12-24a';
+const BUILD_ID = 'bizdev-2026-12-25a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -44819,6 +44844,767 @@ window.chatLinkSet = function(i){
 };
 
 
+/* ===== פיתוח עסקי · מכרזים (7.135.0) =====
+   רומן, 24/12/2026: "לעצב את זה מינימליסטי ונקי, קישורים חיצוניים למכרזים ואפשרות לעלות קובץ מכרז לסיכום של כל הפרטים
+   הרלוונטיים... תבנה את הכל במערכת שלנו".
+   רומן, 25/12/2026: "אני לא רוצה את זה תחת הcrm. אני רוצה קטגוריה נפרדת עם הרשאות שכרגע רק יהיו לי... כרגע מכרזים בהמשך
+   אולי קבלנים ויזמים ושותפים וריטייל ועוד מאגרים" · "אני אוהב לקרוא מינימלי ורק מידע חשוב".
+   ⇒ קטגוריה "פיתוח עסקי" בתפריט (שורש biz), ובה המסך הזה (biz.tenders). מאגר נוסף = מסך משלו ומפתח בן של biz.
+   הנתונים: הטבלה crm.tenders (RLS לפי biz.tenders). הקבצים: הדלי docs תחת tenders/<מזהה המכרז>/<uuid>.pdf.
+   שלושה כותבים בלי חפיפה: כאן — סטטוס, הערות, פרטים וקבצים · tenders-sync — מועד וקישור מהאתר · tender-extract — הסיכום.
+   🔴 הסיכום נכתב בשרת ברקע (1–3 דקות). המסך סוקר את read_state, ולכן אפשר לצאת ולחזור.
+   🔴 טקסט מתוך חוברת או מאתר הוא קלט זר: הכול דרך esc, וקישור רק דרך oppLink (safeUrl). */
+const OPP_CSS = `
+#tab-opps .opp-bar{ display:flex; gap:var(--sp-3); align-items:center; flex-wrap:wrap; margin:0 0 var(--sp-4); }
+#tab-opps .opp-bar input[type=search]{ flex:0 1 300px; min-width:180px; width:auto; padding:0 var(--sp-3); border:1px solid var(--field-bd); border-radius:var(--r-md);
+  font:inherit; font-size:var(--fs-md); min-height:var(--ctl-h-md); box-sizing:border-box; background-color:#fff; }
+#tab-opps .opp-run{ display:inline-flex; align-items:center; gap:var(--sp-2) var(--sp-3); flex-wrap:wrap; font-size:var(--fs-sm); color:var(--ink-3); }
+#tab-opps .opp-run .bad{ color:var(--warn-ink); }
+#tab-opps .opp-bar .btn{ width:auto; margin-inline-start:auto; }
+#tab-opps .opp-run button{ margin-inline-start:var(--sp-1); }
+#tab-opps .opp-lnk{ border:0; background:none; padding:0; font:inherit; font-size:var(--fs-sm); font-weight:600; color:var(--navy); cursor:pointer; text-decoration:none; white-space:nowrap; }
+#tab-opps .opp-lnk:hover{ text-decoration:underline; }
+#tab-opps .opp-pg{ font-size:var(--fs-sm); color:var(--ink-3); white-space:nowrap; }
+#tab-opps .opp-g{ margin:0 0 var(--sp-5); }
+#tab-opps .opp-g > h3, #tab-opps .opp-g > summary{ margin:0 0 var(--sp-2); font-size:var(--fs-lg); font-weight:700; color:var(--navy); }
+#tab-opps .opp-g > summary{ cursor:pointer; color:var(--ink-2); }
+#tab-opps .opp-g .opp-n{ font-weight:400; color:var(--ink-3); }
+#tab-opps .opp-list, #tab-opps .opp-sheet{ background-color:#fff; border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; }
+#tab-opps .opp-row{ display:grid; grid-template-columns:88px minmax(0,1fr) auto; gap:var(--sp-1) var(--sp-4); align-items:center; padding:var(--sp-3) var(--sp-4); cursor:pointer; }
+#tab-opps .opp-nm, #tab-opps .opp-stt, #tab-opps .opp-row .opp-chg{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#tab-opps .opp-top{ display:flex; align-items:baseline; min-width:0; }
+#tab-opps .opp-iss{ font-size:var(--fs-sm); color:var(--ink-3); }
+#tab-opps .opp-row + .opp-row{ border-top:1px solid var(--line-soft); }
+#tab-opps .opp-allb{ margin-top:var(--sp-2); }
+@media (hover:hover){ #tab-opps .opp-row:hover{ background-color:var(--bg-subtle); } }
+#tab-opps .opp-d b{ display:block; font-size:var(--fs-lg); color:var(--ink-1); font-variant-numeric:tabular-nums; }
+#tab-opps .opp-d small{ font-size:var(--fs-sm); color:var(--ink-3); white-space:nowrap; }
+#tab-opps .opp-soon b, #tab-opps .opp-soon small{ color:var(--red); }
+#tab-opps .opp-nm{ display:block; flex:0 1 auto; min-width:0; border:0; background:none; padding:0; font:inherit; font-size:var(--fs-lg); font-weight:700; line-height:1.4; color:var(--navy); text-align:start; cursor:pointer; overflow-wrap:anywhere; }
+#tab-opps .opp-new{ flex:none; font-size:var(--fs-xs); font-weight:700; color:var(--ok); margin-inline-start:var(--sp-1h); white-space:nowrap; }
+#tab-opps .opp-meta{ font-size:var(--fs-sm); color:var(--ink-3); line-height:1.5; }
+#tab-opps .opp-stt{ font-size:var(--fs-md); color:var(--ink-2); line-height:1.5; }
+#tab-opps .opp-stt small{ font-size:var(--fs-sm); color:var(--ink-3); }
+#tab-opps .opp-pre{ white-space:pre-line; }
+#tab-opps .opp-chg{ font-size:var(--fs-sm); color:var(--warn-ink); }
+#tab-opps .opp-chg.opp-red{ color:var(--red); font-weight:600; }
+#tab-opps .opp-links{ display:flex; gap:var(--sp-1) var(--sp-4); flex-wrap:wrap; align-items:center; }
+#tab-opps .opp-row > .opp-lnk{ justify-self:end; }
+#tab-opps .opp-row, #tab-opps .opp-sheet{ overflow-wrap:anywhere; }
+#tab-opps .opp-back{ margin:0 0 var(--sp-3); font-size:var(--fs-md); }
+#tab-opps .opp-sheet{ max-width:880px; padding:var(--sp-5); box-sizing:border-box; }
+#tab-opps .opp-head{ display:grid; grid-template-columns:minmax(0,1fr) 140px; gap:var(--sp-2) var(--sp-4); align-items:start; }
+#tab-opps .opp-head h2{ margin:0; font-size:var(--fs-h); line-height:1.35; color:var(--navy); overflow-wrap:anywhere; }
+#tab-opps .opp-head .opp-links{ grid-column:1 / -1; }
+#tab-opps .opp-head > .pill{ justify-self:end; }
+#tab-opps select.opp-st{ width:100%; padding:0 var(--sp-3); min-height:var(--ctl-h-sm); font-family:inherit; font-size:var(--fs-sm); text-align:center; cursor:pointer; }
+#tab-opps .opp-facts{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:var(--sp-3) var(--sp-4); margin:var(--sp-4) 0 0; padding:var(--sp-3) 0; border-block:1px solid var(--line); }
+#tab-opps .opp-facts dt{ font-size:var(--fs-sm); color:var(--ink-3); }
+#tab-opps .opp-facts dd{ margin:var(--sp-0h) 0 0; font-size:var(--fs-lg); font-weight:700; color:var(--ink-1); line-height:1.4; overflow-wrap:anywhere; }
+#tab-opps .opp-facts dd small{ display:block; font-size:var(--fs-sm); font-weight:400; color:var(--ink-2); }
+#tab-opps .opp-facts .opp-soon dd, #tab-opps .opp-facts .opp-soon small{ color:var(--red); }
+#tab-opps .opp-files{ display:flex; gap:var(--sp-2) var(--sp-4); flex-wrap:wrap; align-items:center; margin-top:var(--sp-3); font-size:var(--fs-sm); color:var(--ink-3); }
+#tab-opps .opp-files span{ display:inline-flex; align-items:center; gap:var(--sp-1h); min-width:0; max-width:100%; }
+#tab-opps .opp-files .btn{ width:auto; }
+#tab-opps .opp-files small{ color:var(--warn-ink); }
+#tab-opps .opp-fn{ display:block; overflow:hidden; text-overflow:ellipsis; max-width:280px; }
+#tab-opps .opp-x{ border:0; background:none; padding:0 var(--sp-1); font:inherit; color:var(--ink-3); cursor:pointer; }
+#tab-opps .opp-x:hover{ color:var(--red); }
+#tab-opps .opp-sec{ margin-top:var(--sp-5); }
+#tab-opps .opp-sec > h3, #tab-opps details.opp-sec > summary{ margin:0; font-size:var(--fs-lg); font-weight:700; color:var(--navy); }
+#tab-opps details.opp-sec{ margin-top:0; border-top:1px solid var(--line-soft); }
+#tab-opps details.opp-sec > summary{ padding:var(--sp-3) 0; cursor:pointer; }
+#tab-opps details.opp-sec[open]{ padding-bottom:var(--sp-3); }
+#tab-opps .opp-more{ margin-top:var(--sp-5); border-bottom:1px solid var(--line-soft); }
+#tab-opps .opp-lead{ margin:var(--sp-4) 0 0; font-size:var(--fs-lg); font-weight:600; line-height:1.6; color:var(--ink-1); }
+#tab-opps .opp-next{ display:flex; gap:var(--sp-2); align-items:baseline; margin:var(--sp-2) 0 0; font-size:var(--fs-lg); line-height:1.6; color:var(--ink-1); }
+#tab-opps .opp-next label{ font-weight:700; white-space:nowrap; }
+#tab-opps .opp-next textarea{ flex:1 1 auto; min-width:0; padding:0; border:0; border-bottom:1px dashed var(--field-bd); border-radius:0; background:none; font:inherit; color:inherit; resize:none; overflow:hidden; }
+#tab-opps .opp-warn{ margin-top:var(--sp-4); border-block:1px solid var(--line-soft); }
+#tab-opps .opp-warn > summary{ padding:var(--sp-3) 0; font-size:var(--fs-md); font-weight:700; color:var(--warn-ink); cursor:pointer; }
+#tab-opps .opp-warn .opp-n{ font-weight:400; }
+#tab-opps .opp-all{ margin-top:var(--sp-5); border-top:1px solid var(--line); }
+#tab-opps .opp-all > summary{ padding:var(--sp-3) 0; font-size:var(--fs-md); font-weight:600; color:var(--navy); cursor:pointer; }
+#tab-opps .opp-all .opp-sec:first-child{ margin-top:var(--sp-2); }
+#tab-opps .opp-sec p{ margin:var(--sp-1) 0 0; font-size:var(--fs-lg); line-height:1.6; color:var(--ink-1); }
+#tab-opps .opp-sec p .opp-lnk{ font-size:inherit; }
+#tab-opps .opp-li{ list-style:none; margin:0; padding:0; }
+#tab-opps .opp-li li{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--sp-4); align-items:baseline; padding:var(--sp-2) 0; font-size:var(--fs-lg); line-height:1.5; color:var(--ink-1); }
+#tab-opps .opp-li li + li{ border-top:1px solid var(--line-soft); }
+#tab-opps .opp-li li.opp-fit{ grid-template-columns:5.5em minmax(0,1fr); gap:var(--sp-3); }
+#tab-opps .opp-li b{ font-weight:700; }
+#tab-opps .opp-li small{ display:block; font-size:var(--fs-sm); color:var(--ink-2); }
+#tab-opps .opp-rest{ border-top:1px solid var(--line-soft); }
+#tab-opps .opp-rest > summary{ padding:var(--sp-2) 0; font-size:var(--fs-md); font-weight:600; color:var(--navy); cursor:pointer; }
+#tab-opps .opp-ours{ border:0; background:none; padding:0; font:inherit; font-size:var(--fs-sm); font-weight:700; white-space:nowrap; text-align:start; color:var(--ink-3); }
+#tab-opps button.opp-ours{ cursor:pointer; text-decoration:underline dotted; text-underline-offset:.3em; }
+#tab-opps button.opp-ours:hover{ text-decoration-style:solid; }
+#tab-opps .opp-ours.yes{ color:var(--ok); }
+#tab-opps .opp-ours.no{ color:var(--red); }
+#tab-opps .opp-note{ margin-top:var(--sp-3); padding:var(--sp-2h) var(--sp-3); border-radius:var(--r-md); background-color:var(--amber-bg); color:var(--warn-ink); font-size:var(--fs-md); line-height:1.55; }
+#tab-opps .opp-acts{ display:flex; gap:var(--sp-2h); flex-wrap:wrap; align-items:center; margin-top:var(--sp-3); }
+#tab-opps .opp-acts .btn, #tab-opps .opp-acts .ghost{ width:auto; }
+#tab-opps .opp-acts .opp-del{ margin-inline-start:auto; color:var(--red); }
+#tab-opps #opp-nt textarea{ display:block; width:100%; min-height:var(--ctl-h-md); margin-top:var(--sp-3); padding:var(--sp-2) var(--sp-3); border:1px solid var(--field-bd); border-radius:var(--r-md); font:inherit; font-size:var(--fs-md); line-height:1.5; resize:none; overflow-y:auto; box-sizing:border-box; }
+#tab-opps .opp-sec .form-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+#tab-opps .opp-sec .form-grid .opp-wide{ grid-column:1 / -1; }
+#tab-opps .opp-sec .form-grid label{ font-size:var(--fs-label); font-weight:600; color:var(--ink-2); }
+@media (max-width:1024px){ #tab-opps .opp-lnk, #tab-opps .opp-x{ min-height:var(--ctl-h-touch-sm); display:inline-flex; align-items:center; }
+  #tab-opps select.opp-st{ min-height:var(--ctl-h-touch-sm); } #tab-opps .opp-x{ min-width:var(--ctl-h-touch-sm); justify-content:center; }
+  /* קישור עמוד בתוך טקסט: שטח נגיעה מלא בלי לדחוף את השורות */
+  #tab-opps .opp-li .opp-lnk, #tab-opps button.opp-ours, #tab-opps .opp-facts .opp-lnk, #tab-opps .opp-sec p .opp-lnk, #tab-opps .opp-chg .opp-lnk{ min-height:0; padding:var(--sp-3) 0; margin:calc(-1 * var(--sp-3)) 0; }
+  #tab-opps .opp-fn{ display:block; line-height:var(--ctl-h-touch-sm); } #tab-opps #opp-nt textarea{ min-height:var(--ctl-h-touch-sm); }
+  #tab-opps .opp-g > summary, #tab-opps .opp-rest > summary, #tab-opps .opp-all > summary, #tab-opps .opp-warn > summary{ padding:var(--sp-3) 0; min-height:var(--ctl-h-touch-sm); box-sizing:border-box; } }
+@media (max-width:759.98px){
+  #tab-opps .opp-bar{ gap:var(--sp-2); } #tab-opps .opp-bar input[type=search]{ flex:1 1 0; min-width:0; } #tab-opps .opp-run{ order:3; flex:1 1 100%; }
+  #tab-opps .opp-row{ grid-template-columns:minmax(0,1fr) auto; padding:var(--sp-3); }
+  #tab-opps .opp-d{ display:flex; gap:var(--sp-2); align-items:baseline; } #tab-opps .opp-row > .opp-lnk{ grid-area:1 / 2; min-height:0; padding:var(--sp-3) 0; margin:calc(-1 * var(--sp-3)) 0; }
+  #tab-opps .opp-tx{ grid-column:1 / -1; }
+  #tab-opps .opp-nm, #tab-opps .opp-stt{ white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+  #tab-opps .opp-next{ flex-wrap:wrap; } #tab-opps .opp-next textarea{ flex:1 1 100%; }
+  #tab-opps .opp-sheet{ padding:var(--sp-4) var(--sp-3); } #tab-opps .opp-head{ grid-template-columns:minmax(0,1fr); } #tab-opps .opp-head select.opp-st{ max-width:180px; }
+  #tab-opps .opp-facts, #tab-opps .opp-sec .form-grid{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  #tab-opps .opp-fn{ max-width:200px; }
+}`;
+const OPP_PERM = 'biz.tenders';
+const OPP_COLS = 'id,title,issuer,number,category,kind,source,page_url,booklet_url,submit_url,published,deadline,deadline_time,site_deadline,changes,first_seen,last_seen,status,reason,next_step,notes,fit_check,files,summary,read_state,read_at,read_error,read_meta,step_prev,prev_at:summary_prev->>at';
+const OPP_ST = [['חדש','p-blue'],['במעקב','p-yellow'],['מגישים','p-green'],['הוגש','p-teal'],['זכינו','p-green'],['לא זכינו','p-gray'],['רשומים','p-teal'],['לא רלוונטי','p-gray']];
+/* למאגר ספקים נרשמים, ולא מגישים הצעה */
+const oppStOf = r => oppPool(r) ? ['חדש','במעקב','רשומים','לא רלוונטי'] : ['חדש','במעקב','מגישים','הוגש','זכינו','לא זכינו','לא רלוונטי'];
+/* הקבוצות ברשימה, לפי הסדר: קודם מה שעושים עכשיו (הצעה, הרשמה), אחר כך מה שמחכים לו ומה שרק עוקבים אחריו. האחרונות מקופלות.
+   מה שהוגש יורד מתחת למה שעוד פתוח: אחרת שמונה הרשמות שהסתיימו דוחקות מכרז פתוח אל מתחת למסך */
+const OPP_GROUPS = [['mine','בטיפול'],['direct','להחלטה'],['pool','להרשמה'],['sent','הוגש'],['sub','לעקוב מי זוכה'],['pool0','מאגרים שעוד לא מוינו',1],['reg','רשומים',1],['done','תוצאות',1],['no','לא רלוונטי',1],['past','המועד עבר',1]];
+const OPP_EDIT = [['title','שם המכרז','text',1],['issuer','מזמין','text'],['number','מספר','text'],['deadline','מועד הגשה','date'],['deadline_time','שעה','time'],
+  ['page_url','קישור לדף המכרז','url',1],['booklet_url','קישור לחוברת','url',1],['submit_url','קישור להגשה','url',1]];
+/* אתרים שחסומים לקריאה אוטומטית או דורשים כניסה (מפת המקורות, 24/12/2026). הם הקבוצה האחרונה ברשימה, עם המספר שלהם: "אתרים לבדיקה ידנית" */
+const OPP_MANUAL = [
+  ['האגודה למען החייל','https://www.ufis.org.il/'],
+  ['משרד הביטחון','https://www.online.mod.gov.il/Online2016/pages/general/Balam/BalamList.aspx?Reset=1'],
+  ['מכרזים מקוונים של דקל','https://bids.dekel.co.il/'],
+  ['ערוץ הקבלן','https://www.hakablan.co.il/tenders-search/'],
+  ['אשכול גליל מזרחי','https://eastgalil.org.il/מכרזים/'],
+  ['אשכול נגב מזרחי','https://eastnegev.org/'],
+  ['אשכול נגב מערבי','https://www.westnegev.org.il/'],
+  ['עיריית תל אביב-יפו','https://www.tel-aviv.gov.il/AuctionAndCareers/Pages/Service.aspx'],
+  ['עיריית ירושלים','https://www.jerusalem.muni.il/'],
+  ['עיריית חיפה','https://www5.haifa.muni.il/Michrazim/Default.aspx'],
+  ['עיריית ראשון לציון','https://www.rishonlezion.muni.il/Activities/Tenders/Pages/Contracting_tenders.aspx'],
+  ['עיריית אשדוד','https://www.ashdod.muni.il/he-il/%D7%90%D7%AA%D7%A8-%D7%94%D7%A2%D7%99%D7%A8/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D-%D7%9B%D7%9C%D7%9C%D7%99%D7%99%D7%9D/'],
+  ['עיריית נתניה','https://www.netanya.muni.il/tenders/Pages/tenderLists.aspx'],
+  ['עיריית באר שבע','https://www.beer-sheva.muni.il/City/FreeInfo/Rehesh/Pages/Bids.aspx'],
+  ['עיריית חולון','https://www.holon.muni.il/CityHall/Bids/Pages/default.aspx'],
+  ['עיריית רמת גן','https://www.ramat-gan.muni.il/'],
+  ['עיריית הרצליה','https://www.herzliya.muni.il/bids/'],
+  ['עיריית רחובות','https://www.rehovot.muni.il/bids/?categoryId=3'],
+  ['האוניברסיטה העברית','https://tenders.huji.ac.il/bids/'],
+  ['הטכניון','https://michrazim.technion.ac.il/tenders-list/'],
+  ['אוניברסיטת בן-גוריון','https://w3.bgu.ac.il/benGurionBids/publicBids.aspx'],
+  ['אוניברסיטת בר-אילן','https://www.biu.ac.il/tenders'],
+  ['אוניברסיטת אריאל','https://www.ariel.ac.il/wp/tenders/'],
+  ['מרכז אקדמי רופין','https://www.ruppin.ac.il/tenders'],
+  ['מפעל הפיס','https://www.pais.co.il/tenders/'],
+  ['חברת החשמל','https://www.iec.co.il/content/suppliers/lobbies/supplierslobby'],
+  ['רשות שדות התעופה','https://www.iaa.gov.il/tenders-and-contracts/active-tenders/'],
+  ['נמל אשדוד','https://www.ashdodport.co.il/about/opportunities/tenders'],
+  ['מאוחדת','https://www.meuhedet.co.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D-%D7%A4%D7%A2%D7%99%D7%9C%D7%99%D7%9D/'],
+  ['התעשייה האווירית','https://www.iai.co.il/suppliers/']];
+const OPP_MAX_FILES = 6, OPP_MAX_MB = 30, OPP_MAX_ALL_MB = 60, OPP_STALE_MS = 8*60*1000;
+let OPP_ROWS = null, OPP_ERR = '', OPP_OPEN = null, OPP_BUSY = false, OPP_RUN = null, OPP_SEQ = 0, OPP_T = null, OPP_UPTO = null, OPP_SNAP = {};
+let OPP_Q = '';
+const OPP_SHOW = {};      // אילו קבוצות מקופלות פתוחות עכשיו
+
+const oppT = () => sb.schema('crm').from('tenders');
+const oppCur = () => (OPP_ROWS || []).find(r => r.id === OPP_OPEN) || null;
+function oppToday(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+const oppDays = d => Math.round((Date.parse(d + 'T00:00Z') - Date.parse(oppToday() + 'T00:00Z')) / 864e5);
+const oppHm = r => String(r.deadline_time || '').slice(0, 5);
+/* ביום האחרון השעה קובעת: מכרז שנסגר ב-11:00 אינו "היום" בשעה 15:30 */
+const oppGone = r => !!r.deadline && (oppDays(r.deadline) < 0 || (oppDays(r.deadline) === 0 && !!oppHm(r) && oppHm(r) <= new Date().toTimeString().slice(0, 5)));
+const oppIn = n => n === 0 ? 'היום' : n === 1 ? 'מחר' : n === 2 ? 'עוד יומיים' : 'עוד ' + n + ' ימים';
+function oppLeft(r, bare){ const n = oppDays(r.deadline), h = oppHm(r) && !bare && n < 2 ? ' ' + oppHm(r) : ''; return oppGone(r) ? 'המועד עבר' : oppIn(n) + h; }
+const oppOpenSt = r => ['חדש','במעקב','מגישים'].indexOf(r.status) >= 0;
+const oppSoon = r => !!r.deadline && r.kind !== 'sub' && oppOpenSt(r) && !oppGone(r) && oppDays(r.deadline) <= 7;
+/* 🔴 ההגדרה היחידה של "באיזו קבוצה המכרז". מכרז שסומן במעקב או להגשה נשאר למעלה גם אחרי המועד, עד שמסמנים אחרת.
+   מכרז ליזם או למפעיל נשאר בקבוצה שלו עוד ארבעה חודשים אחרי המועד: רק אז יודעים מי זכה ולמי לפנות.
+   מאגר ספקים בלי מועד ובלי צעד הבא הגיע מהאיסוף ואיש לא קרא אותו: מקופל, כדי שלא יסתיר מאגר שנסגר השבוע. */
+function oppGroup(r){
+  if(r.status === 'במעקב' || r.status === 'מגישים') return 'mine';
+  if(r.status === 'הוגש') return 'sent';
+  if(r.status === 'רשומים') return 'reg';
+  if(r.status === 'זכינו' || r.status === 'לא זכינו') return 'done';
+  if(r.kind === 'sub' && r.status === 'חדש' ? r.deadline && oppDays(r.deadline) < -120 : oppGone(r)) return 'past';
+  if(r.status === 'לא רלוונטי') return 'no';
+  return r.kind === 'pool' ? (r.deadline || r.next_step || r.summary ? 'pool' : 'pool0') : r.kind === 'sub' ? 'sub' : 'direct';
+}
+/* קריאה שהשרת הפסיק באמצע נשארת 'reading' לנצח; אחרי שמונה דקות היא כשל, וכך גם הפונקציה עצמה מתייחסת אליה */
+/* OPP_WAIT: קריאה שהמסך עצמו ביקש. בין הלחיצה לרגע שהשרת תופס את השורה, המסד עוד אומר "מוכן" או "נכשל" מהקריאה הקודמת —
+   בלי הרישום הזה הסקירה הייתה מכריזה "הסיכום מוכן" על הסיכום הישן */
+const OPP_WAIT = {};      // מזהה ⇒ { t: מתי ביקשנו, sent: השרת אישר שהתחיל }
+const oppReading = r => (r.read_state === 'reading' && Date.now() - Date.parse(r.read_at || 0) < OPP_STALE_MS) || (!!OPP_WAIT[r.id] && Date.now() - OPP_WAIT[r.id].t < OPP_STALE_MS);
+function oppErrHe(e){
+  const s = String((e && e.message) || e || '');
+  if(/tenders_url_chk/.test(s)) return 'קישור צריך להתחיל ב-https://';
+  if(/tenders_title_chk/.test(s)) return 'חסר שם למכרז';
+  if(/tenders_files_chk/.test(s)) return 'אפשר לצרף עד ' + OPP_MAX_FILES + ' קבצים למכרז';
+  if(/PGRST20[25]|schema cache|42P01|42883|does not exist/i.test(s)) return 'המסך עוד לא הופעל במסד';      // הטבלה או הפונקציה עוד לא נוצרו: הודעה באנגלית על schema cache לא אומרת דבר למי שפתח את המסך
+  if(/row-level security|42501|permission denied/i.test(s)) return 'אין לך הרשאת עריכה במכרזים';
+  if(/failed to send a request|relay error|failed to fetch|networkerror|load failed/i.test(s)) return 'אין חיבור לשרת. לבדוק את האינטרנט ולנסות שוב';
+  if(/non-2xx/i.test(s)) return 'השרת לא ענה. לנסות שוב בעוד דקה';
+  return mediaErrHe(s);
+}
+/* 🔴 נקודת היציאה היחידה לאתר חיצוני במסך הזה */
+function oppLink(url, label, page){ return safeUrl(url) ? '<a class="opp-lnk" href="' + esc(safeUrl(url)) + (page ? '#page=' + page : '') + '" target="_blank" rel="noopener noreferrer">' + esc(label) + (page ? '' : ' ↗') + '</a>' : ''; }
+const oppPool = r => r.kind === 'pool';
+function oppLinks(r){ const h = (r.page_url === r.submit_url ? '' : oppLink(r.page_url, oppPool(r) ? 'דף המאגר' : 'דף המכרז')) + oppLink(r.booklet_url, 'החוברת') + oppLink(r.submit_url, oppPool(r) ? 'הרשמה' : 'הגשה'); return h ? '<div class="opp-links">' + h + '</div>' : ''; }
+/* 🔴 סיור חובה: שורה אדומה מתחת לשם, ברשימה ובכרטיס, כל עוד המכרז פתוח. מי שמפספס אותו נפסל, ומועד ההגשה לבדו לא מספר על זה.
+   התאריך שבשורה נשאר מועד ההגשה: הרשימה ממוינת לפיו */
+function oppTourTx(r){
+  const t = (r.summary || {}).tour || {}, d = String(t.when || '').slice(0, 10);
+  if(t.need !== 'חובה' || !/^20\d\d-\d\d-\d\d$/.test(d) || !oppOpenSt(r) || r.kind === 'sub' || oppGone(r)) return '';
+  return oppDays(d) < 0 ? 'סיור החובה עבר' : 'סיור חובה ' + oppWhen(t.when) + ' · ' + oppIn(oppDays(d));
+}
+function oppStSel(r){
+  if(!canEdit(OPP_PERM)) return '<span class="pill ' + (OPP_ST.find(s => s[0] === r.status) || OPP_ST[0])[1] + '">' + esc(r.status) + '</span>';
+  return '<select class="pilled opp-st ' + (OPP_ST.find(s => s[0] === r.status) || OPP_ST[0])[1] + '" aria-label="סטטוס המכרז" onchange="oppSetSt(\'' + esc(r.id) + '\',this)">'
+    + OPP_ST.filter(s => s[0] === r.status || oppStOf(r).indexOf(s[0]) >= 0).map(s => '<option' + (s[0] === r.status ? ' selected' : '') + '>' + s[0] + '</option>').join('') + '</select>';
+}
+
+/* ── טעינה ושמירה ── */
+async function oppLoad(){
+  OPP_ERR = '';
+  try{
+    const [t, l] = await Promise.all([ oppT().select(OPP_COLS).order('deadline', { ascending:true, nullsFirst:false }).order('id').limit(3000), sb.schema('crm').rpc('tenders_last_run') ]);
+    if(t.error) throw t.error;
+    OPP_ROWS = t.data || []; OPP_RUN = l.error ? null : l.data;
+    OPP_ROWS.forEach(r => { const w = OPP_WAIT[r.id]; if(w && w.sent && r.read_state !== 'reading') delete OPP_WAIT[r.id]; });
+  }catch(e){ OPP_ERR = (e && e.message) ? e.message : String(e); OPP_ROWS = OPP_ROWS || []; }
+}
+async function oppSave(id, patch){
+  const r = await oppT().update(patch).eq('id', id).select(OPP_COLS);
+  if(r.error) throw r.error;
+  if(!(r.data || []).length) throw new Error('לא נשמר: אין לך הרשאת עריכה במכרזים');   // RLS שדוחה מחזיר אפס שורות, בלי שגיאה
+  const i = (OPP_ROWS || []).findIndex(x => x.id === id); if(i >= 0) OPP_ROWS[i] = r.data[0];
+  return r.data[0];
+}
+/* רגע לפני כתיבה שנשענת על מה שכבר שמור: קבצים ותנאי סף נכתבים כרשימה שלמה, ושינוי סטטוס מנקה את הצעד הבא.
+   העותק שבדף אולי ישן, ואז מה שעובד אחר הוסיף בינתיים היה נמחק */
+async function oppNow(id, cols){
+  const q = await oppT().select(cols).eq('id', id); if(q.error) throw q.error;
+  if(!(q.data || []).length) throw new Error('המכרז נמחק בינתיים');
+  return q.data[0];
+}
+window.oppSetSt = async function(id, el){
+  const cur = (OPP_ROWS || []).find(x => x.id === id); if(!cur || el.value === cur.status) return;
+  const want = el.value, p = { status: want }, open = ['חדש','במעקב','מגישים'].indexOf(want) >= 0; el.disabled = true;
+  try{
+    // הצעד הבא נכתב לפני ההגשה או ההרשמה, ולכן הוא מנוקה כשהן נעשו. הוא נשמר בשורה עצמה (step_prev), וחוזר כשהסטטוס מוחזר אחורה
+    const r = await oppNow(id, 'status,next_step,step_prev'), sp = r.step_prev;
+    if(!open && want !== 'לא רלוונטי' && r.next_step){ p.next_step = null; p.step_prev = { status: r.status, text: r.next_step }; }
+    else if(!r.next_step && sp && sp.text && (open || sp.status === want)){ p.next_step = sp.text; p.step_prev = null; }
+    await oppSave(id, p); toast('הסטטוס: ' + want + (p.next_step === null ? '. "הצעד הבא" נוקה' : ''), 'ok');
+  }catch(e){ toast(oppErrHe(e), 'err'); }
+  if(OPP_OPEN === id) oppCardFresh(); else if(!OPP_OPEN) oppPaint();      // בינתיים חזרו לרשימה: השורה עוברת לקבוצה החדשה
+};
+
+/* ── הרשימה ── */
+/* 🔴 כל ספק במועד ההגשה, במקום אחד: שורה כתומה מתחת לשם, ברשימה ובכרטיס, ותמיד גלויה. מי שסומך על התאריך ברשימה עלול לאחר.
+   לפי הסדר: הודעת ביטול באתר · מועד אחר באתר · מועד אחר בחוברת · מועד בחוברת שעבר · המכרז לא נראה באתר יומיים · שינוי מהשבועיים האחרונים · הערת המועד מהסיכום (נדחה, שני מועדים סותרים) */
+/* הודעת ביטול שעובד בדק וסימן "לא בוטל": הרשומה נשארת ב-changes עם no:true (כך האיסוף לא מוסיף אותה שוב), והמסך מתעלם ממנה */
+const oppOff = x => !!x.off && !x.no;
+const oppRunDay = () => { const d = new Date(OPP_RUN.at); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+/* מכרז פתוח שהאיסוף ראה בפעם האחרונה יומיים ויותר לפני יום הבדיקה האחרונה: כנראה ירד מהאתר (בוטל, נסגר או הועבר).
+   בלי השורה הוא היה נשאר ברשימה עם מועד שאיש לא מאמת. לא נאמר כשלא ידוע מתי נבדק, כשהבדיקה נפלה, כשהמקור של המכרז לא נבדק, או כשהאיסוף מעולם לא ראה אותו */
+function oppUnseen(r){
+  const d = String(r.last_seen || '').slice(0, 10);
+  if(!OPP_RUN || oppFell() || !/^20\d\d-\d\d-\d\d$/.test(d) || !oppOpenSt(r) || oppGone(r) || r.kind === 'sub' || oppSrc().some(s => !s.ok && s.source === r.source)) return '';
+  return (Date.parse(oppRunDay() + 'T00:00Z') - Date.parse(d + 'T00:00Z')) / 864e5 >= 2 ? 'לא נראה באתר מאז ' + fmtD(d) + '. לבדוק בדף המכרז' : '';
+}
+function oppChg(r){
+  const l = r.changes || [], c = l.filter(x => !x.off).slice(-1)[0], site = String(r.site_deadline || ''), s = r.summary || {};
+  const bd = /^20\d\d-\d\d-\d\d/.test(s.deadline || '') ? s.deadline.slice(0, 10) : '';
+  return l.some(oppOff) ? 'באתר פורסמה הודעת ביטול. לבדוק בדף המכרז'
+    : site && r.deadline && site.slice(0, 10) !== r.deadline ? 'באתר כתוב מועד אחר: ' + oppWhen(site)
+    : bd && r.deadline && bd !== r.deadline ? 'בחוברת כתוב מועד אחר: ' + oppWhen(s.deadline)
+    : bd && !r.deadline && oppDays(bd) < 0 ? 'המועד שבחוברת, ' + oppWhen(s.deadline) + ', עבר. לבדוק בדף המכרז אם נדחה'      // מועד שעבר אינו נכתב לשורה, ובלי זה היה כתוב רק "עוד לא ידוע"
+    : oppUnseen(r) ? oppUnseen(r)
+    : c && oppDays(c.on) >= -14 ? 'המועד השתנה. קודם: ' + oppWhen(c.from)
+    : String(s.deadline_note || '');
+}
+/* card = בתוך הכרטיס: שם, ורק למי שעורך, ליד הודעת הביטול יש "לא בוטל" */
+function oppChgHtml(r, card){
+  const t = oppChg(r), u = oppTourTx(r), off = !!card && canEdit(OPP_PERM) && (r.changes || []).some(oppOff);
+  return (u ? '<div class="opp-chg opp-red">' + u + '</div>' : '')
+    + (t ? '<div class="opp-chg"' + (card ? '' : ' title="' + esc(t) + '"') + '>' + esc(t) + (off ? ' <button type="button" class="opp-lnk" onclick="oppNoCancel(\'' + esc(r.id) + '\')">לא בוטל</button>' : '') + '</div>' : '');
+}
+/* הודעת ביטול באתר שהתבררה כלא נכונה (מכרז אחר באותו דף, או ביטול שבוטל). הרשומה לא נמחקת: האיסוף בודק רק שיש רשומת off, ובלי זה היה מוסיף אותה שוב למחרת.
+   השורה נעלמת מיד; אם הכתיבה נדחתה היא חוזרת, עם הודעה. רק הכותרת מצוירת מחדש, ולכן מה שמוקלד בכרטיס נשאר */
+window.oppNoCancel = async function(id){
+  const row = () => (OPP_ROWS || []).find(x => x.id === id), r = row(); if(!r || !canEdit(OPP_PERM)) return;
+  const was = r.changes, mark = l => (l || []).map(x => oppOff(x) ? Object.assign({}, x, { no:true }) : x), show = () => { if(OPP_OPEN === id) oppHeadPaint(); else if(!OPP_OPEN) oppPaint(); };
+  r.changes = mark(was); show();
+  try{ await oppSave(id, { changes: mark((await oppNow(id, 'changes')).changes) }); toast('סומן: לא בוטל', 'ok'); }
+  catch(e){ const x = row(); if(x) x.changes = was; toast(oppErrHe(e), 'err'); }
+  show();
+};
+const oppNt = r => (r.notes || '').trim().split('\n')[0];
+/* משפט אחד: מה עושים עכשיו, ובמכרז שלא מתאים — למה */
+function oppState(r){
+  if(oppReading(r)) return 'הסיכום בהכנה…';
+  if(r.read_state === 'failed' || r.read_state === 'reading') return 'הסיכום נכשל' + (canEdit(OPP_PERM) ? '. להיכנס ולנסות שוב' : '');
+  const g = oppGroup(r), s = r.summary || {};
+  if(g === 'no' || g === 'past') return r.reason || oppNt(r);      // "כדאי" מהסיכום על מכרז שהמועד שלו עבר היה מטעה; "המועד עבר" כתוב ליד התאריך
+  if(!oppOpenSt(r)) return r.next_step || oppNt(r);
+  return r.next_step || s.bottom_line || r.reason || oppNt(r) || (r.source === 'ידני' && !r.deadline ? 'להשלים מועד הגשה' : g === 'pool' || g === 'pool0' ? 'לבדוק בדף אם כדאי להירשם' : r.deadline || oppOwn(r) ? 'עוד אין סיכום' : 'המועד לא כתוב ברשימה של האתר. לבדוק בדף המכרז');
+}
+/* שורה ברשימה, שתי שורות טקסט: למעלה שם · מזמין, למטה מה עושים עכשיו (שורה אחת, והנוסח המלא בכרטיס). בצד התאריך, ובקצה קישור אחד.
+   🔴 המזמין יושב בתוך כפתור השם: כפתור הוא קופסה אטומית, וחיתוך ("…") שמוגדר על השורה שמעליו לא חל על הטקסט שבתוכו —
+   שם ארוך תפס בטלפון שש שורות. לכן החיתוך מוגדר על הכפתור עצמו, והשם והמזמין זורמים בו כטקסט אחד (שורה אחת במחשב, עד שתיים בטלפון)
+   מספר המכרז ירד מכאן (החיפוש עדיין מוצא לפיו), ו"עוד N ימים" מופיע רק עד 30 יום */
+function oppRowHtml(r){
+  const fresh = r.status === 'חדש' && !r.summary && !oppOwn(r) && !!r.first_seen && oppDays(r.first_seen) >= -7, st = oppState(r), nt = oppNt(r);      // נוסף באיסוף בשבוע האחרון, ואיש עוד לא קרא אותו
+  const d = r.deadline, under = d && r.kind !== 'sub' && (oppDays(d) <= 30 || oppGone(r)) ? oppLeft(r) : '';      // מכרז ליזם או למפעיל: המועד אינו שלנו, ולכן בלי ספירה לאחור
+  return '<div class="opp-row" data-id="' + esc(r.id) + '" onclick="if(!event.target.closest(\'a\')) oppOpen(\'' + esc(r.id) + '\')">'
+    + '<div class="opp-d' + (oppSoon(r) ? ' opp-soon' : '') + '">' + (d ? '<b>' + fmtD(d) + '</b>' + (under ? '<small>' + under + '</small>' : '') : '<small>בלי מועד</small>') + '</div>'
+    + '<div class="opp-tx"><div class="opp-top"><button type="button" class="opp-nm" title="' + esc(r.title) + '">' + esc(r.title) + (r.issuer ? '<span class="opp-iss"> · <bdi>' + esc(r.issuer) + '</bdi></span>' : '') + '</button>' + (fresh ? '<span class="opp-new">חדש</span>' : '') + '</div>' + oppChgHtml(r)
+    + '<div class="opp-stt" title="' + esc(st) + '">' + (['מגישים','זכינו','לא זכינו'].indexOf(r.status) >= 0 ? '<b>' + esc(r.status) + '.</b> ' : '') + esc(st) + (nt && nt !== st ? '<small> · ' + esc(nt) + '</small>' : '') + '</div></div>'
+    + (oppLink(r.page_url, 'לאתר') || '<span></span>') + '</div>';
+}
+function oppRunTx(){
+  if(!OPP_RUN) return '';
+  const d = new Date(OPP_RUN.at), iso = oppRunDay(), n = oppDays(iso);
+  return 'נבדק ' + (n === 0 ? 'היום' : n === -1 ? 'אתמול' : 'ב-' + fmtD(iso)) + ' ' + d.toLocaleTimeString('he-IL', { hour:'2-digit', minute:'2-digit' });
+}
+/* הריצה עצמה נפלה (ok=false ואף מקור לא דיווח על כשל): אסור לומר "נבדק היום" */
+const oppFell = () => !!OPP_RUN && OPP_RUN.ok === false && !(OPP_RUN.sources || []).some(s => !s.ok);
+let OPP_SYNC = false;
+const oppSrc = () => (OPP_RUN && OPP_RUN.sources) || [];
+const oppFail = s => (s.failed || []).map(x => x.replace(/ [(][^()]*[)]$/, ''));      // הסיבה ("קוד 403") נשארת ביומן
+/* האתרים שהמערכת לא בודקת: הרשימה הקבועה, ומי שענה בבדיקה האחרונה אבל לא זוהו בו מכרזים (blind) */
+const oppMan = () => OPP_MANUAL.concat(oppSrc().flatMap(s => s.blind || []).filter(m => !OPP_MANUAL.some(x => x[0] === m[0])));
+/* שורת המצב. כשהכול תקין: מתי נבדק, וכמה אתרים לא נבדקים (קישור לרשימה שבתחתית) — בלי המספר "נבדק היום" נשמע כאילו גם תל אביב ומשרד הביטחון נבדקו.
+   כשיש בעיה: בכתום, בלי המספר, ולידה "בדיקה עכשיו" —
+   הבדיקה נכשלה · לא ידוע מתי נבדק (אין ריצה ב-30 הימים האחרונים, או שהקריאה נכשלה) · נבדק לפני יותר משלושה ימים · מקור שלם לא נבדק · חמישה אתרים ומעלה לא נקראו, או מקור שנקרא רק בחלקו · אתרים שהפסיקו להיקרא.
+   מי שרוצה בדיקה ביוזמתו מוצא אותה בקבוצה האחרונה ברשימה */
+window.oppManGo = () => {      // פותח את הרשימה שבתחתית וגולל אליה, מתחת לסרגל הקבוע של המערכת
+  const q = $('#opp-q'); OPP_Q = ''; if(q) q.value = ''; OPP_SHOW.man = true; oppListPaint();
+  const el = $('#opp-man'), h = document.querySelector('.topnav'); if(!el) return;
+  window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - (h ? Math.max(0, h.getBoundingClientRect().bottom) : 0) - 12); el.querySelector('summary').focus({ preventScroll:true });
+};
+const oppSyncBtn = () => canEdit(OPP_PERM) ? '<button type="button" class="opp-lnk opp-sync" onclick="oppSync()"' + (OPP_SYNC ? ' disabled>הבדיקה רצה, עד דקה…' : '>בדיקה עכשיו') + '</button>' : '';
+function oppRunPaint(){
+  const el = $('#opp-run'); if(!el) return;
+  const src = oppSrc(), old = !!OPP_RUN && Date.now() - Date.parse(OPP_RUN.at) > 3*864e5;
+  // מקור שלא החזיר אף שורה לא נבדק, ונקרא בשמו. מקור שסומן לא תקין אבל החזיר שורות נקרא ברובו: "לא נבדקו: אתרי רשויות" היה מגזים, ולכן האתרים שנפלו בו נספרים, גם כשהם פחות מחמישה
+  const got = s => +s.rows > 0, bad = src.filter(s => !s.ok && !got(s)).map(s => s.source), part = src.filter(s => !s.ok && got(s));
+  const miss = src.reduce((n, s) => n + (s.ok || got(s) ? (s.failed || []).length : 0), 0);      // בודדים נופלים כל יום ורשומים בתחתית; חמישה ומעלה — הבדיקה הייתה חלקית
+  const some = miss === 1 ? 'אתר אחד לא נקרא' : miss ? miss + ' אתרים לא נקראו' : 'נבדקו חלקית: ' + part.map(s => s.source).join(', ');
+  const tip = src.map(s => s.source + ': ' + s.rows + ' פרסומים' + (oppFail(s).length ? '. לא נקראו: ' + oppFail(s).join(', ') : '') + ((s.partial || []).length ? '. נקראו חלקית: ' + s.partial.join(', ') : '')).join('\n');
+  const warn = !OPP_ROWS ? '' : !OPP_RUN ? 'לא ידוע מתי נבדק' : oppFell() ? 'הבדיקה נכשלה' : bad.length ? 'לא נבדקו: ' + bad.join(', ') : miss > 4 || part.length ? some : '';
+  const chg = src.flatMap(s => s.changed || []).map(String);      // אתר שנקרא בריצה הקודמת והפסיק להיקרא: כנראה שינה את מבנה הדף. גם זה מצב בעיה: בלי המספר, ועם "בדיקה עכשיו"
+  if(OPP_ERR && !(OPP_ROWS || []).length){ el.innerHTML = ''; return; }      // הטעינה הראשונה נכשלה: אין מה לומר על הבדיקה, ואין מה לבדוק עכשיו
+  el.innerHTML = (OPP_RUN && !oppFell() ? '<span title="' + esc(tip) + '"' + (old ? ' class="bad"' : '') + '>' + oppRunTx() + '</span>' : '')
+    + (warn ? '<span class="bad">' + esc(warn) + '</span>' : '') + (chg.length ? '<span class="bad">הפסיקו להיקרא: ' + esc(chg.slice(0, 3).join(', ')) + (chg.length > 3 ? ' ועוד ' + (chg.length - 3) : '') + '</span>' : '')
+    + (OPP_RUN && !warn && !old && !chg.length && !OPP_OPEN ? '<button type="button" class="opp-lnk" onclick="oppManGo()">' + oppMan().length + ' לא נבדקים</button>' : '') + (warn || old || chg.length || OPP_SYNC ? oppSyncBtn() : '');
+  document.querySelectorAll('#opp-body .opp-sync').forEach(b => { b.disabled = OPP_SYNC; b.textContent = OPP_SYNC ? 'הבדיקה רצה, עד דקה…' : 'בדיקה עכשיו'; });
+}
+function oppListPaint(){
+  const b = $('#opp-body'); if(!b || OPP_OPEN) return;
+  const q = OPP_Q.trim().toLowerCase(), k = r => r.deadline || '9999';
+  const rows = (OPP_ROWS || []).filter(r => !q || [r.title, r.issuer, r.number, r.category].some(v => String(v || '').toLowerCase().indexOf(q) >= 0));
+  const n = x => ' <span class="opp-n">' + x + '</span>';
+  let h = '';
+  OPP_GROUPS.forEach(g => {
+    const all = rows.filter(r => oppGroup(r) === g[0]).sort((a, b) => (g[0] === 'past' ? -1 : 1) * (k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0));
+    if(!all.length){ if(g[0] === 'direct' && !q && !rows.some(r => oppGroup(r) === 'mine')) h += '<section class="opp-g"><h3>להחלטה</h3><div class="empty">' + (oppFell() ? 'הבדיקה האחרונה נכשלה, ולכן לא ידוע אם יש מכרזים חדשים.' : !OPP_RUN ? 'לא ידוע מתי נבדקו האתרים, ולכן לא ידוע אם יש מכרזים חדשים.' : 'אין כרגע מכרזים פתוחים שמתאימים לנו.') + '</div></section>'; return; }
+    const cap = OPP_SHOW['all:' + g[0]] ? all.length : 60;
+    const list = '<div class="opp-list">' + all.slice(0, cap).map(oppRowHtml).join('') + '</div>' + (all.length > cap ? '<button type="button" class="opp-lnk opp-allb" onclick="oppAll(\'' + g[0] + '\')">הצגת כל ' + all.length + '</button>' : '');
+    h += g[2] ? '<details class="opp-g" ontoggle="oppShow(\'' + g[0] + '\',this.open)"' + (q || OPP_SHOW[g[0]] ? ' open' : '') + '><summary>' + g[1] + n(all.length) + '</summary>' + list + '</details>'
+              : '<section class="opp-g"><h3>' + g[1] + n(all.length) + '</h3>' + list + '</section>';
+  });
+  if(q && !rows.length) h = '<div class="empty">לא נמצא מכרז לחיפוש הזה.</div>';
+  else if(!q){
+    const fail = oppSrc().flatMap(oppFail), man = oppMan();
+    h += '<details class="opp-g" id="opp-man" ontoggle="oppShow(\'man\',this.open)"' + (OPP_SHOW.man ? ' open' : '') + '><summary>אתרים לבדיקה ידנית' + n(man.length) + '</summary><p class="opp-meta">חסומים לקריאה אוטומטית או דורשים כניסה, ולכן צריך לפתוח אותם מדי פעם.'
+      + (canEdit(OPP_PERM) ? ' מצאתם שם מכרז? <button type="button" class="opp-lnk" onclick="oppAdd()">הוספה לרשימה</button>' : '') + '</p><div class="opp-links">' + man.map(m => oppLink(m[1], m[0])).join('') + '</div>'
+      + (fail.length ? '<p class="opp-meta">לא נקראו בבדיקה האחרונה: ' + esc(fail.join(', ')) + '</p>' : '')
+      + (canEdit(OPP_PERM) ? '<p class="opp-meta">שאר האתרים נבדקים לבד כל בוקר. ' + oppSyncBtn() + '</p>' : '') + '</details>';
+  }
+  b.innerHTML = h;
+}
+window.oppShow = (k, on) => { if(!OPP_Q.trim()) OPP_SHOW[k] = on; };
+window.oppAll = k => { OPP_SHOW['all:' + k] = true; oppListPaint(); };
+function oppPaint(){
+  const b = $('#opp-body'); if(!b) return;
+  oppRunPaint();
+  $('#opp-bar').classList.toggle('hidden', !!OPP_OPEN);
+  const dead = !!OPP_ERR && !(OPP_ROWS || []).length;      // הטעינה הראשונה נכשלה ואין שורות: העלאה או בדיקה לא יעבדו, ולכן הכפתורים מוסתרים עד שהמסך נטען
+  document.querySelectorAll('#opp-bar .opp-ed').forEach(el => el.classList.toggle('hidden', dead || !canEdit(OPP_PERM)));
+  if(OPP_OPEN) oppCardPaint();
+  else if(dead) b.innerHTML = loadFail('המכרזים', oppErrHe(OPP_ERR), 'oppRender()');
+  else oppListPaint();
+}
+let OPP_WHO, OPP_DAY = oppToday();
+// לשונית שנשארה פתוחה מאתמול: "היום" ו"מחר" של אתמול מתעדכנים כשחוזרים אליה
+['visibilitychange','focus'].forEach(ev => window.addEventListener(ev, () => { if(document.hidden || CUR_TAB !== 'opps' || OPP_DAY === oppToday()) return; OPP_DAY = oppToday(); if(OPP_OPEN) oppHeadPaint(); else oppRender(); }));
+window.oppRender = async function(){
+  if(!document.getElementById('opp-css')){ const s = document.createElement('style'); s.id = 'opp-css'; s.textContent = OPP_CSS; document.head.appendChild(s); }
+  const q = $('#opp-q'), f = $('#opp-file');
+  if(q && !q._opp){ q._opp = true; q.addEventListener('input', () => { OPP_Q = q.value; oppListPaint(); }); }
+  if(f && !f._opp){ f._opp = true; f.addEventListener('change', () => { const l = [...f.files]; f.value = ''; if(l.length) oppUpload(l, OPP_UPTO); }); }
+  const who = ME && ME.id;      // משתמש אחר באותה לשונית: לא רואה את הכרטיס וההערה של הקודם
+  if(OPP_WHO !== who){ if(OPP_WHO !== undefined){ OPP_ROWS = null; OPP_OPEN = null; $('#opp-body').innerHTML = ''; } OPP_WHO = who; }
+  if(OPP_OPEN && $('#opp-body .opp-sheet')){      // כרטיס פתוח: הנתונים מתרעננים, ומה שמוקלד נשאר
+    const seq = ++OPP_SEQ; await oppLoad(); if(seq === OPP_SEQ && !OPP_ERR){ oppCardFresh(); oppRunPaint(); oppPoll(); } else if(seq === OPP_SEQ) toast('המכרז לא התעדכן: ' + oppErrHe(OPP_ERR), 'err'); return;
+  }
+  if(!OPP_ROWS || (OPP_ERR && !OPP_ROWS.length)) $('#opp-body').innerHTML = crmLoading(); else oppPaint();
+  const seq = ++OPP_SEQ; await oppLoad();
+  if(seq !== OPP_SEQ || OPP_OPEN) return;
+  if(OPP_ERR && OPP_ROWS.length) toast('הרשימה לא התעדכנה: ' + oppErrHe(OPP_ERR), 'err');
+  oppPaint(); oppPoll();
+};
+window.oppSync = async function(){
+  if(OPP_SYNC || !canEdit(OPP_PERM)) return;
+  OPP_SYNC = true; oppRunPaint();
+  try{
+    const r = await sb.functions.invoke('tenders-sync', { body:{} });
+    if(r.error || !r.data || r.data.error) throw new Error(await oppFnErr(r));
+    const was = new Set((OPP_ROWS || []).map(x => x.id)); await oppLoad(); if(OPP_ERR) throw new Error(OPP_ERR);
+    const add = OPP_ROWS.filter(x => !was.has(x.id) && ['no','past'].indexOf(oppGroup(x)) < 0).length, mv = +r.data.moved || 0;      // מה שסונן ל"לא רלוונטי" אינו "נוסף"
+    toast((add > 1 ? 'נוספו ' + add + ' מכרזים' : add ? 'נוסף מכרז אחד' : 'אין מכרזים חדשים') + (mv > 1 ? ' · ' + mv + ' מועדים השתנו' : mv ? ' · מועד אחד השתנה' : ''), 'ok', 4000);
+  }catch(e){ toast('הבדיקה נכשלה: ' + oppErrHe(e), 'err'); }
+  OPP_SYNC = false;
+  if(OPP_OPEN){ oppRunPaint(); oppCardFresh(); } else oppPaint();      // כרטיס פתוח: מועד שהשתנה בבדיקה מופיע בו מיד
+};
+async function oppFnErr(r){
+  let m = (r.data && r.data.error) || (r.error && r.error.message) || 'הפעולה נכשלה';
+  try{ const j = r.error && r.error.context && await r.error.context.json(); if(j && j.error) m = String(j.error); }catch(_e){}
+  return m;
+}
+
+/* ── סקירת קריאה שרצה בשרת ── */
+function oppPoll(){
+  clearTimeout(OPP_T);
+  const ids = (OPP_ROWS || []).filter(oppReading).map(r => r.id); if(!ids.length) return;
+  OPP_T = setTimeout(async () => {
+    if(CUR_TAB === 'opps' && !document.hidden){
+      const hit = [], r = await oppT().select(OPP_COLS).in('id', ids);
+      (r.data || []).forEach(n => {
+        const w = OPP_WAIT[n.id]; if(n.read_state === 'reading' || (w && !w.sent)) return;
+        delete OPP_WAIT[n.id]; hit.push(n.id);
+        const i = OPP_ROWS.findIndex(x => x.id === n.id); if(i >= 0) OPP_ROWS[i] = n;
+        toast(n.read_state === 'done' ? 'הסיכום מוכן: ' + n.title : 'הסיכום נכשל: ' + (n.read_error || ''), n.read_state === 'done' ? 'ok' : 'err', 5000);
+      });
+      ids.forEach(id => { const x = OPP_ROWS.find(q => q.id === id); if(x && !oppReading(x) && hit.indexOf(id) < 0){ delete OPP_WAIT[id]; hit.push(id); } });      // עברו שמונה דקות
+      if(hit.length){ if(!OPP_OPEN) oppPaint(); else if(hit.indexOf(OPP_OPEN) >= 0) oppCardFresh(); }
+    }
+    oppPoll();
+  }, 4000);
+}
+
+/* ── העלאה ── */
+window.oppPick = id => { OPP_UPTO = id || null; $('#opp-file').click(); };
+/* כשל נשאר כתוב עד שסוגרים אותו: העלאה של 30 מגה בטלפון נופלת אחרי דקות, והודעה של חמש שניות נעלמת בלי שראו אותה */
+const oppProg = (m, bad) => { const el = $('#opp-prog'); if(el) el.innerHTML = !m ? '' : !bad ? crmLoading(m) : '<div class="opp-note">' + esc(m) + ' <button type="button" class="opp-lnk" onclick="oppProgOff()">סגירה</button></div>'; };
+window.oppProgOff = () => oppProg('');
+async function oppDrop(paths){ if(paths.length) try{ await sb.storage.from('docs').remove(paths); }catch(e){ console.warn('opp: קובץ יתום באחסון', paths, e); } }
+async function oppUpload(files, id){
+  if(!canEdit(OPP_PERM)) return;
+  if(OPP_BUSY || window.MEDIA_BUSY){ toast('העלאה קודמת עוד רצה. לנסות שוב כשתסתיים', 'err'); return; }
+  const cur = id ? (OPP_ROWS || []).find(r => r.id === id) : null, have = cur ? (cur.files || []) : [];
+  const word = files.find(f => !/[.]pdf$/i.test(f.name || '') && f.type !== 'application/pdf');
+  const mb = l => l.reduce((s, f) => s + (f.size || 0), 0) / 1048576;
+  if(word){ toast('אפשר להעלות PDF בלבד. קובץ Word שומרים כ-PDF ומעלים', 'err', 5000); return; }
+  if(have.length + files.length > OPP_MAX_FILES){ toast('אפשר לצרף עד ' + OPP_MAX_FILES + ' קבצים למכרז', 'err'); return; }
+  if(files.some(f => mb([f]) > OPP_MAX_MB) || mb(have) + mb(files) > OPP_MAX_ALL_MB){ toast('הקבצים גדולים מדי: עד ' + OPP_MAX_MB + ' מגה לקובץ, ' + OPP_MAX_ALL_MB + ' מגה ביחד', 'err', 5000); return; }
+  OPP_BUSY = window.MEDIA_BUSY = true; const tid = id || mediaUuid(), up = [];
+  try{
+    for(const f of files){
+      oppProg((files.length > 1 ? 'מעלים קובץ ' + (up.length + 1) + ' מתוך ' + files.length : 'מעלים את הקובץ') + ' (' + Math.max(1, Math.round(mb([f]))) + ' מגה). לא לסגור את הדף');
+      const path = 'tenders/' + tid + '/' + mediaUuid() + '.pdf';
+      const r = await sb.storage.from('docs').upload(path, f.type === 'application/pdf' ? f : new File([f], f.name, { type:'application/pdf' }), { contentType:'application/pdf', upsert:false });
+      if(r.error) throw r.error;
+      up.push({ path, name: String(f.name || 'מכרז.pdf').slice(0, 160), size: f.size || 0, at: new Date().toISOString() });
+    }
+    if(cur) await oppSave(tid, { files: ((await oppNow(tid, 'files')).files || []).concat(up) });
+    else {
+      const r = await oppT().insert({ id: tid, title: up[0].name.replace(/[.]pdf$/i, '') || 'מכרז חדש', source:'קובץ', files: up }).select(OPP_COLS);
+      if(r.error) throw r.error;
+      if(!(r.data || []).length) throw new Error('לא נשמר: אין לך הרשאת עריכה במכרזים');
+      (OPP_ROWS = OPP_ROWS || []).push(r.data[0]);
+    }
+  }catch(e){ await oppDrop(up.map(u => u.path)); OPP_BUSY = window.MEDIA_BUSY = false; oppProg('ההעלאה של "' + files[Math.min(up.length, files.length - 1)].name + '" נכשלה: ' + oppErrHe(e), true); return; }
+  OPP_BUSY = window.MEDIA_BUSY = false; oppProg('');
+  // למכרז שכבר יש לו סיכום הקובץ רק נשמר, ומסומן "עוד לא בסיכום": קריאה חוזרת עולה כסף, ולכן היא מתחילה רק בלחיצה על "סיכום מחדש".
+  // (סיכום בלי read_meta נכתב מהחוברת שבאתר ונבדק; קובץ הבהרות לבדו היה מוחק אותו.) העלאה ראשונה למכרז בלי סיכום ממשיכה לקריאה, כמו קודם
+  const now = (OPP_ROWS || []).find(r => r.id === tid);
+  if(now && now.summary){ toast('הקובץ נשמר. הסיכום לא השתנה', 'ok', 4000); if(OPP_OPEN === tid) oppCardFresh(); else if(!OPP_OPEN) oppPaint(); return; }
+  if(OPP_OPEN && OPP_OPEN !== tid) toast('החוברת עלתה. הסיכום יהיה מוכן בעוד כמה דקות', 'ok', 4000);
+  if(!id && !OPP_OPEN){ OPP_OPEN = tid; oppPaint(); } else if(OPP_OPEN === tid) oppCardFresh();
+  await oppRead(tid);
+}
+/* again = ניסיון נוסף של קריאה שכבר אושרה */
+window.oppRead = async function(id, again){
+  const cur = () => (OPP_ROWS || []).find(x => x.id === id), show = () => { if(OPP_OPEN === id) oppCardFresh(); else if(!OPP_OPEN) oppPaint(); };
+  const r = cur(); if(!r || oppReading(r)) return;
+  if(!again && r.summary && !r.read_meta && !await sysConfirm(r.title + '\n\nהסיכום הקיים נכתב מהחוברת שבאתר. סיכום חדש ייכתב רק מהקבצים שהועלו כאן, ולכן צריך להעלות קודם את החוברת המלאה. הסיכום הקיים נשמר, ואפשר להחזיר אותו.', { ok:'סיכום חדש', cancel:'ביטול' })) return;
+  OPP_WAIT[id] = { t: Date.now(), sent:false }; show();
+  const inv = await sb.functions.invoke('tender-extract', { body:{ id } });
+  if(inv.error || !inv.data || inv.data.ok === false){
+    const m = oppErrHe(await oppFnErr(inv)), x = cur(); delete OPP_WAIT[id];
+    if(x) Object.assign(x, { read_state:'failed', read_error: m });      // השורה נמצאת מחדש: בינתיים הרשימה אולי נטענה שוב
+    if(OPP_OPEN !== id) toast('הסיכום נכשל: ' + m, 'err', 5000);
+    show(); return;
+  }
+  if(OPP_WAIT[id]) OPP_WAIT[id].sent = true;
+  oppPoll();
+};
+/* הסיכום הקודם נשמר בשרת לפני שהוא מוחלף (summary_prev). ההחזרה מחליפה ביניהם, ולכן אפשר גם לחזור ממנה.
+   🔴 יחד עם הסיכום חוזרים הצעד הבא ותנאי הסף שהיו איתו, אבל רק מה שאינו של אדם — אותו כלל כמו ב-rowPatch שבשרת:
+   · הצעד הבא חוזר כשהשדה ריק, כשהוא מה שהקריאה כתבה (read_meta.auto.next), או מה שההחזרה הקודמת כתבה (summary_prev.put.next). צעד שאדם הקליד נשאר.
+   · תנאי הסף חוזרים כשהרשימה ריקה, כשהיא של הקריאה (auto.fit) או של ההחזרה הקודמת (put.fit). סימון "עומדים / לא עומדים" שבשורה גובר על הסימון השמור.
+   · במכרז סגור (הוגש, רשומים, תוצאות, לא רלוונטי) לא נכתב צעד ולא נכתבים תנאים; צעד שהוקפא ב-step_prev מוחלף שם.
+   put = מה שההחזרה הזאת כתבה, כדי שהחזרה נוספת תחזיר בדיוק למצב שלפניה (הסיכום שנבדק ביד אין לו read_meta, ולכן אין לו auto) */
+function oppSwap(r){
+  const p = r.summary_prev, auto = (r.read_meta && r.read_meta.auto) || {}, put = (p && p.put) || {}, cur = Array.isArray(r.fit_check) ? r.fit_check.filter(x => x && typeof x === 'object') : [];
+  const lab = x => (x.ours || 'unknown') !== 'unknown', open = oppOpenSt(r), sp = r.step_prev && r.step_prev.text ? r.step_prev : null, back = {}, wrote = {};
+  const ours = t => !t || (!!auto.next && t === auto.next) || ('next' in put && t === (put.next || null));
+  if('next_step' in p){
+    const n = p.next_step || null;
+    if(!r.next_step && sp){ if(ours(sp.text)){ back.step_prev = n ? Object.assign({}, sp, { text: n }) : null; wrote.next = n; } }
+    else if(open && ours(r.next_step || null)){ back.next_step = n; wrote.next = n; }
+  }
+  if('fit_check' in p && open && (!cur.length || auto.fit === true || put.fit === true)){
+    const old = (Array.isArray(p.fit_check) ? p.fit_check : []).filter(x => x && typeof x === 'object').map(x => { const o = cur.find(y => y.text === x.text); return o ? Object.assign({}, x, { ours: o.ours || 'unknown' }) : x; });
+    back.fit_check = old.concat(cur.filter(o => lab(o) && !old.some(x => x.text === o.text))); wrote.fit = true;
+  }
+  return Object.assign({ summary: p.summary, read_meta: p.read_meta || null, read_state: 'done', read_error: null,
+    summary_prev: { summary: r.summary, read_meta: r.read_meta, at: r.read_at || new Date().toISOString(), next_step: r.next_step || (sp ? sp.text : null), fit_check: r.fit_check || null, put: wrote } }, back);
+}
+window.oppRestore = async function(id){
+  if(!await sysConfirm('להחזיר את הסיכום הקודם? הנוכחי יישמר, ואפשר יהיה לחזור אליו.', { ok:'החזרה' })) return;
+  try{ const r = await oppNow(id, 'status,summary,read_meta,read_at,summary_prev,next_step,fit_check,step_prev'); if(!r.summary_prev) throw new Error('אין סיכום קודם');
+    await oppSave(id, oppSwap(r)); toast('הסיכום הקודם הוחזר', 'ok'); }
+  catch(e){ toast(oppErrHe(e), 'err'); }
+  if(OPP_OPEN === id) oppCardFresh();
+};
+/* מכרז שמישהו מצא באתר שהמערכת לא בודקת, ואין לו קובץ */
+window.oppAdd = async function(){
+  const t = String(await sysPrompt('שם המכרז', '', { ok:'הוספה' }) || '').trim(); if(!t) return;
+  const r = await oppT().insert({ title: t.slice(0, 300), source:'ידני', status:'במעקב' }).select(OPP_COLS);
+  if(r.error || !(r.data || []).length){ toast(oppErrHe(r.error || 'permission denied'), 'err'); return; }
+  (OPP_ROWS = OPP_ROWS || []).push(r.data[0]); await oppOpen(r.data[0].id);
+  const d = document.querySelector('#opp-ed details'); if(d && OPP_OPEN === r.data[0].id){ $('#opp-allw').open = true; d.open = true; const i = $('#opp-f-issuer'); if(i) i.focus(); }
+};
+/* הלשונית נפתחת לפני ה-await, אחרת חוסם החלונות הקופצים בולע אותה. #page פותח את החוברת בעמוד שממנו נלקח הפרט */
+window.oppFileOpen = async function(path, page){
+  const tab = window.open('', '_blank');
+  const s = await sb.storage.from('docs').createSignedUrl(path, 3600);
+  if(s.error || !s.data || !s.data.signedUrl){ if(tab) try{ tab.close(); }catch(_e){} toast('פתיחת הקובץ נכשלה', 'err'); return; }
+  if(tab) tab.location.href = s.data.signedUrl + (page > 0 ? '#page=' + (+page) : ''); else toast('הדפדפן חסם את פתיחת הקובץ. לאפשר חלונות קופצים לאתר ולנסות שוב', 'err', 5000);
+};
+window.oppFileDel = async function(id, i){
+  const r = (OPP_ROWS || []).find(x => x.id === id), f = r && (r.files || [])[i]; if(!f) return;
+  if(!await sysConfirm('להסיר את הקובץ "' + f.name + '"?', { ok:'הסרה', danger:true })) return;
+  try{ await oppSave(id, { files: ((await oppNow(id, 'files')).files || []).filter(x => x.path !== f.path) }); await oppDrop([f.path]); oppCardFresh(); }
+  catch(e){ toast(oppErrHe(e), 'err'); }
+};
+
+/* ── הכרטיס ── */
+const oppLeave = async () => !OPP_OPEN || !Object.keys(oppDiff()).length || await cgAskLeave();
+window.oppOpen = async id => { if(!await oppLeave()) return; OPP_OPEN = id; oppPaint(); try{ window.scrollTo(0, 0); }catch(_e){} oppPoll(); };
+/* מחזירה true כשיצאנו לרשימה (או שלא היה כרטיס פתוח) ו-false כשהמשתמש בחר להישאר בכרטיס. הלחיצה על "מכרזים" בתפריט נשענת על התשובה:
+   רק אחרי true היא קוראת ל-gotoTab, שטוען את הרשימה מחדש */
+window.oppBack = async () => { if(!OPP_OPEN) return true; if(!await oppLeave()) return false; const id = OPP_OPEN; OPP_OPEN = null; oppPaint();
+  const el = document.querySelector('#opp-body .opp-row[data-id="' + CSS.escape(id) + '"]'); if(el){ el.scrollIntoView({ block:'center' }); el.querySelector('.opp-nm').focus({ preventScroll:true }); } return true; };
+/* מינהל הרכש מגיש חוברת כהורדה ולא כדף: קישור לעמוד היה מוריד את הקובץ שוב בכל לחיצה, ולכן שם כתוב רק מספר העמוד */
+const OPP_DL = /^https?:[/][/](www[.])?mr[.]gov[.]il[/]/i;
+function oppPg(r, it){       // קובץ 0 = הסיכום הראשון, שנכתב מהחוברת שבאתר לפני שהועלה קובץ
+  if(!(+it.page > 0)) return '';
+  if(!+it.file) return !r.booklet_url || OPP_DL.test(r.booklet_url) ? '<span class="opp-pg">עמ׳ ' + (+it.page) + '</span>' : oppLink(r.booklet_url, 'עמ׳ ' + (+it.page), +it.page);
+  const path = ((r.read_meta && r.read_meta.paths) || [])[+it.file - 1], i = (r.files || []).findIndex(f => f.path === path);
+  return i >= 0 ? '<button type="button" class="opp-lnk" title="' + esc(it.quote || r.files[i].name) + '" onclick="oppFileOpen(\'' + jsq(path) + '\',' + (+it.page) + ')">עמ׳ ' + (+it.page) + '</button>' : '';
+}
+function oppWhen(w){ const m = /^(20\d\d-\d\d-\d\d)(?:T(\d\d:\d\d))?/.exec(String(w || '')); return m ? fmtD(m[1]) + (m[2] ? ' ' + m[2] : '') : ''; }
+/* "₪25,000. בתוקף עד…" ⇒ "₪25,000". אם הסכום בא אחרי נקודתיים ("סל א: 20,000 ₪") — עד סוף המשפט */
+function oppFirst(v){ const t = String(v || ''), a = t.split(/[.;:,](?:\s|$)/)[0]; return (/[₪%$]/.test(a) || !/[₪%$]/.test(t) ? a : t.split(/[.;](?:\s|$)/)[0]) || 'לא מצוין'; }
+/* ארבע עובדות קבועות. מה שלא נכנס כאן (תוקף הערבות, למשל) ממשיך ב"כסף" */
+function oppFacts(r){
+  if(oppPool(r) && !r.deadline) return '';
+  const s = r.summary || {}, d = r.deadline, t = s.tour || {}, tp = !!t.when && oppDays(String(t.when).slice(0, 10)) < 0, m = l => (s.money || []).find(x => x.label === l) || {}, small = v => v ? '<small>' + v + '</small>' : '';
+  const ref = s.deadline_ref && typeof s.deadline_ref === 'object' ? s.deadline_ref : {};      // מאיפה בחוברת נלקח המועד (קובץ ועמוד): לחיצה אחת, ומאמתים את התאריך מול המקור. עמוד 0 או שדה חסר = בלי קישור
+  const f = [[oppPool(r) ? 'הרשמה עד' : 'מועד הגשה', d ? fmtD(d) + (oppHm(r) ? ' ' + oppHm(r) : '') : 'עוד לא ידוע', small(d ? oppLeft(r, true) : '') + small(oppPg(r, ref)), oppSoon(r)],
+    ['סיור', t.need || 'לא מצוין', small(t.when ? oppWhen(t.when) + (tp ? ', עבר' : '') : '') + small(oppPg(r, t)), t.need === 'חובה' && (tp || oppDays(String(t.when || '9999-01-01').slice(0, 10)) <= 7)],
+    ].concat(['ערבות הצעה','עלות החוברת'].map(l => [l, oppFirst(m(l).text), small(oppPg(r, m(l))), false]));
+  return '<dl class="opp-facts">' + (r.summary && (r.read_meta || r.kind === 'direct') ? f : f.slice(0, 1)).map(x => '<div' + (x[3] ? ' class="opp-soon"' : '') + '><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + x[2] + '</dd></div>').join('') + '</dl>';
+}
+function oppHeadHtml(r){
+  return '<div class="opp-head"><div><h2>' + esc(r.title) + '</h2><div class="opp-meta">' + [r.issuer, r.number].filter(Boolean).map(v => '<bdi>' + esc(v) + '</bdi>').join(' · ') + '</div>' + oppChgHtml(r, true) + '</div>'
+    + oppStSel(r) + oppLinks(r) + '</div>' + oppFacts(r);
+}
+/* 🔴 הסיכום. אותו מבנה מגיע מ-tender-extract ומהזריעה הראשונה; מה שריק לא מצויר.
+   רומן, 25/12/2026: "אני אוהב לקרוא מינימלי ורק מידע חשוב". הכרטיס עונה בעשר שניות על "כדאי? מה עושים עכשיו? מה עלול לפסול?":
+   גלוי — השורה התחתונה (בלי כותרת), הצעד הבא, ועד OPP_TOP תנאי סף ("לא עומדים" קודם, ותמיד גלוי; מתחתם "כל תנאי הסף" בלחיצה).
+   "שימו לב" (עד חמש שורות: מה שפוסל או עולה כסף) פתוח כל עוד המכרז פתוח, וסגור אחרי שהוגש או נסגר. כל השאר — מה מספקים, איש קשר, כל תנאי הסף והפירוט להכנת הצעה — מאחורי שורה אחת, "כל הפרטים".
+   שום דבר לא נמחק: סיכום של חוברת הוא 100–150 שורות, והן שם למי שמכין את ההצעה.
+   מה שעלול לעלות במכרז נשאר גלוי תמיד, מעל הכול: ספק במועד (oppChg), קובץ שאינו מכרז, מכרז כפול, וסיור חובה (באדום בשורת העובדות) */
+const OPP_TOP = 4, OPP_WARN = 5;      // כמה תנאי סף וכמה אזהרות גלויים לפני "עוד N"
+/* אותו מכרז פעמיים: אותו מספר ("3/2026" ו-"03/26"), ואותו גוף בלי המילים הכלליות. "עיריית" לבדה אינה גוף */
+const oppNum = v => (String(v || '').match(/\d+/g) || []).map(n => +n > 1999 ? +n - 2000 : +n).join('/');
+const OPP_GEN = /^(?:ה|ו|ל|ב)?(?:עיריית|עירית|עירייה|מועצה|מועצת|מקומית|אזורית|חברה|עירונית|כלכלית|ספורט|מתנ"?ס|משרד|רשות|מכללה|מכללת|אוניברסיטת|אוניברסיטה)$/;
+const oppWho = v => String(v || '').split(/[\s,.()־-]+/).filter(w => w.length > 1 && !OPP_GEN.test(w));
+function oppSame(a, b){
+  if(!oppNum(a.number) || oppNum(a.number) !== oppNum(b.number)) return false;
+  const x = oppWho(a.issuer), y = oppWho(b.issuer), s = x.length <= y.length ? x : y, l = s === x ? y : x;
+  return !!s.length && s.every(w => l.indexOf(w) >= 0);
+}
+/* טלפון ודוא"ל נלחצים ולא נשברים בין שורות. קודם esc, ורק אחר כך העטיפה: שתי התבניות אינן יכולות להכיל תו של HTML.
+   ⚠️ בלי lookbehind: אייפון ישן נופל על התחביר, ואיתו כל הקובץ */
+const oppContact = v => esc(v).replace(/([\w.+-]+@[\w-]+(?:[.][\w-]+)+)|(פקס:? ?)?(0\d{1,2}-?\d{7})/g, (m, mail, fax, tel, at, all) =>
+  mail ? '<a class="opp-lnk" dir="ltr" href="mailto:' + mail + '">' + mail + '</a>' : /[\d-]/.test(all[at - 1] || '') || /\d/.test(all[at + m.length] || '') ? m
+    : fax ? fax + '<bdi>' + tel + '</bdi>' : '<a class="opp-lnk" dir="ltr" href="tel:' + tel.replace('-', '') + '">' + tel + '</a>');
+/* מה יש לנו מול תנאי הסף: לחיצה מחליפה לבדוק ⇒ עומדים ⇒ לא עומדים. אחרת היה נשאר "לבדוק" גם אחרי שהתעודה הגיעה.
+   התווית מתחלפת מיד, והכתיבות נעשות אחת אחרי השנייה, כל אחת על הרשימה שבשרת ורק בשורה שנלחצה:
+   אחרת שלוש לחיצות ברצף, או עובד אחר באותו מכרז, היו מוחקים זה את זה. הכרטיס לא מצויר מחדש, ולכן הסמן נשאר איפה שכותבים */
+const OPP_OURS = { yes:'עומדים', no:'לא עומדים', unknown:'לבדוק' };
+let OPP_FITQ = Promise.resolve();
+window.oppFit = (id, i, el) => {
+  const x = (((OPP_ROWS || []).find(r => r.id === id) || {}).fit_check || [])[i]; if(!x) return;
+  const want = { yes:'no', no:'unknown' }[el.dataset.v] || 'yes'; el.dataset.v = want; el.textContent = OPP_OURS[want]; el.className = 'opp-ours ' + want;
+  OPP_FITQ = OPP_FITQ.then(async () => {
+    const l = (await oppNow(id, 'fit_check')).fit_check || [], y = l.find(v => v.text === x.text); if(!y) throw new Error('התנאי הזה השתנה בינתיים. לפתוח את הכרטיס מחדש');
+    y.ours = want; await oppSave(id, { fit_check: l }); toast('סומן: ' + OPP_OURS[want], 'ok');
+    if(OPP_OPEN === id && !document.contains(el)) oppCardFresh();      // הכרטיס צויר מחדש בזמן השמירה
+  }).catch(e => { toast(oppErrHe(e), 'err'); if(OPP_OPEN === id) oppCardFresh(); });
+};
+const oppOwn = r => r.source === 'קובץ' || r.source === 'ידני';      // נוסף כאן בידי אדם, ולכן מותר למחוק. מה שהגיע מהאתרים היה חוזר למחרת
+function oppSumHtml(r){
+  const s = r.summary || {}, ed = canEdit(OPP_PERM), no = r.status === 'לא רלוונטי';
+  const sec = (t, h) => h ? '<section class="opp-sec"><h3>' + t + '</h3>' + h + '</section>' : '';
+  const more = (t, l, h) => (l || []).length ? '<details class="opp-sec"><summary>' + t + ' <span class="opp-n">' + l.length + '</span></summary>' + h + '</details>' : '';
+  const p = v => v ? '<p>' + esc(v) + '</p>' : '';
+  const li = (l, f) => (l || []).length ? '<ul class="opp-li">' + l.map(x => '<li><div>' + f(x) + '</div>' + oppPg(r, x) + '</li>').join('') + '</ul>' : '';
+  const ul = l => l.length ? '<ul class="opp-li">' + l.join('') + '</ul>' : '';
+  const cutH = (l, k) => l.length <= k ? ul(l) : ul(l.slice(0, k)) + '<details class="opp-rest"><summary>עוד ' + (l.length - k) + '</summary>' + ul(l.slice(k)) + '</details>';      // לכל היותר k שורות גלויות, גם כשיש בדיוק k+1: "עד חמש" פירושו חמש
+  const cut = (l, k, f) => cutH((l || []).map(x => '<li><div>' + f(x) + '</div>' + oppPg(r, x) + '</li>'), k);
+  const tx = x => esc(x.text), lb = x => '<b>' + esc(x.label) + '</b>: ' + esc(x.text), note = h => '<div class="opp-note">' + h + '</div>';
+  let top = '';
+  if(oppReading(r)) top = crmLoading('הסיכום בהכנה. זה לוקח כמה דקות, ואפשר לצאת ולחזור');
+  else if(r.read_state === 'failed' || r.read_state === 'reading') top = note(esc(r.read_error || 'הסיכום לא הושלם') + (ed ? ' <button type="button" class="opp-lnk" onclick="oppRead(\'' + esc(r.id) + '\',1)">ניסיון נוסף</button>' : ''));
+  if(s.is_tender === false) top += note('הקובץ לא נראה כמו מסמכי מכרז.');
+  const twin = (OPP_ROWS || []).find(x => x.id !== r.id && oppSame(x, r));
+  if(twin) top += note('נראה שהמכרז הזה כבר ברשימה: <button type="button" class="opp-lnk" onclick="oppOpen(\'' + esc(twin.id) + '\')">' + esc(twin.title) + '</button>' + (ed && oppOwn(r) ? '. ' + ((r.files || []).length ? 'להעלות שם את הקובץ, ואת זה אפשר למחוק' : 'את זה אפשר למחוק') + ': <button type="button" class="opp-lnk" onclick="oppDel()">מחיקה</button>' : ''));
+  // התווית בתחילת השורה, ו"לא עומדים" קודם: זה מה שמכריע. כל "לא עומדים" גלוי, גם אם הוא החמישי
+  const fc = r.fit_check || [], ours = x => OPP_OURS[x.ours] ? x.ours : 'unknown', rank = { no:0, unknown:1, yes:2 };
+  const fl = fc.map((x, i) => ({ x, i })).sort((a, b) => rank[ours(a.x)] - rank[ours(b.x)] || a.i - b.i);
+  const fit = cutH(fl.map(({ x, i }) => '<li class="opp-fit">' + (ed ? '<button type="button" title="לחיצה מחליפה: לבדוק, עומדים, לא עומדים" onclick="oppFit(\'' + esc(r.id) + '\',' + i + ',this)" data-v="' + ours(x) + '"' : '<span') + ' class="opp-ours ' + ours(x) + '">' + OPP_OURS[ours(x)] + (ed ? '</button>' : '</span>')
+    + '<div>' + esc(x.text) + (x.note || +x.page > 0 ? '<small>' + esc(x.note || '') + ' ' + oppPg(r, x) + '</small>' : '') + '</div></li>'), Math.max(OPP_TOP, fl.filter(a => ours(a.x) === 'no').length));
+  const days = x => '<b>' + esc(x.label) + '</b>' + (oppWhen(x.when) ? ': ' + oppWhen(x.when) : '') + (x.text ? '<small>' + esc(x.text) + '</small>' : '');
+  const money = (s.money || []).filter((x, i, l) => !/^(ערבות הצעה|עלות החוברת)$/.test(x.label) || l.findIndex(y => y.label === x.label) !== i || oppFirst(x.text) !== x.text);
+  const t = s.tour || {}, when = (t.text || t.when ? [{ label:'סיור', when:t.when, text:t.text, file:t.file, page:t.page, quote:t.quote }] : []).concat(s.dates || []);      // איפה נפגשים ומה התנאים: למעלה יש מקום רק למועד
+  const det = more('סיור ומועדים', when, li(when, days)) + more('פריטים וכמויות', s.items, li(s.items, tx)) + more('כסף', money, li(money, lb)) + more('תקנים ותעודות', s.standards, li(s.standards, tx))
+    + more('איך מגישים', s.submit, li(s.submit, tx)) + more('מסמכים לצרף', s.documents, li(s.documents, tx)) + more('איך נבחר הזוכה', s.scoring, li(s.scoring, tx))
+    + more('תנאי ההתקשרות', s.terms, li(s.terms, lb)) + more('שאלות פתוחות', s.unclear, li((s.unclear || []).map(t => ({ text:t })), tx));
+  const lead = no && r.reason ? r.reason : s.bottom_line || r.reason;      // מכרז שסומן לא רלוונטי: למה, ולא "כדאי" מהסיכום
+  const none = !lead && !r.summary && !top && ed && !oppPool(r) && oppOpenSt(r) ? '<p class="opp-meta">עוד אין סיכום. מעלים את חוברת המכרז (PDF), והסיכום נכתב תוך כמה דקות.</p>' : '';
+  const warn = (s.warnings || []).length ? '<details class="opp-warn"><summary>שימו לב <span class="opp-n">' + s.warnings.length + '</span></summary>' + cut(s.warnings, OPP_WARN, tx) + '</details>' : '';
+  // 🔴 תנאי סף שלא רואים פוסל הצעה: הרשימה המלאה מהחוברת יושבת מיד מתחת לגלויים, בלחיצה אחת, ולא בתוך "כל הפרטים"
+  // קריאה חוזרת אחרי שהראשונה נעצרה באמצע רצה בעומק נמוך יותר: הסיכום קצר יותר, וזה נאמר במשפט אחד. ההוראה היא מה שאפשר לעשות:
+  // "לסכם מחדש" אי אפשר (אותם קבצים כבר סוכמו, וקריאה מלאה היא זו שנעצרה)
+  const brief = r.summary && r.read_meta && r.read_meta.effort === 'low' && oppOpenSt(r) ? '<p class="opp-meta opp-brief">סיכום מקוצר, כי הקריאה המלאה נעצרה. לפני הגשה לקרוא את תנאי הסף בחוברת.</p>' : '';
+  return [top + (lead ? '<p class="opp-lead">' + esc(lead) + '</p>' + brief : none),
+    (fit ? sec('תנאי סף', fit + more('כל תנאי הסף', s.thresholds, li(s.thresholds, tx))) : sec('תנאי סף', cut(s.thresholds, OPP_TOP, tx))) + warn,
+    sec(oppPool(r) ? 'מה זה' : 'מה מספקים', p(s.what) + p(s.partial)) + (s.contact ? sec('לשאלות', '<p>' + oppContact(s.contact) + '</p>') : '') + (det ? '<div class="opp-more">' + det + '</div>' : '')];
+}
+/* הצעד הבא: נערך במקומו. השדה אינו מצויר מחדש כשהכרטיס מתעדכן, ולכן מה שמוקלד בו נשאר. במכרז שסומן לא רלוונטי אין צעד הבא */
+function oppNextHtml(r){
+  if(!canEdit(OPP_PERM)) return r.next_step ? '<p class="opp-next"><b>הצעד הבא:</b> ' + esc(r.next_step) + '</p>' : '';
+  return '<div class="opp-next"><label for="opp-f-next_step">הצעד הבא:</label><textarea id="opp-f-next_step" rows="1" oninput="oppDirty()" placeholder="מה עושים עכשיו">' + esc(r.next_step || '') + '</textarea>'
+    + '<button type="button" class="opp-lnk hidden" onclick="oppSaveCard()">שמירה</button></div>';
+}
+/* שורת הקבצים, מתחת להערות. שני נוסחים להעלאה: במכרז פתוח שאין לו סיכום הכפתור הבולט "העלאת חוברת" (היא שמתחילה את הסיכום), ובכל מצב אחר "＋ קובץ". קובץ שעוד לא נכלל בסיכום מסומן ליד השם */
+function oppFilesHtml(r){
+  const ed = canEdit(OPP_PERM), fs = r.files || [], id = esc(r.id), busy = oppReading(r), back = ed && !busy && r.prev_at ? '<button type="button" class="opp-lnk" onclick="oppRestore(\'' + id + '\')">החזרת הסיכום הקודם</button>' : '', pick = (cls, t) => '<button type="button" class="' + cls + '" onclick="oppPick(\'' + id + '\')">' + (t || '＋ קובץ') + '</button>';
+  if(!fs.length) return !ed ? '' : '<div class="opp-files">' + (r.summary || oppPool(r) || !oppOpenSt(r) ? pick('opp-lnk') : pick('btn', 'העלאת חוברת')) + back + '</div>';
+  const read = r.read_meta && r.read_meta.paths, miss = f => !busy && (!read || read.indexOf(f.path) < 0);
+  return '<div class="opp-files">' + fs.map((f, i) => '<span><button type="button" class="opp-lnk opp-fn" onclick="oppFileOpen(\'' + jsq(f.path) + '\',0)">' + esc(f.name) + '</button>' + (r.summary && miss(f) ? '<small>עוד לא בסיכום</small>' : '')
+      + (ed ? '<button type="button" class="opp-x" aria-label="הסרת הקובץ ' + esc(f.name) + '" onclick="oppFileDel(\'' + id + '\',' + i + ')">✕</button>' : '') + '</span>').join('')
+    + (ed ? pick('opp-lnk') : '')
+    + (ed && !busy && r.read_state !== 'failed' && (fs.some(miss) || fs.length !== read.length) ? '<button type="button" class="' + (r.summary ? 'opp-lnk' : 'btn') + '" onclick="oppRead(\'' + id + '\')">' + (r.summary ? 'סיכום מחדש' : 'הכנת סיכום') + '</button>' : '') + back + '</div>';
+}
+const oppVal = (r, k) => k === 'deadline_time' ? String(r[k] || '').slice(0, 5) : String(r[k] == null ? '' : r[k]);
+/* ההערה היא המקום שכותבים בו כל יום, ולכן היא מיד אחרי מה שמחליטים לפיו ומעל "כל הפרטים". "שמירה" מופיעה רק אחרי שהוקלד משהו */
+function oppNoteHtml(r){
+  if(!canEdit(OPP_PERM)) return r.notes ? '<section class="opp-sec"><h3>הערות</h3><p class="opp-pre">' + esc(r.notes) + '</p></section>' : '';
+  return '<textarea id="opp-f-notes" rows="1" oninput="oppDirty()" aria-label="הערות" placeholder="הערות: מי מטפל, מה סוכם, מה חסר">' + esc(r.notes || '') + '</textarea><div class="opp-acts hidden"><button type="button" class="btn" onclick="oppSaveCard()">שמירה</button></div>';
+}
+function oppEditHtml(r){
+  if(!canEdit(OPP_PERM)) return '';
+  return '<div class="opp-more"><details class="opp-sec"><summary>עריכת פרטי המכרז</summary><div class="form-grid">'
+    + OPP_EDIT.map(f => '<div class="field' + (f[3] ? ' opp-wide' : '') + '"><label for="opp-f-' + f[0] + '">' + f[1] + '</label><input id="opp-f-' + f[0] + '" type="' + f[2] + '"' + (f[2] === 'url' ? ' dir="ltr"' : '') + ' value="' + esc(oppVal(r, f[0])) + '"></div>').join('') + '</div>'
+    + '<div class="opp-acts"><button type="button" class="btn" onclick="oppSaveCard()">שמירה</button>' + (oppOwn(r) ? '<button type="button" class="ghost opp-del" onclick="oppDel()">מחיקת המכרז</button>' : '') + '</div></details></div>';
+}
+function oppForm(){ const o = {}; ['notes','next_step'].concat(OPP_EDIT.map(f => f[0])).forEach(k => { const el = $('#opp-f-' + k); if(el) o[k] = el.value; }); return o; }
+/* מה שהוצג מול מה שיש עכשיו, שתי מחרוזות מאותו שדה. כך שדה שלא נגעו בו לעולם אינו נשלח */
+function oppDiff(){ const o = oppForm(), d = {}; Object.keys(o).forEach(k => { if(o[k] !== OPP_SNAP[k]) d[k] = o[k].trim() || null; }); return d; }
+window.oppDirty = () => { const t = $('#opp-f-notes'), a = document.querySelector('#opp-nt .opp-acts'), n = document.querySelector('#opp-nx button'), d = oppDiff();
+  if(a) a.classList.toggle('hidden', !('notes' in d)); if(n) n.classList.toggle('hidden', !('next_step' in d));
+  [t, $('#opp-f-next_step')].forEach(x => { if(x && x.scrollHeight){ x.style.height = 'auto'; x.style.height = x.scrollHeight + 2 + 'px'; } }); };
+function oppHeadPaint(){ const r = oppCur(), el = $('#opp-hd'); if(r && el) el.innerHTML = oppHeadHtml(r); }
+/* אחרי סיכום, קובץ, סטטוס או שמירה: הכול מתעדכן חוץ ממה שמקלידים. שדה שלא נגעו בו מקבל את הערך החדש במקומו */
+function oppCardFresh(){
+  const r = oppCur(); if(!r || !$('#opp-hd')) return;
+  oppHeadPaint(); oppSumPaint(r); $('#opp-fl').innerHTML = oppFilesHtml(r);
+  Object.keys(OPP_SNAP).forEach(k => { const el = $('#opp-f-' + k); if(el && el !== document.activeElement && el.value === OPP_SNAP[k]){ el.value = oppVal(r, k); OPP_SNAP[k] = el.value; } });
+  oppDirty();
+}
+/* שלושה חלקים מצוירים מחדש בכל עדכון: ההכרעה, תנאי הסף ו"שימו לב", והפירוט. השדות (הצעד הבא, ההערה, עריכת הפרטים) אינם מצוירים מחדש */
+function oppSumPaint(r){
+  const el = $('#opp-sum'), th = $('#opp-th'), al = $('#opp-all'), nx = $('#opp-nx'), both = () => [...th.querySelectorAll('details > summary'), ...al.querySelectorAll('details > summary')];
+  // "עוד 2" יכול להופיע גם בתנאי הסף וגם ב"שימו לב": המפתח הוא שם המדור שמעליו ואז השם שלו
+  const up = x => { const p = x.parentElement.parentElement.closest('.opp-sec, .opp-warn'), h = p && p.querySelector('summary, h3'); return h ? h.firstChild.textContent.trim() : ''; }, nm = x => up(x) + '>' + x.firstChild.textContent.trim();
+  const open = both().filter(x => x.parentElement.open).map(nm), had = !!th.querySelector('.opp-warn');
+  try{ const h = oppSumHtml(r); el.innerHTML = h[0]; th.innerHTML = h[1]; al.innerHTML = h[2]; }catch(e){ console.warn('opp: סיכום במבנה לא תקין', e); el.innerHTML = '<div class="opp-note">אי אפשר להציג את הסיכום הזה. סיכום מחדש ייצור אותו שוב.</div>'; th.innerHTML = al.innerHTML = ''; }
+  both().forEach(x => { if(open.indexOf(nm(x)) >= 0) x.parentElement.open = true; });      // מה שהיה פתוח נשאר פתוח
+  // כל עוד המכרז פתוח האזהרות פתוחות: שם כתוב מה עוצר הגשה. בפעם הראשונה שהן מופיעות (גם כשהסיכום הגיע אחרי שהכרטיס נפתח); אחר כך נשאר מה שהמשתמש בחר
+  const w = th.querySelector('.opp-warn'); if(w && !had && oppOpenSt(r)) w.open = true;
+  if(!canEdit(OPP_PERM)) nx.innerHTML = oppNextHtml(r);
+  nx.classList.toggle('hidden', r.status === 'לא רלוונטי');
+  $('#opp-allw').classList.toggle('hidden', !al.innerHTML && !$('#opp-ed').innerHTML);
+}
+function oppCardPaint(){
+  const r = oppCur(), b = $('#opp-body'); if(!b) return;
+  if(!r){ OPP_OPEN = null; oppPaint(); return; }
+  b.innerHTML = '<button type="button" class="opp-lnk opp-back" onclick="oppBack()">→ חזרה לרשימה</button><article class="opp-sheet"><div id="opp-hd">' + oppHeadHtml(r) + '</div>'
+    + '<div id="opp-sum"></div><div id="opp-nx">' + oppNextHtml(r) + '</div><div id="opp-th"></div><div id="opp-nt">' + oppNoteHtml(r) + '</div><div id="opp-fl">' + oppFilesHtml(r) + '</div>'
+    + '<details class="opp-all" id="opp-allw"><summary>כל הפרטים</summary><div id="opp-all"></div><div id="opp-ed">' + oppEditHtml(r) + '</div></details></article>';
+  oppSumPaint(r); OPP_SNAP = oppForm(); oppDirty();
+}
+let OPP_SAVING = false;
+window.oppSaveCard = async function(){
+  if(OPP_SAVING) return;
+  const id = OPP_OPEN, d = oppDiff(); if(!Object.keys(d).length){ toast('אין שינוי לשמור'); return; }
+  if('title' in d && !d.title){ toast('חסר שם למכרז', 'err'); return; }
+  const bad = ['page_url','booklet_url','submit_url'].find(k => d[k] && !safeUrl(d[k])); if(bad){ toast('קישור צריך להתחיל ב-https://', 'err'); return; }
+  OPP_SAVING = true; const sent = oppForm(), snap = Object.assign({}, OPP_SNAP);
+  try{
+    const now = await oppNow(id, OPP_COLS), his = Object.keys(d).filter(k => oppVal(now, k).trim() && oppVal(now, k).trim() !== snap[k].trim() && oppVal(now, k) !== (d[k] || ''));      // מישהו אחר שמר בינתיים את אותו שדה
+    if(!his.length || await sysConfirm('בינתיים נשמר כאן נוסח אחר: "' + his.map(k => oppVal(now, k)).join(' · ') + '". לשמור במקומו את מה שכתבת?', { ok:'לשמור את שלי', cancel:'חזרה' })){
+      await oppSave(id, d); toast('נשמר', 'ok');
+      if(OPP_OPEN === id){ Object.assign(OPP_SNAP, sent); oppCardFresh(); }      // מה שהוקלד בזמן השמירה נשאר
+    }
+  }catch(e){ toast(oppErrHe(e), 'err'); }
+  OPP_SAVING = false;
+};
+window.oppDel = async function(){
+  const r = oppCur(); if(!r) return;
+  if(!await sysConfirm('למחוק את "' + r.title + '" ואת הקבצים שלו? אי אפשר לשחזר.', { ok:'מחיקה', danger:true })) return;
+  const d = await oppT().delete().eq('id', r.id).select('id');
+  if(d.error || !(d.data || []).length){ toast(oppErrHe(d.error || 'permission denied'), 'err'); return; }
+  await oppDrop((r.files || []).map(f => f.path));
+  OPP_ROWS = OPP_ROWS.filter(x => x.id !== r.id); OPP_OPEN = null; oppPaint(); toast('נמחק', 'ok');
+};
+
+
 /* ===== בקשת ביקורת גוגל — וואטסאפ ללקוחות שקיבלו את הציוד (7.81.0 · 7.82.0 · 7.83.0 · 7.84.0 · 7.86.0 · 7.88.0) =====
    רומן, 20/11/2026 (אפיון מאושר): בוחר במסך למי לשלוח · שליחה ידנית בלבד, אין טריגר · אפשרות להסיר לקוח · רק רומן ונח.
    השרת מחזיק את כל ההגדרות — מי מופיע (ord.review_req_candidates), ראיית האספקה, פעם אחת לטלפון (dedupe_key
@@ -48854,6 +49640,8 @@ boot();
       }
       if(String(e.value) !== String(e.defaultValue)) return true;
     }
+    /* 7.135.0 — גם כרטיס המכרז אינו .modal: הערה או פרט שהוקלדו ולא נשמרו */
+    try{ if(typeof oppDiff === 'function' && OPP_OPEN && Object.keys(oppDiff()).length) return true; }catch(_e){}
     /* (רומן, 13/12/2026 — סקירה #11) הצ׳אט אינו .modal, והטיוטה שלו בזיכרון בלבד: טיוטה, קובץ שהועלה/עולה, קישור לרשומה
        או שליחה שבדרך = שינוי שלא נשמר. CHAT מוגדר בבלוק מוקדם יותר — try למקרה שאינו קיים (בדיקות, TDZ). */
     try{
