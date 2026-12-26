@@ -5179,7 +5179,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.137.1</div>
+      <div class="ver">גרסה 7.139.1</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5349,7 +5349,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="tenderlink-2026-12-26a">גרסה 7.137.1</div>
+    <div class="side-foot" title="tenderboards-2026-12-26a">גרסה 7.139.1</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -5683,6 +5683,25 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       <div id="opp-tools" class="hidden">
         <div id="opp-filters" role="group" aria-label="סינון מכרזים"></div>
         <button type="button" class="opp-lnk hidden" id="opp-reset" onclick="oppClear()">ניקוי סינון</button>
+        <button type="button" class="opp-lnk" id="opp-directory" aria-haspopup="dialog" onclick="oppDirectory()">מקורות המכרזים</button>
+        <dialog id="opp-dir" aria-labelledby="opp-dir-title">
+          <div class="opp-dir-head"><h3 id="opp-dir-title">מקורות המכרזים</h3><button type="button" class="opp-lnk" onclick="this.closest('dialog').close()">סגירה</button></div>
+          <div class="opp-dir-search">
+            <input type="search" id="opp-dir-q" placeholder="שם גוף, יישוב או אתר" aria-label="חיפוש מקורות" autocomplete="off" autofocus>
+            <select id="opp-dir-filter" aria-label="סוג המקור">
+              <option value="all">כל האתרים</option><option value="s">בדיקה מהמערכת</option>
+              <option value="l">נוספו לסריקה במחשב</option><option value="manual">בדיקה ידנית ומנויים</option>
+              <option value="fit">מפרסמי ספורט וכושר</option><option value="private">כל המפרסמים שלי</option>
+            </select>
+          </div>
+          <div class="opp-dir-summary"><span role="status" id="opp-dir-count"></span><span id="opp-dir-info"></span></div>
+          <div id="opp-dir-list" tabindex="0" role="region" aria-label="תוצאות חיפוש מקורות"></div>
+          <div class="opp-dir-footer">
+            <span id="opp-dir-note" role="status"></span>
+            <button class="opp-lnk" type="button" id="opp-dir-import" onclick="document.getElementById('opp-dir-file').click()">ייבוא מפרסמים</button>
+            <input type="file" id="opp-dir-file" accept=".json" hidden>
+          </div>
+        </dialog>
       </div>
       <div id="opp-prog" role="status"></div>
       <div id="opp-body"></div>
@@ -18763,7 +18782,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'tenderlink-2026-12-26a';
+const BUILD_ID = 'tenderboards-2026-12-26a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -45456,6 +45475,28 @@ window.pkPrint = p => {
    🔴 הסיכום נכתב בשרת ברקע (1–3 דקות). המסך סוקר את read_state, ולכן אפשר לצאת ולחזור.
    🔴 טקסט מתוך חוברת או מאתר הוא קלט זר: הכול דרך esc, וקישור רק דרך oppLink (safeUrl). */
 const OPP_CSS = `
+#tab-opps #opp-directory{ margin-inline-start:auto; min-height:var(--ctl-h-touch-sm); padding-inline:var(--sp-2); }
+#tab-opps #opp-dir{ background:var(--surface); color:var(--ink-1); margin:auto; padding:0; width:min(720px,95vw); height:min(720px,88dvh); max-width:none; max-height:92dvh; border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--sh-card); }
+#tab-opps #opp-dir[open]{ display:flex; flex-direction:column; }
+#tab-opps #opp-dir::backdrop{ background:rgba(3,25,42,.52); }
+#opp-dir .opp-dir-head,#opp-dir .opp-dir-search,#opp-dir .opp-dir-summary,#opp-dir .opp-dir-footer,#opp-dir .opp-dir-row{ display:flex; align-items:center; gap:var(--sp-3); justify-content:space-between; padding:var(--sp-2) var(--sp-4); }
+#opp-dir h3{ font-size:var(--fs-lg); margin:0; color:var(--navy); }
+#opp-dir .opp-dir-search{ flex-wrap:wrap; }
+#opp-dir .opp-dir-search :is(input,select){ flex:1 1 190px; min-width:0; max-width:100%; font:inherit; font-size:var(--fs-md); color:var(--ink-1); padding:var(--sp-1) var(--sp-3); min-height:var(--ctl-h-touch-sm); border:1px solid var(--field-bd); border-radius:var(--r-md); background:var(--surface); }
+#opp-dir .opp-dir-search input{ flex-grow:2; }
+#opp-dir .opp-dir-summary,#opp-dir .opp-dir-footer,#opp-dir .opp-dir-row small{ color:var(--ink-2); font-size:var(--fs-sm); }
+#opp-dir .opp-dir-summary{ flex-wrap:wrap; gap:var(--sp-1); padding-bottom:var(--sp-3); }
+#opp-dir-count{ font-weight:700; color:var(--navy); }
+#opp-dir-list{ flex:1; overflow:auto; overscroll-behavior:contain; border-block:1px solid var(--line); }
+#opp-dir .opp-dir-row{ border-bottom:1px solid var(--line); font-size:var(--fs-md); overflow-wrap:anywhere; }
+#opp-dir .opp-dir-row small{ display:block; margin-top:var(--sp-0h); }
+#opp-dir .opp-dir-row:hover,#opp-dir .opp-dir-footer{ background:var(--bg-muted); }
+#tab-opps #opp-dir .opp-lnk{ min-height:var(--ctl-h-touch-sm); display:inline-flex; align-items:center; }
+#opp-dir .opp-dir-row .opp-lnk{ border:1px solid var(--field-bd); border-radius:var(--r-md); padding-inline:var(--sp-3); background:var(--surface); justify-content:center; }
+@media (max-width:559.98px){
+ #opp-dir .opp-dir-head,#opp-dir .opp-dir-search,#opp-dir .opp-dir-summary,#opp-dir .opp-dir-footer,#opp-dir .opp-dir-row{ padding-inline:var(--sp-3); gap:var(--sp-1h); }
+ #opp-dir .opp-dir-search :is(input,select){ flex-basis:100%; }
+}
 /* סרגל וכלי העבודה נשארים זמינים בלי לתפוס מקום בזמן הקריאה בכרטיס */
 #tab-opps{ --opp-date:116px; --opp-org:clamp(150px,14vw,245px); --opp-link:148px; --opp-chev:14px; --opp-cols:minmax(0,1fr) var(--opp-date) var(--opp-link) var(--opp-chev); --opp-pad:var(--sp-4h); --opp-gap:var(--sp-4h); }
 #tab-opps :is(button,a,input,summary,select,textarea):focus-visible{ outline:2px solid var(--navy); outline-offset:2px; }
@@ -45932,6 +45973,365 @@ function oppRunPaint(){
   document.querySelectorAll('#opp-body .opp-sync').forEach(b => { b.disabled = OPP_SYNC; b.textContent = OPP_SYNC ? 'הבדיקה רצה, עד דקה…' : 'בדיקה עכשיו'; });
 }
 /* רומן, 26/12/2026 — לסרוק את מה שדחוף גם אם הוא בקבוצה אחרת. אותו oppSoon קובע את הספירה, התאריך האדום והרשימה. */
+/* כתובות פומביות בלבד בבנייה. שמות מתוך מנויים נשמרים לפי משתמש בדפדפן, בלי קישורים או קוד מהקובץ. */
+const OPP_WEB = [
+["מינהל הרכש","https://mr.gov.il/ilgstorefront/he/search/?s=TENDER","s"],
+["GoInfo","https://goinfo.co.il/pro/tenders/","s"],
+["באר טוביה","https://beer-tuvia.org.il/bids/","s"],
+["מטה בנימין","https://binyamin.org.il/bids/","s"],
+["ג'דיידה-מכר","https://judeidemaker.muni.il/bids/","s"],
+["קצרין","https://katsrin.com/bids/","s"],
+["כפר סבא","https://kfar-saba.muni.il/bids/","s"],
+["מגד אל-כרום","https://majd-al-kurum.muni.il/bids/","s"],
+["עכו","https://www.akko.muni.il/bids/","s"],
+["ערד","https://www.arad.muni.il/bids/","s"],
+["עראבה","https://www.arraba.muni.il/bids/","s"],
+["גוש עציון","https://www.baitisraeli.co.il/bids/","s"],
+["בת ים","https://www.bat-yam.muni.il/bids/","s"],
+["ביתר עילית","https://www.betar-illit.muni.il/bids/","s"],
+["בנימינה-גבעת עדה","https://www.bin-ada.co.il/bids/","s"],
+["ברנר","https://www.brener.org.il/bids/","s"],
+["מגילות ים המלח","https://www.dead-sea.org.il/bids/","s"],
+["דרום השרון","https://www.dsharon.org.il/bids/","s"],
+["אילת","https://www.eilat.muni.il/bids/","s"],
+["אשכול","https://www.eshkol.info/bids/","s"],
+["גני תקווה","https://www.ganeytikva.org.il/bids/","s"],
+["גן רווה","https://www.ganrave.org.il/bids/","s"],
+["גדרות","https://www.gderot.muni.il/bids/","s"],
+["גבעת שמואל","https://www.givat-shmuel.muni.il/bids/","s"],
+["גבעת זאב","https://www.givat-zeev.muni.il/bids/","s"],
+["גבעתיים","https://www.givatayim.muni.il/bids/","s"],
+["גולן","https://www.golan.org.il/bids/","s"],
+["הגלבוע","https://www.hagilboa.org.il/bids/","s"],
+["הר אדר","https://www.har-adar.muni.il/bids/","s"],
+["חוף אשקלון","https://www.hof-ashkelon.org.il/bids/","s"],
+["חוף הכרמל","https://www.hof-hacarmel.co.il/bids/","s"],
+["הר חברון","https://www.hrhevron.co.il/bids/","s"],
+["עמק הירדן","https://www.j-v.org.il/bids/","s"],
+["בקעת הירדן","https://www.jordanvalley.org.il/bids/","s"],
+["קרית שמונה","https://www.k-8.co.il/bids/","s"],
+["קרית מלאכי","https://www.k-m.org.il/bids/","s"],
+["כפר קרע","https://www.kafar-qara.muni.il/bids/","s"],
+["כפר תבור","https://www.kefar-tavor.muni.il/bids/","s"],
+["כפר קאסם","https://www.kfar-qasem.muni.il/bids/","s"],
+["כפר שמריהו","https://www.kfar-shemaryahu.muni.il/bids/","s"],
+["קרית מוצקין","https://www.kiryat-motzkin.muni.il/bids/","s"],
+["קרית ים","https://www.kiryat-yam.muni.il/bids/","s"],
+["קרית אונו","https://www.kiryatono.muni.il/bids/","s"],
+["כוכב יאיר צור יגאל","https://www.kyair.org.il/bids/","s"],
+["לקיה","https://www.laqye.muni.il/bids/","s"],
+["להבים","https://www.lehavim.muni.il/bids/","s"],
+["לב השרון","https://www.lev-hasharon.com/bids/","s"],
+["מטה יהודה","https://www.m-yehuda.org.il/bids/","s"],
+["מבשרת ציון","https://www.m-zion.org.il/bids/","s"],
+["נחל שורק","https://www.ma-soreq.org.il/bids/","s"],
+["מעלה אדומים","https://www.maale-adummim.muni.il/bids/","s"],
+["מנשה","https://www.menashe.co.il/bids/","s"],
+["משגב","https://www.misgav.org.il/bids/","s"],
+["מרום הגליל","https://www.mrg.org.il/bids/","s"],
+["מטה אשר","https://www.mta.org.il/bids/","s"],
+["נאות חובב","https://www.neot-hovav.org.il/bids/","s"],
+["נתיבות","https://www.netivot.muni.il/bids/","s"],
+["נס ציונה","https://www.nzc.org.il/bids/","s"],
+["אור יהודה","https://www.oryehuda.muni.il/bids/","s"],
+["פרדסיה","https://www.pardesia.muni.il/bids/","s"],
+["קרית גת","https://www.qiryat-gat.muni.il/bids/","s"],
+["רכסים","https://www.rekhasim.muni.il/bids/","s"],
+["רמת הנגב","https://www.rng.org.il/bids/","s"],
+["ראש העין","https://www.rosh-haayin.muni.il/bids/","s"],
+["סביון","https://www.savyon.muni.il/bids/","s"],
+["שדות נגב","https://www.sdotnegev.org.il/bids/","s"],
+["שער שומרון","https://www.shaar-s.org.il/bids/","s"],
+["שפיר","https://www.shaffir.org.il/bids/","s"],
+["שלומי","https://www.shelomi.org.il/bids/","s"],
+["שוהם","https://www.shoham.muni.il/bids/","s"],
+["שער הנגב","https://www.sng.org.il/bids/","s"],
+["טמרה","https://www.tamra.muni.il/bids/","s"],
+["צור הדסה","https://www.tzur-hadassa.org.il/bids/","s"],
+["יבנה","https://www.yavne.muni.il/bids/","s"],
+["יואב","https://www.yoav.org.il/bids/","s"],
+["זבולון","https://www.zvulun.org.il/bids/","s"],
+["רעננה","https://www.raanana.muni.il/bids/","s"],
+["לוד","https://www.lod.muni.il/bids/","s"],
+["נהריה","https://www.nahariya.muni.il/bids/","s"],
+["נוף הגליל","https://www.nof-hagalil.muni.il/bids/","s"],
+["פרדס חנה-כרכור","https://www.pardes-hanna-karkur.muni.il/bids/","s"],
+["נשר","https://www.nesher.muni.il/bids/","s"],
+["אופקים","https://www.ofaqim.muni.il/bids/","s"],
+["אריאל","https://www.ariel.muni.il/bids/","s"],
+["יבנאל","https://www.yavneel.muni.il/bids/","s"],
+["תל מונד","https://www.tel-mond.muni.il/bids/","s"],
+["בני עי\"ש","https://www.bney-ayish.muni.il/bids/","s"],
+["קרית ארבע","https://www.kiryat-arba.muni.il/bids/","s"],
+["אפרת","https://www.efrat.muni.il/bids/","s"],
+["שגב שלום","https://www.segev-shalom.muni.il/bids/","s"],
+["סח'נין","https://www.sakhnin.muni.il/bids/","s"],
+["גדרה","https://www.gedera.muni.il/bids/","s"],
+["חוף השרון","https://www.hof-hasharon.co.il/bids/","s"],
+["אלונה","https://www.alona.org.il/bids/","s"],
+["מגידו","https://www.megiddo.org.il/bids/","s"],
+["גזר","https://www.gezer-region.muni.il/bids/","s"],
+["בני שמעון","https://www.bns.org.il/bids/","s"],
+["גליל תחתון","https://www.glt.org.il/bids/","s"],
+["הערבה התיכונה","https://www.arava.co.il/bids/","s"],
+["חבל אילות","https://www.eilot.org.il/bids/","s"],
+["תמר","https://www.ma-tamar.org.il/bids/","s"],
+["שומרון","https://www.shomron.org.il/bids/","s"],
+["בית שמש","https://www.betshemesh.muni.il/bids/","s"],
+["אוניברסיטת תל אביב","https://tenders.tau.ac.il/tenders","s"],
+["אוניברסיטת חיפה","https://tender.haifa.ac.il/?page_id=3829","s"],
+["מכון ויצמן","https://www.weizmann.ac.il/michrazim/","s"],
+["האוניברסיטה הפתוחה","https://www3.openu.ac.il/ouweb/owal/ATAR_MICHRAZIM.FIRST","s"],
+["המכללה/מכון וינגייט","https://wingate.org.il/tender_type/מכרזים-פעילים/","s"],
+["מכללת תל-חי","https://www.telhai.ac.il/tenders","s"],
+["מכללת עמק יזרעאל","https://www.yvc.ac.il/tender/","s"],
+["מכללת אשקלון","https://www.aac.ac.il/tenders/","s"],
+["מכללת כנרת","https://kinneret.ac.il/אודות-המכללה/מכרזים/","s"],
+["מכללת אפקה","https://www.afeka.ac.il/about-afeka/general-information/tenders/","s"],
+["HIT חולון","https://www.hit.ac.il/tenders/","s"],
+["מכללת בראודה","https://w3.braude.ac.il/about/tenders/","s"],
+["מכללת עזריאלי ירושלים (JCE)","https://www.jce.ac.il/tenders","s"],
+["המכללה למנהל","https://www.colman.ac.il/about/auctions/","s"],
+["לוינסקי-וינגייט","https://www.l-w.ac.il/tenders/","s"],
+["מכללת קיי","https://kaye.ac.il/מכרזים-והתקשרויות/","s"],
+["מכללת אורנים","https://www.oranim.ac.il/sites/heb/about/tenders/pages/default.aspx","s"],
+["מכללת גורדון","https://www.gordon.ac.il/ContentPage?id=213","s"],
+["סמינר הקיבוצים","https://www.smkb.ac.il/us/contact-us/biddings/bidding/","s"],
+["המכללה האקדמית צפת","https://www.zefat.ac.il/עמוד-מכרזים/","s"],
+["כללית","https://www.clalit.co.il/he/info/tenders/Pages/default.aspx","s"],
+["מכבי","https://www.maccabi4u.co.il/bids","s"],
+["לאומית","https://www.leumit.co.il/bids/publictenders/","s"],
+["הדסה","https://he.hadassah.org.il/center/vaadat-itkashruyot/","s"],
+["נמל חיפה","https://www.haifaport.co.il/tenders/","s"],
+["קצא\"א","https://www.eapc.co.il/conn/","s"],
+["קק\"ל","https://www.kkl.org.il/about-us/tenders/bids/","s"],
+["הסוכנות היהודית","https://app.vendors.co.il/jewishagency/michrazim","s"],
+["ביטוח לאומי","https://www.btl.gov.il/About/tenders/Pages/default.aspx","s"],
+["רשות הטבע והגנים","https://www.parks.org.il/tenders/","s"],
+["החברה למתנ\"סים (מטה)","https://www.matnasim.org.il/messages","s"],
+["עמידר","https://www.amidar.co.il/wps/portal/amidar/applications/tenders","s"],
+["עמיגור","https://www.amigour.co.il/tenders/","s"],
+["עיריית מודיעין","https://www.modiin.muni.il/ModiinWebSite/ChannelArticle.aspx?PageID=487_468","s"],
+["עיריית חדרה","https://hadera.metropolinet.co.il/he-il/אתר-העיר/מכרזים-והתקשרויות/מכרזים/","s"],
+["אשכול גליל מערבי","https://wegalil.org/רכש-ושירותים/","s"],
+["אשכול שורק דרומי","https://eshkolsd.co.il/מכרזים-פעילים/","s"],
+["אשכול בית הכרם","https://bkerem.org.il/tender/","s"],
+["האגודה למען החייל","https://www.ufis.org.il/","m"],
+["משרד הביטחון","https://www.online.mod.gov.il/Online2016/pages/general/Balam/BalamList.aspx?Reset=1","m"],
+["מכרזים מקוונים של דקל","https://bids.dekel.co.il/","m"],
+["ערוץ הקבלן","https://www.hakablan.co.il/tenders-search/","m"],
+["אשכול גליל מזרחי","https://eastgalil.org.il/מכרזים/","m"],
+["אשכול נגב מזרחי","https://eastnegev.org/","m"],
+["אשכול נגב מערבי","https://www.westnegev.org.il/","m"],
+["עיריית תל אביב-יפו","https://www.tel-aviv.gov.il/AuctionAndCareers/Pages/Service.aspx","m"],
+["עיריית ירושלים","https://www.jerusalem.muni.il/","m"],
+["עיריית חיפה","https://www5.haifa.muni.il/Michrazim/Default.aspx","m"],
+["עיריית ראשון לציון","https://www.rishonlezion.muni.il/Activities/Tenders/Pages/Contracting_tenders.aspx","m"],
+["עיריית אשדוד","https://www.ashdod.muni.il/he-il/אתר-העיר/מכרזים/מכרזים-כלליים/","m"],
+["עיריית נתניה","https://www.netanya.muni.il/tenders/Pages/tenderLists.aspx","m"],
+["עיריית באר שבע","https://www.beer-sheva.muni.il/City/FreeInfo/Rehesh/Pages/Bids.aspx","m"],
+["עיריית חולון","https://www.holon.muni.il/CityHall/Bids/Pages/default.aspx","m"],
+["עיריית רמת גן","https://www.ramat-gan.muni.il/","m"],
+["עיריית הרצליה","https://www.herzliya.muni.il/bids/","m"],
+["עיריית רחובות","https://www.rehovot.muni.il/bids/?categoryId=3","m"],
+["האוניברסיטה העברית","https://tenders.huji.ac.il/bids/","m"],
+["הטכניון","https://michrazim.technion.ac.il/tenders-list/","m"],
+["אוניברסיטת בן-גוריון","https://w3.bgu.ac.il/benGurionBids/publicBids.aspx","m"],
+["אוניברסיטת בר-אילן","https://www.biu.ac.il/tenders","m"],
+["אוניברסיטת אריאל","https://www.ariel.ac.il/wp/tenders/","m"],
+["מרכז אקדמי רופין","https://www.ruppin.ac.il/tenders","m"],
+["מפעל הפיס","https://www.pais.co.il/tenders/","m"],
+["חברת החשמל","https://www.iec.co.il/content/suppliers/lobbies/supplierslobby","m"],
+["רשות שדות התעופה","https://www.iaa.gov.il/tenders-and-contracts/active-tenders/","m"],
+["נמל אשדוד","https://www.ashdodport.co.il/about/opportunities/tenders","m"],
+["מאוחדת","https://www.meuhedet.co.il/מכרזים/מכרזים-פעילים/","m"],
+["התעשייה האווירית","https://www.iai.co.il/suppliers/","m"],
+["נהריה · מתנ\"ס ומודעות","https://www.nahariya.muni.il/wanted/","l"],
+["משכ\"ל · הליכי הצעות מחיר","https://www.mashcal.co.il/bidding-procedures/","l"],
+["החברה העירונית ראשון לציון","https://www.hironit.org.il/?CategoryID=2309","l"],
+["נווה מדבר","https://www.nevemidbar.org.il/gd_tenders/category/tenders/","l"],
+["החברה הכלכלית כרמיאל","https://www.karmiel.biz/מכרזים/פתוחים","l"],
+["עומר","https://www.omer.muni.il/מכרזי-שירות/","l"],
+["בוקעתא","https://buqata.muni.il/he/bids/","l"],
+["דלית אל כרמל","https://mdec.co.il/bids/","l"],
+["דנה הנדסה","https://www.danaeng.co.il/tenders/","l"],
+["טירת כרמל","https://www.tirat-carmel.muni.il/Info/Pages/Bids.aspx","l"],
+["החברה הכלכלית לוד","https://calcalitlod.co.il/מכרזי-ספקים/","l"],
+["החברה הכלכלית חולון","https://calcalit-holon.com/מכרזים-2/","l"],
+["עמק חפר","https://www.hefer.org.il/bids/","l"],
+["חורה","https://www.huranet.org/freedomofinfo/infotransparency/tenders/","l"],
+["כפר ורדים","https://kfarvradim.com/מכרזים/","l"],
+["החברה הכלכלית נס ציונה","https://www.calcalit-nz.co.il/מכרזים-והצעות-מחיר/","l"],
+["עוספיא","https://www.isifya.muni.il/council/info/bids/","l"],
+["יקנעם עילית","https://www.yoqneam.org.il/Info/Pages/bids.aspx","l"],
+["החברה הכלכלית אופקים","https://hcl-ofaqim.co.il/מכרזי-רכש-ושירותים/","l"],
+["החברה הכלכלית רמת גן","https://calcalit-rg.co.il/מכרזי-קבלנים-וספקים/","l"],
+["החברה הכלכלית קרית גת","https://kgat.co.il/tender/","l"],
+["דימונה","https://www.dimona.muni.il/bids/","l"],
+["עפולה","https://www.afula.muni.il/bids","l"],
+["הוד השרון","https://www.hod-hasharon.muni.il/bids/","l"],
+["עמק יזרעאל","https://www.emekyizrael.org.il/bids/","l"],
+["כפר יונה","https://www.kfar-yona.muni.il/bids/","l"],
+["ירכא","https://www.yirka.muni.il/he/bids/","l"],
+["ביר אל מכסור","https://www.bir-elmaksur.org.il/he/bids/","l"],
+["טורעאן","https://www.turan.muni.il/he/bids/","l"],
+["החברה הכלכלית עפולה","https://aec.co.il/מכרזים/","l"],
+["לוד · קולות קוראים","https://calcalitlod.co.il/קולות-קוראים/","l"],
+["נווה מדבר · קולות קוראים","https://www.nevemidbar.org.il/gd_tenders/category/declaration/","l"],
+["מקורות","https://www.mekorot.co.il/מכרזים/","l"],
+["נתיבי ישראל","https://www.iroads.co.il/מכרזים/מכרזים/","l"],
+["החברה הכלכלית טבריה","https://www.calcalit-tverya.co.il/tenders/","l"],
+["כיוונים באר שבע","https://kivunim7.co.il/מכרזים/","l"],
+["רמלה","https://www.ramle.org.il/מכרזים-ודרושים/","l"],
+["רמת השרון","https://forms-ramathasharon.binaa.co.il/bids/","l"],
+["החברה הכלכלית עכו","https://www.akkoct.co.il/index.php?dir=site&page=articles&op=category&cs=5046","l"],
+["החברה העירונית אשקלון","https://forms-ironitash.binaa.co.il/he/מכרזים/","l"],
+["מקפ\"ת פתח תקווה","https://makefet.com/מכרזים-ודרושים/","l"],
+["משכ\"ל, מכרזי רשויות","https://www.mashcal.co.il/published-tenders/","m"],
+["משכ\"ל, מכרזי מסגרת","https://www.mashcal.co.il/our-tenders/","m"],
+["עיריית רעננה","https://www.raanana.muni.il/cityhall/tender-and-jobs/tenders/","m"],
+["עיריית כפר סבא","https://kfar-saba.metropolinet.co.il/","m"],
+["עיריית אילת","https://www.eilat.muni.il/bids/?archive=0&category=1","m"],
+["רמת גן · תאגידים עירוניים","https://www.ramat-gan.muni.il/michrazim-and-jobs-lobby/content-pages/michrazim-corporations","m"],
+["ריינה","https://www.reine.muni.il/","m"],
+["אעבלין","https://ibllin.muni.il/","m"],
+["רהט","https://rahat-muni.com/מסד-נתונים/","m"],
+["החברה הכלכלית ראשון לציון","https://chakar.co.il/main-tenders/","m"],
+["החברה הכלכלית לכרמיאל · כלל המכרזים","https://www.karmiel.biz/מכרזים","m"],
+["הקרן לפיתוח דימונה","https://www.dimona.muni.il/הקרן-לפיתוח-דימונה/","m"],
+["מג׳דל שמס · מאגר ספקים","https://maagarim.city/majdal/provider/login/","m"],
+["עיריית אשקלון","https://ashkelon.muni.gov.il/","b"],
+["מג׳דל שמס","https://majdal.muni.gov.il/","b"],
+["מכללת ספיר","https://www.sapir.ac.il/","b"],
+["SCE סמי שמעון","https://www.sce.ac.il/","b"],
+["המכללה האקדמית הדסה","https://www.hac.ac.il/","b"],
+["המכללה האקדמית גליל מערבי","https://wgalil.ac.il/wgc_bids/","b"],
+["אסותא","https://www.assuta.co.il/","b"],
+["בתי חולים בנצרת","https://www.nazarethhosp.com/","b"],
+["רכבת ישראל","https://www.rail.co.il/","b"],
+["רפאל","https://www.rafael.co.il/","b"],
+["נת\"ע","https://www.nta.co.il/","b"],
+["חברת נמלי ישראל","https://israports.co.il/","b"],
+["טוטו (המועצה להסדר ההימורים בספורט)","https://www.winner.co.il/","b"],
+["בנק ישראל","https://www.boi.org.il/","b"],
+["מד\"א","https://www.mdais.org/","b"],
+["חלמיש","https://www.halamish.co.il/","b"],
+["דירה להשכיר","https://www.dira.co.il/","b"],
+["האגודה לתרבות הדיור","https://www.tarbut-hadiur.co.il/","b"],
+["יפעת מכרזים","https://www.tenders.co.il/main","p"],
+["החברה הכלכלית לבני ברק","https://www.cbb.co.il/bids/","l"],
+["החברה הכלכלית לערד","https://kalkalit-arad.co.il/auctions/","l"],
+["החברה הכלכלית לפיתוח העיר מודיעין עיר העתיד","https://hacal.co.il/tender/","l"],
+["החברה הכלכלית לפיתוח ירוחם","https://www.calcalit-yeruham.co.il/lists/bids/","l"],
+["החברה הכלכלית לפיתוח שדרות (1999)","https://hakal.org.il/bids/","l"],
+["החברה הכלכלית קרית ביאליק","https://bec.co.il/tenders/","l"],
+["החברה הממשלתית לתיירות","https://igtc.co.il/מכרזים/","l"],
+["החברה העירונית רחובות לתרבות ספורט ונופש","https://www.ironit-rehovot.co.il/bids/","l"],
+["החברה לבידור ובילוי חולון","https://reh.co.il/category/auctions/","l"],
+["החברה למרכזים קהילתיים בצפת","https://matnas-zefat.co.il/required-now/","l"],
+["החברה לפיתוח מודיעין עילית","https://www.modil.co.il/bids","l"],
+["מועצה אזורית בוסתן אל-מרג'","https://www.bustanelmarg.muni.il/about/info/bids/","l"],
+["מועצה אזורית חבל מודיעין","https://www.modiin-region.muni.il/מאגר-יועצים/","l"],
+["מועצה אזורית מרחבים","https://www.merchavim.org.il/bids/","l"],
+["מועצה מקומית אבן יהודה","https://www.even-yehuda.muni.il/council_services/info/bids/","l"],
+["מועצה מקומית אזור","https://azor.muni.il/bids/","l"],
+["מועצה מקומית אלפי מנשה","https://alfe-menashe.muni.il/bids/","l"],
+["מועצה מקומית בית אריה-עופרים","https://beit-arye.co.il/bids/","l"],
+["מועצה מקומית בסמת טבעון","https://www.basmat-tabun.muni.il/שקיפות-מידע/bids/","l"],
+["מועצה מקומית ג'סר אל-זרקא","https://jisr-az-zarqa.muni.il/he/tenders","l"],
+["מועצה מקומית ג'ת","https://www.jatt.muni.il/services/bids/","l"],
+["מועצה מקומית גן יבנה","https://www.ganyavne.muni.il/info/bids/","l"],
+["מועצה מקומית זכרון יעקב","https://www.zy1882.co.il/bids/","l"],
+["מועצה מקומית כסרא סמיע","https://kisra-sumei.muni.il/cat_doc/tenders/","l"],
+["מועצה מקומית כעבייה טבאש חג'אג'רה","https://www.kaabiyye-tabbash-hajajre.muni.il/חופש-המידע/דרושים-ומכרזים/","l"],
+["מועצה מקומית משהד","https://www.mashhad.muni.il/info/bids/","l"],
+["מועצה מקומית סאג'ור","https://sajur.muni.il/he/bids/","l"],
+["מועצה מקומית עילבון","https://www.eilaboun.muni.il/דף-הבית-للعربية/حرية-المعلومة/مناقصات/","l"],
+["מועצה מקומית עין קניה","https://einknia.com/?cat=44","l"],
+["מועצה מקומית פסוטה","https://fassuta.muni.il/רכש-ושירותים/","l"],
+["מועצה מקומית קדומים","https://www.kedumim.org.il/bids/","l"],
+["מועצה מקומית רמת ישי","https://ramat-yishay.com/bids/","l"],
+["עיריית אלעד","https://www.elad.muni.il/bids/","l"],
+["עיריית באר יעקב","https://b-y.org.il/מכרזים-ודרושים/","l"],
+["עיריית טבריה","https://www.tiberias.muni.il/council_services/toshav/bids/","l"],
+["עיריית טירה","https://www.tira.muni.il/bids/","l"],
+["עיריית יהוד-מונוסון","https://yehud-monosson.muni.il/מכרזים-ודרושים/","l"],
+["עיריית מודיעין עילית","https://www.modil.org.il/bids/","l"],
+["עיריית קרית אתא","https://www.kiryat-ata.org.il/muni/bids/","l"],
+["מועצה מקומית מצפה רמון","https://mitzpe-ramon.muni.il/מכרזים-ודרושים-2/","l"]
+];
+function oppReadNames(file){
+  const data = JSON.parse(file);
+  if(data.version !== 1 || !Array.isArray(data.publishers) || !data.publishers.length || data.publishers.length > 5000) throw Error();
+  const names = new Map();
+  for(const r of data.publishers){
+    if(!Array.isArray(r) || (r.length!==2 && r.length!==3) || typeof r[0] !== 'string' || !r[0].trim() || r[0].length > 160 || /[<>\x00-\x1f]/.test(r[0]) || ![0,1].includes(r[1])) throw Error();
+    const k = r[0].trim(), prev=names.get(k);
+    // רק הפניה לשם ברשימה הפומבית. אין שימוש בכתובות מתוך הקובץ.
+    if(r[2] != null && (typeof r[2] !== 'string' || r[2].length>160)) throw Error();
+    names.set(k,[k,(prev && prev[1]) || r[1],r[2] || (prev && prev[2]) || null]);
+  }
+  return [...names.values()];
+}
+function oppDirNorm(n){
+  return n.toLowerCase().replace(/['"׳״]/g,'').replace(/[-־]/g,' ').replace(/קריית/g,'קרית').replace(/\s+/g,' ').trim();
+}
+window.oppDirectory = function(){
+  const d = $('#opp-dir'), q = $('#opp-dir-q'), f = $('#opp-dir-filter'), list = $('#opp-dir-list');
+  if(!canView(OPP_PERM) || !ME || !ME.id || d.open) return;
+  const id = ME.id, key = 'iron:opp:web:1:' + id, note = $('#opp-dir-note'), pick = $('#opp-dir-file');
+  const ok = () => ME && ME.id === id && canView(OPP_PERM) && d.open;
+  const labels = {s:'בדיקה מהמערכת',l:'סריקה במחשב',m:'בדיקה ידנית',p:'נדרש מנוי',b:'גישה מוגבלת'};
+  let names = [], limit = 60;
+  try{ const v = localStorage.getItem(key); if(v) names = oppReadNames(v); } catch(e){}
+  const byOrg = n => oppDirNorm(n).replace(/^(?:מועצה מקומית|מועצה אזורית|עיריית|עירית) /,'').replace(/ בעמ$/,'');
+  const sites = new Map(OPP_WEB.map(([n,u]) => [byOrg(n),u]));
+  const exactSite = new Map(OPP_WEB.map(([n,u]) => [n,u]));
+  const base = OPP_WEB.slice().sort((a,b)=>a[0].localeCompare(b[0],'he'));
+  const foot = () => { note.textContent = names.length ? names.length.toLocaleString('he-IL') + ' מפרסמים שמורים בדפדפן הזה בלבד' : 'ייבוא קובץ מפרסמים נשמר בדפדפן הזה בלבד'; };
+  function render(more){
+    if(!ok()) return;
+    if(!more){ list.scrollTop=0; limit=60; }
+    const k=f.value, words=oppDirNorm(q.value).split(' '), mine=k==='private' || k==='fit';
+    const test = v => words.every(w=>v.includes(w));
+    const data = mine ? names.filter(([n,fit])=>k!=='fit'||fit).map(([n,fit,ref])=>[n,exactSite.get(ref)||sites.get(byOrg(n)),fit]) :
+       base.filter(([n,u,t])=>k==='all'||t===k||(k==='manual'&&'mbp'.includes(t)));
+    const selected = data.filter(([n,u])=>test(oppDirNorm(n+' '+(u||''))));
+    $('#opp-dir-count').textContent = selected.length.toLocaleString('he-IL') + (mine?' מפרסמים':' אתרים');
+    $('#opp-dir-info').textContent = mine ? 'כשאין כתובת תואמת אפשר לחפש את שם הגוף בגוגל.' :
+      k==='l'?'האוסף פועל בנפרד במחשב, בהפעלה ידנית.':k==='manual'?'חלק מהאתרים דורשים כניסה או הרשמה.':'״בדיקה עכשיו״ כוללת רק מקורות שסומנו לבדיקה מהמערכת.';
+    const empty=mine && !names.length?'כדי לחפש ברשימת המפרסמים שלך, יש לייבא קובץ מפרסמים מהמחשב.':'אין התאמות. אפשר לשנות את החיפוש או את סוג המקור.';
+    const pos=list.scrollTop;
+    list.innerHTML=selected.slice(0,limit).map(([n,u,t])=>{
+      const link = u || 'https://www.google.com/search?q='+encodeURIComponent(n+' מכרזים רכש');
+      const hint = (mine ? (t?'ספורט וכושר':'מפרסם') : labels[t])+' · '+(u?new URL(u).hostname.replace(/^www\./,''):'אין אתר מקושר');
+      return '<div class="opp-dir-row"><div><b>'+esc(n)+'</b><small>'+esc(hint)+'</small></div>'+oppLink(link,u?'לאתר':'חיפוש בגוגל')+'</div>';
+    }).join('') || '<div class="empty">'+empty+'</div>';
+    if(selected.length>limit){
+      const b=document.createElement('button'); b.type='button'; b.className='opp-lnk'; b.textContent='הצגת תוצאות נוספות';
+      b.onclick=()=>{ limit+=60;render(true); }; list.appendChild(b);
+    }
+    if(more){ list.scrollTop=pos; const row=list.children[limit-60]; if(row) row.querySelector('a').focus({preventScroll:true}); }
+  }
+  q.value=''; f.value='all'; q.oninput=f.onchange=()=>render(false);
+  $('#opp-dir-import').classList.toggle('hidden',!canEdit(OPP_PERM));
+  pick.onchange=async()=>{
+    const file=pick.files[0]; pick.value='';
+    if(!file || !ok() || !canEdit(OPP_PERM)) return;
+    try{
+      if(file.size>1000000 || !/\.json$/i.test(file.name)) throw Error();
+      const rows=oppReadNames(await file.text());
+      if(!ok() || !canEdit(OPP_PERM)) return;
+      const both = new Map(names.map(r=>[r[0],r]));
+      for(const r of rows) both.set(r[0],r);
+      const merged=oppReadNames(JSON.stringify({version:1,publishers:[...both.values()]}));
+      localStorage.setItem(key,JSON.stringify({version:1,publishers:merged}));
+      names=merged; q.value=''; f.value='private'; foot(); render(false);
+    }catch(e){ if(ok()) note.textContent='הייבוא נכשל. יש לבחור קובץ מפרסמים תקין ולאפשר שמירה בדפדפן.'; }
+  };
+  d.onclose=()=>{names=[]; list.replaceChildren(); q.value=''; pick.value=''; note.textContent=''; q.oninput=f.onchange=pick.onchange=d.onclose=null;};
+  d.showModal();foot();render(false);q.focus();
+};
 const OPP_FILTERS = [['all','הכול'], ['soon','עד 7 ימים'], ...OPP_GROUPS.slice(0,3)];
 function oppResetSearch(){
   OPP_SHOW.filter = 'all'; OPP_Q = ''; $('#opp-q').value = '';
@@ -46036,7 +46436,7 @@ window.oppRender = async function(){
   if(q && !q._opp){ q._opp = true; q.addEventListener('input', () => { OPP_Q = q.value; oppListPaint(); }); }
   if(f && !f._opp){ f._opp = true; f.addEventListener('change', () => { const l = [...f.files]; f.value = ''; if(l.length) oppUpload(l, OPP_UPTO); }); }
   const who = ME && ME.id;      // משתמש אחר באותה לשונית: לא רואה את הכרטיס וההערה של הקודם
-  if(OPP_WHO !== who){ if(OPP_WHO !== undefined){ OPP_ROWS = null; OPP_OPEN = null; OPP_RUN = null; oppResetSearch();
+  if(OPP_WHO !== who){ if($('#opp-dir').open) $('#opp-dir').close(); if(OPP_WHO !== undefined){ OPP_ROWS = null; OPP_OPEN = null; OPP_RUN = null; oppResetSearch();
     Object.keys(OPP_SHOW).forEach(k => delete OPP_SHOW[k]);
     $('#opp-tools').classList.add('hidden'); $('#opp-run').textContent = '';
     $('#opp-manual').classList.add('hidden'); $('#opp-bar .opp-ed').classList.add('hidden'); $('#opp-body').innerHTML = ''; } OPP_WHO = who; }
