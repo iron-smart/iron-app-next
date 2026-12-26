@@ -5179,7 +5179,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.137.0</div>
+      <div class="ver">גרסה 7.137.1</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5349,7 +5349,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="tenderux-2026-12-26a">גרסה 7.137.0</div>
+    <div class="side-foot" title="tenderlink-2026-12-26a">גרסה 7.137.1</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -18763,7 +18763,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'tenderux-2026-12-26a';
+const BUILD_ID = 'tenderlink-2026-12-26a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -45457,7 +45457,7 @@ window.pkPrint = p => {
    🔴 טקסט מתוך חוברת או מאתר הוא קלט זר: הכול דרך esc, וקישור רק דרך oppLink (safeUrl). */
 const OPP_CSS = `
 /* סרגל וכלי העבודה נשארים זמינים בלי לתפוס מקום בזמן הקריאה בכרטיס */
-#tab-opps{ --opp-date:116px; --opp-org:clamp(150px,14vw,245px); --opp-link:76px; --opp-chev:14px; --opp-cols:minmax(0,1fr) var(--opp-date) var(--opp-link) var(--opp-chev); --opp-pad:var(--sp-4h); --opp-gap:var(--sp-4h); }
+#tab-opps{ --opp-date:116px; --opp-org:clamp(150px,14vw,245px); --opp-link:148px; --opp-chev:14px; --opp-cols:minmax(0,1fr) var(--opp-date) var(--opp-link) var(--opp-chev); --opp-pad:var(--sp-4h); --opp-gap:var(--sp-4h); }
 #tab-opps :is(button,a,input,summary,select,textarea):focus-visible{ outline:2px solid var(--navy); outline-offset:2px; }
 #tab-opps .opp-bar{ display:flex; gap:var(--sp-3) var(--sp-4); align-items:center; flex-wrap:wrap; margin-bottom:var(--sp-3); }
 #tab-opps .opp-bar input[type=search]{ flex:1 1 300px; min-width:200px; max-width:440px; padding:0 var(--sp-3); border:1px solid var(--field-bd); border-radius:var(--r-md); padding-inline-start:calc(var(--sp-6) + var(--sp-1));
@@ -45526,7 +45526,10 @@ const OPP_CSS = `
 #tab-opps .opp-chg.opp-red{ color:var(--red); font-weight:600; }
 #tab-opps .opp-chg::before{ width:14px; height:14px; margin-inline-end:var(--sp-1); vertical-align:text-bottom; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 3 1.5 21h21ZM12 10v4m0 3v.1'/%3E%3C/svg%3E") center/contain; }
 #tab-opps .opp-links{ display:flex; gap:var(--sp-1) var(--sp-4); flex-wrap:wrap; align-items:center; }
-#tab-opps .opp-row > .opp-lnk, #tab-opps .opp-head .opp-lnk{ display:inline-flex; align-items:center; justify-content:center; min-height:var(--ctl-h-sm); padding:0 var(--sp-3); border:1px solid var(--line); border-radius:var(--r-md); }
+#tab-opps .opp-outs{ display:flex; gap:var(--sp-1h); align-items:center; justify-content:flex-end; }
+#tab-opps .opp-outs .opp-lnk, #tab-opps .opp-head .opp-lnk{ display:inline-flex; align-items:center; justify-content:center; min-height:var(--ctl-h-sm); padding:0 var(--sp-3); border:1px solid var(--line); border-radius:var(--r-md); }
+#tab-opps .opp-outs .opp-lnk{ padding-inline:var(--sp-2); }
+#tab-opps .opp-outs .opp-lnk:last-child{ min-width:76px; background:var(--bg-muted); }
 #tab-opps #opp-man > :is(p,.opp-links){ margin:var(--sp-3) var(--opp-pad); }
 #tab-opps #opp-man .opp-links{ display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); }
 #tab-opps #opp-man a{ white-space:normal; }
@@ -45536,7 +45539,7 @@ const OPP_CSS = `
   #tab-opps .opp-row:hover, #tab-opps .opp-g > summary:hover{ background-color:var(--bg-subtle); }
   #tab-opps .opp-toggle:hover{ background:var(--hol-wash); }
   #tab-opps .opp-row:hover .opp-arrow{ border-color:var(--navy); }
-  #tab-opps .opp-row > a:hover, #tab-opps .opp-head a:hover, #tab-opps .opp-sync:hover, #tab-opps #opp-manual:hover, #tab-opps .opp-edit:hover, #tab-opps #opp-filters button:hover{ border-color:var(--navy); text-decoration:none; }
+  #tab-opps .opp-outs .opp-lnk:hover, #tab-opps .opp-head a:hover, #tab-opps .opp-sync:hover, #tab-opps #opp-manual:hover, #tab-opps .opp-edit:hover, #tab-opps #opp-filters button:hover{ border-color:var(--navy); text-decoration:none; }
 }
 #tab-opps .opp-back{ margin:0 0 var(--sp-3); font-size:var(--fs-md); }
 #tab-opps .opp-sheet{ max-width:880px; padding:var(--sp-5); box-sizing:border-box; }
@@ -45626,7 +45629,7 @@ const OPP_CSS = `
   #tab-opps .opp-nm, #tab-opps .opp-stt{ white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
 }
 @media (max-width:1024px){
-  #tab-opps #opp-filters button, #tab-opps #opp-q, #tab-opps #opp-bar .btn, #tab-opps .opp-row > .opp-lnk, #tab-opps .opp-head .opp-lnk, #tab-opps #opp-reset{ min-height:var(--ctl-h-touch-sm); }
+  #tab-opps #opp-filters button, #tab-opps #opp-q, #tab-opps #opp-bar .btn, #tab-opps .opp-outs .opp-lnk, #tab-opps .opp-head .opp-lnk, #tab-opps #opp-reset{ min-height:var(--ctl-h-touch-sm); }
   #tab-opps .opp-lnk, #tab-opps .opp-x{ min-height:var(--ctl-h-touch-sm); display:inline-flex; align-items:center; }
   #tab-opps select.opp-st{ min-height:var(--ctl-h-touch-sm); } #tab-opps .opp-x{ min-width:var(--ctl-h-touch-sm); justify-content:center; }
   /* קישור עמוד בתוך טקסט: שטח נגיעה מלא בלי לדחוף את השורות */
@@ -45650,7 +45653,9 @@ const OPP_CSS = `
   #tab-opps .opp-col{ display:none; }
   #tab-opps .opp-iss{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
   #tab-opps .opp-d{ display:flex; gap:var(--sp-1h); align-items:center; flex-wrap:wrap; grid-area:1 / 1; }
-  #tab-opps .opp-row > .opp-lnk{ grid-area:1 / 2; border:0; padding:0 var(--sp-1); }
+  #tab-opps .opp-outs{ grid-area:1 / 2; gap:var(--sp-1); }
+  #tab-opps .opp-outs .opp-lnk{ padding:0 var(--sp-1h); border:0; }
+  #tab-opps .opp-outs .opp-lnk:last-child{ min-width:0; }
   #tab-opps .opp-arrow{ grid-area:1 / 3; }
   #tab-opps .opp-tx{ grid-column:1 / -1; grid-row:2; }
   #tab-opps .opp-next{ flex-wrap:wrap; } #tab-opps .opp-next textarea{ flex:1 1 100%; }
@@ -45855,19 +45860,38 @@ function oppState(r){
   if(!oppOpenSt(r)) return r.next_step || oppNt(r);
   return r.next_step || s.bottom_line || r.reason || oppNt(r) || (r.source === 'ידני' && !r.deadline ? 'להשלים מועד הגשה' : g === 'pool' || g === 'pool0' ? 'לבדוק בדף אם כדאי להירשם' : r.deadline || oppOwn(r) ? 'עוד אין סיכום' : 'המועד לא כתוב ברשימה של האתר. לבדוק בדף המכרז');
 }
+/* רומן, 26/12/2026 — לפתוח את המכרז עצמו כבר מהרשימה. לפעמים דף המקור הוא גם החוברת או טופס ההרשמה.
+   בהעלאה פרטית קובץ יחיד הוא יעד ברור. כשיש כמה קבצים בוחרים לפי שם בכרטיס, כי אחד מהם עשוי להיות הבהרה בלבד. */
+function oppRowLinks(r){
+  const site = safeUrl(r.page_url), book = safeUrl(r.booklet_url), submit = safeUrl(r.submit_url), pool = oppPool(r);
+  const file = r.files && r.files.length === 1 && r.files[0];
+  let direct = '', other = '';
+  if(book){
+    direct = oppLink(book, pool ? 'לחוברת' : 'למכרז');
+    if(site !== book) other = oppLink(site, 'לאתר');
+  } else if(file && file.path){
+    direct = '<button type="button" class="opp-lnk" data-path="' + esc(file.path) + '" title="' + esc(file.name || '') + '" onclick="oppFileOpen(this.dataset.path,0)">לקובץ ↗</button>';
+    other = oppLink(site, 'לאתר');
+  } else if(pool && submit && oppOpenSt(r) && !oppGone(r)){
+    direct = oppLink(submit, 'להרשמה');
+    if(site !== submit) other = oppLink(site, 'לאתר');
+  } else {
+    direct = oppLink(site, pool ? 'למאגר' : 'למכרז') || oppLink(submit, pool ? 'למאגר' : 'להגשה');
+  }
+  return direct ? '<div class="opp-outs">' + other + direct + '</div>' : '<span class="opp-no-site"></span>';
+}
 /* השם פותח כרטיס, הקישור פותח אתר בלבד. במצב מועדים הסוג נשאר בשורה כי מוצגות כמה קבוצות יחד. */
 function oppRowHtml(r){
   const fresh = r.status === 'חדש' && !r.summary && !oppOwn(r) && !!r.first_seen && oppDays(r.first_seen) >= -7, st = oppState(r), nt = oppNt(r);
   const d = r.deadline, under = d && r.kind !== 'sub' && (oppDays(d) <= 30 || oppGone(r)) ? oppLeft(r) : '';
   const kind = OPP_SHOW.filter === 'soon' ? '<span class="opp-kind">' + OPP_GROUPS.find(g => g[0] === oppGroup(r))[1] + '</span>' : '';
   const when = d ? '<b dir="ltr">' + fmtD(d) + '</b>' + (under ? '<small>' + under + '</small>' : '') : '<small>בלי מועד</small>';
-  const site = oppLink(r.page_url, 'לאתר');
-  return '<div class="opp-row" data-id="' + esc(r.id) + '" onclick="if(!event.target.closest(\'a\')) oppOpen(\'' + esc(r.id) + '\')">'
+  return '<div class="opp-row" data-id="' + esc(r.id) + '" onclick="if(!event.target.closest(\'a,.opp-outs button\')) oppOpen(\'' + esc(r.id) + '\')">'
     + '<div class="opp-tx"><div class="opp-main"><div class="opp-top"><button type="button" class="opp-nm" title="' + esc(r.title) + '" aria-label="' + esc([r.title,r.issuer].filter(Boolean).join(', ')) + '">' + esc(r.title) + '</button>' + (fresh ? '<span class="opp-new">חדש</span>' : '') + '</div>'
     + '<div class="opp-stt" title="' + esc(st) + '">' + (['מגישים','זכינו','לא זכינו'].indexOf(r.status) >= 0 ? '<b>' + esc(r.status) + '.</b> ' : '') + esc(st) + (nt && nt !== st ? '<small> · ' + esc(nt) + '</small>' : '') + '</div>' + oppChgHtml(r) + '</div>'
     + (r.issuer ? '<div class="opp-iss"><bdi>' + esc(r.issuer) + '</bdi></div>' : '') + '</div>'
     + '<div class="opp-d' + (oppSoon(r) ? ' opp-soon' : '') + '">' + kind + when + '</div>'
-    + (site || '<span class="opp-no-site"></span>') + '<span class="opp-arrow" aria-hidden="true"></span></div>';
+    + oppRowLinks(r) + '<span class="opp-arrow" aria-hidden="true"></span></div>';
 }
 function oppRunTx(){
   if(!OPP_RUN) return '';
