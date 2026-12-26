@@ -5179,7 +5179,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.136.0</div>
+      <div class="ver">גרסה 7.137.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5349,7 +5349,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="picking-2026-12-26a">גרסה 7.136.0</div>
+    <div class="side-foot" title="tenderux-2026-12-26a">גרסה 7.137.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -5671,14 +5671,18 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       <div id="rr-body"></div>
     </section>
 
-    <!-- 7.135.0 — פיתוח עסקי · מכרזים (biz.tenders). הסרגל סטטי: ציור הרשימה אינו נוגע בו, ולכן המיקוד בחיפוש נשמר.
-         שם המסך בכותרת העליונה ("פיתוח עסקי · מכרזים", מהתפריט), ולכן אין כאן שורת לשוניות. -->
+    <!-- 7.137.0 — סרגל קבוע ב-DOM לשמירת המיקוד בחיפוש ובמסננים גם כשהרשימה מתרעננת -->
     <section id="tab-opps" class="hidden">
       <div class="opp-bar" id="opp-bar">
-        <input id="opp-q" type="search" placeholder="חיפוש: שם, מזמין או מספר" aria-label="חיפוש מכרז">
+        <input id="opp-q" type="search" placeholder="שם, מזמין או מספר מכרז" aria-label="חיפוש מכרז" autocomplete="off">
         <span class="opp-run" id="opp-run" role="status"></span>
+        <button type="button" class="opp-lnk hidden" id="opp-manual" onclick="oppAdd()">הוספה ידנית</button>
         <button type="button" class="btn opp-ed hidden" onclick="oppPick()" title="פותח מכרז חדש מהקובץ. למכרז שכבר ברשימה מעלים קובץ מתוך הכרטיס שלו">מכרז חדש מקובץ</button>
         <input type="file" id="opp-file" accept="application/pdf" aria-label="קובצי מכרז, PDF" multiple hidden>
+      </div>
+      <div id="opp-tools" class="hidden">
+        <div id="opp-filters" role="group" aria-label="סינון מכרזים"></div>
+        <button type="button" class="opp-lnk hidden" id="opp-reset" onclick="oppClear()">ניקוי סינון</button>
       </div>
       <div id="opp-prog" role="status"></div>
       <div id="opp-body"></div>
@@ -18759,7 +18763,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'picking-2026-12-26a';
+const BUILD_ID = 'tenderux-2026-12-26a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -45452,42 +45456,88 @@ window.pkPrint = p => {
    🔴 הסיכום נכתב בשרת ברקע (1–3 דקות). המסך סוקר את read_state, ולכן אפשר לצאת ולחזור.
    🔴 טקסט מתוך חוברת או מאתר הוא קלט זר: הכול דרך esc, וקישור רק דרך oppLink (safeUrl). */
 const OPP_CSS = `
-#tab-opps .opp-bar{ display:flex; gap:var(--sp-3); align-items:center; flex-wrap:wrap; margin:0 0 var(--sp-4); }
-#tab-opps .opp-bar input[type=search]{ flex:0 1 300px; min-width:180px; width:auto; padding:0 var(--sp-3); border:1px solid var(--field-bd); border-radius:var(--r-md);
-  font:inherit; font-size:var(--fs-md); min-height:var(--ctl-h-md); box-sizing:border-box; background-color:#fff; }
-#tab-opps .opp-run{ display:inline-flex; align-items:center; gap:var(--sp-2) var(--sp-3); flex-wrap:wrap; font-size:var(--fs-sm); color:var(--ink-3); }
+/* סרגל וכלי העבודה נשארים זמינים בלי לתפוס מקום בזמן הקריאה בכרטיס */
+#tab-opps{ --opp-date:116px; --opp-org:clamp(150px,14vw,245px); --opp-link:76px; --opp-chev:14px; --opp-cols:minmax(0,1fr) var(--opp-date) var(--opp-link) var(--opp-chev); --opp-pad:var(--sp-4h); --opp-gap:var(--sp-4h); }
+#tab-opps :is(button,a,input,summary,select,textarea):focus-visible{ outline:2px solid var(--navy); outline-offset:2px; }
+#tab-opps .opp-bar{ display:flex; gap:var(--sp-3) var(--sp-4); align-items:center; flex-wrap:wrap; margin-bottom:var(--sp-3); }
+#tab-opps .opp-bar input[type=search]{ flex:1 1 300px; min-width:200px; max-width:440px; padding:0 var(--sp-3); border:1px solid var(--field-bd); border-radius:var(--r-md); padding-inline-start:calc(var(--sp-6) + var(--sp-1));
+  font:inherit; font-size:var(--fs-md); min-height:var(--ctl-h-md); color:var(--ink-1); background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6e85' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E") no-repeat right var(--sp-3) center / 17px; }
+#tab-opps #opp-q:focus{ border-color:var(--navy); box-shadow:var(--sh-focus); outline:none; }
+#tab-opps #opp-q::placeholder{ color:var(--ink-3); }
+#tab-opps .opp-run{ display:inline-flex; align-items:center; gap:var(--sp-1) var(--sp-3); flex-wrap:wrap; margin-inline-start:auto; font-size:var(--fs-sm); color:var(--ink-2); }
 #tab-opps .opp-run .bad{ color:var(--warn-ink); }
-#tab-opps .opp-bar .btn{ width:auto; margin-inline-start:auto; }
-#tab-opps .opp-run button{ margin-inline-start:var(--sp-1); }
+#tab-opps .opp-bar .btn{ display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-2); width:auto; padding:0 var(--sp-4); min-height:var(--ctl-h-md); font-size:var(--fs-md); }
+#tab-opps .opp-bar .btn::before, #tab-opps .opp-sync::before, #tab-opps .opp-chg::before, #tab-opps #opp-manual::before{ content:''; display:inline-block; flex:none; width:16px; height:16px; background-color:currentColor; vertical-align:middle; }
+#tab-opps .opp-bar .btn::before{ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4'/%3E%3C/svg%3E") center/contain; }
 #tab-opps .opp-lnk{ border:0; background:none; padding:0; font:inherit; font-size:var(--fs-sm); font-weight:600; color:var(--navy); cursor:pointer; text-decoration:none; white-space:nowrap; }
 #tab-opps .opp-lnk:hover{ text-decoration:underline; }
-#tab-opps .opp-pg{ font-size:var(--fs-sm); color:var(--ink-3); white-space:nowrap; }
-#tab-opps .opp-g{ margin:0 0 var(--sp-5); }
-#tab-opps .opp-g > h3, #tab-opps .opp-g > summary{ margin:0 0 var(--sp-2); font-size:var(--fs-lg); font-weight:700; color:var(--navy); }
-#tab-opps .opp-g > summary{ cursor:pointer; color:var(--ink-2); }
-#tab-opps .opp-g .opp-n{ font-weight:400; color:var(--ink-3); }
-#tab-opps .opp-list, #tab-opps .opp-sheet{ background-color:#fff; border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; }
-#tab-opps .opp-row{ display:grid; grid-template-columns:88px minmax(0,1fr) auto; gap:var(--sp-1) var(--sp-4); align-items:center; padding:var(--sp-3) var(--sp-4); cursor:pointer; }
-#tab-opps .opp-nm, #tab-opps .opp-stt, #tab-opps .opp-row .opp-chg{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-#tab-opps .opp-top{ display:flex; align-items:baseline; min-width:0; }
-#tab-opps .opp-iss{ font-size:var(--fs-sm); color:var(--ink-3); }
+#tab-opps .opp-sync, #tab-opps #opp-manual, #tab-opps .opp-edit{ display:inline-flex; gap:var(--sp-1h); align-items:center; justify-content:center; border:1px solid var(--field-bd); border-radius:var(--r-md); background:var(--surface); min-height:var(--ctl-h-md); padding:0 var(--sp-3); font-size:var(--fs-md); }
+#tab-opps .opp-sync::before{ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 3v6h-6M3 21v-6h6M21 9a9.5 9.5 0 0 0-17-2M3 15a9.5 9.5 0 0 0 17 2'/%3E%3C/svg%3E") center/contain; }
+#tab-opps .opp-sync:disabled{ cursor:wait; color:var(--ink-2); }
+#tab-opps #opp-tools, #tab-opps #opp-filters{ display:flex; align-items:center; flex-wrap:wrap; gap:var(--sp-2); }
+#tab-opps #opp-tools{ margin-bottom:var(--sp-4); }
+#tab-opps #opp-filters button{ display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-1h); min-height:var(--ctl-h-sm); border:1px solid var(--line); background:var(--surface); border-radius:var(--r-pill); font-size:var(--fs-md); color:var(--ink-2); padding:var(--sp-1) var(--sp-3); font-weight:600; }
+#tab-opps #opp-filters .ico{ width:16px; height:16px; }
+#tab-opps #opp-filters span, #tab-opps .opp-n{ display:inline-block; padding:0 var(--sp-1h); min-width:1.65em; font-variant-numeric:tabular-nums; background:var(--bg-muted); color:var(--ink-2); border-radius:var(--r-pill); text-align:center; font-size:var(--fs-sm); font-weight:600; line-height:1.5; }
+#tab-opps #opp-filters button.opp-urgent span{ color:var(--red); background:var(--red-bg); }
+#tab-opps #opp-filters button[aria-pressed=true]{ color:var(--surface); background:var(--navy); border-color:var(--navy); }
+#tab-opps #opp-filters button[aria-pressed=true] span{ background:rgba(255,255,255,.16); color:inherit; }
+#tab-opps #opp-reset{ min-height:var(--ctl-h-sm); padding-inline:var(--sp-2); }
+#tab-opps #opp-manual{ white-space:nowrap; }
+#tab-opps #opp-manual::before{ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 4v16M4 12h16'/%3E%3C/svg%3E") center/contain; }
+#tab-opps .opp-g, #tab-opps .opp-sheet, #tab-opps #opp-body > .empty{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--sh-card); overflow:clip; }
+#tab-opps .opp-g{ margin-bottom:var(--sp-4); }
+#tab-opps details.opp-g{ margin-bottom:var(--sp-2); }
+#tab-opps .opp-g > h3, #tab-opps .opp-g > summary{ display:flex; position:relative; gap:var(--sp-2); align-items:center; margin:0; min-height:var(--ctl-h-touch); padding:var(--sp-2) var(--opp-pad); font-size:var(--fs-lg); font-weight:700; color:var(--navy); background:var(--bg-subtle); }
+#tab-opps .opp-g > summary{ display:block; padding-block:var(--sp-3); cursor:pointer; background:var(--surface); }
+#tab-opps .opp-g > summary::before{ margin-inline-end:var(--sp-3); vertical-align:middle; }
+#tab-opps .opp-g > summary::-webkit-details-marker{ display:none; }
+#tab-opps .opp-g > summary:focus-visible, #tab-opps .opp-toggle:focus-visible{ outline-offset:-3px; }
+#tab-opps .opp-g > :is(h3,summary) .opp-n{ background:var(--hol-wash); color:var(--navy); }
+#tab-opps .opp-toggle{ position:absolute; inset:0; width:100%; height:100%; border:0; background:transparent; display:flex; align-items:center; justify-content:flex-start; padding-inline:var(--opp-pad); }
+#tab-opps .opp-g h3:has(.opp-toggle){ padding-inline-start:calc(var(--opp-pad) + var(--sp-5)); }
+#tab-opps .opp-toggle::before, #tab-opps .opp-g > summary::before, #tab-opps .opp-arrow{ content:''; display:inline-block; width:7px; height:7px; border:solid var(--ink-3); border-width:0 0 2px 2px; transform:rotate(45deg); flex:none; margin-inline:var(--sp-1); }
+#tab-opps .opp-toggle[aria-expanded=true]::before, #tab-opps .opp-g[open] > summary::before{ transform:rotate(-45deg); margin-bottom:var(--sp-1); }
+#tab-opps .opp-issuer-col, #tab-opps .opp-col{ font-size:var(--fs-sm); color:var(--ink-2); font-weight:600; pointer-events:none; }
+#tab-opps .opp-issuer-col{ width:var(--opp-org); margin-inline-start:auto; }
+#tab-opps .opp-col{ width:var(--opp-date); text-align:center; margin-inline-start:calc(var(--opp-gap) - var(--sp-2)); margin-inline-end:calc(var(--opp-link) + var(--opp-chev) + 2 * var(--opp-gap)); }
+#tab-opps .opp-list{ border-top:1px solid var(--line); }
+#tab-opps .opp-row{ display:grid; grid-template-columns:var(--opp-cols); column-gap:var(--opp-gap); align-items:center; padding:var(--sp-3) var(--opp-pad); cursor:pointer; }
 #tab-opps .opp-row + .opp-row{ border-top:1px solid var(--line-soft); }
-#tab-opps .opp-allb{ margin-top:var(--sp-2); }
-@media (hover:hover){ #tab-opps .opp-row:hover{ background-color:var(--bg-subtle); } }
-#tab-opps .opp-d b{ display:block; font-size:var(--fs-lg); color:var(--ink-1); font-variant-numeric:tabular-nums; }
-#tab-opps .opp-d small{ font-size:var(--fs-sm); color:var(--ink-3); white-space:nowrap; }
+#tab-opps .opp-allb{ width:100%; min-height:var(--ctl-h-lg); border-top:1px solid var(--line-soft); }
+#tab-opps .opp-d{ text-align:center; font-variant-numeric:tabular-nums; }
+#tab-opps .opp-d b{ display:block; font-size:var(--fs-lg); color:var(--ink-1); line-height:1.4; }
+#tab-opps .opp-d small{ display:inline-block; white-space:nowrap; color:var(--ink-3); font-size:var(--fs-sm); line-height:1.55; }
 #tab-opps .opp-soon b, #tab-opps .opp-soon small{ color:var(--red); }
-#tab-opps .opp-nm{ display:block; flex:0 1 auto; min-width:0; border:0; background:none; padding:0; font:inherit; font-size:var(--fs-lg); font-weight:700; line-height:1.4; color:var(--navy); text-align:start; cursor:pointer; overflow-wrap:anywhere; }
+#tab-opps .opp-d.opp-soon small{ background:var(--red-bg); font-weight:600; border-radius:var(--r-pill); padding-inline:var(--sp-2); }
+#tab-opps .opp-kind{ display:block; color:var(--ink-2); font-size:var(--fs-sm); }
+#tab-opps .opp-tx{ display:grid; grid-template-columns:minmax(0,1fr) var(--opp-org); column-gap:var(--opp-gap); align-items:center; }
+#tab-opps .opp-main{ min-width:0; display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-0h); }
+#tab-opps .opp-nm, #tab-opps .opp-stt{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#tab-opps .opp-top{ display:flex; align-items:baseline; min-width:0; }
+#tab-opps .opp-nm{ display:block; min-width:0; border:0; background:none; padding:0; font:inherit; font-size:var(--fs-lg); font-weight:700; line-height:1.45; color:var(--navy); text-align:start; cursor:pointer; overflow-wrap:anywhere; }
+#tab-opps .opp-iss{ color:var(--ink-2); font-size:var(--fs-md); line-height:1.45; }
 #tab-opps .opp-new{ flex:none; font-size:var(--fs-xs); font-weight:700; color:var(--ok); margin-inline-start:var(--sp-1h); white-space:nowrap; }
 #tab-opps .opp-meta{ font-size:var(--fs-sm); color:var(--ink-3); line-height:1.5; }
 #tab-opps .opp-stt{ font-size:var(--fs-md); color:var(--ink-2); line-height:1.5; }
 #tab-opps .opp-stt small{ font-size:var(--fs-sm); color:var(--ink-3); }
 #tab-opps .opp-pre{ white-space:pre-line; }
-#tab-opps .opp-chg{ font-size:var(--fs-sm); color:var(--warn-ink); }
+#tab-opps .opp-chg{ font-size:var(--fs-sm); color:var(--warn-ink); line-height:1.5; }
 #tab-opps .opp-chg.opp-red{ color:var(--red); font-weight:600; }
+#tab-opps .opp-chg::before{ width:14px; height:14px; margin-inline-end:var(--sp-1); vertical-align:text-bottom; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 3 1.5 21h21ZM12 10v4m0 3v.1'/%3E%3C/svg%3E") center/contain; }
 #tab-opps .opp-links{ display:flex; gap:var(--sp-1) var(--sp-4); flex-wrap:wrap; align-items:center; }
-#tab-opps .opp-row > .opp-lnk{ justify-self:end; }
+#tab-opps .opp-row > .opp-lnk, #tab-opps .opp-head .opp-lnk{ display:inline-flex; align-items:center; justify-content:center; min-height:var(--ctl-h-sm); padding:0 var(--sp-3); border:1px solid var(--line); border-radius:var(--r-md); }
+#tab-opps #opp-man > :is(p,.opp-links){ margin:var(--sp-3) var(--opp-pad); }
+#tab-opps #opp-man .opp-links{ display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); }
+#tab-opps #opp-man a{ white-space:normal; }
+#tab-opps .opp-pg{ font-size:var(--fs-sm); color:var(--ink-3); white-space:nowrap; }
 #tab-opps .opp-row, #tab-opps .opp-sheet{ overflow-wrap:anywhere; }
+@media (hover:hover){
+  #tab-opps .opp-row:hover, #tab-opps .opp-g > summary:hover{ background-color:var(--bg-subtle); }
+  #tab-opps .opp-toggle:hover{ background:var(--hol-wash); }
+  #tab-opps .opp-row:hover .opp-arrow{ border-color:var(--navy); }
+  #tab-opps .opp-row > a:hover, #tab-opps .opp-head a:hover, #tab-opps .opp-sync:hover, #tab-opps #opp-manual:hover, #tab-opps .opp-edit:hover, #tab-opps #opp-filters button:hover{ border-color:var(--navy); text-decoration:none; }
+}
 #tab-opps .opp-back{ margin:0 0 var(--sp-3); font-size:var(--fs-md); }
 #tab-opps .opp-sheet{ max-width:880px; padding:var(--sp-5); box-sizing:border-box; }
 #tab-opps .opp-head{ display:grid; grid-template-columns:minmax(0,1fr) 140px; gap:var(--sp-2) var(--sp-4); align-items:start; }
@@ -45546,22 +45596,74 @@ const OPP_CSS = `
 #tab-opps .opp-sec .form-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
 #tab-opps .opp-sec .form-grid .opp-wide{ grid-column:1 / -1; }
 #tab-opps .opp-sec .form-grid label{ font-size:var(--fs-label); font-weight:600; color:var(--ink-2); }
-@media (max-width:1024px){ #tab-opps .opp-lnk, #tab-opps .opp-x{ min-height:var(--ctl-h-touch-sm); display:inline-flex; align-items:center; }
+/* כרטיס קריאה ממורכז. ארבע העובדות לפני ההמלצה, והצעד הבא בשדה גלוי */
+#tab-opps .opp-cardbar{ display:flex; align-items:center; justify-content:space-between; max-width:880px; margin:0 auto var(--sp-3); }
+#tab-opps .opp-cardbar .opp-back{ margin:0; }
+#tab-opps .opp-edit .ico{ width:16px; height:16px; }
+#tab-opps .opp-sheet{ margin-inline:auto; }
+#tab-opps .opp-head .opp-meta{ font-size:var(--fs-md); margin-top:var(--sp-1); }
+#tab-opps .opp-head .opp-links{ gap:var(--sp-2); }
+#tab-opps .opp-facts{ background:var(--bg-subtle); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--sp-3); gap:var(--sp-3); }
+#tab-opps .opp-facts > div:only-child{ grid-column:1/-1; }
+#tab-opps .opp-facts dt{ color:var(--ink-2); font-weight:600; }
+#tab-opps .opp-next{ background:var(--bg-subtle); border-radius:var(--r-md); border-inline-start:3px solid var(--green); padding:var(--sp-2) var(--sp-3); color:var(--navy); }
+#tab-opps .opp-next textarea{ padding:var(--sp-1) var(--sp-2); background:var(--surface); border:1px solid var(--field-bd); border-radius:var(--r-sm); color:var(--ink-1); }
+#tab-opps .opp-next button{ background:var(--navy); color:var(--surface); border-radius:var(--r-sm); min-height:var(--ctl-h-sm); padding-inline:var(--sp-3); }
+#tab-opps .opp-warn{ padding-inline:var(--sp-3); border-radius:var(--r-md); border:0; background:var(--amber-bg); }
+#tab-opps .opp-warn > summary{ padding-block:var(--sp-2); }
+#tab-opps .opp-files > span{ padding-inline:var(--sp-2); min-height:var(--ctl-h-sm); border-radius:var(--r-sm); background:var(--bg-muted); }
+#tab-opps #opp-ed details{ scroll-margin-top:90px; }
+#tab-opps .opp-all > summary{ font-size:var(--fs-lg); }
+@media (max-width:1279.98px){
+  #tab-opps{ --opp-gap:var(--sp-3); --opp-pad:var(--sp-3); }
+  #tab-opps .opp-issuer-col{ display:none; }
+  #tab-opps .opp-col{ margin-inline-start:auto; }
+  #tab-opps .opp-tx{ grid-template-columns:minmax(0,1fr); gap:var(--sp-0h); }
+  #tab-opps .opp-main{ display:contents; }
+  #tab-opps .opp-iss{ grid-row:2; color:var(--ink-3); font-size:var(--fs-sm); }
+  #tab-opps .opp-bar{ gap:var(--sp-2); }
+  #tab-opps .opp-bar input[type=search]{ flex-basis:210px; }
+  #tab-opps .opp-nm, #tab-opps .opp-stt{ white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+}
+@media (max-width:1024px){
+  #tab-opps #opp-filters button, #tab-opps #opp-q, #tab-opps #opp-bar .btn, #tab-opps .opp-row > .opp-lnk, #tab-opps .opp-head .opp-lnk, #tab-opps #opp-reset{ min-height:var(--ctl-h-touch-sm); }
+  #tab-opps .opp-lnk, #tab-opps .opp-x{ min-height:var(--ctl-h-touch-sm); display:inline-flex; align-items:center; }
   #tab-opps select.opp-st{ min-height:var(--ctl-h-touch-sm); } #tab-opps .opp-x{ min-width:var(--ctl-h-touch-sm); justify-content:center; }
   /* קישור עמוד בתוך טקסט: שטח נגיעה מלא בלי לדחוף את השורות */
   #tab-opps .opp-li .opp-lnk, #tab-opps button.opp-ours, #tab-opps .opp-facts .opp-lnk, #tab-opps .opp-sec p .opp-lnk, #tab-opps .opp-chg .opp-lnk{ min-height:0; padding:var(--sp-3) 0; margin:calc(-1 * var(--sp-3)) 0; }
   #tab-opps .opp-fn{ display:block; line-height:var(--ctl-h-touch-sm); } #tab-opps #opp-nt textarea{ min-height:var(--ctl-h-touch-sm); }
-  #tab-opps .opp-g > summary, #tab-opps .opp-rest > summary, #tab-opps .opp-all > summary, #tab-opps .opp-warn > summary{ padding:var(--sp-3) 0; min-height:var(--ctl-h-touch-sm); box-sizing:border-box; } }
+  #tab-opps .opp-g > summary, #tab-opps .opp-rest > summary, #tab-opps .opp-all > summary, #tab-opps .opp-warn > summary{ padding:var(--sp-3) 0; min-height:var(--ctl-h-touch-sm); box-sizing:border-box; }
+
+  #tab-opps .opp-next button, #tab-opps .opp-head .opp-lnk, #tab-opps .opp-warn > summary{ min-height:var(--ctl-h-touch-sm); }
+}
 @media (max-width:759.98px){
-  #tab-opps .opp-bar{ gap:var(--sp-2); } #tab-opps .opp-bar input[type=search]{ flex:1 1 0; min-width:0; } #tab-opps .opp-run{ order:3; flex:1 1 100%; }
-  #tab-opps .opp-row{ grid-template-columns:minmax(0,1fr) auto; padding:var(--sp-3); }
-  #tab-opps .opp-d{ display:flex; gap:var(--sp-2); align-items:baseline; } #tab-opps .opp-row > .opp-lnk{ grid-area:1 / 2; min-height:0; padding:var(--sp-3) 0; margin:calc(-1 * var(--sp-3)) 0; }
-  #tab-opps .opp-tx{ grid-column:1 / -1; }
-  #tab-opps .opp-nm, #tab-opps .opp-stt{ white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+  #tab-opps .opp-bar{ gap:var(--sp-1) var(--sp-2); margin-bottom:var(--sp-2); }
+  #tab-opps #opp-q{ flex:1 1 100%; width:100%; max-width:none; }
+  #tab-opps .opp-run{ flex:1 1 100%; order:3; margin:0; justify-content:space-between; }
+  #tab-opps .opp-bar .btn, #tab-opps #opp-manual{ flex:1 0 auto; padding-inline:var(--sp-2); min-height:var(--ctl-h-touch-sm); }
+  #tab-opps #opp-tools, #tab-opps #opp-filters{ gap:var(--sp-1h); }
+  #tab-opps #opp-tools{ margin-bottom:var(--sp-2); }
+  #tab-opps #opp-filters{ display:contents; }
+  #tab-opps #opp-filters button{ padding-inline:var(--sp-2); font-size:var(--fs-sm); }
+  #tab-opps .opp-no-site{ display:none; }
+  #tab-opps .opp-row{ grid-template-columns:minmax(0,1fr) auto auto; padding:var(--sp-1h) var(--sp-3) var(--sp-3); gap:var(--sp-1) var(--sp-2); }
+  #tab-opps .opp-col{ display:none; }
+  #tab-opps .opp-iss{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+  #tab-opps .opp-d{ display:flex; gap:var(--sp-1h); align-items:center; flex-wrap:wrap; grid-area:1 / 1; }
+  #tab-opps .opp-row > .opp-lnk{ grid-area:1 / 2; border:0; padding:0 var(--sp-1); }
+  #tab-opps .opp-arrow{ grid-area:1 / 3; }
+  #tab-opps .opp-tx{ grid-column:1 / -1; grid-row:2; }
   #tab-opps .opp-next{ flex-wrap:wrap; } #tab-opps .opp-next textarea{ flex:1 1 100%; }
   #tab-opps .opp-sheet{ padding:var(--sp-4) var(--sp-3); } #tab-opps .opp-head{ grid-template-columns:minmax(0,1fr); } #tab-opps .opp-head select.opp-st{ max-width:180px; }
   #tab-opps .opp-facts, #tab-opps .opp-sec .form-grid{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
   #tab-opps .opp-fn{ max-width:200px; }
+
+  #tab-opps .opp-cardbar{ margin-bottom:var(--sp-1); }
+  #tab-opps .opp-head h2{ font-size:var(--fs-xl); }
+  #tab-opps .opp-next{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:var(--sp-1); }
+  #tab-opps .opp-next textarea{ grid-column:1/-1; grid-row:2; }
+  #tab-opps .opp-next button{ grid-area:1/2; }
+  #tab-opps .opp-facts{ margin-top:var(--sp-2); padding:var(--sp-2); gap:var(--sp-2); }
 }`;
 const OPP_PERM = 'biz.tenders';
 const OPP_COLS = 'id,title,issuer,number,category,kind,source,page_url,booklet_url,submit_url,published,deadline,deadline_time,site_deadline,changes,first_seen,last_seen,status,reason,next_step,notes,fit_check,files,summary,read_state,read_at,read_error,read_meta,step_prev,prev_at:summary_prev->>at';
@@ -45753,18 +45855,19 @@ function oppState(r){
   if(!oppOpenSt(r)) return r.next_step || oppNt(r);
   return r.next_step || s.bottom_line || r.reason || oppNt(r) || (r.source === 'ידני' && !r.deadline ? 'להשלים מועד הגשה' : g === 'pool' || g === 'pool0' ? 'לבדוק בדף אם כדאי להירשם' : r.deadline || oppOwn(r) ? 'עוד אין סיכום' : 'המועד לא כתוב ברשימה של האתר. לבדוק בדף המכרז');
 }
-/* שורה ברשימה, שתי שורות טקסט: למעלה שם · מזמין, למטה מה עושים עכשיו (שורה אחת, והנוסח המלא בכרטיס). בצד התאריך, ובקצה קישור אחד.
-   🔴 המזמין יושב בתוך כפתור השם: כפתור הוא קופסה אטומית, וחיתוך ("…") שמוגדר על השורה שמעליו לא חל על הטקסט שבתוכו —
-   שם ארוך תפס בטלפון שש שורות. לכן החיתוך מוגדר על הכפתור עצמו, והשם והמזמין זורמים בו כטקסט אחד (שורה אחת במחשב, עד שתיים בטלפון)
-   מספר המכרז ירד מכאן (החיפוש עדיין מוצא לפיו), ו"עוד N ימים" מופיע רק עד 30 יום */
+/* השם פותח כרטיס, הקישור פותח אתר בלבד. במצב מועדים הסוג נשאר בשורה כי מוצגות כמה קבוצות יחד. */
 function oppRowHtml(r){
-  const fresh = r.status === 'חדש' && !r.summary && !oppOwn(r) && !!r.first_seen && oppDays(r.first_seen) >= -7, st = oppState(r), nt = oppNt(r);      // נוסף באיסוף בשבוע האחרון, ואיש עוד לא קרא אותו
-  const d = r.deadline, under = d && r.kind !== 'sub' && (oppDays(d) <= 30 || oppGone(r)) ? oppLeft(r) : '';      // מכרז ליזם או למפעיל: המועד אינו שלנו, ולכן בלי ספירה לאחור
+  const fresh = r.status === 'חדש' && !r.summary && !oppOwn(r) && !!r.first_seen && oppDays(r.first_seen) >= -7, st = oppState(r), nt = oppNt(r);
+  const d = r.deadline, under = d && r.kind !== 'sub' && (oppDays(d) <= 30 || oppGone(r)) ? oppLeft(r) : '';
+  const kind = OPP_SHOW.filter === 'soon' ? '<span class="opp-kind">' + OPP_GROUPS.find(g => g[0] === oppGroup(r))[1] + '</span>' : '';
+  const when = d ? '<b dir="ltr">' + fmtD(d) + '</b>' + (under ? '<small>' + under + '</small>' : '') : '<small>בלי מועד</small>';
+  const site = oppLink(r.page_url, 'לאתר');
   return '<div class="opp-row" data-id="' + esc(r.id) + '" onclick="if(!event.target.closest(\'a\')) oppOpen(\'' + esc(r.id) + '\')">'
-    + '<div class="opp-d' + (oppSoon(r) ? ' opp-soon' : '') + '">' + (d ? '<b>' + fmtD(d) + '</b>' + (under ? '<small>' + under + '</small>' : '') : '<small>בלי מועד</small>') + '</div>'
-    + '<div class="opp-tx"><div class="opp-top"><button type="button" class="opp-nm" title="' + esc(r.title) + '">' + esc(r.title) + (r.issuer ? '<span class="opp-iss"> · <bdi>' + esc(r.issuer) + '</bdi></span>' : '') + '</button>' + (fresh ? '<span class="opp-new">חדש</span>' : '') + '</div>' + oppChgHtml(r)
-    + '<div class="opp-stt" title="' + esc(st) + '">' + (['מגישים','זכינו','לא זכינו'].indexOf(r.status) >= 0 ? '<b>' + esc(r.status) + '.</b> ' : '') + esc(st) + (nt && nt !== st ? '<small> · ' + esc(nt) + '</small>' : '') + '</div></div>'
-    + (oppLink(r.page_url, 'לאתר') || '<span></span>') + '</div>';
+    + '<div class="opp-tx"><div class="opp-main"><div class="opp-top"><button type="button" class="opp-nm" title="' + esc(r.title) + '" aria-label="' + esc([r.title,r.issuer].filter(Boolean).join(', ')) + '">' + esc(r.title) + '</button>' + (fresh ? '<span class="opp-new">חדש</span>' : '') + '</div>'
+    + '<div class="opp-stt" title="' + esc(st) + '">' + (['מגישים','זכינו','לא זכינו'].indexOf(r.status) >= 0 ? '<b>' + esc(r.status) + '.</b> ' : '') + esc(st) + (nt && nt !== st ? '<small> · ' + esc(nt) + '</small>' : '') + '</div>' + oppChgHtml(r) + '</div>'
+    + (r.issuer ? '<div class="opp-iss"><bdi>' + esc(r.issuer) + '</bdi></div>' : '') + '</div>'
+    + '<div class="opp-d' + (oppSoon(r) ? ' opp-soon' : '') + '">' + kind + when + '</div>'
+    + (site || '<span class="opp-no-site"></span>') + '<span class="opp-arrow" aria-hidden="true"></span></div>';
 }
 function oppRunTx(){
   if(!OPP_RUN) return '';
@@ -45783,7 +45886,7 @@ const oppMan = () => OPP_MANUAL.concat(oppSrc().flatMap(s => s.blind || []).filt
    הבדיקה נכשלה · לא ידוע מתי נבדק (אין ריצה ב-30 הימים האחרונים, או שהקריאה נכשלה) · נבדק לפני יותר משלושה ימים · מקור שלם לא נבדק · חמישה אתרים ומעלה לא נקראו, או מקור שנקרא רק בחלקו · אתרים שהפסיקו להיקרא.
    מי שרוצה בדיקה ביוזמתו מוצא אותה בקבוצה האחרונה ברשימה */
 window.oppManGo = () => {      // פותח את הרשימה שבתחתית וגולל אליה, מתחת לסרגל הקבוע של המערכת
-  const q = $('#opp-q'); OPP_Q = ''; if(q) q.value = ''; OPP_SHOW.man = true; oppListPaint();
+  oppResetSearch(); OPP_SHOW.man = true; oppListPaint();
   const el = $('#opp-man'), h = document.querySelector('.topnav'); if(!el) return;
   window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - (h ? Math.max(0, h.getBoundingClientRect().bottom) : 0) - 12); el.querySelector('summary').focus({ preventScroll:true });
 };
@@ -45804,27 +45907,85 @@ function oppRunPaint(){
     + (OPP_RUN && !warn && !old && !chg.length && !OPP_OPEN ? '<button type="button" class="opp-lnk" onclick="oppManGo()">' + oppMan().length + ' לא נבדקים</button>' : '') + (warn || old || chg.length || OPP_SYNC ? oppSyncBtn() : '');
   document.querySelectorAll('#opp-body .opp-sync').forEach(b => { b.disabled = OPP_SYNC; b.textContent = OPP_SYNC ? 'הבדיקה רצה, עד דקה…' : 'בדיקה עכשיו'; });
 }
+/* רומן, 26/12/2026 — לסרוק את מה שדחוף גם אם הוא בקבוצה אחרת. אותו oppSoon קובע את הספירה, התאריך האדום והרשימה. */
+const OPP_FILTERS = [['all','הכול'], ['soon','עד 7 ימים'], ...OPP_GROUPS.slice(0,3)];
+function oppResetSearch(){
+  OPP_SHOW.filter = 'all'; OPP_Q = ''; $('#opp-q').value = '';
+}
+window.oppClear = () => { oppResetSearch(); oppListPaint(); $('#opp-q').focus(); };
+function oppFilters(key, counts, q){
+  const f = $('#opp-filters');
+  if(!f.children.length){
+    for(const [k, label] of OPP_FILTERS){
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.dataset.filter = k;
+      btn.innerHTML = (k === 'soon' ? ico('cal') : '') + label + '<span></span>';
+      btn.setAttribute('aria-controls', 'opp-body');
+      btn.onclick = () => { OPP_SHOW.filter = k; oppListPaint(); };
+      f.appendChild(btn);
+    }
+  }
+  for(const btn of f.children){
+    const k = btn.dataset.filter;
+    btn.setAttribute('aria-pressed', String(k === key));
+    btn.lastElementChild.textContent = counts[k] || 0;
+    btn.classList.toggle('opp-urgent', k === 'soon' && counts[k] > 0);
+  }
+  $('#opp-reset').classList.toggle('hidden', !q && key === 'all');
+}
+/* בלי ציור חוזר בלחיצה על הכותרת — המיקוד נשאר בכפתור. כיווץ ידני אינו מסתיר תוצאות חיפוש. */
+window.oppFold = btn => {
+  const k = btn.dataset.group, list = document.getElementById('opp-list-' + k);
+  list.hidden = !list.hidden; btn.setAttribute('aria-expanded', String(!list.hidden));
+  if(!OPP_Q.trim() && (OPP_SHOW.filter || 'all') === 'all') OPP_SHOW['fold:' + k] = list.hidden;
+};
 function oppListPaint(){
-  const b = $('#opp-body'); if(!b || OPP_OPEN) return;
-  const q = OPP_Q.trim().toLowerCase(), k = r => r.deadline || '9999';
-  const rows = (OPP_ROWS || []).filter(r => !q || [r.title, r.issuer, r.number, r.category].some(v => String(v || '').toLowerCase().indexOf(q) >= 0));
-  const n = x => ' <span class="opp-n">' + x + '</span>';
-  let h = '';
-  OPP_GROUPS.forEach(g => {
-    const all = rows.filter(r => oppGroup(r) === g[0]).sort((a, b) => (g[0] === 'past' ? -1 : 1) * (k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0));
-    if(!all.length){ if(g[0] === 'direct' && !q && !rows.some(r => oppGroup(r) === 'mine')) h += '<section class="opp-g"><h3>להחלטה</h3><div class="empty">' + (oppFell() ? 'הבדיקה האחרונה נכשלה, ולכן לא ידוע אם יש מכרזים חדשים.' : !OPP_RUN ? 'לא ידוע מתי נבדקו האתרים, ולכן לא ידוע אם יש מכרזים חדשים.' : 'אין כרגע מכרזים פתוחים שמתאימים לנו.') + '</div></section>'; return; }
-    const cap = OPP_SHOW['all:' + g[0]] ? all.length : 60;
-    const list = '<div class="opp-list">' + all.slice(0, cap).map(oppRowHtml).join('') + '</div>' + (all.length > cap ? '<button type="button" class="opp-lnk opp-allb" onclick="oppAll(\'' + g[0] + '\')">הצגת כל ' + all.length + '</button>' : '');
-    h += g[2] ? '<details class="opp-g" ontoggle="oppShow(\'' + g[0] + '\',this.open)"' + (q || OPP_SHOW[g[0]] ? ' open' : '') + '><summary>' + g[1] + n(all.length) + '</summary>' + list + '</details>'
-              : '<section class="opp-g"><h3>' + g[1] + n(all.length) + '</h3>' + list + '</section>';
+  const b = $('#opp-body'); if(!b || OPP_OPEN || !OPP_ROWS || (OPP_ERR && !OPP_ROWS.length)) return;
+  const q = OPP_Q.trim().toLowerCase(), key = OPP_SHOW.filter || 'all';
+  const words = q.split(/\s+/);
+  const rows = OPP_ROWS.filter(r => {
+    if(!q) return true;
+    const hay = [r.title, r.issuer, r.number, r.category].join(' ').toLowerCase();
+    return words.every(w => hay.includes(w));
   });
-  if(q && !rows.length) h = '<div class="empty">לא נמצא מכרז לחיפוש הזה.</div>';
-  else if(!q){
+  const groups = new Map(OPP_GROUPS.map(g => [g[0], []])), soon = [];
+  for(const r of rows){
+    groups.get(oppGroup(r)).push(r);
+    if(oppSoon(r)) soon.push(r);
+  }
+  oppFilters(key, { all:rows.length, soon:soon.length, mine:groups.get('mine').length, direct:groups.get('direct').length, pool:groups.get('pool').length }, q);
+  const n = x => ' <span class="opp-n">' + x + '</span>';
+  const k = r => r.deadline || '9999';
+  let h = '';
+  const shown = key === 'soon' ? [['soon','מועדים ב־7 הימים הקרובים']] : OPP_GROUPS.filter(g => key === 'all' || key === g[0]);
+  shown.forEach(([id, label, closed]) => {
+    const all = id === 'soon' ? soon : groups.get(id);
+    if(!all.length){
+      if(key === 'all' && id === 'direct' && !q && !groups.get('mine').length && (!OPP_RUN || oppFell() || !groups.get('pool').length)){
+        h += '<section class="opp-g"><h3>להחלטה</h3><div class="empty">' + (oppFell() ? 'הבדיקה האחרונה נכשלה, ולכן לא ידוע אם יש מכרזים חדשים.' : !OPP_RUN ? 'לא ידוע מתי נבדקו האתרים, ולכן לא ידוע אם יש מכרזים חדשים.' : 'אין כרגע מכרזים פתוחים שמתאימים לנו.') + '</div></section>';
+      }
+      return;
+    }
+    all.sort((a,b) => (id === 'past' ? -1 : 1) * (k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0)
+      || (id === 'soon' ? (oppHm(a) || '24:00').localeCompare(oppHm(b) || '24:00') : 0));
+    const cap = OPP_SHOW['all:' + id] ? all.length : 60;
+    const list = '<div class="opp-list">' + all.slice(0,cap).map(oppRowHtml).join('') + '</div>' + (all.length > cap ? '<button type="button" class="opp-lnk opp-allb" onclick="oppAll(\'' + id + '\')">הצגת כל ' + all.length + '</button>' : '');
+    if(closed){
+      h += '<details class="opp-g" ontoggle="oppShow(\'' + id + '\',this.open)"' + (q || OPP_SHOW[id] ? ' open' : '') + '><summary>' + label + n(all.length) + '</summary>' + list + '</details>';
+    } else {
+      const fold = !q && key === 'all' && OPP_SHOW['fold:' + id];
+      h += '<section class="opp-g"><h3>' + label + n(all.length)
+        + '<button type="button" class="opp-toggle" aria-label="' + label + '" aria-controls="opp-list-' + id + '" aria-expanded="' + !fold + '" data-group="' + id + '" onclick="oppFold(this)"></button>'
+        + '<span class="opp-issuer-col" aria-hidden="true">מזמין</span><span class="opp-col" aria-hidden="true">מועד אחרון</span></h3><div id="opp-list-' + id + '"' + (fold ? ' hidden' : '') + '>' + list + '</div></section>';
+    }
+  });
+  if(!h && (q || key !== 'all')) h = '<div class="empty" role="status">' + (q ? 'לא נמצא מכרז לחיפוש הזה.' : key === 'soon' ? 'אין מועדי הגשה או הרשמה בשבעת הימים הקרובים.' : 'אין כרגע מכרזים בסינון הזה.') + '</div>';
+  if(!q && key === 'all'){
     const fail = oppSrc().flatMap(oppFail), man = oppMan();
     h += '<details class="opp-g" id="opp-man" ontoggle="oppShow(\'man\',this.open)"' + (OPP_SHOW.man ? ' open' : '') + '><summary>אתרים לבדיקה ידנית' + n(man.length) + '</summary><p class="opp-meta">חסומים לקריאה אוטומטית או דורשים כניסה, ולכן צריך לפתוח אותם מדי פעם.'
       + (canEdit(OPP_PERM) ? ' מצאתם שם מכרז? <button type="button" class="opp-lnk" onclick="oppAdd()">הוספה לרשימה</button>' : '') + '</p><div class="opp-links">' + man.map(m => oppLink(m[1], m[0])).join('') + '</div>'
       + (fail.length ? '<p class="opp-meta">לא נקראו בבדיקה האחרונה: ' + esc(fail.join(', ')) + '</p>' : '')
-      + (canEdit(OPP_PERM) ? '<p class="opp-meta">שאר האתרים נבדקים לבד כל בוקר. ' + oppSyncBtn() + '</p>' : '') + '</details>';
+      + (canEdit(OPP_PERM) ? '<p class="opp-meta">לסריקה חוזרת של המקורות האוטומטיים ' + oppSyncBtn() + '</p>' : '') + '</details>';
   }
   b.innerHTML = h;
 }
@@ -45836,6 +45997,8 @@ function oppPaint(){
   $('#opp-bar').classList.toggle('hidden', !!OPP_OPEN);
   const dead = !!OPP_ERR && !(OPP_ROWS || []).length;      // הטעינה הראשונה נכשלה ואין שורות: העלאה או בדיקה לא יעבדו, ולכן הכפתורים מוסתרים עד שהמסך נטען
   document.querySelectorAll('#opp-bar .opp-ed').forEach(el => el.classList.toggle('hidden', dead || !canEdit(OPP_PERM)));
+  $('#opp-tools').classList.toggle('hidden', !!OPP_OPEN || dead);
+  $('#opp-manual').classList.toggle('hidden', dead || !canEdit(OPP_PERM));
   if(OPP_OPEN) oppCardPaint();
   else if(dead) b.innerHTML = loadFail('המכרזים', oppErrHe(OPP_ERR), 'oppRender()');
   else oppListPaint();
@@ -45849,7 +46012,10 @@ window.oppRender = async function(){
   if(q && !q._opp){ q._opp = true; q.addEventListener('input', () => { OPP_Q = q.value; oppListPaint(); }); }
   if(f && !f._opp){ f._opp = true; f.addEventListener('change', () => { const l = [...f.files]; f.value = ''; if(l.length) oppUpload(l, OPP_UPTO); }); }
   const who = ME && ME.id;      // משתמש אחר באותה לשונית: לא רואה את הכרטיס וההערה של הקודם
-  if(OPP_WHO !== who){ if(OPP_WHO !== undefined){ OPP_ROWS = null; OPP_OPEN = null; $('#opp-body').innerHTML = ''; } OPP_WHO = who; }
+  if(OPP_WHO !== who){ if(OPP_WHO !== undefined){ OPP_ROWS = null; OPP_OPEN = null; OPP_RUN = null; oppResetSearch();
+    Object.keys(OPP_SHOW).forEach(k => delete OPP_SHOW[k]);
+    $('#opp-tools').classList.add('hidden'); $('#opp-run').textContent = '';
+    $('#opp-manual').classList.add('hidden'); $('#opp-bar .opp-ed').classList.add('hidden'); $('#opp-body').innerHTML = ''; } OPP_WHO = who; }
   if(OPP_OPEN && $('#opp-body .opp-sheet')){      // כרטיס פתוח: הנתונים מתרעננים, ומה שמוקלד נשאר
     const seq = ++OPP_SEQ; await oppLoad(); if(seq === OPP_SEQ && !OPP_ERR){ oppCardFresh(); oppRunPaint(); oppPoll(); } else if(seq === OPP_SEQ) toast('המכרז לא התעדכן: ' + oppErrHe(OPP_ERR), 'err'); return;
   }
@@ -45986,11 +46152,12 @@ window.oppRestore = async function(id){
 };
 /* מכרז שמישהו מצא באתר שהמערכת לא בודקת, ואין לו קובץ */
 window.oppAdd = async function(){
+  if(!canEdit(OPP_PERM) || OPP_OPEN) return;
   const t = String(await sysPrompt('שם המכרז', '', { ok:'הוספה' }) || '').trim(); if(!t) return;
   const r = await oppT().insert({ title: t.slice(0, 300), source:'ידני', status:'במעקב' }).select(OPP_COLS);
   if(r.error || !(r.data || []).length){ toast(oppErrHe(r.error || 'permission denied'), 'err'); return; }
   (OPP_ROWS = OPP_ROWS || []).push(r.data[0]); await oppOpen(r.data[0].id);
-  const d = document.querySelector('#opp-ed details'); if(d && OPP_OPEN === r.data[0].id){ $('#opp-allw').open = true; d.open = true; const i = $('#opp-f-issuer'); if(i) i.focus(); }
+  if(OPP_OPEN === r.data[0].id) oppJumpEdit('issuer');
 };
 /* הלשונית נפתחת לפני ה-await, אחרת חוסם החלונות הקופצים בולע אותה. #page פותח את החוברת בעמוד שממנו נלקח הפרט */
 window.oppFileOpen = async function(path, page){
@@ -46012,7 +46179,10 @@ window.oppOpen = async id => { if(!await oppLeave()) return; OPP_OPEN = id; oppP
 /* מחזירה true כשיצאנו לרשימה (או שלא היה כרטיס פתוח) ו-false כשהמשתמש בחר להישאר בכרטיס. הלחיצה על "מכרזים" בתפריט נשענת על התשובה:
    רק אחרי true היא קוראת ל-gotoTab, שטוען את הרשימה מחדש */
 window.oppBack = async () => { if(!OPP_OPEN) return true; if(!await oppLeave()) return false; const id = OPP_OPEN; OPP_OPEN = null; oppPaint();
-  const el = document.querySelector('#opp-body .opp-row[data-id="' + CSS.escape(id) + '"]'); if(el){ el.scrollIntoView({ block:'center' }); el.querySelector('.opp-nm').focus({ preventScroll:true }); } return true; };
+  const el = document.querySelector('#opp-body .opp-row[data-id="' + CSS.escape(id) + '"]'); if(el && el.getClientRects().length && !el.closest('details:not([open])')){
+    el.scrollIntoView({ block:'center' }); el.querySelector('.opp-nm').focus({ preventScroll:true });
+  } else { const filter = $('#opp-tools [aria-pressed="true"]'); if(filter) filter.focus(); }
+  return true; };
 /* מינהל הרכש מגיש חוברת כהורדה ולא כדף: קישור לעמוד היה מוריד את הקובץ שוב בכל לחיצה, ולכן שם כתוב רק מספר העמוד */
 const OPP_DL = /^https?:[/][/](www[.])?mr[.]gov[.]il[/]/i;
 function oppPg(r, it){       // קובץ 0 = הסיכום הראשון, שנכתב מהחוברת שבאתר לפני שהועלה קובץ
@@ -46168,13 +46338,23 @@ function oppSumPaint(r){
   nx.classList.toggle('hidden', r.status === 'לא רלוונטי');
   $('#opp-allw').classList.toggle('hidden', !al.innerHTML && !$('#opp-ed').innerHTML);
 }
+/* קיצור דרך לתוך הטופס המקורי כדי שלא יהיו שני עותקים של טיוטה אחת */
+window.oppJumpEdit = field => {
+  const editor = $('#opp-ed details'), input = $('#opp-f-' + (field || 'title'));
+  if(!editor || !input || !canEdit(OPP_PERM)) return;
+  $('#opp-allw').open = true; editor.open = true;
+  input.focus({preventScroll:true}); editor.scrollIntoView({block:'start'});
+};
 function oppCardPaint(){
   const r = oppCur(), b = $('#opp-body'); if(!b) return;
   if(!r){ OPP_OPEN = null; oppPaint(); return; }
-  b.innerHTML = '<button type="button" class="opp-lnk opp-back" onclick="oppBack()">→ חזרה לרשימה</button><article class="opp-sheet"><div id="opp-hd">' + oppHeadHtml(r) + '</div>'
+  b.innerHTML = '<div class="opp-cardbar"><button type="button" class="opp-lnk opp-back" onclick="oppBack()">→ חזרה לרשימה</button>'
+    + (canEdit(OPP_PERM) ? '<button type="button" class="opp-lnk opp-edit" onclick="oppJumpEdit()">' + ico('edit') + 'עריכת פרטים</button>' : '')
+    + '</div><article class="opp-sheet"><div id="opp-hd">' + oppHeadHtml(r) + '</div>'
     + '<div id="opp-sum"></div><div id="opp-nx">' + oppNextHtml(r) + '</div><div id="opp-th"></div><div id="opp-nt">' + oppNoteHtml(r) + '</div><div id="opp-fl">' + oppFilesHtml(r) + '</div>'
     + '<details class="opp-all" id="opp-allw"><summary>כל הפרטים</summary><div id="opp-all"></div><div id="opp-ed">' + oppEditHtml(r) + '</div></details></article>';
   oppSumPaint(r); OPP_SNAP = oppForm(); oppDirty();
+  const title = b.querySelector('h2'); title.tabIndex = -1; title.focus({preventScroll:true});
 }
 let OPP_SAVING = false;
 window.oppSaveCard = async function(){
