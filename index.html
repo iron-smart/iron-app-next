@@ -5179,7 +5179,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.140.0</div>
+      <div class="ver">גרסה 7.140.1</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5349,7 +5349,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="picking2-2026-12-26a">גרסה 7.140.0</div>
+    <div class="side-foot" title="pickcount-2026-12-26a">גרסה 7.140.1</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -18784,7 +18784,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'picking2-2026-12-26a';
+const BUILD_ID = 'pickcount-2026-12-26a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -45383,7 +45383,7 @@ function pkPaint(){
   const seg = (k, x) => '<button type="button" class="' + (PK.group === k ? 'on' : '') + '" aria-pressed="' + (PK.group === k) + '" onclick="pkGroup(\'' + k + '\')">' + x + '</button>';
   el.innerHTML = pkTop(PK.from === 'ord' ? 'להזמנה' : 'ליקוטים', pkL(p.order) + ' · ' + esc(p.head.customer || ''), no + who, p.status === 'בוטל' ? '' : '<button type="button" class="pk-prn" onclick="pkPrint()">הדפסה</button>')
     + (PK.warn && act ? '<div class="pk-warn" role="alert"><span>' + esc(PK.warn.t) + (PK.warn.stop ? ' אין להמשיך ללקט אותה.' : '') + '</span>' + (PK.warn.stop || ro ? '' : '<button type="button" class="pk-ok" onclick="pkRefresh()"' + (PK.saving ? ' disabled' : '') + '>' + (PK.saving ? 'מעדכן…' : 'עדכון הרשימה') + '</button>') + '</div>' : '')
-    + '<div class="pk-scroll">' + pkCustHtml(p) + pkShipHtml(p) + '<div class="pk-prog"><b>לוקטו ' + t.done + ' מתוך ' + pkItems(t.n) + '</b><div class="pk-bar"><i style="width:' + (t.n ? Math.round(t.done / t.n * 100) : 0) + '%"></i></div><div class="pk-seg">' + seg('loc', 'לפי איתור') + seg('item', 'לפי מוצר') + '</div>' + (ro ? pkPalDone(p) : pkPalBar(p)) + '</div>'
+    + '<div class="pk-scroll">' + pkCustHtml(p) + pkShipHtml(p) + '<div class="pk-prog"><b>טופלו ' + t.done + ' מתוך ' + pkItems(t.n) + '</b><div class="pk-bar"><i style="width:' + (t.n ? Math.round(t.done / t.n * 100) : 0) + '%"></i></div><div class="pk-seg">' + seg('loc', 'לפי איתור') + seg('item', 'לפי מוצר') + '</div>' + (ro ? pkPalDone(p) : pkPalBar(p)) + '</div>'
     + '<div class="pk-body">' + pkRowsHtml(p, ro) + (act && p.can_edit ? '<button type="button" class="pk-quiet" onclick="pkCancel()">ביטול הליקוט</button>' : '') + '</div></div>'
     + (ro ? (p.status === 'לוקט' && p.can_edit && !/טיוטא|סופית|בתהליך/.test(p.ship_state || '') && !(p.ship_state === 'נכשל' && p.ship_doc) ? '<div class="pk-foot"><button type="button" class="pk-2nd" onclick="pkReopen()">פתיחה מחדש לתיקון</button></div>' : '')
           : '<div class="pk-foot"><button type="button" class="pk-big" onclick="pkFinish()"' + (left || (PK.warn && PK.warn.stop) ? ' disabled' : '') + '>סיום ליקוט' + (left ? ' · ' + (left === 1 ? 'נשאר פריט אחד' : 'נשארו ' + left + ' פריטים') : '') + '</button></div>')
