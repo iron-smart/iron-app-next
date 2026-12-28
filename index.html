@@ -5179,7 +5179,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.143.0</div>
+      <div class="ver">גרסה 7.144.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5349,7 +5349,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="picke2e-2026-12-27a">גרסה 7.143.0</div>
+    <div class="side-foot" title="picklater-2026-12-28a">גרסה 7.144.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -18784,7 +18784,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'picke2e-2026-12-27a';
+const BUILD_ID = 'picklater-2026-12-28a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -45271,7 +45271,9 @@ const PK_CSS = `
 .pk-svc > div:last-child{ border-bottom:0; }
 .pk-svc b{ font-weight:600; overflow-wrap:anywhere; } .pk-svc .s{ color:var(--ink-3); } .pk-svc i{ margin-inline-start:auto; font-style:normal; font-weight:700; white-space:nowrap; }`;
 const PK = { remaining:false, details:true, lists:null, err:'', tab:'todo', can:false, seq:0, cur:null, view:'', from:'', group:'loc', sheet:null, fin:null, warn:null, busy:{}, ret:null, ordId:null, ord:null, saving:false, dlg:null, mark:0, poll:0, req:0, ships:{}, palP:null, chk:null, chkAt:0 };
-const PK_WHY = ['אין במדף','פגום','האיתור שגוי','אחר'];
+/* "יוצא במשלוח אחר" = אספקה חלקית מתוכננת: לא חוסר, ואינה פותחת עדכון ללקוח (רומן, 28/12/2026). המחרוזת זהה לזו שב-ord.pick_finish וב-ord.pick_row */
+const PK_LATER = 'יוצא במשלוח אחר';
+const PK_WHY = ['אין במדף','פגום','האיתור שגוי',PK_LATER,'אחר'];
 async function pkRpc(fn, a){ const r = await sb.schema('ord').rpc(fn, a || {}); if(r.error) throw r.error; return r.data; }
 function pkErr(e){ const m = String((e && (e.message || e.details)) || e || 'שגיאה'); return /fetch|network|load failed|failed to send/i.test(m) ? 'אין חיבור לאינטרנט' : /non-2xx/i.test(m) ? 'השרת לא ביצע את הפעולה, נסו שוב' : m; }
 /* תשובת שגיאה של פונקציית קצה: ההודעה האמיתית יושבת בגוף התשובה */
@@ -45330,12 +45332,14 @@ function pkRealloc(a, total, pal){
 function pkTot(p){
   const a = (p.lines || []).filter(l => !l.dropped), it = a.filter(l => l.kind === 'item'), tx = a.filter(l => l.kind === 'text' && l.picked != null), sum = (x, f) => x.reduce((s, l) => s + (+f(l) || 0), 0);
   return { n:a.length, done:a.filter(l => l.picked != null).length, units:sum(it, l => l.qty), got:sum(it, l => Math.min(pkGot(l), +l.qty)),
-    short:sum(it, l => l.picked == null ? 0 : l.qty - l.picked), miss:a.filter(l => l.picked != null && +l.picked < +l.qty),
+    short:sum(it, l => l.picked == null || l.reason === PK_LATER ? 0 : l.qty - l.picked), later:sum(it, l => l.picked != null && l.reason === PK_LATER ? l.qty - l.picked : 0),
+    miss:a.filter(l => l.picked != null && +l.picked < +l.qty && l.reason !== PK_LATER), wait:a.filter(l => l.picked != null && +l.picked < +l.qty && l.reason === PK_LATER),
     undone:tx.filter(l => +l.picked < +l.qty).length, txt:tx.filter(l => +l.picked > 0).length, back:(p.lines || []).filter(l => l.dropped && pkGot(l) > 0) };
 }
 /* מה חסר בליקוט שהסתיים: יחידות, ושורות כלליות שסומנו "לא טופל" */
 const pkUndone = n => pkU(n, 'שורה אחת לא טופלה', 'שורות לא טופלו');
-const pkMissTxt = p => [+p.short > 0 ? 'חסרות ' + pkN(p.short) : '', +p.undone > 0 ? pkUndone(p.undone) : ''].filter(Boolean).join(' · ');
+const pkLaterN = p => Math.max(0, Math.min(+p.later || 0, +p.short || 0));   /* p.short מהשרת = כל מה שלא לוקט, כולל מה שיוצא במשלוח אחר */
+const pkMissTxt = p => { const lt = pkLaterN(p), sh = (+p.short || 0) - lt; return [sh > 0 ? 'חסרות ' + pkN(sh) : '', lt > 0 ? pkN(lt) + ' במשלוח אחר' : '', +p.undone > 0 ? pkUndone(p.undone) : ''].filter(Boolean).join(' · '); };
 
 /* ── הרשימה (לשונית "ליקוטים") ── */
 window.pkRender = async ()=>{
@@ -45715,10 +45719,10 @@ function pkSheetHtml(){
     + '<div class="pk-step"><button type="button" aria-label="פחות" onclick="pkStep(-1)"' + (s.q <= 0 ? ' disabled' : '') + '>−</button><input id="pk-qty" inputmode="decimal" autocomplete="off" aria-label="כמה לוקט" value="' + pkN(s.q) + '" oninput="pkQtyIn(this)"><button type="button" aria-label="עוד" onclick="pkStep(1)"' + (full ? ' disabled' : '') + '>+</button></div><div id="pk-rest">'
     + (!full && open && s.q > 0 ? '<button type="button" class="pk-big pk-nx' + (s.why ? ' alt' : '') + '" id="pk-next" onclick="pkPart()"' + (PK.saving ? ' disabled' : '') + '>השאר למשטח הבא · נשארו ' + pkN(miss) + '</button><div class="pk-or">או שחסר במחסן</div>' : '')
     + (full ? '' : '<div class="pk-lb">למה חסר?</div><div class="pk-opts">' + PK_WHY.map((w, i) => '<button type="button" class="pk-o' + (s.why === w ? ' on' : '') + '" aria-pressed="' + (s.why === w) + '" onclick="pkWhy(' + i + ')">' + w + '</button>').join('') + '</div>'
-      + (s.why ? '<input class="pk-in" id="pk-wnote" maxlength="200" autocomplete="off" aria-label="פירוט" placeholder="' + (s.why === 'אחר' ? 'מה קרה?' : s.why === 'האיתור שגוי' ? 'איפה זה נמצא? (לא חובה)' : 'פירוט (לא חובה)') + '" value="' + esc(s.note) + '" oninput="pkWnote(this.value)"><div class="pk-lb"></div>'
-        + '<div class="pk-note">' + (miss === 1 ? 'יחידה אחת תישאר פתוחה' : pkN(miss) + ' יחידות יישארו פתוחות') + ' בהזמנה, וייפתח עדכון ללקוח.</div>' : ''))
+      + (s.why ? '<input class="pk-in" id="pk-wnote" maxlength="200" autocomplete="off" aria-label="פירוט" placeholder="' + (s.why === 'אחר' ? 'מה קרה?' : s.why === 'האיתור שגוי' ? 'איפה זה נמצא? (לא חובה)' : s.why === PK_LATER ? 'מתי יוצא? (לא חובה)' : 'פירוט (לא חובה)') + '" value="' + esc(s.note) + '" oninput="pkWnote(this.value)"><div class="pk-lb"></div>'
+        + '<div class="pk-note">' + (miss === 1 ? 'יחידה אחת תישאר פתוחה' : pkN(miss) + ' יחידות יישארו פתוחות') + ' בהזמנה' + (s.why === PK_LATER ? ' לליקוט הבא. בלי עדכון ללקוח.' : ', וייפתח עדכון ללקוח.') + '</div>' : ''))
     + (!open && on.length === 1 && (pals.length > 1 || +l.picked > 0) ? '<div class="pk-lb">על איזה משטח?</div><div class="pk-opts">' + pals.concat(pkPals(p).includes(cur) ? nx : []).map(k => '<button type="button" class="pk-o' + (+on[0] === k ? ' on' : '') + '" aria-pressed="' + (+on[0] === k) + '" onclick="pkMove(' + k + ')">' + (k === nx ? 'חדש (' + k + ')' : k) + '</button>').join('') + '</div>' : '')
-    + '<div class="pk-foot">' + (full || s.why ? '<button type="button" class="pk-big" id="pk-ssave" onclick="pkSheetSave()"' + (ok ? '' : ' disabled') + '>' + (full ? 'לוקט הכול · ' + pkN(s.had + s.q) : 'שמירה · חסרות ' + pkN(miss)) + '</button>' : '') + (l.picked != null || s.had ? '<button type="button" class="pk-2nd" onclick="pkUndo()">ביטול הסימון</button>' : '') + '<button type="button" class="pk-2nd" onclick="pkSheetClose()">חזרה</button></div></div></div></div>';
+    + '<div class="pk-foot">' + (full || s.why ? '<button type="button" class="pk-big" id="pk-ssave" onclick="pkSheetSave()"' + (ok ? '' : ' disabled') + '>' + (full ? 'לוקט הכול · ' + pkN(s.had + s.q) : s.why === PK_LATER ? 'שמירה · ' + pkN(miss) + ' למשלוח אחר' : 'שמירה · חסרות ' + pkN(miss)) + '</button>' : '') + (l.picked != null || s.had ? '<button type="button" class="pk-2nd" onclick="pkUndo()">ביטול הסימון</button>' : '') + '<button type="button" class="pk-2nd" onclick="pkSheetClose()">חזרה</button></div></div></div></div>';
 }
 /* הקלדת כמות: רק מה שמתחת לשדה מצויר מחדש, והשדה עצמו נשאר. ככה הנגיעה הראשונה בכפתור כבר עובדת */
 window.pkQtyIn = el => {
@@ -45774,9 +45778,11 @@ function pkPaintFin(el, p){
       + (sales ? '<div class="pk-lb">מי מעדכן את הלקוח?</div><div class="pk-opts">' + o('owner', "'מחסן'", 'המחסן', f.owner === 'מחסן') + o('owner', "'מכירות'", 'איש המכירות · ' + esc(sales), f.owner === 'מכירות') + '</div>' : '')
       + (f.owner === 'מכירות' ? '<div class="pk-note">תישלח התראה אל ' + esc(sales) + ' עם רשימת החוסרים.</div>'
         : '<div class="pk-lb">הלקוח עודכן?</div><div class="pk-opts">' + o('done', 'false', 'עוד לא', !f.done) + o('done', 'true', 'כן, עודכן', f.done) + '</div>' + (f.done ? '<input class="pk-in" id="pkf-cnote" maxlength="250" autocomplete="off" aria-label="מה סוכם עם הלקוח" placeholder="מה סוכם? (לא חובה)" value="' + esc(f.cnote) + '">' : '')) + '</div>';
+  const later = !t.wait.length ? '' : '<div class="pk-card pk-later"><h2>יוצא במשלוח אחר</h2>' + t.wait.map(l => '<div class="pk-row"><div class="pk-ln">' + pkL(l.no) + '</div>' + pkLoc(l) + pkImg(l) + '<div class="pk-n"><b>' + pkName(l.des) + '</b><span class="s">' + pkL(l.sku) + '</span></div><div class="pk-q"><b class="md">' + pkN(l.picked) + ' מתוך ' + pkN(l.qty) + '</b>' + (l.note ? '<span>' + esc(l.note) + '</span>' : '') + '</div></div>').join('')
+      + '<div class="pk-note">נשאר פתוח בהזמנה לליקוט הבא. בלי עדכון ללקוח.</div></div>';
   el.innerHTML = pkTop('חזרה לרשימה', 'סיום ליקוט · ' + pkL(p.order), esc(p.head.customer || '') + (p.picker ? ' · מלקט: ' + esc(p.picker) : ''))
     + (w ? '<div class="pk-warn" role="alert"><span>' + esc(w.t) + (stop ? ' אי אפשר לסיים את הליקוט.' : '') + '</span>' + (stop ? '' : '<button type="button" class="pk-ok" onclick="pkRefresh()"' + (PK.saving ? ' disabled' : '') + '>עדכון הרשימה</button>') + '</div>' : '')
-    + '<div class="pk-scroll"><div class="pk-body pk-finish"><div class="pk-card"><h2>סיכום</h2><div class="pk-sum"><div><b>' + t.done + ' מתוך ' + t.n + '</b>פריטים טופלו</div><div><b>' + pkN(t.got) + ' מתוך ' + pkN(t.units) + '</b>יחידות לוקטו</div>' + (t.short > 0 ? '<div class="am"><b>' + pkN(t.short) + '</b>יחידות חסרות</div>' : '') + (t.undone > 0 ? '<div class="am"><b>' + t.undone + '</b>' + (t.undone === 1 ? 'שורה לא טופלה' : 'שורות לא טופלו') + '</div>' : '') + '</div></div>' + cust
+    + '<div class="pk-scroll"><div class="pk-body pk-finish"><div class="pk-card"><h2>סיכום</h2><div class="pk-sum"><div><b>' + t.done + ' מתוך ' + t.n + '</b>פריטים טופלו</div><div><b>' + pkN(t.got) + ' מתוך ' + pkN(t.units) + '</b>יחידות לוקטו</div>' + (t.short > 0 ? '<div class="am"><b>' + pkN(t.short) + '</b>יחידות חסרות</div>' : '') + (t.later > 0 ? '<div><b>' + pkN(t.later) + '</b>במשלוח אחר</div>' : '') + (t.undone > 0 ? '<div class="am"><b>' + t.undone + '</b>' + (t.undone === 1 ? 'שורה לא טופלה' : 'שורות לא טופלו') + '</div>' : '') + '</div></div>' + cust + later
     + '<div class="pk-card"><h2>מסירה</h2><div class="pk-lb">מי קיבל את הסחורה?</div><div class="pk-opts">' + ['טכנאי','שליח','לקוח'].map(k => o('recv', "'" + k + "'", k, f.recv === k)).join('') + '</div>'
     + '<div class="pk-g3"><div><label class="pk-lb" for="pkf-name">שם</label><input class="pk-in" id="pkf-name" maxlength="80" autocomplete="off"' + (f.recv === 'טכנאי' ? ' list="pkf-crew"' : '') + ' value="' + esc(f.name) + '"><datalist id="pkf-crew">' + (p.crew || []).map(n => '<option value="' + esc(n) + '"></option>').join('') + '</datalist></div>'
     + '<div><label class="pk-lb" for="pkf-pal">משטחים</label>' + (pals.length > 1 ? '<div class="pk-fix" id="pkf-pals">' + pals.length + '</div>' : '<input class="pk-in" id="pkf-pal" inputmode="numeric" autocomplete="off" value="' + esc(f.pallets) + '">') + '</div><div><label class="pk-lb" for="pkf-car">קרטונים</label><input class="pk-in" id="pkf-car" inputmode="numeric" autocomplete="off" value="' + esc(f.cartons) + '"></div></div>'
@@ -45909,7 +45915,7 @@ function pkOrdRows(p){
 function pkOrdHtml(p, can){
   const short = +p.short > 0, rows = pkOrdRows(p).map(r => {
     const miss = r.kids.length ? r.kids.filter(l => l.picked < l.qty) : r.got < r.qty ? [r.l] : [];
-    const note = r.kids.length ? r.kids.length + ' חלקים, ' + (miss.length ? 'חסרים ' + miss.length : 'הכול לוקט') : miss.length ? 'חסרות ' + pkN(r.qty - r.got) + ' · ' + esc(r.reason || '') : '';
+    const note = r.kids.length ? r.kids.length + ' חלקים, ' + (miss.length ? 'חסרים ' + miss.length : 'הכול לוקט') : miss.length ? (r.reason === PK_LATER ? pkN(r.qty - r.got) + ' במשלוח אחר' : 'חסרות ' + pkN(r.qty - r.got) + ' · ' + esc(r.reason || '')) : '';
     return '<tr class="' + (miss.length ? 'm' : r.kids.length ? 'pa' : '') + '"><td class="c">' + pkL(r.no) + '</td><td>' + pkL(r.sku) + '</td><td>' + pkName(r.des) + '</td><td class="c">' + pkN(r.qty) + '</td><td class="c"><b>' + pkN(r.got) + '</b></td><td>' + note + '</td></tr>'
       + miss.filter(() => r.kids.length).map(l => '<tr class="ch m"><td class="c">' + pkL(l.no) + '</td><td>' + pkL(l.sku) + '</td><td>' + pkName(l.des) + '</td><td class="c">' + pkN(l.qty) + '</td><td class="c"><b>' + pkN(l.picked) + '</b></td><td>' + esc(l.reason || '') + '</td></tr>').join('');
   }).join('');
@@ -46003,8 +46009,9 @@ function pkPrAfter(p, only){
   const inf = pkPrInfo(p, ['<small>ליקוט</small>לוקט ע״י: <b>' + esc(p.picker || '') + '</b>', 'תאריך: ' + pkL(pkDT(p.finished_at)), [p.pallets ? pkU(p.pallets, 'משטח אחד', 'משטחים') : '', p.cartons ? pkU(p.cartons, 'קרטון אחד', 'קרטונים') : ''].filter(Boolean).join(' · ')]), ft = '<div class="ft">איירון פיטנס בע״מ · הודפס ' + pkL(pkDT(new Date())) + '</div>';
   const one = i => '<div class="pg">' + pkPrHead(p, 'תעודת ליקוט', multi ? 'כל המשטחים (' + pals.length + ')' : +p.pallets > 0 ? 'משטח ' + i + ' מתוך ' + p.pallets : '') + inf + pkPrText(p)
     + '<table><thead><tr><th class="c" style="width:13mm">שורה</th><th class="c" style="width:36mm">מק״ט</th><th>פריט</th><th class="c" style="width:16mm">הוזמן</th>' + (before ? '<th class="c" style="width:20mm">סופק קודם</th>' : '') + '<th class="c" style="width:16mm">לוקט</th><th class="c" style="width:16mm">חסר</th>' + (multi ? '<th class="c" style="width:16mm">משטח</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table>'
-    + '<div class="sum"><div><b>' + pkN(t.units) + '</b>יחידות לליקוט</div><div><b>' + pkN(t.got) + '</b>יחידות לוקטו</div><div><b>' + pkN(t.short) + '</b>יחידות חסרות</div></div>'
+    + '<div class="sum"><div><b>' + pkN(t.units) + '</b>יחידות לליקוט</div><div><b>' + pkN(t.got) + '</b>יחידות לוקטו</div><div><b>' + pkN(t.short) + '</b>יחידות חסרות</div>' + (t.later > 0 ? '<div><b>' + pkN(t.later) + '</b>במשלוח אחר</div>' : '') + '</div>'
     + (t.miss.length ? '<div class="m"><b>חוסרים שיושלמו בהמשך</b>' + t.miss.map(l => '<div>שורה ' + pkL(l.no) + ' · ' + pkName(l.des) + ' · ' + (l.kind === 'text' ? 'לא טופל' : pkUnits(l.qty - l.picked)) + '</div>').join('') + '</div>' : '')
+    + (t.wait.length ? '<div class="m"><b>יוצא במשלוח אחר</b>' + t.wait.map(l => '<div>שורה ' + pkL(l.no) + ' · ' + pkName(l.des) + ' · ' + pkUnits(l.qty - l.picked) + '</div>').join('') + '</div>' : '')
     + '<div class="sg"><div>לוקט ע״י: ' + esc(p.picker || '') + '<br>חתימה:</div><div>נמסר ל' + esc(p.recv_kind || '') + (p.recv_name ? ': ' + esc(p.recv_name) : '') + '<br>חתימה:</div><div>התקבל אצל הלקוח<br>שם וחתימה:</div></div>' + ft + '</div>';
   let h = ''; if(!only || only === 'summary') for(let i = 1; i <= n; i++) h += one(i);
   if(multi && only !== 'summary') h += pals.filter(k => !only || String(k) === only).map(k => { const r = pkPrPalRows(p, k); return '<div class="pg">' + pkPrHead(p, 'תעודת ליקוט', pkPalOf(p, k)) + inf + r.h + '<div class="sum"><div><b>' + pkN(r.n) + '</b>יחידות על המשטח</div></div>' + ft + '</div>'; }).join('');
