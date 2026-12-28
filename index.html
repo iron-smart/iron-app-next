@@ -5179,7 +5179,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.142.0</div>
+      <div class="ver">גרסה 7.143.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5349,7 +5349,7 @@ tr.lb-on td{ background-color:#eef5fd !important; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="pickui-2026-12-27a">גרסה 7.142.0</div>
+    <div class="side-foot" title="picke2e-2026-12-27a">גרסה 7.143.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -18784,7 +18784,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'pickui-2026-12-27a';
+const BUILD_ID = 'picke2e-2026-12-27a';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -45080,9 +45080,9 @@ const PK_CSS = `
 .pko-n.ok{ background:var(--bg-subtle); }
 .pko-g{ flex:1; }
 .pko-m{ color:var(--ink-3); }
-.pko .p-w{ background:var(--amber-bg); color:var(--warn-ink); }
-.pko .p-g{ background:color-mix(in srgb, var(--ok) 12%, #fff); color:var(--ok); }
-.pko .p-r{ background:var(--red-bg); color:var(--red); }
+.pko .p-w, .pk-pri .p-w, .pk-prib .p-w{ background:var(--amber-bg); color:var(--warn-ink); }
+.pko .p-g, .pk-pri .p-g, .pk-prib .p-g{ background:color-mix(in srgb, var(--ok) 12%, #fff); color:var(--ok); }
+.pko .p-r, .pk-pri .p-r, .pk-prib .p-r{ background:var(--red-bg); color:var(--red); }
 .pko-tw{ overflow-x:auto; }
 .pko table{ width:100%; border-collapse:collapse; font-size:var(--fs-md); }
 .pko th{ text-align:start; color:var(--ink-3); font-weight:600; padding:var(--sp-1h) var(--sp-3); font-size:var(--fs-sm); background:none; }
@@ -45257,7 +45257,19 @@ const PK_CSS = `
   #pk-print *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   #pk-print .pk-frame{ page:pkPaper; break-after:page; }
   #pk-print .pk-frame:last-child{ break-after:auto; }
-}`;
+}
+
+/* 7.143.0 — שורת "בפריוריטי", מה שכבר לוקט בליקוט קודם, והשירותים שבהזמנה */
+.pk-prib{ background:var(--bg-subtle); border-bottom:1px solid var(--line); padding:var(--sp-1h) var(--pk-gutter); font-size:16px; color:var(--ink-2); overflow-wrap:anywhere; }
+.pk-prib .pill, .pk-pri .pill{ vertical-align:baseline; white-space:nowrap; }
+.pk-pst{ display:inline-block; max-width:100%; margin-inline-end:var(--sp-3); }   /* הסטטוס לא נפרד ממספר התעודה בשבירת שורה */
+.pk-li .d .bad{ color:var(--red); }
+.pk-held{ display:flex; align-items:center; gap:var(--sp-3); flex-wrap:wrap; background:var(--pk-soft); border-bottom:1px solid var(--line); padding:var(--sp-2) var(--sp-4h); font-size:16px; color:var(--ink-1); }
+.pk-held span{ flex:1 1 240px; }
+.pk-svc{ background:#fff; border:1px solid var(--line); border-radius:var(--r-lg); padding:var(--sp-1) var(--sp-3); }
+.pk-svc > div{ display:flex; align-items:baseline; flex-wrap:wrap; gap:var(--sp-1) var(--sp-3); padding:var(--sp-2) 0; font-size:16px; border-bottom:1px solid var(--line); }
+.pk-svc > div:last-child{ border-bottom:0; }
+.pk-svc b{ font-weight:600; overflow-wrap:anywhere; } .pk-svc .s{ color:var(--ink-3); } .pk-svc i{ margin-inline-start:auto; font-style:normal; font-weight:700; white-space:nowrap; }`;
 const PK = { remaining:false, details:true, lists:null, err:'', tab:'todo', can:false, seq:0, cur:null, view:'', from:'', group:'loc', sheet:null, fin:null, warn:null, busy:{}, ret:null, ordId:null, ord:null, saving:false, dlg:null, mark:0, poll:0, req:0, ships:{}, palP:null, chk:null, chkAt:0 };
 const PK_WHY = ['אין במדף','פגום','האיתור שגוי','אחר'];
 async function pkRpc(fn, a){ const r = await sb.schema('ord').rpc(fn, a || {}); if(r.error) throw r.error; return r.data; }
@@ -45356,7 +45368,7 @@ function pkPaintList(){
   };
   if(!document.getElementById('pk')) pkHost(document.getElementById('tab-pick'));
   const L = (PK.lists || []).filter(p => !query || [p.head.customer, p.head.address, p.head.bill_address, p.picker, p.order, p.num, p.ship_doc].some(x => String(x || '').toLowerCase().includes(query)) || (/^(SO|LK)\d+/.test(code) && [p.order, p.num].some(x => pkCode(x).includes(code)))), byDate = (a, b) => String(a.head.date || '9').localeCompare(String(b.head.date || '9')) || String(a.opened_at).localeCompare(String(b.opened_at));
-  const todo = L.filter(pkActive).sort(byDate), short = L.filter(p => p.cust_state === 'לעדכן'), back = L.filter(pkNeedBack), ship = L.filter(p => /טיוטא|נכשל|בתהליך/.test(p.ship_state || ''));
+  const todo = L.filter(pkActive).sort(byDate), short = L.filter(p => p.cust_state === 'לעדכן'), back = L.filter(pkNeedBack), ship = L.filter(p => /טיוטא|נכשל|בתהליך/.test(p.ship_state || '') || pkGone(p));
   const done = L.filter(p => !pkActive(p)).sort((a, b) => String(b.finished_at || b.cancelled_at).localeCompare(String(a.finished_at || a.cancelled_at)));
   const tab = (k, t) => '<button type="button" role="tab" aria-selected="' + (PK.tab === k) + '" class="pk-tab' + (PK.tab === k ? ' on' : '') + '" onclick="pkTab(\'' + k + '\')">' + t + '</button>';
   T.innerHTML = tab('todo', 'לליקוט' + (PK.lists ? ' · ' + (todo.length + back.length + ship.length) : '')) + tab('short', 'חוסרים' + (PK.lists ? ' · ' + short.length : '')) + tab('done', 'הסתיים' + (query ? ' · ' + done.length : ''));
@@ -45368,7 +45380,7 @@ function pkPaintList(){
     + (PK.tab === 'todo' && back.length ? '<h3>להחזיר למדף</h3>' + back.map(p => '<div class="pk-li"><div><b>' + esc(p.head.customer || p.order) + '</b><div class="s">' + pkL(p.order) + ' · ' + esc(p.status === 'בוטל' ? 'הליקוט בוטל' : 'שורות ירדו מההזמנה') + '</div></div><div class="d"><b>' + pkUnits(p.back) + '</b>'
         + '<button type="button" class="pk-quiet" onclick="pkShow(\'' + esc(p.id) + '\')">מה להחזיר?</button></div>' + (PK.can ? '<button type="button" class="pk-ok" onclick="pkReturned(\'' + esc(p.id) + '\')">הוחזר למדף</button>' : '') + '</div>').join('') : '')
     + (PK.tab === 'todo' && ship.length ? '<h3>תעודות משלוח לטיפול בפריוריטי</h3>' + ship.map(p => '<div class="pk-li"><div><b>' + esc(p.head.customer || p.order) + '</b><div class="s">' + pkL(p.order) + ' · ליקוט ' + pkL(p.num) + '</div></div><div class="d">'
-        + (p.ship_state === 'טיוטא' ? '<b>' + pkL(p.ship_doc) + '</b>בטיוטא, צריך לאשר' : p.ship_state === 'נכשל' || pkStuck(p) ? '<b class="late">' + (p.ship_doc ? pkL(p.ship_doc) + '</b>צריך טיפול' : 'לא נפתחה</b>') : '<b>נפתחת…</b>') + '</div><button type="button" class="pk-miss" onclick="pkShow(\'' + esc(p.id) + '\')">פתיחה</button></div>').join('') : '');
+        + (pkGone(p) ? '<b class="bad">' + pkL(pkGone(p).doc || '') + '</b>' + (pkGone(p).stat === 'נמחקה' ? 'נמחקה' : 'בוטלה') + ' בפריוריטי' : p.ship_state === 'טיוטא' ? '<b>' + pkL(p.ship_doc) + '</b>בטיוטא, צריך לאשר' : p.ship_state === 'נכשל' || pkStuck(p) ? '<b class="late">' + (p.ship_doc ? pkL(p.ship_doc) + '</b>צריך טיפול' : 'לא נפתחה</b>') : '<b>נפתחת…</b>') + '</div><button type="button" class="pk-miss" onclick="pkShow(\'' + esc(p.id) + '\')">פתיחה</button></div>').join('') : '');
 }
 function pkLi(p){
   const w = pkWhen(p.head.date), act = pkActive(p), id = esc(p.id);
@@ -45380,7 +45392,7 @@ function pkLi(p){
   const underway = p.status === 'בליקוט';
   const progress = underway && +p.n > 0 ? '<div class="pk-bar"><i style="width:' + Math.min(100, Math.round(+p.done / p.n * 100)) + '%"></i></div>' : '';
   return '<div class="pk-li' + (underway ? ' ongoing' : '') + '"><div><b>' + esc(p.head.customer || p.order) + '</b><div class="s">' + pkL(p.order) + ' · ליקוט ' + pkL(p.num) + ' · ' + pkItems(p.n) + '</div><div class="s">'
-    + esc([p.head.method, p.head.address || p.head.bill_address].filter(Boolean).join(' · ')) + '</div>' + (p.status === 'בליקוט' ? '<div class="s">' + esc([p.picker, pkPlaces(p) || ((p.pal || []).length ? pkU(p.pal.length, 'משטח אחד', 'משטחים') : '')].filter(Boolean).join(' · ')) + '</div>' : '') + '</div><div class="d">' + d + progress + '</div>' + b + '</div>';
+    + esc([p.head.method, p.head.address || p.head.bill_address].filter(Boolean).join(' · ')) + '</div>' + pkPriHtml(p, 's pk-pri') + (p.status === 'בליקוט' ? '<div class="s">' + esc([p.picker, pkPlaces(p) || ((p.pal || []).length ? pkU(p.pal.length, 'משטח אחד', 'משטחים') : '')].filter(Boolean).join(' · ')) + '</div>' : '') + '</div><div class="d">' + d + progress + '</div>' + b + '</div>';
 }
 window.pkTab = k => {
   const tab = document.activeElement && document.activeElement.closest('#pkl-tabs');
@@ -45451,7 +45463,7 @@ window.pkOpen = async (order, force)=>{
   PK.saving = false; if(b){ b.disabled = false; b.textContent = t; }
   if(r.ok) return pkShow(r.id, { from:'ord', changed:r.changed, fresh:true });
   if(r.picked_before && !force){
-    if(await sysConfirm('כל מה שנשאר בהזמנה כבר לוקט, ותעודת המשלוח עוד לא נפתחה בפריוריטי.\nלפתוח ליקוט חדש על כל הכמות? מתאים רק אם הסחורה חזרה למחסן.', { ok:'ליקוט חדש', cancel:'ביטול' })) return pkOpen(order, true);
+    if(await sysConfirm('כל מה שנשאר בהזמנה כבר לוקט' + (r.num ? ' בליקוט ' + r.num : '') + ', ועוד לא רשום כסופק בפריוריטי.\nלפתוח ליקוט חדש על כל הכמות? מתאים רק אם הסחורה חזרה למדף.', { ok:'ליקוט חדש', cancel:'ביטול' })) return pkOpen(order, true);
     return;
   }
   toast(r.error || 'הפתיחה נכשלה', 'err', 6000);
@@ -45462,6 +45474,16 @@ window.pkRefresh = async ()=>{
   PK.saving = false; if(PK.cur !== p) return;
   if(!r.ok){ toast(r.error || 'העדכון נכשל', 'err', 6000); return pkPaint(); }
   PK.chkAt = Date.now(); PK.warn = null; PK.view = 'pick'; PK.fin = null; await pkLoad(p.id); toast('הרשימה עודכנה לפי ההזמנה', 'ok');
+};
+/* מה שכבר לוקט בליקוט קודם אינו ברשימה. אם הסחורה חזרה למדף, מלקטים אותה שוב מכאן (רומן, 27/12/2026: ליקוט בחלקים והחזרות) */
+window.pkAll = async ()=>{
+  const p = PK.cur, h = p && p.head.held; if(!h || PK.saving) return;
+  if(!(await sysConfirm('ללקט שוב גם את מה שכבר לוקט' + (h.num ? ' בליקוט ' + h.num : '') + '?\nמתאים רק אם הסחורה חזרה למדף. תעודת המשלוח תיפתח מהליקוט הזה, על כל הכמות.', { ok:'ללקט הכול', cancel:'חזרה' })) || PK.cur !== p || PK.saving) return;
+  PK.saving = true; pkPaint();
+  const r = await pkFn({ order:p.order, mode:'refresh', force:true });
+  PK.saving = false; if(PK.cur !== p) return;
+  if(!r.ok){ toast(r.error || 'העדכון נכשל', 'err', 6000); return pkPaint(); }
+  PK.chkAt = Date.now(); PK.warn = null; PK.view = 'pick'; PK.fin = null; await pkLoad(p.id); toast('הרשימה כוללת עכשיו את כל הכמות', 'ok');
 };
 async function pkCheck(p){
   const r = await pkFn({ order:p.order, mode:'check' });
@@ -45527,6 +45549,40 @@ window.pkDirty = ()=> !!PK.preview || !!document.getElementById('pk') && (PK.vie
 
 const pkTop = (back, t, s, x) => '<div class="pk-top"><button type="button" class="pk-back" aria-label="' + back + '" onclick="pkBack()">' + pkIcon('back') + '<span>' + back + '</span></button><div class="pk-t"><b>' + t + '</b><span>' + s + '</span></div>' + (x || '') + '</div>';
 const pkQtyHe = p => p.head.services && p.head.services.length ? [...new Set(p.head.services.map(s => s.des || s.sku))].join(', ') : '';
+/* ── מה כתוב בפריוריטי: סטטוס ההזמנה ותעודת המשלוח (רומן, 27/12/2026: "סטטוס פריוריטי בתעודות ליקוט פה וגם בפנים בכל תעודה") ── */
+/* תעודה שנפתחה מכאן ובוטלה או נמחקה בפריוריטי: הסחורה שלוקטה שוב אינה רשומה כסופקה */
+const pkGone = p => { const x = p.ship_last; return !p.ship_state && p.status === 'לוקט' && x && x.act === 'sync' && /מבוטלת|נמחקה/.test(x.stat || '') ? x : null; };
+function pkPri(p){
+  const st = p.ship_state, doc = p.ship_doc ? pkL(p.ship_doc) + ' ' : '', pill = (c, t) => '<span class="pill ' + c + '">' + t + '</span>', g = pkGone(p);
+  const note = p.status === 'בוטל' || pkActive(p) ? ''
+    : st === 'סופית' ? 'תעודת משלוח ' + doc + pill('p-g', 'סופית')
+    : st === 'טיוטא' ? 'תעודת משלוח ' + doc + pill('p-w', 'טיוטא')
+    : st === 'בתהליך' && !pkStuck(p) ? 'תעודת משלוח ' + (p.ship_mode === 'cancel' ? 'מתבטלת' : 'נפתחת')
+    : st === 'נכשל' || pkStuck(p) ? 'תעודת משלוח ' + doc + pill('p-r', p.ship_doc ? 'לא הושלמה' : 'לא נפתחה')
+    : g ? 'תעודת משלוח ' + pkL(g.doc || '') + ' ' + pill('p-r', g.stat === 'נמחקה' ? 'נמחקה' : 'בוטלה')
+    : p.ship_mode === 'manual' ? 'תעודת משלוח טופלה ידנית'
+    : p.ship_mode === 'none' ? 'בלי תעודה, הכול כבר רשום כסופק'
+    : p.recv_kind === 'טכנאי' ? 'עוד בלי תעודת משלוח' : p.recv_kind ? 'בלי תעודת משלוח מכאן' : '';
+  return [p.erp_status ? 'הזמנה ' + pill('p-gray', esc(p.erp_status)) : '', note].filter(Boolean).map(t => '<span class="pk-pst">' + t + '</span>').join(' ');
+}
+const pkPriHtml = (p, cls) => { const t = pkPri(p); return t ? '<div class="' + cls + '">בפריוריטי: ' + t + '</div>' : ''; };
+/* השירותים שבהזמנה (משלוח, התקנה, סבלות). לא מלקטים אותם; מי שמסיים יכול להוציא שירות מתעודת המשלוח (ship_svc_off).
+   שומרים מה שהוצא ולא מה שנבחר: שירות שנוסף להזמנה אחרי הסיום נכנס לתעודה, כמו תמיד */
+function pkSvcs(p){
+  const m = {}; (p.head.services || []).forEach(s => { const k = s.sku, b = s.bal == null ? +s.qty : +s.bal, x = m[k] || (m[k] = { sku:k, des:s.des || k, qty:0, bal:0, ret:0 }); x.qty += +s.qty || 0; x.bal += b || 0; x.ret += +s.ret || 0; });   // ret: כמה חזר בהחזרה
+  return Object.keys(m).map(k => m[k]);
+}
+function pkSvcHtml(p){
+  const a = pkSvcs(p), off = Array.isArray(p.ship_svc_off) ? p.ship_svc_off : []; if(!a.length) return '';
+  return '<div class="pk-wh">שירותים בהזמנה<span>לא מלקטים</span></div><div class="pk-svc">' + a.map(s => '<div><b>' + pkName(s.des) + '</b><span class="s">' + pkL(s.sku) + '</span>'
+    + (!pkActive(p) && off.includes(s.sku) ? '<span class="s">לא בתעודת המשלוח</span>' : '') + '<i>' + pkN(s.qty) + '</i></div>').join('') + '</div>';
+}
+/* סחורה שהלקוח מחזיר בתוך ההזמנה (שורה בכמות שלילית). לא מלקטים אותה ולא נכנסת לתעודת המשלוח; מי שמוסר אוסף אותה */
+const pkCollect = p => (p.head && p.head.collect) || [];
+function pkCollectHtml(p){
+  const a = pkCollect(p); if(!a.length) return '';
+  return '<div class="pk-wh">לאיסוף מהלקוח<span>לא מלקטים · לא בתעודת המשלוח</span></div><div class="pk-svc pk-ret">' + a.map(s => '<div><b>' + pkName(s.des || s.sku) + '</b><span class="s">' + pkL(s.sku) + '</span><i>' + pkN(s.qty) + '</i></div>').join('') + '</div>';
+}
 function pkCustHtml(p){
   const h = p.head, c = (t, v) => v ? '<div><small>' + t + '</small>' + v + '</div>' : '', tel = String(h.phone || '').replace(/[^\d+]/g, '');
   const notes = [['הערת מחסן', h.wh_notes], ['הערות ההזמנה', h.order_notes], ['פרטים', h.details]].filter(x => x[1]).map(x => '<div class="w"><b>' + x[0] + ':</b> ' + esc(x[1]) + '</div>').join('');
@@ -45535,7 +45591,7 @@ function pkCustHtml(p){
   return '<div class="pk-cust"><div class="pk-brief">' + c('כתובת אספקה', esc(h.address || '—')) + c('מועד אספקה', date)
     + c('אופן אספקה', method || '—') + '<button type="button" class="pk-fold" aria-expanded="' + PK.details + '" aria-controls="pk-more" onclick="pkDetails()">פרטי הזמנה' + pkIcon('down') + '</button></div>'
     + '<div id="pk-more"' + (PK.details ? '' : ' hidden') + '>' + c('כתובת הלקוח', esc(h.bill_address || '')) + c('איש קשר', [esc(h.contact || ''), tel ? '<a href="tel:' + tel + '">' + pkL(h.phone) + '</a>' : ''].filter(Boolean).join(' · '))
-    + c('תאריך הזמנה', pkL(pkD(h.order_date))) + c('שירותים', pkName(pkQtyHe(p))) + c('הזמנה מהאתר', h.book ? pkL(h.book) : '') + '</div>' + notes + '</div>';
+    + c('תאריך הזמנה', pkL(pkD(h.order_date))) + c('הזמנה מהאתר', h.book ? pkL(h.book) : '') + '</div>' + notes + '</div>';
 }
 window.pkDetails = ()=>{ PK.details = !PK.details; document.getElementById('pk-more').hidden = !PK.details; document.querySelector('#pk .pk-fold').setAttribute('aria-expanded', PK.details); };
 /* מק״ט בשני מדפים ("J-07-02/J-07-03") — כל מדף בשורה משלו */
@@ -45549,7 +45605,7 @@ const pkImg = l => l.img ? '<img class="pk-img" src="' + esc(l.img) + '" alt="" 
 function pkRow(l, next, ro){
   const done = l.picked != null, had = done ? 0 : pkSum(l.alloc), part = done && +l.picked < +l.qty, id = Number(l.id), out = l.ordered - l.qty, txt = l.kind === 'text';
   const nm = '<div class="pk-n"><b>' + pkName(l.des || l.sku) + '</b>' + (txt ? '' : '<span class="s">' + pkL(l.sku) + '</span>')
-    + (l.pdes && PK.group === 'loc' ? '<br><span class="pk-par">חלק מ: ' + pkName(l.pdes) + '</span>' : '') + (out > 0 && !txt ? '<br><span class="pk-par">הוזמנו ' + pkN(l.ordered) + ' · ' + pkN(out) + ' כבר יצאו</span>' : '') + (had ? '<br><span class="pk-par on">' + (Object.keys(l.alloc).length > 1 ? pkPalTxt(l) : pkN(had) + ' על ' + pkPalTxt(l)) + '</span>' : '') + '</div>';
+    + (l.pdes && PK.group === 'loc' ? '<br><span class="pk-par">חלק מ: ' + pkName(l.pdes) + '</span>' : '') + (out > 0 && !txt ? '<br><span class="pk-par">הוזמנו ' + pkN(l.ordered) + ' · ' + [out - (+l.carry || 0) > 0 ? pkN(out - (+l.carry || 0)) + ' כבר סופקו' : '', +l.carry > 0 ? pkN(l.carry) + ' לוקטו קודם' : ''].filter(Boolean).join(' · ') + '</span>' : '') + (had ? '<br><span class="pk-par on">' + (Object.keys(l.alloc).length > 1 ? pkPalTxt(l) : pkN(had) + ' על ' + pkPalTxt(l)) + '</span>' : '') + '</div>';
   const say = txt ? (part ? 'לא טופל' : '✓ טופל') : part ? 'לוקט ' + pkN(l.picked) + ' מתוך ' + pkN(l.qty) : '✓ לוקט ' + pkN(l.picked);
   const sub = [part ? esc(l.reason || '') + (l.note ? ' · ' + esc(l.note) : '') : '', pkPalTxt(l), ro ? '' : 'לתיקון'].filter(Boolean).join(' · ');
   const act = l.dropped ? '<div class="pk-dn part">להחזיר ' + pkN(pkGot(l)) + '<small>ירד מההזמנה</small></div>'
@@ -45571,7 +45627,7 @@ function pkRowsHtml(p, ro){
     h += pkRow(l, l === next, ro);
   });
   const back = (p.lines || []).filter(l => l.dropped);
-  return h + (back.length ? '<div class="pk-wh">להחזיר למדף</div>' + back.map(l => pkRow(l, false, true)).join('') : '');
+  return h + (PK.remaining && !ro ? '' : pkSvcHtml(p) + pkCollectHtml(p)) + (back.length ? '<div class="pk-wh">להחזיר למדף</div>' + back.map(l => pkRow(l, false, true)).join('') : '');
 }
 /* סרגל המשטח: כל "לוקט" נרשם למשטח המסומן */
 function pkPalBar(p){
@@ -45599,7 +45655,7 @@ function pkPaint(){
   const seg = (k, x) => '<button type="button" class="' + (PK.group === k ? 'on' : '') + '" aria-pressed="' + (PK.group === k) + '" onclick="pkGroup(\'' + k + '\')">' + x + '</button>';
   el.innerHTML = pkTop(PK.from === 'ord' ? 'להזמנה' : 'ליקוטים', pkL(p.order) + ' · ' + esc(p.head.customer || ''), no + who, p.status === 'בוטל' ? '' : '<button type="button" class="pk-prn" aria-label="הדפסה" onclick="pkPreview()">' + pkIcon('print') + '<span>הדפסה</span></button>')
     + (PK.warn && act ? '<div class="pk-warn" role="alert"><span>' + esc(PK.warn.t) + (PK.warn.stop ? ' אין להמשיך ללקט אותה.' : '') + '</span>' + (PK.warn.stop || ro ? '' : '<button type="button" class="pk-ok" onclick="pkRefresh()"' + (PK.saving ? ' disabled' : '') + '>' + (PK.saving ? 'מעדכן…' : 'עדכון הרשימה') + '</button>') + '</div>' : '')
-    + '<div class="pk-scroll">' + pkCustHtml(p) + pkShipHtml(p) + '<div class="pk-prog"><div class="pk-progress" role="status"><b>טופלו ' + t.done + ' מתוך ' + pkItems(t.n) + '</b><div class="pk-bar"><i style="width:' + (t.n ? Math.round(t.done / t.n * 100) : 0) + '%"></i></div></div><div class="pk-seg" aria-label="סדר הליקוט">' + seg('loc', 'לפי איתור') + seg('item', 'לפי מוצר') + '</div>' + (!ro && left ? '<button type="button" class="pk-filter" aria-pressed="' + PK.remaining + '" onclick="pkRemaining()">' + pkIcon('check') + 'רק מה שנשאר</button>' : '') + (ro ? pkPalDone(p) : pkPalBar(p)) + '</div>'
+    + '<div class="pk-scroll">' + pkPriHtml(p, 'pk-prib') + pkCustHtml(p) + pkShipHtml(p) + pkHeldHtml(p, act) + '<div class="pk-prog"><div class="pk-progress" role="status"><b>טופלו ' + t.done + ' מתוך ' + pkItems(t.n) + '</b><div class="pk-bar"><i style="width:' + (t.n ? Math.round(t.done / t.n * 100) : 0) + '%"></i></div></div><div class="pk-seg" aria-label="סדר הליקוט">' + seg('loc', 'לפי איתור') + seg('item', 'לפי מוצר') + '</div>' + (!ro && left ? '<button type="button" class="pk-filter" aria-pressed="' + PK.remaining + '" onclick="pkRemaining()">' + pkIcon('check') + 'רק מה שנשאר</button>' : '') + (ro ? pkPalDone(p) : pkPalBar(p)) + '</div>'
     + '<div class="pk-body">' + pkRowsHtml(p, ro) + (act && p.can_edit ? '<button type="button" class="pk-quiet" onclick="pkCancel()">ביטול הליקוט</button>' : '') + '</div></div>'
     + (ro ? (p.status === 'לוקט' && p.can_edit && !/טיוטא|סופית|בתהליך/.test(p.ship_state || '') && !(p.ship_state === 'נכשל' && p.ship_doc) ? '<div class="pk-foot"><button type="button" class="pk-2nd" onclick="pkReopen()">פתיחה מחדש לתיקון</button></div>' : '')
           : '<div class="pk-foot">' + (left ? '<button type="button" class="pk-jump" onclick="pkJump()">' + pkIcon('target') + 'לפריט הבא</button>' : '') + '<button type="button" class="pk-big" onclick="pkFinish()"' + (left || (PK.warn && PK.warn.stop) ? ' disabled' : '') + '>סיום ליקוט' + (left ? ' · ' + (left === 1 ? 'נשאר פריט אחד' : 'נשארו ' + left + ' פריטים') : '') + '</button></div>')
@@ -45607,6 +45663,12 @@ function pkPaint(){
   const n = el.querySelector('.pk-scroll'); if(n) n.scrollTop = top;
   if(foc) { const b = [...el.querySelectorAll('button')].find(x => x.getAttribute('onclick') === foc && !x.disabled); if(b) b.focus({ preventScroll:true }); }
   pkFocusIn(el);
+}
+/* מה שלא ברשימה כי כבר לוקט בליקוט קודם ומחכה למסירה: אומרים, ולא משמיטים בשקט */
+function pkHeldHtml(p, act){
+  const h = p.head.held; if(!h || !act) return '';
+  return '<div class="pk-held"><span>' + (+h.n === 1 ? 'פריט אחד כבר לוקט' : pkN(h.n) + ' פריטים כבר לוקטו') + (h.num ? ' בליקוט ' + pkL(h.num) : ' בליקוט קודם') + (+h.n === 1 ? ' ומחכה למסירה, ולכן אינו ברשימה.' : ' ומחכים למסירה, ולכן אינם ברשימה.') + '</span>'
+    + (p.can_edit ? '<button type="button" class="pk-quiet" onclick="pkAll()"' + (PK.saving ? ' disabled' : '') + '>ללקט גם אותם</button>' : '') + '</div>';
 }
 /* המיקוד נפל לגוף הדף כשהכפתור הוחלף: מחזירים אותו פנימה, אחרת Esc היה סוגר את כרטיס ההזמנה שמאחור */
 function pkFocusIn(el){ if(document.activeElement && document.activeElement !== document.body) return; const b = PK.sheet && el.querySelector('.pk-sh button:not([disabled])') || el; b.focus({ preventScroll:true }); }
@@ -45690,12 +45752,14 @@ const pkRecvDef = (k, p) => k === 'שליח' ? (p.head.method || '') : k === 'ל
 const pkPalDef = (k, p) => { const u = pkPals(p); return u.length > 1 ? String(u.length) : u.length && (k === 'טכנאי' || (p.places || {})[u[0]]) ? '1' : ''; };
 window.pkFinish = ()=>{
   const p = PK.cur; if(!p || Object.keys(PK.busy).length){ toast('רגע, הסימון האחרון עוד נשמר'); return; }
-  if(!PK.fin){ const m = String(p.head.method || ''), k = /יהב|נגב|שליח|ups|dhl/i.test(m) ? 'שליח' : /איסוף/.test(m) ? 'לקוח' : /התקנ|איירון/.test(m) ? 'טכנאי' : ''; PK.fin = { recv:k, name:pkRecvDef(k, p), pallets:pkPalDef(k, p), ship:true, cartons:'', note:p.note || '', owner:'מחסן', done:false, how:'', cnote:'' }; }
+  if(!PK.fin){ const m = String(p.head.method || ''), k = /יהב|נגב|שליח|ups|dhl/i.test(m) ? 'שליח' : /איסוף/.test(m) ? 'לקוח' : /התקנ|איירון/.test(m) ? 'טכנאי' : ''; PK.fin = { recv:k, name:pkRecvDef(k, p), pallets:pkPalDef(k, p), ship:true, cartons:'', note:p.note || '', owner:'מחסן', done:false, how:'', cnote:'', svc:{} };
+    pkSvcs(p).forEach(s => { PK.fin.svc[s.sku] = s.bal > 0 && s.bal >= s.qty && !(s.ret > 0); }); }   // שירות שעוד לא סופק ממנו כלום מסומן; שירות שסופק חלקית או חזר — לפי בחירה
   const np = pkPals(p).length; if(PK.fin.np != null && PK.fin.np !== np) PK.fin.pallets = pkPalDef(PK.fin.recv, p); PK.fin.np = np;   // משטחים שהשתנו אחרי חזרה לרשימה
   pkVerify(p);   // הרשימה פתוחה לפעמים שעות: ההזמנה יכלה להתבטל או להשתנות בינתיים
   PK.view = 'fin'; pkPaint(); const s = document.querySelector('#pk .pk-scroll'); if(s) s.scrollTop = 0;
 };
 function pkFinRead(){ const f = PK.fin; if(!f) return; [['name','pkf-name'],['pallets','pkf-pal'],['cartons','pkf-car'],['note','pkf-note'],['cnote','pkf-cnote']].forEach(x => { const e = document.getElementById(x[1]); if(e) f[x[0]] = e.value; }); }
+window.pkFinSvc = i => { pkFinRead(); const s = pkSvcs(PK.cur).filter(x => x.bal > 0)[i], f = PK.fin; if(!s || !f) return; f.svc[s.sku] = !f.svc[s.sku]; pkPaint(); };
 window.pkFinSet = (k, v)=>{
   pkFinRead(); const f = PK.fin, p = PK.cur;
   if(k === 'recv' && (!f.name || f.name === pkRecvDef(f.recv, p))) f.name = pkRecvDef(v, p);
@@ -45717,10 +45781,14 @@ function pkPaintFin(el, p){
     + '<div class="pk-g3"><div><label class="pk-lb" for="pkf-name">שם</label><input class="pk-in" id="pkf-name" maxlength="80" autocomplete="off"' + (f.recv === 'טכנאי' ? ' list="pkf-crew"' : '') + ' value="' + esc(f.name) + '"><datalist id="pkf-crew">' + (p.crew || []).map(n => '<option value="' + esc(n) + '"></option>').join('') + '</datalist></div>'
     + '<div><label class="pk-lb" for="pkf-pal">משטחים</label>' + (pals.length > 1 ? '<div class="pk-fix" id="pkf-pals">' + pals.length + '</div>' : '<input class="pk-in" id="pkf-pal" inputmode="numeric" autocomplete="off" value="' + esc(f.pallets) + '">') + '</div><div><label class="pk-lb" for="pkf-car">קרטונים</label><input class="pk-in" id="pkf-car" inputmode="numeric" autocomplete="off" value="' + esc(f.cartons) + '"></div></div>'
     + '<label class="pk-lb" for="pkf-note">הערה (לא חובה)</label><input class="pk-in" id="pkf-note" maxlength="400" autocomplete="off" value="' + esc(f.note) + '"></div>'
-    + (f.recv === 'טכנאי' && t.got + t.txt > 0 ? '<div class="pk-card"><h2>תעודת משלוח</h2><div class="pk-lb">לפתוח תעודה בפריוריטי לפי מה שלוקט?</div><div class="pk-opts">' + o('ship', 'true', 'כן, בטיוטא', f.ship) + o('ship', 'false', 'לא', !f.ship) + '</div>' + (f.ship ? '<div class="pk-note">התעודה מורידה מלאי מיד. נשאר לאשר אותה בפריוריטי.</div>' : '') + '</div>' : '') + '</div></div>'
+    + (f.recv === 'טכנאי' && t.got + t.txt > 0 ? '<div class="pk-card"><h2>תעודת משלוח</h2><div class="pk-lb">לפתוח תעודה בפריוריטי לפי מה שלוקט?</div><div class="pk-opts">' + o('ship', 'true', 'כן, בטיוטא', f.ship) + o('ship', 'false', 'לא', !f.ship) + '</div>' + (f.ship ? pkFinSvcHtml(p, f) + '<div class="pk-note">התעודה מורידה מלאי מיד. נשאר לאשר אותה בפריוריטי.</div>' : '') + '</div>' : '') + '</div></div>'
     + '<div class="pk-foot"><button type="button" class="pk-big" onclick="pkFinSave(false)"' + (PK.saving || stop ? ' disabled' : '') + '>' + (PK.saving ? 'שומר…' : 'אישור וסיום') + '</button><button type="button" class="pk-2nd" onclick="pkFinSave(true)"' + (PK.saving || stop ? ' disabled' : '') + '>סיום והדפסה</button></div>';
   const n = el.querySelector('.pk-scroll'); if(n) n.scrollTop = top;
   if(inp){ const i = document.getElementById(inp.id); if(i){ i.focus({ preventScroll:true }); try{ i.setSelectionRange(inp.s, inp.e); }catch(_e){} } } pkFocusIn(el);
+}
+function pkFinSvcHtml(p, f){
+  const a = pkSvcs(p).filter(s => s.bal > 0); if(!a.length) return '';
+  return '<div class="pk-lb">אילו שירותים נרשמים בתעודה?</div><div class="pk-opts">' + a.map((s, i) => '<button type="button" class="pk-o' + (f.svc[s.sku] ? ' on' : '') + '" aria-pressed="' + !!f.svc[s.sku] + '" onclick="pkFinSvc(' + i + ')">' + pkName(s.des) + (s.bal !== 1 ? ' · ' + pkN(s.bal) : '') + '</button>').join('') + '</div>';
 }
 window.pkFinSave = async print => {
   const p = PK.cur, f = PK.fin; if(!p || !f || PK.saving || PK.warn && PK.warn.stop) return; pkFinRead();
@@ -45732,7 +45800,7 @@ window.pkFinSave = async print => {
   await Promise.race([pkVerify(p), new Promise(z => setTimeout(z, 1e4))]);
   if(PK.cur !== p || PK.fin !== f){ PK.saving = false; return; }
   if(PK.warn && (PK.warn.stop || !seen)){ PK.saving = false; toast(PK.warn.t + (PK.warn.stop ? '' : ' לעדכן את הרשימה, או לסיים בכל זאת'), 'err', 8000); return pkPaint(); }
-  try{ r = await pkRpc('pick_finish', { p_id:p.id, p_recv_kind:f.recv, p_recv_name:f.name.trim() || null, p_pallets:pal, p_cartons:car, p_note:f.note.trim() || null, p_cust_owner:f.owner, p_cust_done:f.owner === 'מחסן' && f.done, p_cust_note:f.done ? f.cnote.trim() || null : null, p_ship:!!ship }); }   // p_ship: עד שהתעודה נפתחת הרשימה מסומנת "לא נפתחה", ולכן בקשה שהלכה לאיבוד נשארת בלוח
+  try{ r = await pkRpc('pick_finish', { p_id:p.id, p_recv_kind:f.recv, p_recv_name:f.name.trim() || null, p_pallets:pal, p_cartons:car, p_note:f.note.trim() || null, p_cust_owner:f.owner, p_cust_done:f.owner === 'מחסן' && f.done, p_cust_note:f.done ? f.cnote.trim() || null : null, p_ship:!!ship, p_svc_off:ship ? pkSvcs(p).filter(s => s.bal > 0 && !(f.svc && f.svc[s.sku])).map(s => s.sku) : null }); }   // p_ship: עד שהתעודה נפתחת הרשימה מסומנת "לא נפתחה", ולכן בקשה שהלכה לאיבוד נשארת בלוח
   catch(e){ err = pkErr(e); }
   PK.saving = false; if(PK.cur !== p) return;
   if(err){ toast('הסיום לא נשמר: ' + err, 'err', 6000); return pkPaint(); }
@@ -45754,10 +45822,13 @@ function pkShipBits(p, ed){
   if(st === 'סופית') return ['ok', 'תעודת משלוח ' + doc + ' <span class="pill p-g">סופית</span>' + er, ''];
   /* תעודה שנשארה בפריוריטי באמצע הדרך: או משלימים אותה או מבטלים אותה. עד אז הליקוט נעול לשינויים */
   if(st === 'נכשל' || pkStuck(p)) return ['', '<b>תעודת המשלוח ' + (p.ship_doc ? doc + ' לא הושלמה' : 'לא נפתחה') + ':</b> ' + esc(p.ship_error || 'הפעולה נקטעה'), !ed ? '' : (pkStuck(p) && cn ? '' : b('', 'ניסיון נוסף')) + b(p.ship_doc ? 'cancel' : 'manual', p.ship_doc ? 'ביטול התעודה' : 'טופל ידנית')];
+  const g = pkGone(p);
+  if(g) return ['', '<b>תעודת המשלוח ' + pkL(g.doc || '') + ' ' + (g.stat === 'נמחקה' ? 'נמחקה' : 'בוטלה') + ' בפריוריטי.</b> מה שלוקט עוד לא רשום כסופק', !ed ? '' : (pkCanShip(p) ? b('', 'פתיחת תעודה חדשה') : '') + b('manual', 'טופל ידנית')];
   if(p.ship_mode === 'manual' || p.ship_mode === 'none') return ['ok', p.ship_mode === 'manual' ? 'תעודת המשלוח טופלה ידנית בפריוריטי' : esc(p.ship_error || ''), ed && pkCanShip(p) ? b('', 'פתיחת תעודת משלוח') : ''];
   return pkCanShip(p) ? ['ok', 'עוד לא נפתחה תעודת משלוח' + (p.ship_error ? ' · ' + esc(p.ship_error) : ''), ed ? b('', 'פתיחת תעודת משלוח') : ''] : null;
 }
-const pkShipHtml = p => { const x = pkShipBits(p, p.can_edit); return x ? '<div class="pk-shp ' + x[0] + '"><span>' + x[1] + '</span>' + x[2] + '</div>' : ''; };
+/* תעודה סופית בלי הערה כבר כתובה בשורת "בפריוריטי", ולכן הפס הזה מוצג רק כשיש מה לעשות או מה לקרוא */
+const pkShipHtml = p => { const x = pkShipBits(p, p.can_edit); return x && (x[2] || p.ship_error || p.ship_state !== 'סופית') ? '<div class="pk-shp ' + x[0] + '"><span>' + x[1] + '</span>' + x[2] + '</div>' : ''; };
 window.pkShip = async (id, mode)=>{
   if(PK.ships[id]) return;
   if(mode === 'manual'){
@@ -45900,7 +45971,8 @@ function pkPrInfo(p, third){
   return '<div class="i"><div><small>לקוח</small>' + br(['<b>' + esc(h.customer || '') + '</b>' + (h.custno ? ' · ' + pkL(h.custno) : ''), h.address ? 'אספקה: ' + esc(h.address) : '', h.bill_address ? (h.address ? 'לקוח: ' : '') + esc(h.bill_address) : '', [esc(h.contact || ''), h.phone ? pkL(h.phone) : ''].filter(Boolean).join(' · ')]) + '</div><div><small>אספקה</small>'
     + br([h.date ? pkL(pkD(h.date)) + (h.slot ? ' · ' + pkL(h.slot) : '') : 'מועד עוד לא נקבע', esc([h.method, h.team].filter(Boolean).join(' · ')), pkQtyHe(p) ? 'שירותים: ' + pkName(pkQtyHe(p)) : '']) + '</div><div>' + br(third) + '</div></div>';
 }
-const pkPrText = p => { const t = (p.lines || []).filter(l => l.kind === 'text' && !l.dropped); return t.length ? '<div class="nt"><b>הנחיות מההזמנה:</b> ' + t.map(l => pkName(l.des)).join(' · ') + '</div>' : ''; };
+const pkPrText = p => { const t = (p.lines || []).filter(l => l.kind === 'text' && !l.dropped), r = pkCollect(p); return (t.length ? '<div class="nt"><b>הנחיות מההזמנה:</b> ' + t.map(l => pkName(l.des)).join(' · ') + '</div>' : '')
+  + (r.length ? '<div class="nt"><b>לאיסוף מהלקוח:</b> ' + r.map(s => pkName(s.des || s.sku) + ' (' + pkL(s.sku) + ') × ' + pkN(s.qty)).join(' · ') + '</div>' : ''); };
 function pkPrBefore(p){
   const L = (p.lines || []).filter(l => !l.dropped && l.kind === 'item'), u = a => a.reduce((s, l) => s + (+l.qty || 0), 0); let key = null, h = '';
   L.forEach(l => { if(l.wh !== key){ key = l.wh; const g = L.filter(x => x.wh === key); h += '<tr class="w"><td colspan="7">' + esc(key) + ' · ' + pkItems(g.length) + ' · ' + pkUnits(u(g)) + '</td></tr>'; }
