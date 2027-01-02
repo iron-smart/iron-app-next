@@ -5196,7 +5196,7 @@ body.qe-open{ overflow:hidden; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.148.1</div>
+      <div class="ver">גרסה 7.148.2</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5366,7 +5366,7 @@ body.qe-open{ overflow:hidden; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="quotefix-2027-01-02a">גרסה 7.148.1</div>
+    <div class="side-foot" title="testcust-2027-01-02b">גרסה 7.148.2</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -18869,7 +18869,10 @@ function qeItem(pn){
 }
 /* עסקת בדיקה להצעות: רומן (admin) בלבד, מההגדרות. is_test ⇒ מחוץ לדוחות, ליעדים ולעמלות.
    🔴 רק על לקוחות בדיקה: שלב "אושרה" שולח עדכון לפריוריטי, והזמנה אמיתית של הלקוח יכולה להיצמד לעסקה (סקירה, 02/01/2027). */
-const qeTestCusts = ()=> (CUSTS || []).filter(x => x.priority_id && x.status !== 'לא פעיל' && (/^WPTEST/i.test(x.priority_id) || /^בדיקה(\s|$)/.test(String(x.name || '').trim())));
+/* 100001 = הכרטיס של רומן עצמו, ראשון ברשימה (רומן, 02/01/2027) */
+const QE_OWN = '100001';
+const qeTestCusts = ()=> (CUSTS || []).filter(x => x.priority_id && x.status !== 'לא פעיל' && (x.priority_id === QE_OWN || /^WPTEST/i.test(x.priority_id) || /^בדיקה(\s|$)/.test(String(x.name || '').trim())))
+  .sort((a, b)=> (b.priority_id === QE_OWN) - (a.priority_id === QE_OWN));
 window.qeTestDeal = async ()=>{
   const el = document.getElementById('qe-testcust'), no = String((el && el.value) || '').trim();
   const cu = qeTestCusts().find(x => String(x.priority_id) === no);
@@ -20578,7 +20581,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'quotefix-2027-01-02a';
+const BUILD_ID = 'testcust-2027-01-02b';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
