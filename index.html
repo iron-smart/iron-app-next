@@ -4762,6 +4762,12 @@ tr.lb-on td{ background-color:#eef5fd !important; }
 .so-tbl .so-no{ color:var(--line-strong); }
 .so-tbl td.so-own{ color:var(--ink-2); }
 /* 7.148.0 — quoteed: עורך הצעת המחיר, מסגרת מסך-מלא מעל המערכת (מתחת לחלוניות המערכת וה-toast) */
+#qe-secs .st-c{ display:block; } .qe-sec{ display:block; margin-bottom:var(--sp-4); } #qe-secs .st-note{ display:block; margin-bottom:var(--sp-4); } .qe-sec .st-txt{ width:100%; max-width:none; font-weight:700; margin-bottom:var(--sp-1); }
+.sku-kpi.sku-open{ cursor:pointer; text-align:start; font:inherit; border-color:var(--line-strong); width:100%; }
+.sku-kpi.sku-open:hover, .sku-kpi.sku-open[aria-expanded=true]{ border-color:var(--navy); background:var(--surface); }
+.sku-kpi.sku-open .kl::after{ content:' · מי הזמין'; color:var(--navy); text-decoration:underline; }
+#sku-ordby{ margin-top:var(--sp-2h); } #sku-ordby tr[data-o]{ cursor:pointer; }
+#sku-qtext textarea{ width:100%; } .sk-rich{ white-space:pre-line; line-height:1.6; font-size:var(--fs-md); } .sk-rich .grn{ color:var(--ok); }
 .qe-frame{ position:fixed; inset:0; z-index:150; width:100%; height:100%; border:0; background:var(--bg); }
 body.qe-open{ overflow:hidden; }
 /* 7.147.0 — ordattach: "שיוך לתהליך" שקט (יש הרבה הזמנות אתר, והשיוך למקרי קיצון); תגית מקווקוות להזמנה ששויכה ידנית */
@@ -5196,7 +5202,7 @@ body.qe-open{ overflow:hidden; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.148.2</div>
+      <div class="ver">גרסה 7.149.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5366,7 +5372,7 @@ body.qe-open{ overflow:hidden; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="testcust-2027-01-02b">גרסה 7.148.2</div>
+    <div class="side-foot" title="quoteround-2027-01-02c">גרסה 7.149.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -13889,11 +13895,12 @@ function _openSku(pn, tab){
       <div class="sku-grid">
         ${kpi('מלאי זמין', qu(s.qty))}
         ${kpi('זמין למכירה', qu(s.sell_qty))}
-        ${kpi('הזמנות לקוח', qu(s.ord))}
+        ${Number(s.ord) > 0 ? `<button type="button" class="sku-kpi sku-open" id="sku-ordby-btn" aria-expanded="false" aria-controls="sku-ordby" data-pn="${esc(s.partname)}" onclick="skuOrdBy(this.dataset.pn)"><span class="kl">הזמנות לקוח</span><span class="kv">${qu(s.ord)}</span></button>` : kpi('הזמנות לקוח', qu(s.ord))}
         ${kpi('הזמנות רכש', qu(s.pord))}
         ${kpi('מלאי צפוי — ללא רכש', qu(s.expected_qty), exp<0?'neg':'ok')}
         ${kpi('מלאי צפוי — כולל רכש', qu(s.expected_qty_full), expF<0?'neg':'ok')}
       </div>
+      <div id="sku-ordby" hidden></div>
       <div class="note">מלאי צפוי ללא רכש = זמין למכירה פחות הזמנות לקוח. מלאי צפוי כולל רכש מוסיף לזה גם את הזמנות הרכש שטרם התקבלו.</div>
       ${poRows}
     </div>
@@ -13916,6 +13923,8 @@ ${canView('inv.stock')?`
       <div class="bx-t">מחירונים ללקוח</div>
       <div id="sku-pl-box">${crmLoading('טוען מחירונים…')}</div>
     </div>`:''}
+
+    <div class="sku-box" id="sku-qtext" data-pn="${esc(s.partname)}" hidden></div>
 
     <div class="sku-box install">
       <div class="bx-t">נתוני התקנה, שילוח ומשטחים</div>
@@ -13972,7 +13981,53 @@ ${canView('inv.stock')?`
   skuCovFill(pn);   /* 7.100.0 — invplan */
   skuZoneFill(pn);  /* 7.116.0 — skuzone */
   skuAgrFill(pn);   /* 7.117.8 — instagr */
+  skuTextFill(pn);  /* 7.149.0 — quoteround */
 }
+/* ===== 7.149.0 — quoteround: מי הזמין, והתיאור הקבוע בהצעת מחיר =====
+   רומן, 02/01/2027: "בכרטיס הפריט אני רוצה לראות מי אלו בהזמנות לקוח", "שיהיו מוגדרים בכרטיס הפריט".
+   הפירוט חי מ-ord.order_items, והמספר שבאריח הוא מהסנכרון של הבוקר: כשהם שונים, זה כתוב. */
+let SKU_OB_REQ = 0, SKU_TX_REQ = 0;
+window.skuOrdBy = async pn => {
+  const box = document.getElementById('sku-ordby'), b = document.getElementById('sku-ordby-btn'); if(!box || !b) return;
+  if(!box.hidden){ box.hidden = true; b.setAttribute('aria-expanded', 'false'); return; }
+  box.hidden = false; b.setAttribute('aria-expanded', 'true'); box.innerHTML = crmLoading('טוען הזמנות…');
+  const tok = ++SKU_OB_REQ; let r;
+  try{ r = await sb.schema('ord').rpc('sku_open_orders', { p_sku:String(pn) }); }catch(_e){ r = { error:{ message:'אין חיבור לשרת' } }; }
+  if(tok !== SKU_OB_REQ || !box.isConnected) return;
+  if(r.error || !r.data){ box.innerHTML = '<div class="note">ההזמנות לא נטענו: ' + esc((r.error && r.error.message) || 'לא התקבלה תשובה') + '</div>'; return; }
+  const list = r.data.orders || [], day = v => v ? String(v).slice(0, 10).split('-').reverse().join('/') : '—', sum = list.reduce((n, x)=> n + Number(x.qty), 0), tile = Number(((SKUS || []).find(x => String(x.partname) === String(pn)) || {}).ord || 0);   /* מה שכתוב באריח שעל המסך */
+  const go = no => { if(typeof QE !== 'undefined' && QE.f) return null; const o = (ORDS || []).find(x => String(x.order_number) === String(no)); return o && (canView('crm.orders') || canView('logi.orders')) ? o.id : null; };
+  box.innerHTML = list.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr>' + (r.data.names ? '<th>לקוח</th>' : '') + '<th>הזמנה</th><th>תאריך הזמנה</th><th>נותר לספק</th><th>אספקה</th></tr></thead><tbody>'
+    + list.map(x => { const id = go(x.no); return '<tr' + (id ? ' data-o="' + esc(id) + '" onclick="openOrd(this.dataset.o)"' : '') + '>' + (r.data.names ? '<td>' + esc(x.cust || '—') + '</td>' : '') + '<td dir="ltr">' + esc(x.no) + '</td><td>' + day(x.date) + '</td><td><b>' + fmtNum(x.qty) + '</b></td><td>' + (x.due ? day(x.due) : 'טרם תואם') + '</td></tr>'; }).join('')
+    + '</tbody></table></div><div class="note">סה״כ ' + fmtNum(sum) + (sum !== tile ? '. באריח כתוב ' + fmtNum(tile) + ': הוא מתעדכן פעם ביום, והרשימה חיה' : '') + '.</div>'
+    : '<div class="note">אין הזמנות פתוחות עם המק״ט הזה. האריח מתעדכן פעם ביום.</div>';
+};
+window.skuRich = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/==(.+?)==/g, '<b class="grn">$1</b>');
+async function skuTextFill(pn){
+  const tok = ++SKU_TX_REQ; let r;
+  try{ r = await sb.schema('crm').rpc('quote_item_text_get', { p_sku:String(pn) }); }catch(_e){ return; }
+  const box = document.getElementById('sku-qtext'); if(tok !== SKU_TX_REQ || !box || box.dataset.pn !== String(pn) || !r || r.error || !r.data) return;
+  skuTextPaint(box, r.data);
+}
+function skuTextPaint(box, d){
+  box.hidden = !d.can_edit && !d.body; if(box.hidden) return;
+  const meta = d.at ? '<div class="note">עודכן ' + esc(String(d.at).slice(0, 10).split('-').reverse().join('/')) + (d.by ? ' · ' + esc(d.by) : '') + '</div>' : '';
+  box.__was = d.body || '';
+  box.innerHTML = '<div class="bx-t">תיאור קבוע בהצעת מחיר</div>' + (d.can_edit
+    ? '<textarea id="sku-qtext-v" class="st-ta" rows="' + stRows(d.body) + '" maxlength="2000" aria-label="תיאור קבוע בהצעת מחיר" placeholder="מודפס מתחת למוצר בכל הצעה חדשה">' + esc(d.body || '') + '</textarea>'
+      + '<div class="note">**מודגש** · ==ירוק מודגש==. שינוי חל על שורות חדשות, ולא על הצעות קיימות.</div>' + meta
+      + '<div class="modal-actions"><button type="button" class="btn" id="sku-qtext-save" onclick="skuTextSave()">שמירת התיאור</button><div class="err" id="sku-qtext-err"></div></div>'
+    : '<div class="sk-rich">' + skuRich(d.body) + '</div>' + meta);
+}
+window.skuTextSave = async ()=>{
+  const box = document.getElementById('sku-qtext'), t = document.getElementById('sku-qtext-v'), b = document.getElementById('sku-qtext-save'), e = document.getElementById('sku-qtext-err');
+  if(!box || !t || !b || b.disabled) return;
+  e.textContent = ''; if(t.value.trim() === box.__was){ toast('לא היה שינוי'); return; }
+  b.disabled = true; let r; try{ r = await sb.schema('crm').rpc('quote_item_text_set', { p_sku:box.dataset.pn, p_body:t.value, p_was:box.__was }); }catch(_e){ r = { error:{ message:'אין חיבור לשרת' } }; }
+  if(!box.isConnected) return;
+  if(r.error || !r.data){ b.disabled = false; e.textContent = 'התיאור לא נשמר: ' + ((r.error && r.error.message) || 'לא התקבלה תשובה'); return; }
+  skuTextPaint(box, { ...r.data, can_edit:true }); toast('התיאור נשמר ✓');
+};
 /* ── מחירונים בכרטיס הפריט (6.19.5) — קריאה נקודתית מ-ord.price_list_items שסונכרן מראש;
      אפס משיכות יזומות מפריוריטי. אותו מקור שמזין את "פריטים במחירון" ואת הפורטל. ── */
 let SKU_PL_REQ = 0;
@@ -18808,12 +18863,21 @@ function qeHost(d){
       catch(_e){ return { error:'התמונה לא הועלתה. בדקו את החיבור ונסו שוב' }; }
       return { path, url: URL.createObjectURL(file) };
     },
-    /* הכול או כלום (crm.quote_settings_save): כשל באמצע לא משאיר חצי שינוי בנוסחים שכבר פעילים */
-    saveSettings: async vals => {
-      let r; try{ r = await sb.schema('crm').rpc('quote_settings_save', { p_values: vals }); }catch(_e){ r = { error:{ message:'אין חיבור לשרת' } }; }
-      if(r.error) return 'ההגדרות לא נשמרו: ' + r.error.message;
-      for(const k of Object.keys(vals)){ const s = (OSET || []).find(x => x && x.key === k); if(s) s.value = vals[k]; else OSET.push({ key:k, value:vals[k] }); }
-      return '';
+    /* אנשי הקשר והאתרים של הלקוח (רומן, 02/01/2027: "איש קשר לבחירה במידה ויש כמה", "אפשרות להוסיף אתרים חדשים") */
+    contacts: async ()=>{
+      let list = null; try{ const r = await sb.schema('core').from('contacts').select('id,full_name,phone,office_phone,email,role').eq('customer_id', d.customer_id).order('full_name', { ascending:true }); if(!r.error) list = r.data; }catch(_e){}
+      const main = cu.primary_contact_id;
+      return (list || (CONTS || []).filter(x => x.customer_id === d.customer_id)).filter(x => String(x.full_name || '').trim())
+        .sort((a, b)=> (b.id === main) - (a.id === main)).map(x => ({ name:x.full_name, phone:x.phone || x.office_phone || '', mail:x.email || '', role:x.role || '' }));
+    },
+    sites: async ()=>{
+      let list = null; try{ const r = await sb.schema('core').from('customer_sites').select('id,customer_id,site_code,name,addr1,addr2,addr3,city,phone,is_main,inactive').eq('customer_id', d.customer_id).order('site_code', { ascending:true }); if(!r.error) list = r.data; }catch(_e){}
+      if(list) SITES = SITES.filter(s => s.customer_id !== d.customer_id).concat(list);
+      return sitesFor(d.customer_id).filter(s => s.addr1 || s.city).map(s => ({ name:s.name || '', addr:s.addr1 || '', city:s.city || '', entry:[s.addr2, s.addr3].filter(Boolean).join(', ') }));
+    },
+    addSite: async s => {
+      let r; try{ r = await sb.schema('core').rpc('customer_site_add', { p_customer:d.customer_id, p_name:s.name, p_address:s.addr, p_city:s.city, p_entry:s.entry || null }); }catch(_e){ r = { error:{ message:'אין חיבור לשרת' } }; }
+      return r.error || !r.data ? { error:(r.error && r.error.message) || 'לא התקבלה תשובה' } : { ok:true };
     },
     close: ()=> qeClose(true),
   };
@@ -18896,6 +18960,34 @@ window.qeStageStop = (d, stage)=>{
   if(!qeIs(d) || stage === d.stage || !['נשלחה הצעת מחיר לחתימה','אושרה ע״י לקוח','הזמנה'].includes(stage)) return '';
   return 'להצעה במערכת השלב «' + stage + '» עדיין לא פעיל';
 };
+
+/* הגדרות ← טקסטים ומסמכים ← הצעות מחיר במערכת: התנאים כטקסט רגיל במקום JSON, והמספר הבא מהשרת.
+   רומן, 02/01/2027 (על מסך ההגדרות שבתוך ההצעה): "מה מטרת מסך ההגדרות הזה?" ⇒ "כן" להעברה לכאן. */
+const qeSections = ()=>{ try{ const x = JSON.parse(((OSET || []).find(s => s && s.key === 'crm_quote_sections') || {}).value); return Array.isArray(x) && x.length ? x : null; }catch(_e){ return null; } };
+window.qeSecRow = ed => {
+  const x = qeSections(), dis = ed ? '' : ' disabled';
+  if(!x) return '<div class="st-row st-wide" data-st="crm_quote_sections"><div class="st-l"><b>תנאים ונוסחים במסמך</b><small>הנוסחים השמורים פגומים. יש לפנות לרומן.</small></div></div>';
+  return '<div class="st-row st-wide" data-st="crm_quote_sections" id="qe-secs"><div class="st-l"><b>תנאים ונוסחים במסמך</b><small>מופיעים בכל הצעה, לפי הסדר. {זמן אספקה} מוחלף בזמן האספקה של ההצעה.</small></div><div class="st-c">'
+    + x.map((s, i)=> s.k === 'bank' ? '<small class="st-note">אחרי החלק הזה: «' + esc(s.t) + '». פרטי הבנק נערכים למעלה, ב"פרטי חשבון הבנק".</small>'
+      : '<div class="qe-sec"><input type="text" class="st-txt" data-qh="' + i + '" value="' + esc(s.t) + '"' + dis + ' aria-label="כותרת: ' + esc(s.t) + '"><textarea class="st-ta" data-qs="' + i + '" rows="' + stRows(s.text) + '"' + dis + ' aria-label="' + esc(s.t) + '">' + esc(s.text) + '</textarea></div>').join('')
+    + '<div class="st-ta-f"><span class="st-vars"></span>' + (ed ? '<button type="button" class="st-save" id="qe-secsave" onclick="qeSecSave()">שמירת הנוסחים</button>' : '') + '</div></div></div>';
+};
+window.qeSecSave = async ()=>{
+  const x = qeSections(), b = document.getElementById('qe-secsave'); if(!x || !b || b.disabled) return;
+  const next = x.map((s, i)=>{ const t = document.querySelector('#qe-secs [data-qs="' + i + '"]'); return t ? { ...s, t:document.querySelector('#qe-secs [data-qh="' + i + '"]').value.trim(), text:t.value } : s; });
+  const bad = next.find(s => s.k !== 'bank' && (!String(s.text).trim() || !s.t)); if(bad){ toast('אי אפשר לשמור נוסח ריק: ' + (bad.t || 'חלק בלי כותרת'), 'err'); return; }
+  const v = JSON.stringify(next); if(v === JSON.stringify(x)){ toast('לא היה שינוי'); return; }
+  b.disabled = true; let r; try{ r = await sb.schema('crm').rpc('quote_settings_save', { p_values:{ crm_quote_sections:v } }); }catch(_e){ r = { error:{ message:'אין חיבור לשרת' } }; }
+  b.disabled = false; if(r.error){ toast('הנוסחים לא נשמרו: ' + r.error.message, 'err'); return; }
+  const s = OSET.find(o => o && o.key === 'crm_quote_sections'); s.value = v;
+  document.querySelectorAll('#qe-secs :is(textarea,input)').forEach(t => { t.dataset.o = t.value; }); stRowPaint(document.getElementById('qe-secs')); toast('נשמר ✓ — ישתקף בהצעות שעוד לא ננעלו');
+};
+window.qeSetFill = async ()=>{
+  document.querySelectorAll('#qe-secs :is(textarea,input)').forEach(t => { t.dataset.o = t.value; t.oninput = ()=> stRowPaint(document.getElementById('qe-secs')); });
+  const el = document.querySelector('.st-row[data-st="crm_quote_start"] small'); if(!el) return;
+  let r; try{ r = await sb.schema('crm').rpc('quote_next_number', {}); }catch(_e){ return; }
+  if(r && r.data && el.isConnected) el.innerHTML = 'שש ספרות, 500001 עד 599999. אי אפשר לחזור אחורה. ההצעה הבאה: <b dir="ltr">' + esc(r.data) + '</b>';
+};
 const QE_CSS = `*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font:var(--fs-md)/1.45 Heebo,Arial,sans-serif;color:var(--dark);background:var(--bg);font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}button,input,select,textarea{font:inherit;color:inherit;min-width:0}button{appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;background:none;border:none;color:var(--navy);font-weight:600;border-radius:var(--r-md);transition:background-color .12s,color .12s,border-color .12s}
@@ -18926,7 +19018,7 @@ button.infopart{border-inline-start:1px solid var(--line);border-radius:0;paddin
 .tbl th{position:sticky;top:0;z-index:2;padding:4px 9px}.tbl th+th{border-inline-start:1px solid #ffffff16}.tbl td{padding:7px 9px;height:48px;line-height:1.35;border-bottom:1px solid var(--line-soft);vertical-align:middle}
 .tbl td+td{border-inline-start:1px solid #e6ecf1a8}.tbl tr:nth-child(even),.picline:nth-child(even){background:#f7f9fb}.tbl tr:hover,.picline:hover{background:#edf4f8}.tbl tbody tr:focus-within,.picline:focus-within,.moved{background:#e7f1f9!important;box-shadow:inset -3px 0 var(--navy)}.tbl .idx{width:53px;text-align:center;padding:0 4px}.idx>div{gap:2px;justify-content:center;color:var(--ink-3);font-size:var(--fs-sm)}.idx>div>span{width:18px}
 .grip,.addsmall{border-radius:6px;cursor:grab;color:#8292a5;touch-action:none;width:23px;height:32px;flex:none}.grip:hover{color:var(--navy);background:#dce7ef}.addsmall{cursor:pointer;color:var(--navy)}
-.dragging{opacity:.4}.draggingNow{cursor:grabbing;user-select:none}.dropbefore{box-shadow:inset 0 3px var(--green)!important}.dropafter{box-shadow:inset 0 -3px var(--green)!important}
+
 .tbl .skuCol{width:121px}.tbl .qcol{width:70px}.tbl .pcol,.tbl .tcol{width:107px}.tbl .dcol{width:83px}.tbl .after{width:116px}.tbl .act{width:46px;padding:0 5px;text-align:center}.center{text-align:center}.num{text-align:left;white-space:nowrap}.tbl .sum,.sum{font-weight:700;color:var(--navy);font-size:14px}
 .tbl .skuCol,.tbl .descCol{padding-inline:7px}.tbl th.skuCol{padding-inline:12px}
 .products .finder,.cellinput,#percent{min-height:0;height:30px;padding:2px 5px;font-size:var(--fs-md);border:1px solid transparent;border-radius:var(--r-sm);background:transparent;font-weight:500;text-align:right;text-overflow:ellipsis}
@@ -19178,6 +19270,33 @@ body{font-family:Heebo,-apple-system,"Segoe UI",Arial,sans-serif}
 .locked :is(input,textarea):disabled{opacity:1;-webkit-text-fill-color:currentColor;color:var(--ink-1)}
 .locked .numKeys,.locked .grip,.locked .editCode,.locked tr.empty,.locked .helper{display:none}
 #catalog[aria-busy]{opacity:.6}
+
+/* 7.149.0 — סבב ההערות של רומן (02/01/2027) */
+.rev{background:white;color:var(--navy);border-radius:99px;padding:2px 12px;font-weight:700;min-height:26px;gap:4px;white-space:nowrap}
+.navin button.rev:hover{background:#dfecf5}
+.addbar{flex-wrap:wrap}
+/* חיפוש בשורה: לחיצה מוסיפה. בלי תיבות סימון עד שבוחרים "בחירה מרובה" */
+.single .choiceBar,.single .tick,.single .wQty,.single .clearPicks{display:none}
+.single .pickrow .wPick{min-height:44px;cursor:pointer}.single .pickrow:hover{background:#e3eff7}
+.choiceFoot .multiOn{display:inline-flex;min-height:36px;padding:4px 10px;font-size:13px}
+/* גרירה */
+.gridbox{position:relative}.items{position:relative}
+.grip{width:25px;color:#5f7389;background:#edf2f6}.grip:hover{background:#d5e3ee;color:var(--navy)}.grip:active{cursor:grabbing}
+.draggingNow,.draggingNow *{cursor:grabbing!important;user-select:none}
+.draggingNow [data-line]{transition:transform .16s ease}
+.draggingNow .dragging{position:relative;z-index:6;transition:none;background:white!important;box-shadow:0 10px 28px #06182755,0 0 0 2px var(--navy)!important;opacity:1}
+.draggingNow .dragging .grip{background:var(--navy);color:white}
+.dropslot{position:absolute;left:0;right:0;z-index:1;border:2px dashed var(--navy);border-radius:var(--r-md);background:#e7f1f9;pointer-events:none}
+.locked .items :is(input,button):disabled,.locked .customer button:disabled,.locked .discount input:disabled,.locked .noteedit:disabled{pointer-events:none}
+/* פרטי ההצעה */
+.formLead{margin-bottom:var(--sp-3)}
+.siteRow{display:flex;gap:var(--sp-2);align-items:flex-end;justify-content:space-between}.siteRow .fld{flex:1}.siteRow .ghost{flex:none;min-height:36px}
+.fld select{text-overflow:ellipsis}
+.termText{white-space:pre-line;font-size:var(--fs-md);line-height:1.6;color:var(--ink-1)}
+.shipLine{padding:5px 0;border-top:1px solid var(--line-soft)}.shipLine>span:last-child{display:flex;gap:6px;align-items:baseline}
+.grn{color:#0b4d14}.prPage .grn{font-size:14.5px;line-height:19px}
+@media(max-width:900px){.navin .rev{display:inline-flex;padding:2px 9px;font-size:12px}}
+@media(max-width:600px){.navin .rev svg{display:none}.siteRow{flex-direction:column;align-items:stretch}.grip{width:28px}}
 `;
 function QE_APP(H){
 'use strict';
@@ -19188,12 +19307,15 @@ const IC={"ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronLeft":"<path d=\"
 const on=(t,f,o)=>document.addEventListener(t,f,o)   // המסמך של המסגרת, לא של המערכת
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s))
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+IC.Calculator='<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h.01M12 18h.01"/>'
 const icon=(n,w=17)=>`<svg class="ic" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`
 const btn=(act,txt,ic='',cls='ghost',attrs='')=>`<button type="button" class="${cls}" data-go="${act}" ${attrs}>${ic?icon(ic):''}${txt}</button>`
 const ib=(act,ic,title,cls='')=>btn(act,'',ic,'ib '+cls,`title="${esc(title)}" aria-label="${esc(title)}"`)
 const ltr=x=>`<bdi dir="ltr">${esc(x)}</bdi>`, round=x=>Math.sign(x)*Math.round((Math.abs(x)+1e-9)*100)/100||0
 const fmt=(x,d=2)=>Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})
 const cash=(n,d=2)=>ltr((n<0?'−':'')+'₪'+fmt(n,d)), code=x=>`<bdi class="sku" dir="ltr">${esc(x)}</bdi>`
+/* סימון הטקסטים הקבועים: **מודגש** ו-==ירוק מודגש==. הסימון סגור בתוך השורה. */
+const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<b class="grn">$1</b>')
 const pct=n=>ltr(Number(n)+'%'),dateText=d=>String(d||'').slice(0,10).split('-').reverse().join('/'),dayText=d=>dateText(d).replace(/\/20(\d\d)$/,'/$1')
 /* known: כל פריט שהשרת החזיר (crm.quote_items). המחיר וההנחה שלו הם המחירון; השרת קובע אותם שוב בכל שמירה. */
 const known=new Map(),pick=sku=>known.get(sku)
@@ -19397,12 +19519,12 @@ on('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&e.target!==anchor&
 const seg=(items,cur,label)=>`<div class="seg" role="group" aria-label="${label}">${items.map(([v,txt,ic])=>btn(v,txt,ic,'',`aria-pressed="${v===cur}"`)).join('')}</div>`
 function topbar(){
  const st={'טיוטא':'טיוטה','נשלחה':'נעולה'}[Q.status]||Q.status
- return `<header class="topnav"><div class="wrap navin"><img class="iron" alt="IRON" src="${WHITE}"><span class="vline"></span>${btn('leave','<span>כרטיס העסקה</span>','ChevronRight','navback','aria-label="חזרה לכרטיס העסקה"')}<span class="sep">/</span><h1>הצעת מחיר ${ltr(Q.quote_number)}</h1><span class="draft">${esc(st)}</span><span class="rev">מהדורה ${Number(Q.version)}</span>${H.deal.test?'<span class="draft">עסקת בדיקה</span>':''}<span class="spacer"></span>${locked()?'':`<span class="saved">${icon('CloudCheck',16)}<span id="saved" role="status">${saveMsg()}</span></span>`}${H.canSettings?ib('settings','Settings','הגדרות הצעות מחיר'):''}${ib('more','Ellipsis','פעולות נוספות')}</div></header><div id="saveError" class="saveError wrap" role="alert" hidden></div>`
+ return `<header class="topnav"><div class="wrap navin"><img class="iron" alt="IRON" src="${WHITE}"><span class="vline"></span>${btn('leave','<span>כרטיס העסקה</span>','ChevronRight','navback','aria-label="חזרה לכרטיס העסקה"')}<span class="sep">/</span><h1>הצעת מחיר ${ltr(Q.quote_number)}</h1><button type="button" class="rev" data-go="versions" title="כל המהדורות">מהדורה ${Number(Q.version)}${icon('ChevronDown',13)}</button><span class="draft">${esc(st)}</span>${H.deal.test?'<span class="draft">עסקת בדיקה</span>':''}<span class="spacer"></span>${locked()?'':`<span class="saved">${icon('CloudCheck',16)}<span id="saved" role="status">${saveMsg()}</span></span>`}${ib('more','Ellipsis','פעולות נוספות')}</div></header><div id="saveError" class="saveError wrap" role="alert" hidden></div>`
 }
 /* הודעת מצב אחת מעל ההצעה: נעולה, מבוטלת, ממתינה לאישור או הוחזרה לתיקון */
 function notice(){
  const box=(t,b='',cls='')=>`<div class="paper qnotice ${cls}"><span>${t}</span><span class="flex">${b}</span></div>`
- if(Q.status==='נשלחה')return box(`<b>מהדורה ${Number(Q.version)} נעולה.</b> כדי לשנות, פותחים מהדורה חדשה.`,H.canEdit?btn('reopen','פתיחה לעריכה','Pencil'):'')
+ if(Q.status==='נשלחה')return box(`<b>מהדורה ${Number(Q.version)} נעולה.</b> כדי לשנות, מעדכנים מהדורה.`,H.canEdit?btn('reopen','עדכון מהדורה','FileText','btn'):'')
  const mine=draft?box(`<b>נמצאו שינויים שלא נשמרו</b>, מ-${ltr(H.when(draft.at))}${draft.rev!==Q.rev?'. מאז ההצעה נשמרה שוב, והשחזור יחליף את מה שנשמר':''}`,btn('restoreDraft','שחזור','RotateCcw','btn')+btn('dropDraft','מחיקה'),'wait'):''
  if(Q.status==='מבוטלת')return box('<b>ההצעה בוטלה.</b>',H.canEdit?btn('recreate','הצעה חדשה','Plus'):'')
  if(Q.status!=='טיוטא')return box('<b>ההצעה אושרה ולכן נעולה.</b>')
@@ -19415,7 +19537,14 @@ function notice(){
  if(Q.approval_note)return box(`<b>הוחזרה לתיקון:</b> ${esc(Q.approval_note)}`,'','wait')
  return ''
 }
-const LOCK_OK=/^(leave|settings|more|versions|preview|summary|grid|pics|net|gross|item|zoom|details|reopen|recreate|lockinfo)\b/
+const LOCK_OK=/^(leave|terms|more|versions|preview|summary|grid|pics|net|gross|item|zoom|details|reopen|recreate|lockinfo)\b/
+const lockedRev=()=>Q.status==='נשלחה'
+/* מהדורה שננעלה לא משתנה. גם כפתור העדכון וגם ניסיון לשנות שדה נעול מגיעים לכאן. */
+function askReopen(){
+ if(modal.open||!H.canEdit||!lockedRev())return
+ const v=Number(Q.version)
+ confirmDialog('עדכון מהדורה',`${Q.sent_at?'ההצעה כבר נשלחה ללקוח.':'מהדורה '+v+' כבר נעולה.'} ייפתח נוסח חדש, מהדורה ${v+1}. מהדורה ${v} תישמר כפי ש${Q.sent_at?'נשלחה':'היא'}.`,()=>act('quote_reopen',{},'פותח…','נפתחה מהדורה '+(v+1)),'פתיחת מהדורה '+(v+1))
+}
 function lockEditor(){
  if(!locked())return
  $('#editor').classList.add('locked')
@@ -19433,7 +19562,7 @@ function toolbar(){
  return `<div class="tools"><div class="between"><div class="flex title"><h2>פריטי ההצעה</h2><span class="count">${lines().length}</span></div>
  ${seg([['grid','טבלה','Table2'],['pics','רשימה','LayoutList']],mode,'תצוגת פריטים')}</div>
  <div class="flex addbar">${gridMode()?btn('insert:end','הוספת שורה','Plus','btn'):`<div class="global">${icon('Search')}${finder(null,'name','הוספת מוצר לפי שם או מק״ט')}</div>`}
- ${btn('variants','בחירה מרובה','ListPlus','ghost weights')}${btn('free:end','שורה חופשית','FileText')}${btn('ship','משלוח והתקנה','Truck')}<div class="spacer"></div>
+ ${btn('variants','בחירה מרובה','ListPlus','ghost weights')}${btn('free:end','שורה חופשית','FileText')}${btn('ship','משלוח והתקנה','Truck')}${btn('shipcalc','חישוב משלוח והתקנה','Calculator')}<div class="spacer"></div>
  ${seg([['net','לפני מע״מ'],['gross','כולל מע״מ']],gross?'gross':'net','תצוגת מחירים')}</div></div>`
 }
 function finder(r,k,ph){
@@ -19441,7 +19570,7 @@ function finder(r,k,ph){
  return `<input type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="catalog" aria-haspopup="dialog" data-find="${k}" data-id="${i}" class="finder ${sku?'skuf':'namef'}" id="${k}${i}" aria-label="${r?(sku?'מק״ט':'תיאור מוצר')+' בשורה '+(position(i)+1):'חיפוש מוצר'}" placeholder="${ph}" value="${esc(v)}" ${sku?'dir="ltr"':''}>`
 }
 const field=(r,k,label,val,cls='')=>`<input class="cellinput ${cls}" id="${k}${r.id}" type="text" dir="ltr" inputmode="decimal" data-edit="${k}" data-id="${r.id}" aria-label="${label} בשורה ${position(r.id)+1}" value="${val}" autocomplete="off">`
-const handle=r=>`<button type="button" class="grip" data-grip="${r.id}" data-go="order:${r.id}" aria-label="סידור שורה ${position(r.id)+1}" title="גרירה לשינוי סדר או לחיצה להזזה">${icon('GripVertical',16)}</button>`
+const handle=r=>`<button type="button" class="grip" data-grip="${r.id}" data-go="order:${r.id}" aria-label="סידור שורה ${position(r.id)+1}" title="גררו למעלה או למטה כדי לשנות סדר">${icon('GripVertical',18)}</button>`
 const actions=r=>ib('row:'+r.id,'Ellipsis','פעולות בשורה '+(position(r.id)+1))
 const qtyCell=r=>`<div class="qty">${field(r,'qty','כמות',r.qty)}</div>`
 const discCell=r=>`<span class="fixedDisc" title="${!openP(r)?'הנחת המחירון, לא ניתנת לשינוי':'לשורה הזאת אין הנחת מחירון'}">${!openP(r)?pct(r.disc):'<span aria-label="ללא הנחה">-</span>'}</span>`
@@ -19470,7 +19599,7 @@ function cards(){
 const sumRow=(t,v,cls='')=>`<div class="between sumrow ${cls}"><span>${t}</span><span>${v}</span></div>`
 function summary(){
  const t=totals()
- return `<div class="summary paper"><div class="between"><h2>סיכום ההצעה</h2><small>${lines().length} שורות</small></div>
+ return `<div class="summary paper"><div class="between"><h2>סיכום ההצעה</h2><small>מהדורה ${Number(Q.version)} · ${lines().length} שורות</small></div>
  <div class="breakdown">${sumRow('מחיר לפני הנחות',cash(t.base))}${sumRow('הנחות בשורות',cash(-t.lineDiscount),'saving')}${sumRow('סכום השורות',cash(t.sum),'subtotal')}
  <div class="between sumrow"><label for="percent">הנחה כללית</label><div class="discount"><input id="percent" type="text" inputmode="decimal" dir="ltr" value="${S.disc}"><span>%</span></div></div>
  <div id="numbers"></div></div><div id="next"></div>
@@ -19481,16 +19610,16 @@ function refreshTotals(){
  $('#numbers').innerHTML=sumRow('הנחה כללית ועיגול',cash(-t.reduction),'saving')+sumRow('לפני מע״מ',cash(t.net),'subtotal')+sumRow('מע״מ '+pct(qRate()),cash(t.vat))+`<div class="between grand"><div><strong>סה״כ לתשלום</strong><small>כולל מע״מ</small></div><b>${cash(t.total,0)}</b></div>`
  const mainTxt=need?(H.canApprove?'אישור ההצעה':'בקשת אישור מנהל'):'שליחה ללקוח',off=locked()||wait||!lines().length
  const why=reasons().join('<br>')
- $('#next').innerHTML=`${need&&!locked()?`<div class="warn">${why}</div>`:wait?'<div class="warn">ממתין לאישור מנהל</div>':isApproved()?'<div class="ok">ההצעה אושרה</div>':''}${btn('send',mainTxt,need?'BadgePercent':'Send','btn full',off?'disabled':'')}`
+ $('#next').innerHTML=`${need&&!locked()?`<div class="warn">${why}</div>`:wait?'<div class="warn">ממתין לאישור מנהל</div>':isApproved()?'<div class="ok">ההצעה אושרה</div>':''}${lockedRev()?btn('reopen','עדכון מהדורה','FileText','btn full',H.canEdit?'':'disabled'):btn('send',mainTxt,need?'BadgePercent':'Send','btn full',off?'disabled':'')}`
  const sh=locked()?[]:shortages()
- $('#warnings').innerHTML=sh.length?`<section class="stocknote">${icon('Clock3',18)}<div><b>${sh.length===1?'פריט אחד חסר במלאי':sh.length+' פריטים חסרים במלאי'}</b>${sh.map(r=>`<div>${skuButton(r)} · ${r.eta?'צפי הגעה '+ltr(dayText(r.eta)):'עדיין אין צפי הגעה'}</div>`).join('')}${btn('client:supply','בדיקת זמן האספקה','ChevronLeft','text reverse')}</div></section>`:''
- $('#mobile').innerHTML=`<button type="button" data-go="summary" class="mTotal"><span>כולל מע״מ ${icon('ChevronUp',14)}</span><b>${cash(t.total,0)}</b></button>${ib('preview','Eye','תצוגה מקדימה')}${btn('send',mainTxt,'','btn',off?'disabled':'')}`
+ $('#warnings').innerHTML=(shipStale()?`<section class="stocknote">${icon('Truck',18)}<div><b>הפריטים או הכתובת השתנו מאז חישוב המשלוח</b><div>המחירים לא השתנו לבד.</div>${btn('shipcalc','חישוב מחדש','ChevronLeft','text reverse')}</div></section>`:'')+(sh.length?`<section class="stocknote">${icon('Clock3',18)}<div><b>${sh.length===1?'פריט אחד חסר במלאי':sh.length+' פריטים חסרים במלאי'}</b>${sh.map(r=>`<div>${skuButton(r)} · ${r.eta?'צפי הגעה '+ltr(dayText(r.eta)):'עדיין אין צפי הגעה'}</div>`).join('')}${btn('client:supply','בדיקת זמן האספקה','ChevronLeft','text reverse')}</div></section>`:'')
+ $('#mobile').innerHTML=`<button type="button" data-go="summary" class="mTotal"><span>כולל מע״מ ${icon('ChevronUp',14)}</span><b>${cash(t.total,0)}</b></button>${ib('preview','Eye','תצוגה מקדימה')}${lockedRev()?btn('reopen','עדכון מהדורה','','btn',H.canEdit?'':'disabled'):btn('send',mainTxt,'','btn',off?'disabled':'')}`
 }
 function render(){
  dismiss()
  const x=$('.gridbox')?.scrollLeft||0,y=$('.gridbox')?.scrollTop||0
  $('#editor').innerHTML=topbar()+`<main class="wrap">${notice()}${info()}<div class="layout"><section class="work"><section class="paper items">${toolbar()}${gridMode()?table():cards()}
- <div class="between helper">${gridMode()?`<span>${icon('GripVertical',15)}גררו שורה לשינוי הסדר</span><span>בחירת מוצר ב־<kbd>Enter</kbd> ומעבר בין תאים ב־<kbd>Tab</kbd></span>`:`<span>לחיצה על שם הפריט פותחת את פרטי השורה</span>`}</div></section>
+ <div class="between helper">${gridMode()?`<span>${icon('GripVertical',15)}גררו שורה לשינוי הסדר</span><span>מעבר בין תאים בחיצים או ב־<kbd>Tab</kbd>, חיפוש מוצר ב־<kbd>Enter</kbd></span>`:`<span>${icon('GripVertical',15)}גררו שורה לשינוי הסדר. לחיצה על שם הפריט פותחת את הפרטים</span>`}</div></section>
  <div class="paper notes">${btn('terms','תנאים ונוסחים קבועים'+icon('ChevronLeft'),'FileText','text')}
  ${btn('client:note',`<span><b>הערות להצעה</b><span class="sub">${esc(S.client.note||'הוספת הערה')} </span></span>${icon('ChevronLeft')}`,'NotebookPen','noteedit')}</div></section>
  <aside id="aside">${summary()}</aside></div><div class="bottom"></div></main><div id="mobile"></div>`
@@ -19568,41 +19697,73 @@ function calcText(r){
  if(round(u*r.qty)===extended)return ltr(r.qty+' × '+fmt(u))
  return cash(u)+' ליח׳'
 }
+/* השורה עצמה זזה עם הסמן, השאר מפנות לה מקום, ומסגרת מקווקוות מראה איפה תנחת. המספרים מתעדכנים תוך כדי. Esc מבטל. */
 on('pointerdown',e=>{
  const h=e.target.closest('[data-grip]')
  if(!h||h.disabled||e.button!==0)return
- drag={h,id:h.dataset.grip,y:e.clientY,from:position(h.dataset.grip),to:-1}
+ drag={h,id:h.dataset.grip,y:e.clientY,now:e.clientY,to:-1}
  h.setPointerCapture(e.pointerId)
 })
-on('pointermove',e=>{
- if(!drag||Math.abs(e.clientY-drag.y)<5&&!drag.live)return
- if(!drag.live){
-  drag.live=true;drag.h.closest('[data-line]').classList.add('dragging')
-  document.body.classList.add('draggingNow')
- }
- const box=$('.gridbox')
- if(box&&box.scrollHeight>box.clientHeight){
-  const bounds=box.getBoundingClientRect()
-  if(e.clientY>Math.min(innerHeight-45,bounds.bottom-30))box.scrollTop+=18
-  if(e.clientY<Math.max(80,bounds.top+48))box.scrollTop-=18
- }
- if(e.clientY>innerHeight-58)scrollBy(0,16)
- if(e.clientY<90)scrollBy(0,-16)
- const els=$$('[data-line]'),y=e.clientY
- let el=els.find(el=>el.getBoundingClientRect().bottom>y)||els.at(-1)
- const rect=el.getBoundingClientRect(),below=y>rect.top+rect.height/2
- $$('.dropbefore,.dropafter').forEach(n=>n.classList.remove('dropbefore','dropafter'))
- const idx=position(el.dataset.line)
- drag.to=idx>drag.from?idx-1+(below?1:0):idx===drag.from?idx:idx+(below?1:0)
- if(drag.to!==drag.from)el.classList.add(below?'dropafter':'dropbefore')
-})
-function stopDrag(e){
- if(!drag)return
- const d=drag;drag=null;document.body.classList.remove('draggingNow')
- $$('.dropbefore,.dropafter,.dragging').forEach(n=>n.classList.remove('dropbefore','dropafter','dragging'))
- if(d.live){dropIgnore=Date.now()+180;if(e.type==='pointerup')moveRow(d.id,d.to)}
+const scrolled=d=>scrollY+(d.box&&d.box.scrollHeight>d.box.clientHeight?d.box.scrollTop:0)
+function liftRow(d){
+ const el=d.h.closest('[data-line]')
+ d.box=$('.gridbox');d.home=gridMode()?d.box:el.parentElement;d.els=$$('[data-line]',d.home)
+ d.last=d.els.reduce((n,x,i)=>row(x.dataset.line)?.kind?i:n,0)
+ d.from=d.els.indexOf(el);d.to=d.from;d.scroll=scrolled(d)
+ const hb=d.home.getBoundingClientRect()
+ d.pos=d.els.map(x=>{const r=x.getBoundingClientRect();return {top:r.top-hb.top+(d.home===d.box?d.box.scrollTop:0),h:r.height,mid:r.top+r.height/2}})
+ d.live=true;d.el=el;el.classList.add('dragging');document.body.classList.add('draggingNow')
+ d.slot=document.createElement('div');d.slot.className='dropslot';d.home.append(d.slot)
+ d.timer=setInterval(()=>edgeScroll(d),16)
 }
-on('pointerup',stopDrag);on('pointercancel',stopDrag)
+function edgeScroll(d){
+ const inner=d.box&&d.box.scrollHeight>d.box.clientHeight,b=inner?d.box.getBoundingClientRect():null,y=d.now
+ let moved=false
+ if(inner){
+  const t=d.box.scrollTop
+  if(y>Math.min(innerHeight-45,b.bottom-34))d.box.scrollTop+=9
+  else if(y<Math.max(70,b.top+52))d.box.scrollTop-=9
+  moved=t!==d.box.scrollTop
+ }
+ if(!moved){
+  const t=scrollY
+  if(y>innerHeight-64)scrollBy(0,9);else if(y<74)scrollBy(0,-9)
+  moved=t!==scrollY
+ }
+ if(moved)followDrag(d)
+}
+function followDrag(d){
+ const dy=d.now-d.y+scrolled(d)-d.scroll,me=d.pos[d.from],mid=me.mid+dy
+ let to=d.from
+ while(to<d.last&&mid>d.pos[to+1].mid-d.pos[to+1].h/2+Math.min(me.h,d.pos[to+1].h)/2)to++
+ while(to>0&&mid<d.pos[to-1].mid+d.pos[to-1].h/2-Math.min(me.h,d.pos[to-1].h)/2)to--
+ d.el.style.transform='translateY('+dy+'px)'
+ const fresh=to!==d.to||!d.painted;d.to=to;if(!fresh)return
+ d.painted=true
+ d.els.forEach((x,i)=>{
+  const s=i===d.from?0:i>d.from&&i<=to?-me.h:i<d.from&&i>=to?me.h:0
+  if(i!==d.from)x.style.transform=s?'translateY('+s+'px)':''
+  const n=$('.idx span',x);if(n)n.textContent=position(d.els[i===d.from?to:i+(s<0?-1:s>0?1:0)].dataset.line)+1
+ })
+ const t=d.pos[to]
+ Object.assign(d.slot.style,{top:(to<=d.from?t.top:t.top+t.h-me.h)+'px',height:me.h+'px'})
+}
+on('pointermove',e=>{
+ const d=drag;if(!d)return
+ d.now=e.clientY
+ if(!d.live){if(Math.abs(e.clientY-d.y)<5)return;liftRow(d)}
+ followDrag(d)
+})
+function stopDrag(ok){
+ const d=drag;if(!d)return
+ drag=null;if(!d.live)return
+ clearInterval(d.timer);d.slot.remove();document.body.classList.remove('draggingNow');dropIgnore=Date.now()+180
+ d.els.forEach((x,i)=>{x.style.transform='';const n=$('.idx span',x);if(n)n.textContent=position(x.dataset.line)+1})
+ d.el.classList.remove('dragging')
+ if(ok&&d.to!==d.from){const id=d.id;moveRow(id,position(d.els[d.to].dataset.line));setTimeout(()=>$('[data-line="'+id+'"]')?.classList.remove('moved'),1600)}
+}
+on('pointerup',()=>stopDrag(true));on('pointercancel',()=>stopDrag(false))
+on('keydown',e=>{if(drag?.live&&e.key==='Escape'){e.preventDefault();e.stopPropagation();stopDrag(false)}},true)
 const menuButton=(a,t,i,disabled=false,cls='')=>btn(a,t,i,'menuitem '+cls,disabled?'disabled':'')
 function rowMenu(el,r,ordering=false){
  const i=position(r.id),id=r.id
@@ -19645,8 +19806,47 @@ on('input',e=>{
  if(r)r[k]=k==='price'&&gross?round(n/factor()):n;else S.disc=n
  save();updateNumbers()
 })
+/* חיצים בין תאים, כמו באקסל: למעלה ולמטה באותה עמודה, ימינה ושמאלה בין התאים שבשורה. באמצע הקלדה ימינה ושמאלה מזיזים קודם את הסמן. */
+const COLS=['sku','name','qty','price']
+let wantCol=''
+const cellOf=(id,k)=>$('#'+k+id)||(k==='name'?$('#free'+id):null)
+const colOf=el=>el.dataset.free?'name':el.dataset.find||el.dataset.edit
+function atEdge(el,key){
+ const n=el.value.length,a=el.selectionStart,b=el.selectionEnd
+ if(!n||a===0&&b===n)return true
+ if(a!==b)return false
+ const start=getComputedStyle(el).direction==='rtl'?'ArrowRight':'ArrowLeft'
+ return key===start?a===0:a===n
+}
+function arrowMove(el,key){
+ const line=el.closest('[data-line]'),k=colOf(el)
+ if(!line||!k)return false
+ if(key==='ArrowLeft'||key==='ArrowRight'){
+  if(!atEdge(el,key))return false
+  const have=COLS.filter(x=>cellOf(line.dataset.line,x)),to=have[have.indexOf(k)+(key==='ArrowLeft'?1:-1)]
+  if(!to)return true
+  wantCol=to;goCell(cellOf(line.dataset.line,to));return true
+ }
+ const all=$$('#editor [data-line]'),next=all[all.indexOf(line)+(key==='ArrowUp'?-1:1)]
+ if(!next)return true
+ const want=wantCol&&COLS.indexOf(wantCol)>COLS.indexOf(k)?wantCol:k
+ for(let i=COLS.indexOf(want);i>=0;i--){const to=cellOf(next.dataset.line,COLS[i]);if(to){wantCol=want;goCell(to);return true}}
+ return true
+}
+function goCell(el){
+ const keep=wantCol;dismiss();el.focus({preventScroll:true});el.select();wantCol=keep
+ const b=el.getBoundingClientRect(),g=$('.gridbox')?.getBoundingClientRect(),top=Math.max(70,(g?.top||0)+44),low=Math.min(innerHeight-90,g&&g.height<innerHeight?g.bottom-8:innerHeight)
+ if(b.top<top||b.bottom>low)el.closest('[data-line]').scrollIntoView({block:'center',inline:'nearest'})
+}
+on('pointerdown',()=>{wantCol=''},true)
 on('keydown',e=>{
  const el=e.target,k=e.key
+ if(k==='Tab'||k==='Enter')wantCol=''
+ if(/^Arrow/.test(k)&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.isComposing&&el.matches('#editor [data-line] :is([data-find],[data-edit],[data-free])')){
+  const side=k==='ArrowLeft'||k==='ArrowRight'
+  if((pop.hidden||side&&el===anchor)&&arrowMove(el,k)){e.preventDefault();return}
+  if(pop.hidden)return
+ }
  if(!pop.hidden){
   if(k==='Escape'){e.preventDefault();const a=anchor;dismiss();if(a?.matches('[data-find]'))resetFinder(a);a?.focus();return}
   if(inlinePicker){
@@ -19680,7 +19880,7 @@ on('keydown',e=>{
    return
   }
  }
- if(el.matches('[data-find]')&&(k==='ArrowDown'||k==='Enter')){e.preventDefault();search(el,'');return}
+ if(el.matches('[data-find]')&&(k==='Enter'||k==='ArrowDown'&&!el.closest('[data-line]'))){e.preventDefault();search(el,'');return}
  if(k==='Tab'&&!e.shiftKey&&el.matches('[data-edit]')&&gridMode()){
   const r=row(el.dataset.id),key=el.dataset.edit
   const next=key==='qty'&&openP(r)?'price':'sku'
@@ -19702,6 +19902,7 @@ on('keydown',e=>{
 })
 on('click',e=>{
  if(Date.now()<dropIgnore)return
+ if(Q&&lockedRev()&&!e.target.closest('button,a')&&e.target.closest('.items tr,.items .picline,.customer,.discount,.noteedit'))return askReopen()
  const find=e.target.closest('[data-find]')
  if(find){find.select();if(anchor!==find)search(find,'');return}
  const el=e.target.closest('[data-go]');if(!el||el.disabled)return
@@ -19721,7 +19922,7 @@ on('click',e=>{
  case 'duplicate':checkpoint();S.rows.splice(position(id)+1,0,{...r,id:++uid});commit('השורה שוכפלה',true);break
  case 'delete':checkpoint();S.rows.splice(position(id),1);commit('השורה הוסרה',true);break
  case 'undo':if(undoState){S=undoState;undoState=null;commit('הפעולה בוטלה')}break
- case 'more':floating(el,(undoState&&!locked()?menuButton('undo','ביטול הפעולה האחרונה','Undo2')+'<hr>':'')+menuButton('versions','מהדורות','FileText')+menuButton('preview','תצוגה מקדימה והדפסה','Eye')+(H.canSettings?menuButton('settings','הגדרות הצעות מחיר','Settings'):'')+(H.canEdit&&['טיוטא','נשלחה'].includes(Q.status)?'<hr>'+menuButton('cancelQuote','ביטול ההצעה','Trash2',false,'danger'):''));break
+ case 'more':floating(el,(undoState&&!locked()?menuButton('undo','ביטול הפעולה האחרונה','Undo2')+'<hr>':'')+menuButton('versions','מהדורות','FileText')+menuButton('preview','תצוגה מקדימה והדפסה','Eye')+(H.canEdit&&['טיוטא','נשלחה'].includes(Q.status)?'<hr>'+menuButton('cancelQuote','ביטול ההצעה','Trash2',false,'danger'):''));break
  case 'summary':$('#aside').scrollIntoView({block:'start',behavior:'instant'});$('#percent').focus({preventScroll:true});break
  default:route(act,id,arg,el,q)
  }
@@ -19767,21 +19968,38 @@ async function act(name,args,text,msg){
  load(d);lines().forEach(r=>{if(pics.get(r.img_path))r.pic=pics.get(r.img_path)})
  closeModal();render();H.changed(Q);if(msg)say(msg);details()
 }
-function customerForm(focus){
- const c=S.client,len=(k,n)=>`maxlength="${n}"`,f=(key,t,type='text',a='')=>inp(key,t,c[key],type,a)
- dialog('פרטי הלקוח וההצעה',`<small>השינויים נשמרים בהצעה הזאת בלבד, ולא בכרטיס הלקוח.</small><div class="fields">
- ${f('contact','איש קשר','text',len('',200))}${f('phone','טלפון','tel','dir="ltr" maxlength="40"')}${f('mail','דוא״ל','email','dir="ltr" maxlength="200"')}
+async function customerForm(focus){
+ const [people,sites]=locked()?[[],[]]:await Promise.all([H.contacts(),H.sites()])
+ const c=S.client,same=(a,b)=>String(a||'').trim()===String(b||'').trim(),one=people.length===1&&!c.contact?people[0]:null
+ const who=one||people.find(p=>same(p.name,c.contact)),where=sites.find(s=>same(s.addr,c.ship)&&same(s.city,c.town)&&(!c.site||same(s.name,c.site)))
+ const opt=(list,sel,f,none)=>`<option value="">${none}</option>`+list.map((x,i)=>`<option value="${i}" ${x===sel?'selected':''}>${esc(f(x))}</option>`).join('')
+ if(one)Object.assign(c,{contact:one.name,phone:one.phone||c.phone,mail:one.mail||c.mail})
+ const len=(k,n)=>`maxlength="${n}"`,f=(key,t,type='text',a='')=>inp(key,t,c[key],type,a)
+ dialog('פרטי הלקוח וההצעה',`<p class="sub formLead">השינויים נשמרים בהצעה הזאת בלבד, ולא בכרטיס הלקוח. אתר חדש נשמר גם אצל הלקוח.</p><div class="fields">
+ ${people.length?`<label class="fld wide"><span>בחירת איש קשר של הלקוח</span><select id="f_who">${opt(people,who,p=>[p.name,p.role,p.phone].filter(Boolean).join(' · '),'איש קשר אחר, הקלדה ידנית')}</select></label>`:''}
+ ${f('contact','שם איש הקשר','text',len('',200))}${f('phone','טלפון','tel','dir="ltr" maxlength="40"')}${f('mail','דוא״ל','email','dir="ltr" maxlength="200"')}
  ${title('כתובת חיוב')}${f('bill','שם לחשבונית','text',len('',200))}${f('tax','מספר חברה או תעודת זהות','text','dir="ltr" maxlength="40"')}${f('street','רחוב ומספר','text',len('',300))}${f('city','עיר','text',len('',120))}
- ${title('כתובת משלוח')}<div class="wide">${check('same','זהה לכתובת החיוב')}</div><div id="shipfields" class="fields wide">${f('site','שם האתר','text',len('',200))}${f('entry','הנחיות הגעה','text',len('',300))}${f('ship','רחוב ומספר','text',len('',300))}${f('town','עיר','text',len('',120))}</div>
+ ${title('כתובת משלוח')}<div class="wide">${check('same','זהה לכתובת החיוב')}</div><div id="shipfields" class="fields wide">
+ <div class="wide siteRow">${sites.length?`<label class="fld"><span>בחירת אתר של הלקוח</span><select id="f_where">${opt(sites,where,s=>[s.name,s.addr,s.city].filter(Boolean).join(' · '),'כתובת אחרת, להצעה הזאת בלבד')}</select></label>`:'<small>ללקוח אין עדיין אתרים במערכת.</small>'}${btn('newSite','הוספת אתר','Plus')}</div><div class="wide ok" id="newSiteNote" hidden>האתר החדש יישמר אצל הלקוח במערכת, ויופיע גם בהצעות הבאות.</div>${f('site','שם האתר','text',len('',200))}${f('entry','הנחיות הגעה','text',len('',300))}${f('ship','רחוב ומספר','text',len('',300))}${f('town','עיר','text',len('',120))}</div>
  ${title('הצעת המחיר')}${f('supply','זמן אספקה משוער','text','required maxlength="120"')}${f('until','בתוקף עד','date',`required min="${H.today()}" max="${H.today(366)}"`)}${f('project','שם הפרויקט','text',len('',200))}${f('details','פרטים, עובר לשדה "פרטים" בהזמנה בפריוריטי','text',`maxlength="${pref.detailsMax}" placeholder="למשל: הזמנת רכש 12345"`)}
  <div class="wide">${desc('תנאי תשלום, נקבעים בכרטיס העסקה',esc(c.payment||'טרם נקבעו'))}</div>${area('note','הערות להזמנה',c.note,2,'maxlength="2000"')}<div class="wide">${check('visible','להציג את ההערות גם במסמך ללקוח',c.visible)}</div>
- </div>`,foot('שמירת פרטים'),690,d=>{
+ </div>`,foot('שמירת פרטים'),690,async d=>{
+  if(!$('#newSiteNote').hidden&&!d.same){
+   if(!d.site.trim()||!d.ship.trim()||!d.town.trim())throw new Error('לאתר חדש צריך שם, רחוב ומספר ועיר')
+   setBusy(true,'שומר…');const r=await H.addSite({name:d.site,addr:d.ship,city:d.town,entry:d.entry});setBusy(false)
+   if(r.error)throw new Error('האתר לא נשמר: '+r.error)
+  }
   if(d.same)Object.assign(d,{ship:d.street,town:d.city,entry:'',site:''})
   d.visible=!!d.visible;delete d.same
   checkpoint();Object.assign(S.client,d);closeModal();commit('הפרטים עודכנו',true)
  },esc(c.name)+' · '+ltr(Q.quote_number))
  $('[name=same]').onchange=e=>$('#shipfields').hidden=e.target.checked
- if(focus){const el=$('#f_'+focus);if(el){el.focus();el.scrollIntoView({block:'center'})}}
+ const put=o=>{for(const k in o)$('#f_'+k).value=o[k]||''}
+ const w=$('#f_who'),a=$('#f_where')
+ if(w)w.onchange=()=>{const p=people[w.value];if(p)put({contact:p.name,phone:p.phone,mail:p.mail});else{put({contact:'',phone:'',mail:''});$('#f_contact').focus()}}
+ if(a)a.onchange=()=>{$('#newSiteNote').hidden=true;const s=sites[a.value];if(s)put({site:s.name,ship:s.addr,town:s.city,entry:s.entry})}
+ if(one)commit()
+ if(focus){const el=$(focus==='contact'&&w?'#f_who':focus==='ship'&&a?'#f_where':'#f_'+focus);if(el){el.focus();el.scrollIntoView({block:'center'})}}
 }
 function rowDetails(r,dest='',text=''){
  const add=!r
@@ -19826,29 +20044,61 @@ function zoom(r){
  dialog(esc(r.des),`<img class="zoom" src="${esc(img(r))}" alt="${esc(r.des)}">`,btn('close','סגירה')+($('#viewer').hidden?btn('details:'+r.id,'פרטי השורה','Pencil','text'):''),530,null,code(r.sku))
 }
 const SERVICES=['SH-2','IN-2','012']
-async function shipping(){
- await need(SERVICES)
- const list=SERVICES.map(pick).filter(Boolean),c=S.client
- if(!list.length)return say('שורות המשלוח וההתקנה לא נטענו. אפשר לנסות שוב')
- dialog('משלוח והתקנה',`<div class="stack"><div class="panel">${desc('כתובת משלוח',esc([c.site,c.ship,c.town,c.entry].filter(Boolean).join(', ')||'להשלמה'))}</div>
- ${list.map(a=>{const current=lines().find(r=>r.sku===a.sku);return `<div class="between">${check(a.sku,esc(a.des),!!current)}<div style="width:108px">${inp('cost'+a.sku,'מחיר לפני מע״מ',current?.price??a.price,'number','min="0" step="0.01" required')}</div></div>`}).join('')}
- <small>השינוי כאן מעדכן את שורות השירות בלבד.</small></div>`,foot('עדכון ההצעה'),520,d=>{
+/* לחיצה אחת: השורות החסרות נכנסות בתחתית ההצעה, בלי חלון ובלי כפילות. המחירים נערכים בשורות. */
+async function addServices(list=SERVICES,quiet=false){
+ await need(list)
+ const add=list.filter(s=>pick(s)&&!lines().some(r=>r.sku===s))
+ if(!list.some(pick)){say('שורות המשלוח וההתקנה לא נטענו. אפשר לנסות שוב');return false}
+ if(!add.length){if(!quiet)say('שורות המשלוח וההתקנה כבר בהצעה');return true}
+ if(!quiet)checkpoint()
+ const at=S.rows.reduce((n,r,i)=>r.kind?i+1:n,0),fresh=add.map(s=>make(s))
+ S.rows.splice(at,0,...fresh)
+ if(quiet)return true
+ commit('נוספו '+(fresh.length===1?'שורת שירות':fresh.length+' שורות')+' בתחתית ההצעה',true);flash(fresh.map(r=>r.id))
+}
+function flash(ids){
+ ids.forEach((id,i)=>{const el=$('[data-line="'+id+'"]');if(!el)return;el.classList.add('moved');if(!i)el.scrollIntoView({block:'center'})})
+ setTimeout(()=>$$('.moved').forEach(x=>x.classList.remove('moved')),1600)
+}
+/* החישוב של המערכת (crm.quote_ship_calc): משטחים × מחיר האזור + התקנה לפי כרטיסי הפריט. מציע מחירים; נכנסים רק באישור. */
+const shipName=()=>'iron_quote_ship_v1:'+Q.id
+const goods=()=>lines().filter(r=>r.kind==='part').map(r=>({sku:r.sku,qty:String(r.qty)}))
+const shipKey=()=>JSON.stringify([goods().map(x=>x.sku+'|'+x.qty).sort(),S.client.town||''])
+function shipStale(){
+ if(locked()||!lines().some(r=>(r.sku==='SH-2'||r.sku==='IN-2')&&r.price>0))return false
+ try{const k=localStorage.getItem(shipName());return !!k&&k!==shipKey()}catch{return false}
+}
+async function shipCalc(){
+ if(!goods().length)return say('אין בהצעה מוצרים לחישוב')
+ dialog('חישוב משלוח והתקנה','<p role="status">מחשב…</p>',closeButton(),560)
+ const {data:d,error}=await H.rpc('quote_ship_calc',{p_quote:Q.id,p_lines:goods(),p_city:S.client.town||S.client.city||null})
+ if(!modal.open||!$('#mt')||$('#mt').textContent!=='חישוב משלוח והתקנה')return
+ if(error||!d)return dialog('חישוב משלוח והתקנה',`<div class="formError danger" role="alert">${esc(error?.message||'החישוב נכשל')}</div>`,btn('close','סגירה'),560)
+ const ship=Number(d.ship),inst=Number(d.install),now=s=>lines().find(r=>r.sku===s)?.price
+ const was=(s,v)=>{const p=now(s);return p==null||p===v?'':`<small> · בהצעה ${cash(p)}</small>`}
+ const how=d.mode==='pallets'?`${d.pallets} ${Number(d.pallets)===1?'משטח':'משטחים'}${d.zone_price!=null?' × '+cash(Number(d.zone_price)):''}${d.zone?' · אזור '+esc(d.zone):''}`:'לפי מחיר משלוח ליחידה'
+ dialog('חישוב משלוח והתקנה',`<div class="stack"><div class="panel">
+ ${sumRow('כתובת המשלוח',esc([S.client.ship,d.city].filter(Boolean).join(', ')||'להשלמה'))}
+ ${sumRow(`משלוח <small>${how}</small>`,(d.ok||ship?cash(ship):'לא חושב')+was('SH-2',ship))}
+ ${sumRow('התקנה',cash(inst)+was('IN-2',inst))}
+ ${sumRow('סה״כ לפני מע״מ',cash(round(ship+inst)),'subtotal')}</div>
+ ${(d.errors||[]).map(x=>`<div class="danger">${esc(x)}</div>`).join('')}
+ ${(d.warnings||[]).length?`<div class="warn"><b>חסרים נתונים, והסכום לא כולל אותם:</b>${d.warnings.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:''}
+ ${d.lines?`<details><summary>פירוט לפי מוצר</summary>${d.lines.map(l=>`<div class="between shipLine"><span>${code(l.sku)} <small>× ${Number(l.qty)}</small></span><span><small>משטחים</small> ${l.pallet==null?'-':ltr(round(Number(l.pallet)*Number(l.qty)))} <small>התקנה</small> ${l.install_unit==null?'-':cash(round(Number(l.install_unit)*Number(l.qty)))}</span></div>`).join('')}</details>`:''}
+ <small>מחיר הסבלות לא מחושב, וממלאים אותו בשורה.</small></div>`,d.ok?submitBtn('עדכון המחירים בהצעה')+closeButton():btn('client:town','תיקון כתובת המשלוח','MapPin','btn')+closeButton(),560,async()=>{
   checkpoint()
-  for(const a of list){
-   const existing=lines().find(r=>r.sku===a.sku)
-   if(!d[a.sku]){S.rows=S.rows.filter(r=>r.sku!==a.sku);continue}
-   const price=+d['cost'+a.sku]
-   if(existing)existing.price=price
-   else{const i=S.rows.findIndex(r=>!r.kind);S.rows.splice(i<0?S.rows.length:i,0,{...make(a.sku),price})}
-  }
-  closeModal();commit('שורות השירות עודכנו',true)
- })
+  const want=[['SH-2',ship],['IN-2',inst]].filter(([s,v])=>v>0||now(s)!=null)
+  if(!await addServices(want.map(x=>x[0]),true)&&want.length)throw new Error('שורות המשלוח וההתקנה לא נטענו. אפשר לנסות שוב')
+  const ids=want.map(([s,v])=>{const r=lines().find(x=>x.sku===s);r.price=v;r.qty=1;return r.id})
+  try{localStorage.setItem(shipName(),shipKey())}catch{}
+  closeModal();commit('מחירי המשלוח וההתקנה עודכנו',true);flash(ids)
+ },(d.city?esc(d.city):''))
 }
 function confirmDialog(t,p,go,label){dialog(t,`<p>${p}</p>`,foot(label),440,()=>go())}
 function versions(){
  const t=totals(),list=Q.versions||[]
- dialog('מהדורות ההצעה',`<div class="stack">${Q.status==='טיוטא'?sumRow('מהדורה '+Number(Q.version)+' · טיוטה',cash(t.total,0),'subtotal'):''}
- ${list.map(v=>`<div class="between"><span><b>מהדורה ${Number(v.version)}</b> <small>${ltr(H.when(v.at))}${v.by?' · '+esc(v.by):''}</small></span><span class="flex">${cash(Number(v.total),0)}${btn('version:'+Number(v.version),'צפייה','Eye')}</span></div>`).join('')||'<small>עדיין לא ננעלה מהדורה.</small>'}</div>`,btn('close','סגירה'),520,null,ltr(Q.quote_number))
+ dialog('מהדורות ההצעה',`<div class="stack">${Q.status==='טיוטא'?`<div class="between"><span><b>מהדורה ${Number(Q.version)}</b> <small>טיוטה, המהדורה הנוכחית</small></span><span>${cash(t.total,0)}</span></div>`:''}
+ ${list.map(v=>`<div class="between"><span><b>מהדורה ${Number(v.version)}</b> <small>${v.sent_at?'נשלחה':'ננעלה'} ${ltr(H.when(v.sent_at||v.at))}${v.by?' · '+esc(v.by):''}</small></span><span class="flex">${cash(Number(v.total),0)}${btn('version:'+Number(v.version),'צפייה','Eye')}</span></div>`).join('')||'<small>עדיין לא ננעלה מהדורה.</small>'}</div>`,btn('close','סגירה'),520,null,ltr(Q.quote_number))
 }
 function cancelQuote(){
  dialog('ביטול ההצעה',`<div class="stack"><p>ההצעה תיסגר לעריכה. אפשר יהיה לפתוח בעסקה הצעה חדשה עם מספר חדש.</p>${area('reason','סיבת הביטול','',2,'required maxlength="300"')}</div>`,submitBtn('ביטול ההצעה')+btn('close','חזרה','','ghost'),460,d=>act('quote_cancel',{p_reason:d.reason},'מבטל…','ההצעה בוטלה'))
@@ -19872,49 +20122,15 @@ function sendForm(){
  dialog('שליחה ללקוח',`<div class="stack"><div class="fields panel">${desc('לקוח',esc(S.client.name))}${desc('סה״כ כולל מע״מ',cash(totals().total,0))}</div>
  <p><b>השליחה והחתימה עדיין לא פעילות.</b> בינתיים אפשר לנעול את המהדורה ולבדוק את המסמך. שום הודעה לא תישלח ללקוח.</p></div>`,submitBtn('נעילת מהדורה '+Number(Q.version))+closeButton(),510,async()=>{const v=Number(Q.version);try{await act('quote_finalize',{},'נועל…','מהדורה '+v+' ננעלה')}catch(x){if(x.detail!=='need:reprice')throw x;dialog('המחירון השתנה',`<p>${esc(x.message.replace(/\. יש לשמור מחדש$/,''))}.</p><p>אחרי העדכון אפשר לבדוק את הסכום החדש ולנעול.</p>`,submitBtn('עדכון מחירים')+closeButton(),480,()=>reprice())}},ltr(Q.quote_number)+' · מהדורה '+Number(Q.version))
 }
-const MSG=[['wa_quote_text','וואטסאפ לעיון, פעיל כבר היום'],['crm_quote_msg_sign_wa','וואטסאפ לחתימה'],['crm_quote_msg_view_mail','מייל לעיון'],['crm_quote_msg_sign_mail','מייל לחתימה'],['quote_agree','אישור ההצעה בדף החתימה, פעיל כבר היום'],['quote_warning','הערה לפני החתימה, פעיל כבר היום'],['protocol_authorized','מורשה חתימה, פעיל כבר היום גם בפרוטוקולים'],['quote_payterms_agree','אישור תנאי התשלום, פעיל כבר היום']]
 function readSettings(){
  const s=H.settings(),n=(k,d)=>{const v=String(s[k]??'').trim();return v!==''&&isFinite(v)?Number(v):d}
  let sections=null;try{const x=JSON.parse(s.crm_quote_sections);if(Array.isArray(x)&&x.length)sections=x}catch{}
  pref={raw:s,rate:Math.round(n('crm_quote_vat',.18)*10000)/100,limit:n('crm_quote_hdr_disc_max',8),days:n('crm_quote_valid_days',14),supply:String(s.crm_quote_supply||''),start:String(s.crm_quote_start||''),detailsMax:n('crm_quote_details_max',24),sections,bank:String(s.sign_bank_details||'')}
 }
-async function settingsForm(which){
- const next=await H.rpc('quote_next_number',{}),cur=String(next.data||''),prefix=cur.slice(0,4),least=Number(cur.slice(4))||500001
- const sec=(pref.sections||[]).map((x,i)=>`<details ${i===1&&which==='terms'?'open':''}><summary>${esc(x.t)}</summary>${inp('h'+i,'כותרת',x.t,'text','required')}${x.k==='bank'?'<small>פרטי הבנק נערכים בהגדרות ← טקסטים ומסמכים ← פרטי חשבון הבנק, במקום אחד לכל המסמכים.</small>':area('s'+i,'תוכן',x.text,Math.min(10,String(x.text).split('\n').length+2))}</details>`).join('')||'<div class="danger">נוסחי המסמך חסרים או פגומים בהגדרות.</div>'
- dialog('הגדרות הצעות מחיר',`<div class="stack"><small>השינויים חלים על כל ההצעות במערכת.</small>
- <details ${which!=='terms'?'open':''}><summary>ברירות מחדל</summary><div class="fields">${inp('supply','אספקה להצעה חדשה',pref.supply,'text','required maxlength="120"')}${inp('days','תוקף בימים',pref.days,'number','required min="1" max="365"')}${inp('rate','מע״מ באחוזים, להצעות חדשות',pref.rate,'number','min="0" max="100" step="0.01" required')}${inp('limit','תקרת הנחה כללית ללא אישור',pref.limit,'number','min="0" max="100" step="0.01" required')}
- <label class="fld wide numStart"><span>מספור: ההצעה הבאה תתחיל מ</span><span class="startBox" dir="ltr"><b>${esc(prefix)}</b><input id="f_next" name="next" inputmode="numeric" autocomplete="off" maxlength="6" value="${least}" required></span></label>
- <small class="wide" id="nextHint"></small></div></details>
- <details ${which==='terms'?'open':''}><summary>תנאים ונוסחים קבועים</summary>${sec}</details>
- <details><summary>הודעות שליחה וחתימה</summary>${MSG.map(([k,t])=>area(k,t,pref.raw[k]||'')).join('')}</details></div>`,foot('שמירת הגדרות'),680,async d=>{
-  const bad=startError(d.next,least)
-  if(bad){const el=$('#f_next');el.closest('details').open=true;el.focus();return}
-  const want={crm_quote_supply:d.supply.trim(),crm_quote_valid_days:String(+d.days),crm_quote_vat:String(round(+d.rate*100)/10000),crm_quote_hdr_disc_max:String(+d.limit)}
-  if(+d.next!==least)want.crm_quote_start=String(+d.next)
-  if(pref.sections)want.crm_quote_sections=JSON.stringify(pref.sections.map((x,i)=>({...x,t:d['h'+i].trim(),text:x.k==='bank'?x.text:d['s'+i].replace(/\r/g,'')})))
-  for(const [k] of MSG)want[k]=d[k].replace(/\r/g,'')
-  const same=(k,v)=>k==='crm_quote_sections'?JSON.stringify(pref.sections)===v:k==='crm_quote_vat'||k==='crm_quote_hdr_disc_max'||k==='crm_quote_valid_days'?Number(pref.raw[k])===Number(v):String(pref.raw[k]??'').replace(/\r/g,'')===v
-  const change=Object.fromEntries(Object.entries(want).filter(([k,v])=>!same(k,v)))
-  const empty=MSG.find(([k])=>k in change&&!change[k].trim());if(empty)throw new Error('אי אפשר לשמור נוסח ריק: '+empty[1])
-  if(!Object.keys(change).length){closeModal();return say('אין שינוי לשמירה')}
-  setBusy(true,'שומר…')
-  const err=await H.saveSettings(change)
-  setBusy(false);readSettings()
-  if(err)throw new Error(err)
-  closeModal();render();say('ההגדרות נשמרו')
- })
- const el=$('#f_next'),hint=()=>{
-  el.value=el.value.replace(/\D/g,'')
-  const bad=startError(el.value,least),box=$('#nextHint')
-  el.setAttribute('aria-invalid',String(!!bad))
-  box.className='wide'+(bad?' danger':'')
-  box.innerHTML=bad?esc(bad):'ההצעה החדשה הבאה: <b>'+ltr(prefix+el.value)+'</b><br>השנה מתחלפת לבד. הטווח נפרד ממספרי פריוריטי כדי שלא יהיו כפילויות.'
- }
- el.oninput=hint;hint()
-}
-function startError(v,least){
- if(!/^5\d{5}$/.test(v)||+v<500001)return 'המספר צריך להיות בין 500001 ל-599999'
- return +v<least?'כבר נוצרו הצעות עד '+(least-1)+'. אפשר להתחיל מ-'+least+' ומעלה':''
+/* לקריאה בלבד. העריכה: הגדרות ← טקסטים ומסמכים ← הצעות מחיר במערכת (רומן, 02/01/2027) */
+function termsView(){
+ const sec=(pref.sections||[]).filter(x=>x.k!=='company').map((x,i)=>`<details ${i===0?'open':''}><summary>${esc(x.t)}</summary><div class="termText">${esc(String(x.text).replaceAll('{פרטי בנק}',pref.bank).replaceAll('{זמן אספקה}',S.client.supply||''))}</div></details>`).join('')||'<div class="danger">נוסחי המסמך חסרים או פגומים בהגדרות.</div>'
+ dialog('תנאים ונוסחים קבועים',`<div class="stack"><small>מופיעים בכל הצעה.${H.canSettings?' עריכה: הגדרות ← טקסטים ומסמכים ← הצעות מחיר במערכת.':''}</small>${sec}</div>`,btn('close','סגירה'),680)
 }
 async function leave(){
  if(await flush())return H.close()
@@ -19926,21 +20142,23 @@ function route(a,id,arg,el,q){
  case 'leave':leave();break
  case 'retry':flush();break
  case 'reload':boot();break
- case 'client':customerForm(id);break
+ case 'client':customerForm(id).catch(x=>say(x.message));break
+ case 'newSite':{if($('#f_where'))$('#f_where').value='';for(const k of ['site','ship','town','entry'])$('#f_'+k).value='';$('#newSiteNote').hidden=false;$('#f_site').focus();break}
  case 'restoreDraft':restoreDraft();break
  case 'dropDraft':dropDraft();break
  case 'reprice':reprice().catch(x=>say(x.message));break
  case 'versions':versions();break
  case 'version':openVersion(+id);break
  case 'cancelQuote':cancelQuote();break
- case 'reopen':confirmDialog('פתיחה לעריכה','תיפתח מהדורה '+(Number(Q.version)+1)+'. המהדורה הנעולה נשמרת כמו שהיא.',()=>act('quote_reopen',{},'פותח…','נפתחה מהדורה חדשה'),'פתיחת מהדורה חדשה');break
+ case 'reopen':askReopen();break
  case 'recreate':create();break
  case 'decide':decide();break
- case 'settings':case 'terms':if(H.canSettings)settingsForm(a);else viewAction('preview');break
+ case 'terms':termsView();break
  case 'free':case 'custom':rowDetails(null,id,a==='custom'?q:'');break
  case 'item':showItem(row(id));break
  case 'details':rowDetails(row(id));break
- case 'ship':shipping();break
+ case 'ship':addServices();break
+ case 'shipcalc':shipCalc();break
  case 'zoom':zoom(row(id));break
  case 'send':sendForm();break
  case 'return':{const v=$('#f_feedback').value.trim();if(!v)return formError('יש לכתוב הערה לאיש המכירות');act('quote_return_approval',{p_note:v},'מחזיר…','ההצעה הוחזרה לתיקון').catch(x=>formError(x.message));break}
@@ -19996,7 +20214,7 @@ function stockPanel(r,full=false){
 }
 function showItem(r){
  if(!r||r.kind!=='part')return
- if(H.canItem(r.sku))return H.openItem(r.sku)
+ if(H.canItem(r.sku)){known.delete(r.sku);finds.clear();return H.openItem(r.sku)}      // הטקסט הקבוע יכול להשתנות בכרטיס
  const base=pick(r.sku)||r
  const curr=document.createElement('dialog')
  curr.className='itemCard';curr.style.setProperty('--width','720px');curr.setAttribute('aria-labelledby','itemHeading')
@@ -20005,7 +20223,7 @@ function showItem(r){
  const actual={...r,disc}
  const detail=base.rem||r.rem
  curr.innerHTML=`<div class="mh between"><div><h2 id="itemHeading">כרטיס פריט</h2><small>${code(r.sku)} </small></div><button class="ib" type="button" aria-label="סגירת כרטיס פריט" data-dismiss>${icon('X')}</button></div>
- <div class="mb"><div class="itemIntro">${photo(r,105)}<div><h2>${esc(r.des)}</h2><div class="sub">${code(r.sku)} · יחידת מידה · יח׳</div>${detail?'<p>'+esc(detail)+'</p>':''}</div></div>
+ <div class="mb"><div class="itemIntro">${photo(r,105)}<div><h2>${esc(r.des)}</h2><div class="sub">${code(r.sku)} · יחידת מידה · יח׳</div>${detail?'<p>'+rich(detail)+'</p>':''}</div></div>
  ${stockPanel(r,true)}
  <div class="itemPrice"><h3>מחירים והצעה נוכחית</h3><div class="itemFacts">
  ${desc('מחירון לפני מע״מ',cash(base.price))}${desc('מחירון כולל מע״מ',cash(displayGross(base.price)))}${desc('הנחת מחירון',pct(disc))}
@@ -20075,7 +20293,7 @@ function stepInput(el,d){
 }
 on('keydown',e=>{
  const el=e.target
- if(!el.matches('.numBox input')||!['ArrowUp','ArrowDown'].includes(e.key))return
+ if(!el.matches('.numBox input')||el.matches('[data-edit]')||!['ArrowUp','ArrowDown'].includes(e.key))return
  e.preventDefault();e.stopPropagation()
  stepInput(el,e.key==='ArrowUp'?1:-1)
 },true)
@@ -20104,6 +20322,7 @@ function pickUI(inline,dest){
  </div>
  <div id="catalog" role="group" aria-label="תוצאות חיפוש"></div>
  <div class="choiceFoot"><div class="pickTotal" role="status"></div>
+ ${inline?'<button type="button" class="ghost multiOn">'+icon('ListPlus',15)+'בחירה מרובה</button>':''}
  <button type="button" class="text clearPicks">ניקוי</button>
  ${inline&&!row(dest)?.kind?btn('custom:'+dest,'שורה חופשית','Plus','custom text'):''}
  <button type="button" class="btn addPicks">הוספה להצעה</button>
@@ -20112,6 +20331,9 @@ function pickUI(inline,dest){
 function initPicker(root,dest,inline){
  const chosen=new Map()
  const get=s=>$(s,root),box=get('#catalog'),each=get('#eachQty'),apply=get('.applyQty'),all=get('.markAll'),marked=get('.selectedOnly'),clear=get('.clearPicks'),add=get('.addPicks'),custom=get('.custom')
+ let many=!inline      // בחיפוש מתוך שורה לחיצה מוסיפה מיד (רומן, 02/01/2027); "בחירה מרובה" מחליפה לסימון
+ const multi=()=>{many=true;root.classList.remove('single');get('.multiOn')?.remove();draw();place();anchor?.focus({preventScroll:true})}
+ root.classList.toggle('single',!many)
  let query='',onlySelected=false,uniform=1,items=[],found=[],loading=true,pending=Promise.resolve(),problem=''
  const selected=()=>chosenItems(chosen)
  const destHint=position(dest)<0?'לפני שורות השירות':row(dest)?.kind?'אחרי שורה '+(position(dest)+1):'משורה '+(position(dest)+1)
@@ -20119,8 +20341,8 @@ function initPicker(root,dest,inline){
  function totals(){
   const rows=selected(),n=rows.length,qty=rows.reduce((v,r)=>v+chosen.get(r.sku),0)
   const amount=rows.reduce((v,r)=>v+lineSum({...r,qty:chosen.get(r.sku)}),0)
-  add.hidden=inline&&!n;add.disabled=!n
-  add.textContent=n===1?'הוספת פריט':n?'הוספת '+n+' פריטים':'הוספה להצעה'
+  add.hidden=!many;add.disabled=!n
+  add.textContent=n===1?'הוספת פריט':n?'הוספת '+n+' פריטים':'הוספת פריטים'
   if(custom)custom.hidden=!!n
   marked.textContent=onlySelected?'חזרה לתוצאות':'נבחרו '+n
   marked.setAttribute('aria-pressed',String(onlySelected));marked.disabled=!n&&!onlySelected
@@ -20129,7 +20351,7 @@ function initPicker(root,dest,inline){
   clear.hidden=!n
   apply.disabled=!n||!each.validity.valid
   apply.title=n?'החלת הכמות על כל הפריטים שסומנו, גם מחיפושים קודמים':'לפני הסימון אפשר לקבוע כמות התחלתית'
-  get('.pickTotal').innerHTML=n?`<b>${qty===1?'יחידה אחת':qty+' יחידות'} · ${cash(display(amount))}</b><small>${destHint} · ${gross?'כולל':'לפני'} מע״מ</small>`:inline?`<small>סמנו כמה מוצרים או לחצו Enter לבחירה בודדת</small>`:'<small>הבחירה נשמרת בין חיפושים</small>'
+  get('.pickTotal').innerHTML=n?`<b>${qty===1?'יחידה אחת':qty+' יחידות'} · ${cash(display(amount))}</b><small>${destHint} · ${gross?'כולל':'לפני'} מע״מ</small>`:inline?`<small>${many?'סמנו את המוצרים ואת הכמויות':row(dest)?.kind?'לחיצה על מוצר מחליפה את השורה':'לחיצה על מוצר מוסיפה אותו להצעה'}</small>`:'<small>הבחירה נשמרת בין חיפושים</small>'
   if(inline)place()
  }
  function draw(reset=false){
@@ -20138,7 +20360,7 @@ function initPicker(root,dest,inline){
   box.innerHTML=items.map((a,i)=>{
    const sku=a.sku,yes=chosen.has(sku),n=chosen.get(sku)||uniform
    const stock=a.av==null?'':a.av>0?'<span class="ok">במלאי</span>':'<span class="warn">'+(a.eta?'צפי '+esc(dayText(a.eta)):'חסר במלאי')+'</span>'
-   return `<div data-variation="${esc(sku)}" class="pickrow ${yes?'checked':''}"><button id="opt${i}" type="button" class="wPick option" role="checkbox" aria-checked="${yes}" aria-label="${esc(a.des)} · ${esc(sku)}"><span class="tick">${yes?icon('Check',14):''}</span>${photo(a,inline?38:42)}<span class="pickdes"><strong>${esc(a.des)}</strong><span class="sub">${code(sku)} ${stock}</span></span><b>${cash(display(unit(a)))}</b></button>
+   return `<div data-variation="${esc(sku)}" class="pickrow ${yes?'checked':''}"><button id="opt${i}" type="button" class="wPick option" ${many?'role="checkbox" aria-checked="'+yes+'"':''} aria-label="${esc(a.des)} · ${esc(sku)}"><span class="tick">${yes?icon('Check',14):''}</span>${photo(a,inline?38:42)}<span class="pickdes"><strong>${esc(a.des)}</strong><span class="sub">${code(sku)} ${stock}</span></span><b>${cash(display(unit(a)))}</b></button>
    <div class="wQty"><input type="number" inputmode="numeric" min="1" max="9999" value="${n}" aria-label="כמות ${esc(sku)}" required></div></div>`
   }).join('')||`<p class="notice">${onlySelected?'טרם נבחרו מוצרים':loading?'מחפש…':problem?esc(problem):'לא נמצאו מוצרים. נסו חיפוש אחר.'}</p>`
   if(found.more&&!onlySelected)box.insertAdjacentHTML('beforeend','<p class="notice">מוצגים 80 הפריטים הראשונים. כדי למצוא פריט אחר, כדאי לדייק את החיפוש.</p>')
@@ -20199,6 +20421,7 @@ function initPicker(root,dest,inline){
  box.onclick=e=>{
   const b=e.target.closest('.wPick');if(!b||loading&&!onlySelected)return      // תוצאות של החיפוש הקודם
   const c=b.closest('[data-variation]')
+  if(!many)return replaceAt(dest,make(c.dataset.variation))
   set(c,chosen.has(c.dataset.variation)?0:uniform)
  }
  box.oninput=e=>{
@@ -20214,10 +20437,13 @@ function initPicker(root,dest,inline){
   if(chosen.size)insertChosen(dest,chosen)
  }
  add.onclick=submit
+ if(inline)get('.multiOn').onclick=multi
  const api={filter,submit,chosen,family(){
+  if(!many)return false
   const v=query.trim().toLowerCase()
   return v.length>2&&!items.some(x=>x.sku.toLowerCase()===v)&&items.filter(x=>x.sku.toLowerCase().startsWith(v)&&/^[-]?\d/.test(x.sku.slice(v.length))).length>2
  },selectActive(){
+  if(!many)multi()
   const b=$$('.wPick',box)[activeIndex]
   if(b){b.click();highlight(activeIndex)}
  },async single(){
@@ -20225,7 +20451,7 @@ function initPicker(root,dest,inline){
   await mine.catch(()=>{});await null
   if(pending!==mine||inlinePicker!==api)return
   const a=items[activeIndex]
-  if(a)replaceAt(dest,make(a.sku,uniform))
+  if(a)replaceAt(dest,make(a.sku,many?uniform:1))
  },async selectUnique(){
   await pending.catch(()=>{});await null
   if(items.length===1&&!chosen.has(items[0].sku)){chosen.set(items[0].sku,uniform);draw()}
@@ -20272,15 +20498,16 @@ async function openVersion(n){
 // Priority quote template. All measurements use 96 CSS pixels per inch.
 const docDate=d=>ltr((d.includes('-')?dateText(d):d).replace(/\/20(\d\d)$/,'/$1'))
 const nis=(x,m=true)=>ltr((x<0?'-':'')+fmt(x))+(m?' ש"ח':'')
-function docRow(r,i){
- const unitPrice=r.fixedUnit??unit(r),incl=r.fixedIncl??round(unitPrice*factor()),amount=r.fixedLine??lineSum(r)
- const labels=['מק"ט','מחיר ליח\' (כולל מע"מ)','מחיר ליח׳','כמות','סה"כ מחיר לכמות']
- const values=[code(r.sku),nis(incl),nis(unitPrice),ltr(fmt(r.qty))+' '+esc(r.uom||"יח'"),nis(amount)]
- const facts=values.map((v,k)=>`<div><span>${labels[k]}</span><span>${v}</span></div>`).join('')
+function docRow(r,i,f=factor()){
+ const less=Number(r.disc)>0,after=unit(r),full=round(r.price),money=(x)=>nis(x)
+ const list=[['מק"ט',code(r.sku)],['מחיר ליח\' (כולל מע"מ)',money(round((less?full:after)*f))],['מחיר ליח׳',money(less?full:after)],
+  ...(less?[['הנחה',ltr(fmt(r.disc)+'%')],['מחיר ליח\' לאחר הנחה',money(after)]]:[]),
+  ['כמות',ltr(fmt(r.qty))+' '+esc(r.uom||"יח'")],...(less?[['<b>סכום הנחה לכמות</b>','<b>'+money(round(round(r.price*r.qty)-lineSum(r)))+'</b>']]:[]),['סה"כ מחיר לכמות',money(lineSum(r))]]
+ const facts=list.map(([k,v])=>`<div><span>${k}</span><span>${v}</span></div>`).join('')
  const pic=r.noImage?'':img(r)?`<img class="prPic" width="75" height="75" src="${esc(img(r))}" alt="${esc(r.des)}">`:''
  const name=esc(r.des).replace(/(IRON [A-Za-z0-9 /]*[a-zA-Z]|[0-9]+X[0-9]+X[0-9]+)/g,'<bdi dir="ltr">$1</bdi>')
- const notes=(r.rem||'').split('\n').map(t=>esc(t).replace(/^(מאפיינים עיקריים:|מידות:|משקל המכשיר:|[1-9]\.)/,'<b>$1</b>')).join('<br>')
- return `<section class="prItem"><div class="prMain"><div class="productInfo"><div>${i+1}. ${name}</div>${pic}</div><div class="priceFacts">${facts}</div></div><div class="prNote ${r.kind==='service'?'serviceNote':''}">${r.rem&&r.kind==='service'?'* ':''}${notes}</div></section>`
+ const notes=(r.rem||'').split('\n').map(t=>/\*\*|==/.test(r.rem)?rich(t):esc(t).replace(/^(מאפיינים עיקריים:|מידות:|משקל המכשיר:|[1-9]\.)/,'<b>$1</b>')).join('<br>')
+ return `<section class="prItem"><div class="prMain"><div class="productInfo"><div>${i+1}. ${name}</div>${pic}</div><div class="priceFacts">${facts}</div></div><div class="prNote ${r.kind==='service'?'serviceNote':''}">${r.rem&&r.kind==='service'&&!/^[*=]/.test(r.rem)?'* ':''}${notes}</div></section>`
 }
 function docSummary(c,t,no,rev,rate){
  return `<div class="prSummary"><div class="ident">ברקוד הצעת מחיר: ${ltr('*'+no+'*')}<br>בתוקף עד: ${docDate(c.until)}<br>תנאי תשלום: ${esc(c.payment)}<br>
@@ -20297,13 +20524,13 @@ function drawDocument(source=null){
  const tail=(re)=>{const i=co.findIndex((l,n)=>n&&re.test(l));return i<0?'':co.splice(i,1)[0].replace(/^[^:]*:\s*/,'').trim()},site=tail(/^(אתר|website)\s*:/i),mail=tail(/^(דוא|מייל|אימייל|e-?mail)[^:]*:/i)
  let body,idx=0
  const head=`<div class="prHead"><div class="company"><b>${esc(co[0])}</b>${co.slice(1).filter(l=>l.trim()).map(line=>'<div>'+esc(line)+'</div>').join('')}</div>
- <div class="brandPrint"><img class="doclogo" src="${LOGO}" alt="IRON"><img class="submark" src="${SUBMARK}" alt="FITNESS"><div dir="rtl">${site?`Website: <a href="https://${esc(site.replace(/^https?:\/\//i,''))}" target="_blank" rel="noreferrer">${esc(site)}</a>`:''}${site&&mail?'<br>':''}${mail?`E-mail: <a href="mailto:${esc(mail)}">${esc(mail)}</a>`:''}</div></div></div>`
+ <div class="brandPrint"><img class="doclogo" src="${LOGO}" alt="IRON"><img class="submark" src="${SUBMARK}" alt="FITNESS"><div dir="ltr">${site?`Website: <a href="https://${esc(site.replace(/^https?:\/\//i,''))}" target="_blank" rel="noreferrer">${esc(site)}</a>`:''}${site&&mail?'<br>':''}${mail?`E-mail: <a href="mailto:${esc(mail)}">${esc(mail)}</a>`:''}</div></div></div>`
  const info=`<div class="prClient"><div>לכבוד:<br>${[c.bill||c.name,c.street,c.city].filter(Boolean).map(esc).join('<br>')}${c.phone?'<br>טלפון: '+ltr(c.phone):''}</div>
  <div>כתובת למשלוח:<br>${[c.site,[c.ship,c.town].filter(Boolean).join(', '),c.entry].filter(Boolean).map(esc).join('<br>')}</div>
  <div>תאריך ההצעה: ${docDate(issued)}<br>תאריך הדפסה: ${docDate(printed)}</div></div>`
  function next(){
   idx++
-  sheets.insertAdjacentHTML('beforeend',`<div class="sheetframe"><article class="page prPage ${idx===1?'first':''}">${idx===1?'<div class="originNote">'+(source?'':Q.status==='מבוטלת'?'ההצעה בוטלה':'טיוטה, טרם נשלחה')+'</div>':''}${head}${info}
+  sheets.insertAdjacentHTML('beforeend',`<div class="sheetframe"><article class="page prPage ${idx===1?'first':''}">${source?'':'<div class="originNote">'+(Q.status==='מבוטלת'?'ההצעה בוטלה':'הצעת מחיר מספר '+ltr(no)+' - טיוטא')+'</div>'}${head}${info}
    <div class="prTitle">הצעת מחיר מספר ${esc(no)}</div><div class="dbody"></div></article></div>`)
   body=sheets.lastElementChild.querySelector('.dbody')
  }
@@ -20357,7 +20584,7 @@ function drawDocument(source=null){
  }
  next()
  if(c.details||c.project)add(`<div class="pDetails">${esc([c.project,c.details].filter(Boolean).join(' · '))}</div>`)
- items.forEach((r,i)=>add(docRow(r,i),true))
+ items.forEach((r,i)=>add(docRow(r,i,1+rate/100),true))
  add(docSummary(c,t,no,rev,rate))
  for(let i=1;i<=terms.length;i++){
   const sec=terms[i-1],ps=sec.text.replaceAll('{זמן אספקה}',c.supply||'').split('\n').filter(Boolean)
@@ -20581,7 +20808,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'testcust-2027-01-02b';
+const BUILD_ID = 'quoteround-2027-01-02c';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -27108,7 +27335,7 @@ const ST_REG = [
   ['crm_quote_msg_sign_wa','texts','qsys','וואטסאפ לחתימה','{שם} · {קישור} · {נציג}','area'],
   ['crm_quote_msg_view_mail','texts','qsys','מייל לעיון','{שם} · {מעודכנת} · {נציג}','area'],
   ['crm_quote_msg_sign_mail','texts','qsys','מייל לחתימה','{שם} · {נציג}','area'],
-  ['crm_quote_sections','texts','qsys','תנאים ונוסחים במסמך','קל יותר לערוך מתוך ההצעה, בגלגל השיניים. כאן זה JSON.','json'],
+  ['crm_quote_sections','texts','qsys','תנאים ונוסחים במסמך','מופיעים בכל הצעה.','json'],
   ['report150_checks','texts','r150','בדיקות התקינות','בדיקה בכל שורה — כל שורה היא תיבה שהטכנאי מסמן.','area'],
   ['report150_training','texts','r150','נושאי ההדרכה','כותרת בשורה, ושורות "- " מתחתיה.','area'],
   ['report150_maintenance','texts','r150','הוראות תחזוקה','','area'],
@@ -27259,7 +27486,7 @@ const ST_GROUPS = {
   wa:['הודעות וואטסאפ ללקוח','{שם} · {תאריך} · {שעה} · {קישור} מוחלפים אוטומטית.'],
   proto:['פרוטוקול הכנה להתקנה','מוצג ללקוח בדף החתימה.'],
   quote:['אישור הצעת מחיר','מוצג ללקוח בדף החתימה על ההצעה.'],
-  qsys:['הצעות מחיר במערכת','אפשר לערוך גם מתוך ההצעה עצמה, בגלגל השיניים — שם התנאים מוצגים כטקסט רגיל.'],
+  qsys:['הצעות מחיר במערכת','ברירות המחדל, התנאים וההודעות של כל ההצעות. מהדורה שכבר ננעלה לא משתנה.'],
   r150:['דוח אישור תקינות ציוד','נחתם בשטח בידי הלקוח והטכנאי.'],
   svc:['דוח קריאת שירות',''],
   lists:['רשימות',''],
@@ -27499,8 +27726,9 @@ function textsHtml(){
     const [t, s] = ST_GROUPS[g];
     return `<details class="st-grp${g === 'adv' ? ' st-adv' : ''}" data-g="${g}" ${ST_OPEN.has(g) ? 'open' : ''} ontoggle="stGrp('${g}', this.open)">
       <summary><span class="st-gt"><b>${esc(t)}</b>${s ? `<small>${esc(s)}</small>` : ''}</span><span class="st-gn">${ks.length}</span>${ST_CHEV}</summary>
-      ${extra || ''}<div class="st-rows">${ks.map(k => stRowHtml(stDefOf(k), ed)).join('')}</div></details>`;
+      ${extra || ''}<div class="st-rows">${ks.map(k => k === 'crm_quote_sections' && window.qeSecRow ? qeSecRow(ed) : stRowHtml(stDefOf(k), ed)).join('')}</div></details>`;
   };
+  if(window.qeSetFill) setTimeout(qeSetFill, 0);
   const n = keys.filter(k => stDefOf(k).screen === 'texts').length;
   return `<div class="st-top"><h2 class="sec">טקסטים ומסמכים</h2><span class="st-cnt">${n} נוסחים</span><span class="st-sp"></span>
       <input type="search" id="stQ" class="st-q" placeholder="חיפוש בנוסחים…" oninput="stFilter(this.value)" aria-label="חיפוש בנוסחים"></div>
