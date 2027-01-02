@@ -5217,7 +5217,7 @@ body.qe-open{ overflow:hidden; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.153.0</div>
+      <div class="ver">גרסה 7.153.1</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5387,7 +5387,7 @@ body.qe-open{ overflow:hidden; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="quoteorder-2027-01-02g">גרסה 7.153.0</div>
+    <div class="side-foot" title="porterdef-2027-01-02h">גרסה 7.153.1</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -20354,7 +20354,7 @@ async function shipForm(){
  ${(d.errors||[]).map(x=>`<div class="danger">${esc(x)}</div>`).join('')}
  ${(d.warnings||[]).length?`<div class="warn"><b>חסרים נתונים, והסכום לא כולל אותם:</b>${d.warnings.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:''}
  ${d.lines?`<details><summary>פירוט לפי מוצר</summary>${d.lines.map(l=>`<div class="between shipLine"><span>${code(l.sku)} <small>× ${Number(l.qty)}</small></span><span><small>משטחים</small> ${l.pallet==null?'-':ltr(round(Number(l.pallet)*Number(l.qty)))} <small>התקנה</small> ${l.install_unit==null?'-':cash(round(Number(l.install_unit)*Number(l.qty)))}</span></div>`).join('')}</details>`:''}
- ${d.ok&&now('012')==null?check('porter','להוסיף גם שורת סבלות. המחיר נקבע בשורה'):''}</div>`,(d.ok?submitBtn(fresh?'הוספה להצעה':'עדכון המחירים בהצעה')+plain:addr()+plain)+back,560,async f=>{
+ ${d.ok&&now('012')==null?check('porter','להוסיף גם שורת סבלות. המחיר נקבע בשורה',fresh):''}</div>`,(d.ok?submitBtn(fresh?'הוספה להצעה':'עדכון המחירים בהצעה')+plain:addr()+plain)+back,560,async f=>{
   checkpoint()
   const want=[['SH-2',ship],['IN-2',inst]].filter(([s,v])=>v>0||now(s)!=null)
   if(!await addServices([...want.map(x=>x[0]),...(f.porter?['012']:[])],true)&&want.length)throw new Error('שורות המשלוח וההתקנה לא נטענו. אפשר לנסות שוב')
@@ -21199,7 +21199,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'quoteorder-2027-01-02g';
+const BUILD_ID = 'porterdef-2027-01-02h';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -41735,9 +41735,13 @@ async function dlOrdOpenAfter(id, r){
   }catch(_e){}
   try{ await loadDocFiles(true); }catch(_e){}
   try{ dlOrdSecSync(); renderDeals(); renderStats(); }catch(_e){}
-  const w = (r.warnings||[]).length ? ' · ' + r.warnings.join(' · ') : '';
+  /* 7.153.1 — «לטיפול» חסר: בעסקת בדיקה זה תמיד כך ולא תקלה, ובעסקה רגילה אומרים מה לעשות (רומן: "מה זו השגיאה הזו?") */
+  const tst = !!((DEALS||[]).find(x=>x.id===id)||{}).is_test;
+  r.warnings = (r.warnings||[]).filter(x => !(tst && /^אין «לטיפול»/.test(x)))
+    .map(x => /^אין «לטיפול»/.test(x) ? 'לתהליך אין איש מכירות עם משתמש בפריוריטי, ולכן ב«לטיפול» בהזמנה רשום CRM. יש לבחור שם איש מכירות' : x);
+  const w = (tst ? ' · עסקת בדיקה, ולכן נשארה טיוטא ולא נשלח אישור ללקוח' : '') + (r.warnings.length ? ' · ' + r.warnings.join(' · ') : '');
   toast((r.created === false ? 'אומצה הזמנה קיימת ' : 'נפתחה הזמנה ') + r.order + ' ✓'
-        + (r.status ? ' · ' + r.status : '') + (r.paycode ? ' · קוד ' + r.paycode : '')
+        + (r.status && !tst ? ' · ' + r.status : '') + (r.paycode ? ' · קוד ' + r.paycode : '')
         + (r.seeded === false ? ' · לוח התשלומים יועתק להזמנה כשהיא תיקלט (עד 10 דקות)' : '') + w,
         ((r.warnings||[]).length || r.seeded === false) ? 'warn' : 'ok', (r.warnings||[]).length ? 12000 : 8000);
 }
