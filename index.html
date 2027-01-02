@@ -4768,6 +4768,14 @@ tr.lb-on td{ background-color:#eef5fd !important; }
 .sku-kpi.sku-open .kl::after{ content:' · מי הזמין'; color:var(--navy); text-decoration:underline; }
 #sku-ordby{ margin-top:var(--sp-2h); } #sku-ordby tr[data-o]{ cursor:pointer; }
 #sku-qtext textarea{ width:100%; } .sk-rich{ white-space:pre-line; line-height:1.6; font-size:var(--fs-md); } .sk-rich .grn{ color:var(--ok); }
+.rtx{display:block}.rtxTop{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-1)}
+.rtxBar{display:inline-flex;gap:var(--sp-1)}.rtxBar button{width:28px;height:28px;min-height:0;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink-1);font-size:var(--fs-sm);font-weight:700;cursor:pointer}
+.rtxBar button:hover{border-color:var(--navy)}.rtxBar button[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}.rtxBar i{width:14px;height:14px;border-radius:50%;display:block}
+.rtxBox{min-height:76px;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:var(--fs-md);font-weight:400;color:var(--ink-1);background:var(--surface);border:1px solid var(--field-bd);border-radius:var(--r-md);padding:var(--field-py) var(--field-px);cursor:text}
+.rtxBox:focus{outline:none;border-color:var(--navy);box-shadow:var(--sh-focus)}.rtxBox[contenteditable=false]{background:var(--bg-muted);cursor:default}.rtxBox:empty::before,.rtxBox[data-empty]::before{content:attr(data-ph);color:var(--ink-3);float:right;height:0;pointer-events:none}
+@media(pointer:coarse){.rtxBar button{width:40px;height:40px}.rtxBox{font-size:16px}}
+.rtxBox .grn{color:#0b4d14}
+#sku-quse .st-r{ display:flex; align-items:center; gap:var(--sp-3); flex-wrap:wrap; margin-top:var(--sp-2); } #sku-quse select{ width:auto; min-width:140px; } #sku-quse label{ display:inline-flex; align-items:center; gap:var(--sp-2); margin:0; }
 .qe-frame{ position:fixed; inset:0; z-index:150; width:100%; height:100%; border:0; background:var(--bg); }
 body.qe-open{ overflow:hidden; }
 /* 7.147.0 — ordattach: "שיוך לתהליך" שקט (יש הרבה הזמנות אתר, והשיוך למקרי קיצון); תגית מקווקוות להזמנה ששויכה ידנית */
@@ -5202,7 +5210,7 @@ body.qe-open{ overflow:hidden; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.149.0</div>
+      <div class="ver">גרסה 7.150.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5372,7 +5380,7 @@ body.qe-open{ overflow:hidden; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="quoteround-2027-01-02c">גרסה 7.149.0</div>
+    <div class="side-foot" title="quotenotes-2027-01-02d">גרסה 7.150.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -13925,6 +13933,7 @@ ${canView('inv.stock')?`
     </div>`:''}
 
     <div class="sku-box" id="sku-qtext" data-pn="${esc(s.partname)}" hidden></div>
+    <div class="sku-box" id="sku-quse" data-pn="${esc(s.partname)}" hidden></div>
 
     <div class="sku-box install">
       <div class="bx-t">נתוני התקנה, שילוח ומשטחים</div>
@@ -13982,6 +13991,7 @@ ${canView('inv.stock')?`
   skuZoneFill(pn);  /* 7.116.0 — skuzone */
   skuAgrFill(pn);   /* 7.117.8 — instagr */
   skuTextFill(pn);  /* 7.149.0 — quoteround */
+  skuUseFill(pn);   /* 7.150.0 — quotenotes */
 }
 /* ===== 7.149.0 — quoteround: מי הזמין, והתיאור הקבוע בהצעת מחיר =====
    רומן, 02/01/2027: "בכרטיס הפריט אני רוצה לראות מי אלו בהזמנות לקוח", "שיהיו מוגדרים בכרטיס הפריט".
@@ -14002,7 +14012,7 @@ window.skuOrdBy = async pn => {
     + '</tbody></table></div><div class="note">סה״כ ' + fmtNum(sum) + (sum !== tile ? '. באריח כתוב ' + fmtNum(tile) + ': הוא מתעדכן פעם ביום, והרשימה חיה' : '') + '.</div>'
     : '<div class="note">אין הזמנות פתוחות עם המק״ט הזה. האריח מתעדכן פעם ביום.</div>';
 };
-window.skuRich = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/==(.+?)==/g, '<b class="grn">$1</b>');
+window.skuRich = t => qeRt.html(t);
 async function skuTextFill(pn){
   const tok = ++SKU_TX_REQ; let r;
   try{ r = await sb.schema('crm').rpc('quote_item_text_get', { p_sku:String(pn) }); }catch(_e){ return; }
@@ -14014,16 +14024,40 @@ function skuTextPaint(box, d){
   const meta = d.at ? '<div class="note">עודכן ' + esc(String(d.at).slice(0, 10).split('-').reverse().join('/')) + (d.by ? ' · ' + esc(d.by) : '') + '</div>' : '';
   box.__was = d.body || '';
   box.innerHTML = '<div class="bx-t">תיאור קבוע בהצעת מחיר</div>' + (d.can_edit
-    ? '<textarea id="sku-qtext-v" class="st-ta" rows="' + stRows(d.body) + '" maxlength="2000" aria-label="תיאור קבוע בהצעת מחיר" placeholder="מודפס מתחת למוצר בכל הצעה חדשה">' + esc(d.body || '') + '</textarea>'
-      + '<div class="note">**מודגש** · ==ירוק מודגש==. שינוי חל על שורות חדשות, ולא על הצעות קיימות.</div>' + meta
+    ? qeRt.field('sku_qtext', 'מודפס מתחת למוצר', d.body || '', { id:'sku-qtext-v', cls:'sku-rt', ph:'בלי תיאור קבוע' })
+      + '<div class="note">שינוי חל על שורות חדשות, ולא על הצעות קיימות.</div>' + meta
       + '<div class="modal-actions"><button type="button" class="btn" id="sku-qtext-save" onclick="skuTextSave()">שמירת התיאור</button><div class="err" id="sku-qtext-err"></div></div>'
     : '<div class="sk-rich">' + skuRich(d.body) + '</div>' + meta);
+  qeRt.mount(box);
 }
+/* ===== 7.150.0 — quotenotes: מה שכרטיס הפריט קובע להצעת המחיר =====
+   רומן, 02/01/2027: "תכין בכרטיס פריט יחידות לכל פריט … שנמכרים בזוג … בכפולות של 2"; "יש מקטים בפריוריטי שמאפשרים עריכה לשם המוצר".
+   הטבלה עוד לא במסד ⇒ השורה לא מוצגת. השם נערך בשורת ההצעה; שם הפריט עצמו לא משתנה. */
+let SKU_US_REQ = 0;
+async function skuUseFill(pn){
+  const tok = ++SKU_US_REQ, get = async (t, c)=>{ try{ const r = await sb.schema('ord').from(t).select(c).eq('sku', String(pn)); return r.error || !Array.isArray(r.data) ? null : r.data; }catch(_e){ return null; } };
+  const [u, n] = await Promise.all([get('sku_sale_units', 'sku,step'), get('sku_name_edit', 'sku')]);
+  const box = document.getElementById('sku-quse'); if(tok !== SKU_US_REQ || !box || box.dataset.pn !== String(pn) || (!u && !n)) return;
+  const ed = canEdit('sku.cards'), step = u && u.length ? Number(u[0].step) : 1, name = s => s === 1 ? 'יחידות' : s === 2 ? 'זוגות' : 'כפולות של ' + s; if(!ed && step === 1 && !(n && n.length)) return;
+  box.hidden = false;
+  box.innerHTML = '<div class="bx-t">בהצעת מחיר</div>'
+    + (u ? '<div class="st-r"><label>נמכר ב' + (ed ? '<select id="sku-step" data-nodirty data-was="' + step + '" onchange="skuUseSave(this)">' + [...new Set([1, 2, step])].map(s => '<option value="' + s + '"' + (s === step ? ' selected' : '') + '>' + name(s) + '</option>').join('') + '</select>' : '<b>' + name(step) + '</b>') + '</label><span class="note">בזוגות, הכמות בהצעה קופצת ב-2. המחיר נשאר ליחידה.</span></div>' : '')
+    + (n ? '<div class="st-r"><label>' + (ed ? '<input type="checkbox" id="sku-nameon" data-nodirty' + (n.length ? ' checked' : '') + ' onchange="skuUseSave(this)">' : n.length ? '✓ ' : '') + (ed || n.length ? 'השם ניתן לעריכה בשורת ההצעה' : '') + '</label></div>' : '');
+}
+window.skuUseSave = async el => {
+  const box = document.getElementById('sku-quse'), st = el.id === 'sku-step'; if(!box) return;
+  el.disabled = true; let r;
+  try{ r = st ? await sb.schema('ord').rpc('sku_sale_unit_set', { p_sku:box.dataset.pn, p_step:Number(el.value) }) : await sb.schema('ord').rpc('sku_name_edit_set', { p_sku:box.dataset.pn, p_on:el.checked }); }catch(_e){ r = { error:{ message:'אין חיבור לשרת' } }; }
+  el.disabled = false;
+  if(r.error){ if(st) el.value = el.dataset.was; else el.checked = !el.checked; toast('לא נשמר: ' + r.error.message, 'err'); return; }
+  if(st) el.dataset.was = el.value; toast('נשמר ✓');
+};
 window.skuTextSave = async ()=>{
   const box = document.getElementById('sku-qtext'), t = document.getElementById('sku-qtext-v'), b = document.getElementById('sku-qtext-save'), e = document.getElementById('sku-qtext-err');
   if(!box || !t || !b || b.disabled) return;
-  e.textContent = ''; if(t.value.trim() === box.__was){ toast('לא היה שינוי'); return; }
-  b.disabled = true; let r; try{ r = await sb.schema('crm').rpc('quote_item_text_set', { p_sku:box.dataset.pn, p_body:t.value, p_was:box.__was }); }catch(_e){ r = { error:{ message:'אין חיבור לשרת' } }; }
+  const val = t.parentElement.querySelector('textarea').value.trim(); if(val.length > 2000){ e.textContent = 'עד 2,000 תווים'; return; }
+  e.textContent = ''; if(val === box.__was){ toast('לא היה שינוי'); return; }
+  b.disabled = true; let r; try{ r = await sb.schema('crm').rpc('quote_item_text_set', { p_sku:box.dataset.pn, p_body:val, p_was:box.__was }); }catch(_e){ r = { error:{ message:'אין חיבור לשרת' } }; }
   if(!box.isConnected) return;
   if(r.error || !r.data){ b.disabled = false; e.textContent = 'התיאור לא נשמר: ' + ((r.error && r.error.message) || 'לא התקבלה תשובה'); return; }
   skuTextPaint(box, { ...r.data, can_edit:true }); toast('התיאור נשמר ✓');
@@ -18838,6 +18872,62 @@ function qeTokens(){
   }
   return '';
 }
+/* ===== 7.150.0 — טקסט מעוצב בהערות: מודגש וארבעה צבעים =====
+   רומן, 02/01/2027: "תוסיף אפשרות לצבעים בהערות פריט וגם בהערות כלליות".
+   הנשמר הוא טקסט רגיל עם סימון שנסגר בתוך השורה: **מודגש** · ==ירוק מודגש== (כמו בטקסטים שהגיעו מפריוריטי) · {{r:צבע}}.
+   אותו קוד בהצעה (מסגרת) ובכרטיס הפריט. 🔴 טקסט שלא נגעו בו חוזר בדיוק כמו שהיה. */
+const QE_PAL = { g:['ירוק','#0b4d14'], r:['אדום','#b3261e'], b:['כחול','#1f4e9e'], o:['כתום','#b45309'] };
+window.qeRt = (()=>{
+  const e = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const html = t => e(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/==(.+?)==/g, '<b class="grn">$1</b>').replace(/\{\{([grbo]):(.+?)\}\}/g, (m, c, x)=> '<span style="color:' + QE_PAL[c][1] + '">' + x + '</span>');
+  const plain = t => String(t || '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/==(.+?)==/g, '$1').replace(/\{\{[grbo]:(.+?)\}\}/g, '$1');
+  const marked = t => /\*\*|==|\{\{[grbo]:/.test(t || '');
+  const num = c => (String(c).match(/\d+/g) || []).slice(0, 3).map(Number).join();
+  const hex = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)).join(), RGB = Object.fromEntries(Object.entries(QE_PAL).map(([k, v])=> [hex(v[1]), k]));
+  const wrap = r => {
+    const m = /^(\s*)([^]*?)(\s*)$/.exec(r.t); if(!m[2] || !r.b && !r.c) return r.t;
+    let x = m[2]; if(r.b && r.c === 'g') x = '==' + x + '=='; else { if(r.b) x = '**' + x + '**'; if(r.c) x = '{{' + r.c + ':' + x + '}}'; }
+    return m[1] + x + m[3];
+  };
+  const read = box => {
+    const view = box.ownerDocument.defaultView, lines = []; let cur = null;
+    const nl = ()=>{ lines.push(cur = []); };
+    const put = n => {
+      if(!cur) nl();
+      const s = view.getComputedStyle(n.parentElement), b = Number(s.fontWeight) >= 600, c = RGB[num(s.color)] || '', last = cur[cur.length - 1];
+      n.data.split(String.fromCharCode(160)).join(' ').split('\n').forEach((t, i)=>{ if(i) nl(); const l = i ? null : last; if(l && l.b === b && l.c === c) l.t += t; else cur.push({ t, b, c }); });
+    };
+    const walk = el => { for(const n of el.childNodes){
+      if(n.nodeType === 3) put(n);
+      else if(n.nodeName === 'BR'){ if(!cur) nl(); if(n.nextSibling) nl(); }
+      else if(/^(DIV|P|LI|UL|OL)$/.test(n.nodeName)){ nl(); walk(n); cur = n.nextSibling ? null : cur; }
+      else if(n.nodeType === 1) walk(n);
+    } };
+    walk(box);
+    return lines.map(l => l.map(wrap).join('').replace(/\s+$/, '')).join('\n').replace(/\s+$/, '');
+  };
+  const body = t => String(t || '').split('\n').map(l => '<div>' + (html(l) || '<br>') + '</div>').join('');
+  const field = (k, label, v, o)=>{
+    o = o || {}; const id = o.id || 'f_' + k, off = o.off;
+    return '<div class="' + (o.cls || 'fld wide') + ' rtx"><div class="rtxTop"><span id="' + id + '_l">' + e(label) + '</span>' + (off ? '' : '<span class="rtxBar" role="toolbar" aria-label="עיצוב הטקסט">'
+      + '<button type="button" data-rt="bold" title="מודגש" aria-label="מודגש">B</button><button type="button" data-rt="n" title="צבע רגיל" aria-label="צבע רגיל"><i style="background:currentColor"></i></button>'
+      + Object.entries(QE_PAL).map(([c, p])=> '<button type="button" data-rt="' + c + '" title="' + p[0] + '" aria-label="' + p[0] + '"><i style="background:' + p[1] + '"></i></button>').join('') + '</span>')
+      + '</div><div class="rtxBox" id="' + id + '" role="textbox" aria-multiline="true" aria-labelledby="' + id + '_l" contenteditable="' + !off + '" data-ph="' + e(o.ph || '') + '"' + (v ? '' : ' data-empty') + '>' + (v ? body(v) : '') + '</div><textarea name="' + k + '" hidden>' + e(v) + '</textarea></div>';
+  };
+  const mount = root => root.querySelectorAll('.rtx').forEach(w => {
+    const box = w.querySelector('.rtxBox'), out = w.querySelector('textarea'), doc = box.ownerDocument; if(w.__rt || box.contentEditable !== 'true') return; w.__rt = 1;
+    const run = (c, v)=> doc.execCommand(c, false, v);
+    const paint = ()=>{ let on = false; try{ on = doc.queryCommandState('bold'); }catch(_e){} w.querySelector('[data-rt=bold]').setAttribute('aria-pressed', String(on)); };
+    box.addEventListener('input', ()=>{ out.value = read(box); box.toggleAttribute('data-empty', !box.textContent); });
+    box.addEventListener('paste', ev => { ev.preventDefault(); run('insertText', (ev.clipboardData || window.clipboardData).getData('text/plain').replace(/\r/g, '')); });
+    box.addEventListener('drop', ev => ev.preventDefault());
+    box.addEventListener('keyup', paint); box.addEventListener('mouseup', paint);
+    box.addEventListener('focus', ()=>{ run('defaultParagraphSeparator', 'div'); run('styleWithCSS', true); });
+    w.querySelectorAll('[data-rt]').forEach(b => { b.addEventListener('mousedown', ev => ev.preventDefault()); b.addEventListener('click', ()=>{
+      box.focus(); run('styleWithCSS', true); const c = b.dataset.rt; if(c === 'bold') run('bold'); else run('foreColor', c === 'n' ? doc.defaultView.getComputedStyle(box).color : QE_PAL[c][1]); paint(); }); });
+  });
+  return { html, plain, marked, field, mount, read };
+})();
 const qeToday = add => new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jerusalem' }).format(new Date(Date.now() + (Number(add) || 0) * 864e5));
 function qePayText(plan){
   const an = { order:'עם אישור ההצעה', delivery:'לפני אספקה', invoice:'שוטף מהחשבונית' }, b = Array.isArray(plan) ? plan : [];
@@ -18873,12 +18963,26 @@ function qeHost(d){
     sites: async ()=>{
       let list = null; try{ const r = await sb.schema('core').from('customer_sites').select('id,customer_id,site_code,name,addr1,addr2,addr3,city,phone,is_main,inactive').eq('customer_id', d.customer_id).order('site_code', { ascending:true }); if(!r.error) list = r.data; }catch(_e){}
       if(list) SITES = SITES.filter(s => s.customer_id !== d.customer_id).concat(list);
-      return sitesFor(d.customer_id).filter(s => s.addr1 || s.city).map(s => ({ name:s.name || '', addr:s.addr1 || '', city:s.city || '', entry:[s.addr2, s.addr3].filter(Boolean).join(', ') }));
+      return sitesFor(d.customer_id).filter(s => s.addr1 || s.city).map(s => ({ id:s.id, pending:/^IRON-/.test(s.site_code || ''), name:s.name || '', addr:s.addr1 || '', city:s.city || '', entry:[s.addr2, s.addr3].filter(Boolean).join(', ') }));
     },
     addSite: async s => {
       let r; try{ r = await sb.schema('core').rpc('customer_site_add', { p_customer:d.customer_id, p_name:s.name, p_address:s.addr, p_city:s.city, p_entry:s.entry || null }); }catch(_e){ r = { error:{ message:'אין חיבור לשרת' } }; }
-      return r.error || !r.data ? { error:(r.error && r.error.message) || 'לא התקבלה תשובה' } : { ok:true };
+      return r.error || !r.data ? { error:(r.error && r.error.message) || 'לא התקבלה תשובה' } : { ok:true, id:r.data.id, pending:/^IRON-/.test(r.data.site_code || '') };
     },
+    /* האתר נפתח גם בכרטיס הלקוח בפריוריטי (customer-site-push). נכשל ⇒ נשאר אצלנו ומסומן כממתין, ומנסים שוב בפתיחה הבאה של החלון */
+    pushSite: async id => {
+      let r; try{ r = await sb.functions.invoke('customer-site-push', { body:{ site_id:id } }); }catch(_e){ r = { error:{} }; }
+      if(!r.error && r.data && r.data.ok) return { ok:true, code:r.data.code };
+      let m = (r.data && r.data.error) || ''; if(!m) try{ m = (await r.error.context.json()).error; }catch(_e){}
+      return { error:m || 'פריוריטי לא ענתה' };
+    },
+    /* מה שכרטיס הפריט קובע להצעה: נמכר בזוגות, ושם שניתן לעריכה. הטבלה עוד לא קיימת ⇒ null והאפשרות לא מוצגת */
+    flags: async ()=>{
+      const get = async (t, c)=>{ try{ const r = await sb.schema('ord').from(t).select(c).order('sku', { ascending:true }).limit(5000); return r.error || !Array.isArray(r.data) ? null : r.data; }catch(_e){ return null; } };
+      const [u, n] = await Promise.all([get('sku_sale_units', 'sku,step'), get('sku_name_edit', 'sku')]);
+      return { steps: u && Object.fromEntries(u.map(x => [x.sku, Number(x.step)])), names: n && n.map(x => x.sku) };
+    },
+    rt: window.qeRt,
     close: ()=> qeClose(true),
   };
 }
@@ -18925,7 +19029,7 @@ window.qeKill = ()=> qeClose(false);
 function qeItem(pn){
   const m = document.getElementById('skuModal'), f = QE.f; if(!m || !f) return;
   let seen = false;
-  const show = ()=>{ if(QE.obs){ QE.obs.disconnect(); QE.obs = null; } if(QE.f === f){ f.classList.remove('hidden'); document.body.classList.add('qe-open'); closeCards(); try{ f.contentWindow.focus(); }catch(_e){} } };
+  const show = ()=>{ if(QE.obs){ QE.obs.disconnect(); QE.obs = null; } if(QE.f === f){ f.classList.remove('hidden'); document.body.classList.add('qe-open'); closeCards(); try{ f.contentWindow.focus(); QE.h.api.flags(); }catch(_e){} } };
   if(QE.obs) QE.obs.disconnect();
   QE.obs = new MutationObserver(()=>{ const open = !m.classList.contains('hidden'); if(open && !seen){ seen = true; f.classList.add('hidden'); document.body.classList.remove('qe-open'); } else if(!open && seen) show(); });
   QE.obs.observe(m, { attributes:true, attributeFilter:['class'] });
@@ -19133,7 +19237,7 @@ dialog::backdrop{background:#06182778}#form{display:flex;flex-direction:column;m
 .prPage .prItem:has(>.prNote.cut):last-child:after{display:none}
 .prPage .pClause.continued{padding-right:12px}.dbody>div:has(.continued)+div .pSec{padding-top:15px}
 
-.prPage .originNote{position:absolute;top:114px;left:0;font:9.33px/10px Arial,sans-serif;writing-mode:vertical-rl;white-space:nowrap}
+
 .prPage .pClause{padding-left:16px}
 .prPage .prItem:last-child:not(:has(.cut)):after,.prPage .prItem:has(+ :not(.prItem)):after{bottom:-1px}
 @media print{.sheetframe{direction:ltr!important;position:relative}.prPage{position:absolute;left:0;top:0;width:794px;height:1122px}}
@@ -19297,6 +19401,16 @@ body{font-family:Heebo,-apple-system,"Segoe UI",Arial,sans-serif}
 .grn{color:#0b4d14}.prPage .grn{font-size:14.5px;line-height:19px}
 @media(max-width:900px){.navin .rev{display:inline-flex;padding:2px 9px;font-size:12px}}
 @media(max-width:600px){.navin .rev svg{display:none}.siteRow{flex-direction:column;align-items:stretch}.grip{width:28px}}
+
+.pairs{color:var(--ink-3);white-space:nowrap}.fields>small.wide{margin-top:calc(-1*var(--sp-2));color:var(--ink-3)}
+.onote{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3)}.onote .obody{white-space:pre-line;overflow-wrap:anywhere}.onote.off .obody{text-decoration:line-through;color:var(--ink-3)}.onote .text{min-height:0}
+.rtx{display:block}.rtxTop{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-1)}
+.rtxBar{display:inline-flex;gap:var(--sp-1)}.rtxBar button{width:28px;height:28px;min-height:0;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink-1);font-size:var(--fs-sm);font-weight:700;cursor:pointer}
+.rtxBar button:hover{border-color:var(--navy)}.rtxBar button[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}.rtxBar i{width:14px;height:14px;border-radius:50%;display:block}
+.rtxBox{min-height:76px;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:var(--fs-md);font-weight:400;color:var(--ink-1);background:var(--surface);border:1px solid var(--field-bd);border-radius:var(--r-md);padding:var(--field-py) var(--field-px);cursor:text}
+.rtxBox:focus{outline:none;border-color:var(--navy);box-shadow:var(--sh-focus)}.rtxBox[contenteditable=false]{background:var(--bg-muted);cursor:default}.rtxBox:empty::before,.rtxBox[data-empty]::before{content:attr(data-ph);color:var(--ink-3);float:right;height:0;pointer-events:none}
+@media(pointer:coarse){.rtxBar button{width:40px;height:40px}.rtxBox{font-size:16px}}
+.rtxBox .grn{color:#0b4d14}
 `;
 function QE_APP(H){
 'use strict';
@@ -19314,16 +19428,19 @@ const ib=(act,ic,title,cls='')=>btn(act,'',ic,'ib '+cls,`title="${esc(title)}" a
 const ltr=x=>`<bdi dir="ltr">${esc(x)}</bdi>`, round=x=>Math.sign(x)*Math.round((Math.abs(x)+1e-9)*100)/100||0
 const fmt=(x,d=2)=>Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})
 const cash=(n,d=2)=>ltr((n<0?'−':'')+'₪'+fmt(n,d)), code=x=>`<bdi class="sku" dir="ltr">${esc(x)}</bdi>`
-/* סימון הטקסטים הקבועים: **מודגש** ו-==ירוק מודגש==. הסימון סגור בתוך השורה. */
-const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<b class="grn">$1</b>')
+const rich=H.rt.html      // מודגש וצבעים: qeRt ב-host.js
 const pct=n=>ltr(Number(n)+'%'),dateText=d=>String(d||'').slice(0,10).split('-').reverse().join('/'),dayText=d=>dateText(d).replace(/\/20(\d\d)$/,'/$1')
 /* known: כל פריט שהשרת החזיר (crm.quote_items). המחיר וההנחה שלו הם המחירון; השרת קובע אותם שוב בכל שמירה. */
 const known=new Map(),pick=sku=>known.get(sku)
 const kindOf=(sku,src)=>/^(000|100[0-9])$/.test(sku)?'free':src==='חופשי'?'service':'part'
 const learn=x=>{const a={sku:x.sku,des:x.des,uom:x.unit,price:Number(x.price||0),disc:Number(x.disc||0),src:x.price_src,av:x.price_src==='חופשי'||x.avail==null?null:Number(x.avail),eta:x.eta||'',img:x.img||'',rem:x.rem||'',kind:kindOf(x.sku,x.price_src)};if(openP(a))a.disc=0;known.set(a.sku,a);return a}
+/* נמכר בזוגות (רומן, 02/01/2027: "ישנה את הכמות בכפולות של 2"): STEP מכרטיס הפריט. זיכוי ומוצר שאין לו סימון לא מושפעים. */
+let STEP={},NAMES=new Set()
+const stepOf=sku=>STEP[sku]||1,up=(sku,n)=>{const s=stepOf(sku);return n>0&&n%s?Math.ceil(n/s)*s:n},inPairs=sku=>stepOf(sku)===2?'בזוגות':'בכפולות של '+stepOf(sku)
+const loadFlags=async()=>{const f=await H.flags();STEP=f.steps||{};NAMES=new Set(f.names||[])}
 const openP=r=>r.kind!=='part'||r.src==='ידני'      // מחיר פתוח להקלדה; לכל שאר הפריטים המחיר וההנחה נעולים
 let uid=0
-const blank=()=>({id:++uid}), make=(sku,qty=1)=>({...pick(sku),id:++uid,qty}), free=(des='',price=0)=>({kind:'free',sku:'000',src:'חופשי',id:++uid,des,price,qty:1,disc:0,rem:''})
+const blank=()=>({id:++uid}), make=(sku,qty=1)=>({...pick(sku),id:++uid,qty:up(sku,qty)}), free=(des='',price=0)=>({kind:'free',sku:'000',src:'חופשי',id:++uid,des,price,qty:1,disc:0,rem:''})
 /* Q = ההצעה כפי שהשרת החזיר (מספר, מהדורה, סטטוס, אישור). S = מה שעורכים. */
 let Q=null,S={disc:0,client:{},rows:[]},pref={},mode='grid',gross=false,undoState=null
 try{const p=JSON.parse(localStorage.getItem('iron_quote_view_v1')||'{}');mode=p.mode==='pics'?'pics':'grid';gross=!!p.gross}catch{}
@@ -19358,12 +19475,12 @@ const stock=r=>r.av==null?'':short(r)?(r.av>0?'נותרו '+r.av:'חסר במל�
 const img=r=>r.pic||r.img
 function photo(r,sz=48){return img(r)?`<img width="${sz}" height="${sz}" class="photo" src="${esc(img(r))}" alt="${esc(r.des)}">`:`<span class="placeholder" style="width:${sz}px;height:${sz}px">${icon(({'SH-2':'Truck','IN-2':'Wrench','012':'Package','000':'FileText'})[r.sku]||'ImagePlus',sz>=60?32:20)}</span>`}
 /* ── שמירה ── המסך שומר לבד. מה ש"השתנה" נקבע מהשוואת מה שיישלח למה שכבר נשמר, לא מדגל שמישהו צריך לזכור להדליק. */
-const HEAD={contact:'contact_name',phone:'contact_phone',mail:'contact_email',bill:'bill_name',tax:'bill_tax',street:'bill_address',city:'bill_city',site:'ship_site',ship:'ship_address',entry:'ship_address2',town:'ship_city',supply:'supply_time',until:'valid_until',project:'project',details:'details',note:'notes'}
+const HEAD={contact:'contact_name',phone:'contact_phone',mail:'contact_email',bill:'bill_name',tax:'bill_tax',street:'bill_address',city:'bill_city',site:'ship_site',ship:'ship_address',entry:'ship_address2',town:'ship_city',supply:'supply_time',until:'valid_until',project:'project',details:'details',note:'notes',method:'ship_method'}
 let dirty=false,saving=null,savedKey='',failed='',conflict=false,saveTimer=0,lost=null,draft=null
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16))
 function payload(){
  const header={hdr_disc:String(S.disc),notes_visible:!!S.client.visible}
- for(const k in HEAD)header[HEAD[k]]=S.client[k]||''
+ for(const k in HEAD)if(HEAD[k] in Q)header[HEAD[k]]=S.client[k]||''
  return {header,lines:lines().map(r=>({sku:r.sku,qty:String(r.qty),des:r.des,remark:r.rem||'',...(r.img_path?{img:r.img_path}:{}),...(openP(r)?{price:String(r.price)}:{})}))}
 }
 const key=()=>JSON.stringify(payload())
@@ -19537,7 +19654,7 @@ function notice(){
  if(Q.approval_note)return box(`<b>הוחזרה לתיקון:</b> ${esc(Q.approval_note)}`,'','wait')
  return ''
 }
-const LOCK_OK=/^(leave|terms|more|versions|preview|summary|grid|pics|net|gross|item|zoom|details|reopen|recreate|lockinfo)\b/
+const LOCK_OK=/^(ordnotes|leave|terms|more|versions|preview|summary|grid|pics|net|gross|item|zoom|details|reopen|recreate|lockinfo)\b/
 const lockedRev=()=>Q.status==='נשלחה'
 /* מהדורה שננעלה לא משתנה. גם כפתור העדכון וגם ניסיון לשנות שדה נעול מגיעים לכאן. */
 function askReopen(){
@@ -19572,7 +19689,7 @@ function finder(r,k,ph){
 const field=(r,k,label,val,cls='')=>`<input class="cellinput ${cls}" id="${k}${r.id}" type="text" dir="ltr" inputmode="decimal" data-edit="${k}" data-id="${r.id}" aria-label="${label} בשורה ${position(r.id)+1}" value="${val}" autocomplete="off">`
 const handle=r=>`<button type="button" class="grip" data-grip="${r.id}" data-go="order:${r.id}" aria-label="סידור שורה ${position(r.id)+1}" title="גררו למעלה או למטה כדי לשנות סדר">${icon('GripVertical',18)}</button>`
 const actions=r=>ib('row:'+r.id,'Ellipsis','פעולות בשורה '+(position(r.id)+1))
-const qtyCell=r=>`<div class="qty">${field(r,'qty','כמות',r.qty)}</div>`
+const qtyCell=r=>`<div class="qty">${field(r,'qty','כמות',r.qty).replace('<input ',stepOf(r.sku)>1?`<input data-by="${stepOf(r.sku)}" title="נמכר ${inPairs(r.sku)}" `:'<input ')}</div>`
 const discCell=r=>`<span class="fixedDisc" title="${!openP(r)?'הנחת המחירון, לא ניתנת לשינוי':'לשורה הזאת אין הנחת מחירון'}">${!openP(r)?pct(r.disc):'<span aria-label="ללא הנחה">-</span>'}</span>`
 const amountCell=r=>!openP(r)?cash(display(r.price)):`<div class="priceInput">${field(r,'price','מחיר יחידה',display(r.price))}<span>₪</span></div>`
 function lineName(r){
@@ -19621,7 +19738,8 @@ function render(){
  $('#editor').innerHTML=topbar()+`<main class="wrap">${notice()}${info()}<div class="layout"><section class="work"><section class="paper items">${toolbar()}${gridMode()?table():cards()}
  <div class="between helper">${gridMode()?`<span>${icon('GripVertical',15)}גררו שורה לשינוי הסדר</span><span>מעבר בין תאים בחיצים או ב־<kbd>Tab</kbd>, חיפוש מוצר ב־<kbd>Enter</kbd></span>`:`<span>${icon('GripVertical',15)}גררו שורה לשינוי הסדר. לחיצה על שם הפריט פותחת את הפרטים</span>`}</div></section>
  <div class="paper notes">${btn('terms','תנאים ונוסחים קבועים'+icon('ChevronLeft'),'FileText','text')}
- ${btn('client:note',`<span><b>הערות להצעה</b><span class="sub">${esc(S.client.note||'הוספת הערה')} </span></span>${icon('ChevronLeft')}`,'NotebookPen','noteedit')}</div></section>
+ ${btn('client:note',`<span><b>הערות להצעה</b><span class="sub">${esc(H.rt.plain(S.client.note)||'הוספת הערה')} </span></span>${icon('ChevronLeft')}`,'NotebookPen','noteedit')}
+ ${btn('ordnotes',`<span><b>הערות להזמנה</b><span class="sub" id="ordNotes">${orderNotesSub()}</span></span>${icon('ChevronLeft')}`,'FileText','noteedit')}</div></section>
  <aside id="aside">${summary()}</aside></div><div class="bottom"></div></main><div id="mobile"></div>`
  installSteppers($('#editor'))
  lockEditor()
@@ -19669,7 +19787,7 @@ function highlight(n,scroll=true){
 function replaceAt(id,part){
  const r=row(id)
  checkpoint()
- if(r){const i=position(id);S.rows[i]={...part,id:r.id,qty:r.qty||part.qty||1};part=S.rows[i]}
+ if(r){const i=position(id);S.rows[i]={...part,id:r.id,qty:up(part.sku,r.qty||part.qty||1)};part=S.rows[i]}
  else{const i=S.rows.findIndex(a=>!a.kind||a.kind==='service');S.rows.splice(i<0?S.rows.length:i,0,part)}
  commit(r?.kind?'הפריט הוחלף':'הפריט נוסף',true)
  if(gridMode())focusCell(part.id,'qty');else $('#nameglobal')?.focus()
@@ -19779,6 +19897,7 @@ pop.addEventListener('pointerdown',e=>{if(inlinePicker&&e.pointerType==='mouse'&
 on('focusin',e=>{
  const el=e.target
  if(!pop.hidden&&!pop.contains(el)&&el!==anchor)dismiss()
+ if(el.dataset.edit==='qty')el.dataset.was=el.value
  if(el.matches('[data-find],[data-edit],#percent,.numBox input'))el.select()
 })
 on('focusout',e=>{
@@ -19787,7 +19906,10 @@ on('focusout',e=>{
  if(el.matches('[data-edit],#percent')){
   const r=row(el.dataset.id),k=el.dataset.edit
   if(!k)el.value=S.disc
-  else if(r)el.value=k==='price'?display(r.price):r[k]
+  else if(r){
+   if(k==='qty'&&!locked()&&el.value!==el.dataset.was&&up(r.sku,r.qty)!==r.qty){r.qty=up(r.sku,r.qty);save();updateNumbers();say('נמכר '+inPairs(r.sku)+': הכמות עודכנה ל-'+r.qty)}
+   el.value=k==='price'?display(r.price):r[k]
+  }
  }
 })
 on('input',e=>{
@@ -19902,7 +20024,7 @@ on('keydown',e=>{
 })
 on('click',e=>{
  if(Date.now()<dropIgnore)return
- if(Q&&lockedRev()&&!e.target.closest('button,a')&&e.target.closest('.items tr,.items .picline,.customer,.discount,.noteedit'))return askReopen()
+ if(Q&&lockedRev()&&!e.target.closest('button,a')&&e.target.closest('.items tr,.items .picline,.customer,.discount,.noteedit:not([data-go=ordnotes])'))return askReopen()
  const find=e.target.closest('[data-find]')
  if(find){find.select();if(anchor!==find)search(find,'');return}
  const el=e.target.closest('[data-go]');if(!el||el.disabled)return
@@ -19938,7 +20060,7 @@ function dialog(title,content,foot='',width=640,submit=null,subtitle=''){
  modal.style.setProperty('--width',width+'px')
  modal.innerHTML=`<form id="form"><div class="mh between"><div><h2 id="mt">${title}</h2>${subtitle?`<small>${subtitle}</small>`:''}</div>${ib('close','X','סגירה')}</div><div class="mb">${content}</div>${foot?`<footer class="mf">${foot}</footer>`:''}</form>`
  $('#form').onsubmit=e=>{e.preventDefault();if(busy)return;Promise.resolve(submit?.(Object.fromEntries(new FormData(e.target)))).catch(x=>{setBusy(false);formError(x&&x.message||'הפעולה נכשלה')})}
- installSteppers(modal)
+ installSteppers(modal);H.rt.mount(modal)
  if(!modal.open)modal.showModal()
  $('.mb').scrollTop=0
 }
@@ -19968,27 +20090,32 @@ async function act(name,args,text,msg){
  load(d);lines().forEach(r=>{if(pics.get(r.img_path))r.pic=pics.get(r.img_path)})
  closeModal();render();H.changed(Q);if(msg)say(msg);details()
 }
+const METHODS=['איירון התקנה','איירון משלוחים','יהב לוגיסטיקה','נגב שליחויות','קבלן','איסוף עצמי'],pushed=new Set()
 async function customerForm(focus){
  const [people,sites]=locked()?[[],[]]:await Promise.all([H.contacts(),H.sites()])
+ for(const s of sites)if(s.pending&&!pushed.has(s.id)){pushed.add(s.id);H.pushSite(s.id)}      // ניסיון נוסף לאתר שעוד לא נפתח בפריוריטי
  const c=S.client,same=(a,b)=>String(a||'').trim()===String(b||'').trim(),one=people.length===1&&!c.contact?people[0]:null
  const who=one||people.find(p=>same(p.name,c.contact)),where=sites.find(s=>same(s.addr,c.ship)&&same(s.city,c.town)&&(!c.site||same(s.name,c.site)))
  const opt=(list,sel,f,none)=>`<option value="">${none}</option>`+list.map((x,i)=>`<option value="${i}" ${x===sel?'selected':''}>${esc(f(x))}</option>`).join('')
  if(one)Object.assign(c,{contact:one.name,phone:one.phone||c.phone,mail:one.mail||c.mail})
  const len=(k,n)=>`maxlength="${n}"`,f=(key,t,type='text',a='')=>inp(key,t,c[key],type,a)
- dialog('פרטי הלקוח וההצעה',`<p class="sub formLead">השינויים נשמרים בהצעה הזאת בלבד, ולא בכרטיס הלקוח. אתר חדש נשמר גם אצל הלקוח.</p><div class="fields">
+ dialog('פרטי הלקוח וההצעה',`<p class="sub formLead">השינויים נשמרים בהצעה הזאת בלבד. אתר חדש נפתח גם בכרטיס הלקוח, במערכת ובפריוריטי.</p><div class="fields">
  ${people.length?`<label class="fld wide"><span>בחירת איש קשר של הלקוח</span><select id="f_who">${opt(people,who,p=>[p.name,p.role,p.phone].filter(Boolean).join(' · '),'איש קשר אחר, הקלדה ידנית')}</select></label>`:''}
  ${f('contact','שם איש הקשר','text',len('',200))}${f('phone','טלפון','tel','dir="ltr" maxlength="40"')}${f('mail','דוא״ל','email','dir="ltr" maxlength="200"')}
  ${title('כתובת חיוב')}${f('bill','שם לחשבונית','text',len('',200))}${f('tax','מספר חברה או תעודת זהות','text','dir="ltr" maxlength="40"')}${f('street','רחוב ומספר','text',len('',300))}${f('city','עיר','text',len('',120))}
  ${title('כתובת משלוח')}<div class="wide">${check('same','זהה לכתובת החיוב')}</div><div id="shipfields" class="fields wide">
- <div class="wide siteRow">${sites.length?`<label class="fld"><span>בחירת אתר של הלקוח</span><select id="f_where">${opt(sites,where,s=>[s.name,s.addr,s.city].filter(Boolean).join(' · '),'כתובת אחרת, להצעה הזאת בלבד')}</select></label>`:'<small>ללקוח אין עדיין אתרים במערכת.</small>'}${btn('newSite','הוספת אתר','Plus')}</div><div class="wide ok" id="newSiteNote" hidden>האתר החדש יישמר אצל הלקוח במערכת, ויופיע גם בהצעות הבאות.</div>${f('site','שם האתר','text',len('',200))}${f('entry','הנחיות הגעה','text',len('',300))}${f('ship','רחוב ומספר','text',len('',300))}${f('town','עיר','text',len('',120))}</div>
- ${title('הצעת המחיר')}${f('supply','זמן אספקה משוער','text','required maxlength="120"')}${f('until','בתוקף עד','date',`required min="${H.today()}" max="${H.today(366)}"`)}${f('project','שם הפרויקט','text',len('',200))}${f('details','פרטים, עובר לשדה "פרטים" בהזמנה בפריוריטי','text',`maxlength="${pref.detailsMax}" placeholder="למשל: הזמנת רכש 12345"`)}
- <div class="wide">${desc('תנאי תשלום, נקבעים בכרטיס העסקה',esc(c.payment||'טרם נקבעו'))}</div>${area('note','הערות להזמנה',c.note,2,'maxlength="2000"')}<div class="wide">${check('visible','להציג את ההערות גם במסמך ללקוח',c.visible)}</div>
+ <div class="wide siteRow">${sites.length?`<label class="fld"><span>בחירת אתר של הלקוח</span><select id="f_where">${opt(sites,where,s=>[s.name,s.addr,s.city,s.pending?'ממתין לפריוריטי':''].filter(Boolean).join(' · '),'כתובת אחרת, להצעה הזאת בלבד')}</select></label>`:'<small>ללקוח אין עדיין אתרים במערכת.</small>'}${btn('newSite','הוספת אתר','Plus')}</div><div class="wide ok" id="newSiteNote" hidden>האתר החדש ייפתח בכרטיס הלקוח, במערכת ובפריוריטי, ויופיע גם בהצעות הבאות.</div>${f('site','שם האתר','text',len('',200))}${f('entry','הנחיות הגעה','text',len('',300))}${f('ship','רחוב ומספר','text',len('',300))}${f('town','עיר','text',len('',120))}</div>
+ ${'ship_method' in Q?`<label class="fld wide"><span>אופן משלוח</span><select name="method" id="f_method">${['',...new Set([...METHODS,c.method].filter(Boolean))].map(m=>`<option value="${esc(m)}" ${m===(c.method||'')?'selected':''}>${esc(m||'טרם נקבע')}</option>`).join('')}</select></label>`:''}${title('הצעת המחיר')}${f('supply','זמן אספקה משוער','text','required maxlength="120"')}${f('until','בתוקף עד','date',`required min="${H.today()}" max="${H.today(366)}"`)}${f('project','שם הפרויקט','text',len('',200))}${f('details','פרטים, עובר לשדה "פרטים" בהזמנה בפריוריטי','text',`maxlength="${pref.detailsMax}" placeholder="למשל: הזמנת רכש 12345"`)}
+ <div class="wide">${desc('תנאי תשלום, נקבעים בכרטיס העסקה',esc(c.payment||'טרם נקבעו'))}</div>${H.rt.field('note','הערות להצעה',c.note,{off:locked()})}<div class="wide">${check('visible','להציג את ההערות גם במסמך ללקוח',c.visible)}</div>
  </div>`,foot('שמירת פרטים'),690,async d=>{
   if(!$('#newSiteNote').hidden&&!d.same){
    if(!d.site.trim()||!d.ship.trim()||!d.town.trim())throw new Error('לאתר חדש צריך שם, רחוב ומספר ועיר')
+   for(const [k,n,t]of [['site',48,'שם האתר'],['ship',80,'הרחוב'],['town',40,'העיר'],['entry',80,'הנחיות ההגעה']])if(d[k].trim().length>n)throw new Error(t+': עד '+n+' תווים באתר חדש')
    setBusy(true,'שומר…');const r=await H.addSite({name:d.site,addr:d.ship,city:d.town,entry:d.entry});setBusy(false)
    if(r.error)throw new Error('האתר לא נשמר: '+r.error)
+   if(r.pending)H.pushSite(r.id).then(x=>say(x.ok?'האתר נפתח גם בפריוריטי':'האתר נשמר במערכת, ובפריוריטי עוד לא נפתח: '+x.error))
   }
+  if(d.note.length>2000)throw new Error('ההערות ארוכות מדי, עד 2,000 תווים')
   if(d.same)Object.assign(d,{ship:d.street,town:d.city,entry:'',site:''})
   d.visible=!!d.visible;delete d.same
   checkpoint();Object.assign(S.client,d);closeModal();commit('הפרטים עודכנו',true)
@@ -20004,13 +20131,14 @@ async function customerForm(focus){
 function rowDetails(r,dest='',text=''){
  const add=!r
  if(add)r=free(text)
- const p=r.kind==='part',lock=!openP(r)
+ const p=r.kind==='part',lock=!openP(r),named=!add&&(r.kind==='service'||p&&NAMES.has(r.sku)),base=pick(r.sku)?.des      // שם שניתן לעריכה: כמו הסימון בפריוריטי (רומן, 02/01/2027)
  dialog(add?'שורה חופשית':'פרטי השורה',`<div class="fields">
  ${add||r.kind==='free'?inp('des','תיאור השורה',r.des,'text','required maxlength="500"','wide'):`<div class="flex wide detail">${photo(r,86)}<div><h3>${esc(r.des)}</h3>${p?skuButton(r):code(r.sku)} ${p&&r.av!=null?`<span class="${short(r)?'warn':'ok'}">${esc(stock(r))}</span>`:''}</div></div>`}
+ ${named?inp('des','שם המוצר בהצעה',r.des,'text','required maxlength="500"','wide')+(base&&base!==r.des?`<small class="wide">השם בקטלוג: ${esc(base)}</small>`:''):''}
  ${p?stockPanel(r):''}
- ${inp('qty','כמות',r.qty,'number','min="-99999" max="99999" step="0.001" required')}${lock?desc('הנחת מחירון',pct(r.disc)+' <small>נעולה</small>'):desc('הנחה','ללא')}<input type="hidden" id="f_disc" value="${Number(r.disc)}">
+ ${inp('qty','כמות'+(stepOf(r.sku)>1?', נמכר '+inPairs(r.sku):''),r.qty,'number',`data-by="${stepOf(r.sku)}" `+'min="-99999" max="99999" step="0.001" required')}${lock?desc('הנחת מחירון',pct(r.disc)+' <small>נעולה</small>'):desc('הנחה','ללא')}<input type="hidden" id="f_disc" value="${Number(r.disc)}">
  ${inp('price','מחיר ליחידה לפני מע״מ',r.price,'number','min="0" max="9999999" step="0.01" required '+(lock?'readonly':''))}${desc('ליחידה אחרי הנחה',`<span id="rowNet">${cash(unit(r))}</span>`)}
- <div class="wide panel" id="rd"></div>${area('rem','תיאור ללקוח',r.rem,3,'maxlength="2000"')}
+ <div class="wide panel" id="rd"></div>${H.rt.field('rem','תיאור ללקוח',r.rem,{off:locked()})}
  <label class="fld wide">${img(r)?'החלפת תמונה':'צירוף תמונה'}<input type="file" id="upload" accept="image/png,image/jpeg,image/webp"></label>
  </div>`,foot(add?'הוספה להצעה':'שמירת שינויים'),p?620:570,async d=>{
   const file=$('#upload').files[0]
@@ -20024,20 +20152,21 @@ function rowDetails(r,dest='',text=''){
    d.img_path=up.path;d.pic=up.url
   }
   if(!+d.qty)throw new Error('הכמות לא יכולה להיות 0')
-  Object.assign(d,{qty:+d.qty,disc:r.disc,price:+d.price})
+  if(d.rem.length>2000)throw new Error('התיאור ארוך מדי, עד 2,000 תווים')
+  Object.assign(d,{qty:up(r.sku,+d.qty),disc:r.disc,price:+d.price})
   checkpoint();const live=add?r:row(r.id);if(!live){closeModal();return}
   Object.assign(live,d)
   if(add){if(row(dest)&&!row(dest).kind)S.rows[position(dest)]=r;else{const i=S.rows.findIndex(x=>!x.kind);S.rows.splice(i===-1?S.rows.length:i,0,r)}}
   closeModal();commit(add?'השורה נוספה':'פרטי השורה עודכנו',true)
  })
- if(locked()){for(const el of $$('.mb input,.mb textarea',modal))el.disabled=true;$('.mf',modal).innerHTML=btn('close','סגירה')}
+ if(locked()){for(const el of $$('.mb input,.mb textarea,.mb select',modal))el.disabled=true;$('.mf',modal).innerHTML=btn('close','סגירה')}
  const change=()=>{
   const x={qty:+$('#f_qty').value,disc:+$('#f_disc').value,price:+$('#f_price').value}
   const cover=$('.stockCover',modal);if(cover)cover.innerHTML=coverage(r)
   $('#rowNet').innerHTML=cash(unit(x))
   $('#rd').innerHTML=sumRow('מחיר ליחידה כולל מע״מ',cash(round(unit(x)*factor())))+sumRow('סה״כ לשורה לפני מע״מ',cash(lineSum(x)))+sumRow('סה״כ לשורה כולל מע״מ',cash(round(lineSum(x)*factor())),'sum')
  }
- $('#form').oninput=change;$('#upload').onchange=e=>e.target.setCustomValidity('');change()
+ $('#form').oninput=change;$('#f_qty').onchange=e=>{const v=up(r.sku,+e.target.value);if(v!==+e.target.value){e.target.value=v;change()}};$('#upload').onchange=e=>e.target.setCustomValidity('');change()
 }
 function zoom(r){
  if(!img(r))return $('#viewer').hidden?rowDetails(r):say('אין תמונה לפריט הזה')
@@ -20100,6 +20229,22 @@ function versions(){
  dialog('מהדורות ההצעה',`<div class="stack">${Q.status==='טיוטא'?`<div class="between"><span><b>מהדורה ${Number(Q.version)}</b> <small>טיוטה, המהדורה הנוכחית</small></span><span>${cash(t.total,0)}</span></div>`:''}
  ${list.map(v=>`<div class="between"><span><b>מהדורה ${Number(v.version)}</b> <small>${v.sent_at?'נשלחה':'ננעלה'} ${ltr(H.when(v.sent_at||v.at))}${v.by?' · '+esc(v.by):''}</small></span><span class="flex">${cash(Number(v.total),0)}${btn('version:'+Number(v.version),'צפייה','Eye')}</span></div>`).join('')||'<small>עדיין לא ננעלה מהדורה.</small>'}</div>`,btn('close','סגירה'),520,null,ltr(Q.quote_number))
 }
+/* הערות להזמנה, עם חותמת של שם ושעה מהשרת (crm.quote_note_*). רומן, 02/01/2027: "שתהיה חותמת ומעקב מי רשם את ההערה".
+   פנימי: לא במסמך הלקוח. לא נערכות ולא נמחקות, רק מבוטלות. אפשר להוסיף גם אחרי שהמהדורה נעולה. */
+let orderNotes=null
+function orderNotesSub(){const l=(orderNotes||[]).filter(n=>!n.removed_at),x=l.at(-1);return x?esc((l.length>1?l.length+' הערות · ':'')+x.by+': '+x.body):'הוספת הערה, עם שם ושעה'}
+function paintOrderNotes(){const el=$('#ordNotes');if(el)el.innerHTML=orderNotesSub()}
+async function loadOrderNotes(){const at=Q.id,{data,error}=await H.rpc('quote_notes_get',{p_quote:at});if(Q?.id!==at)return;orderNotes=error?null:data||[];paintOrderNotes();return error}
+async function orderNotesForm(){
+ if(!orderNotes){const e=await loadOrderNotes();if(!orderNotes)return say('ההערות לא נטענו: '+(e?.message||'אין חיבור לשרת'))}
+ const may=H.canEdit&&Q.status!=='מבוטלת'
+ dialog('הערות להזמנה',`<div class="stack"><small>לשימוש פנימי, לא מופיע במסמך ללקוח. ההערות מיועדות לעבור עם ההזמנה, עם השם והשעה.</small>
+ ${orderNotes.map(n=>`<div class="onote ${n.removed_at?'off':''}"><div class="between"><span><b>${esc(n.by||'')}</b> <small>${ltr(H.when(n.at))}</small></span>${n.can_remove&&may?btn('dropnote:'+n.id,'ביטול הערה','X','text'):''}</div><div class="obody">${esc(n.body)}</div>${n.removed_at?`<small>בוטלה על ידי ${esc(n.removed_by||'')} · ${ltr(H.when(n.removed_at))}</small>`:''}</div>`).join('')}
+ ${may?area('body','הערה חדשה','',3,'required maxlength="1000"'):''}</div>`,may?submitBtn('הוספת ההערה')+btn('close','סגירה'):btn('close','סגירה'),560,async d=>{
+  orderNotes=await server('quote_note_add',{p_quote:Q.id,p_body:d.body},'שומר…');paintOrderNotes();orderNotesForm()
+ },ltr(Q.quote_number))
+}
+async function dropNote(id){orderNotes=await server('quote_note_remove',{p_id:id},'מבטל…');paintOrderNotes();orderNotesForm()}
 function cancelQuote(){
  dialog('ביטול ההצעה',`<div class="stack"><p>ההצעה תיסגר לעריכה. אפשר יהיה לפתוח בעסקה הצעה חדשה עם מספר חדש.</p>${area('reason','סיבת הביטול','',2,'required maxlength="300"')}</div>`,submitBtn('ביטול ההצעה')+btn('close','חזרה','','ghost'),460,d=>act('quote_cancel',{p_reason:d.reason},'מבטל…','ההצעה בוטלה'))
 }
@@ -20154,6 +20299,8 @@ function route(a,id,arg,el,q){
  case 'recreate':create();break
  case 'decide':decide();break
  case 'terms':termsView();break
+ case 'ordnotes':orderNotesForm();break
+ case 'dropnote':dropNote(id).catch(x=>formError(x.message));break
  case 'free':case 'custom':rowDetails(null,id,a==='custom'?q:'');break
  case 'item':showItem(row(id));break
  case 'details':rowDetails(row(id));break
@@ -20283,11 +20430,11 @@ function installSteppers(root){
  }
 }
 function stepInput(el,d){
- const k=el.dataset.edit||'disc',isText=el.type==='text'
+ const k=el.dataset.edit||'disc',isText=el.type==='text',by=+el.dataset.by||1
  const min=isText?(k==='qty'?1:0):+(el.min||0),max=isText?(k==='qty'?99999:k==='disc'?100:9999999):+(el.max||Number.MAX_SAFE_INTEGER)
- const cur=Number(el.value||0),low=k==='qty'&&isText||el.id==='f_qty'?(cur>0?Math.min(cur,1):-99999):min
- let v=Math.min(max,Math.max(low,Math.round((cur+d)*1000)/1000))
- if(v===0&&low<0)v=d
+ const cur=Number(el.value||0),low=k==='qty'&&isText||el.id==='f_qty'?(cur>0?Math.min(cur,by):-99999):Math.max(min,by>1?by:min),next=by>1?(d>0?Math.floor(cur/by)+1:Math.ceil(cur/by)-1)*by:cur+d
+ let v=Math.min(max,Math.max(low,Math.round(next*1000)/1000))
+ if(v===0&&low<0)v=d*by
  el.value=String(v)
  el.dispatchEvent(new Event('input',{bubbles:true}))
 }
@@ -20358,10 +20505,10 @@ function initPicker(root,dest,inline){
   items=onlySelected?selected():found
   const prior=reset?0:box.scrollTop
   box.innerHTML=items.map((a,i)=>{
-   const sku=a.sku,yes=chosen.has(sku),n=chosen.get(sku)||uniform
+   const sku=a.sku,yes=chosen.has(sku),n=chosen.get(sku)||up(sku,uniform)
    const stock=a.av==null?'':a.av>0?'<span class="ok">במלאי</span>':'<span class="warn">'+(a.eta?'צפי '+esc(dayText(a.eta)):'חסר במלאי')+'</span>'
-   return `<div data-variation="${esc(sku)}" class="pickrow ${yes?'checked':''}"><button id="opt${i}" type="button" class="wPick option" ${many?'role="checkbox" aria-checked="'+yes+'"':''} aria-label="${esc(a.des)} · ${esc(sku)}"><span class="tick">${yes?icon('Check',14):''}</span>${photo(a,inline?38:42)}<span class="pickdes"><strong>${esc(a.des)}</strong><span class="sub">${code(sku)} ${stock}</span></span><b>${cash(display(unit(a)))}</b></button>
-   <div class="wQty"><input type="number" inputmode="numeric" min="1" max="9999" value="${n}" aria-label="כמות ${esc(sku)}" required></div></div>`
+   return `<div data-variation="${esc(sku)}" class="pickrow ${yes?'checked':''}"><button id="opt${i}" type="button" class="wPick option" ${many?'role="checkbox" aria-checked="'+yes+'"':''} aria-label="${esc(a.des)} · ${esc(sku)}"><span class="tick">${yes?icon('Check',14):''}</span>${photo(a,inline?38:42)}<span class="pickdes"><strong>${esc(a.des)}</strong><span class="sub">${code(sku)} ${stock}${stepOf(sku)>1?' <span class="pairs">נמכר '+inPairs(sku)+'</span>':''}</span></span><b>${cash(display(unit(a)))}</b></button>
+   <div class="wQty"><input type="number" inputmode="numeric" min="1" max="9999" data-by="${stepOf(sku)}" value="${n}" aria-label="כמות ${esc(sku)}" required></div></div>`
   }).join('')||`<p class="notice">${onlySelected?'טרם נבחרו מוצרים':loading?'מחפש…':problem?esc(problem):'לא נמצאו מוצרים. נסו חיפוש אחר.'}</p>`
   if(found.more&&!onlySelected)box.insertAdjacentHTML('beforeend','<p class="notice">מוצגים 80 הפריטים הראשונים. כדי למצוא פריט אחר, כדאי לדייק את החיפוש.</p>')
   installSteppers(box)
@@ -20375,12 +20522,12 @@ function initPicker(root,dest,inline){
  }
  function set(card,n){
   const sku=card.dataset.variation
-  if(n)chosen.set(sku,n);else chosen.delete(sku)
+  if(n)chosen.set(sku,up(sku,n));else chosen.delete(sku)
   if(!n&&onlySelected){draw();return}
   card.classList.toggle('checked',!!n)
   $('.tick',card).innerHTML=n?icon('Check',14):''
   $('.wPick',card).setAttribute('aria-checked',String(!!n))
-  if(!n)$('input',card).value=uniform
+  if(!n)$('input',card).value=up(sku,uniform)
   totals()
  }
  function filter(value){
@@ -20397,7 +20544,7 @@ function initPicker(root,dest,inline){
  }
  function applyQty(){
   if(!each.reportValidity()||!chosen.size)return
-  for(const sku of chosen.keys())chosen.set(sku,+each.value)
+  for(const sku of chosen.keys())chosen.set(sku,up(sku,+each.value))
   draw()
   apply.textContent='הכמות עודכנה'
   clearTimeout(apply.timer);apply.timer=setTimeout(()=>{apply.textContent='החל על הנבחרים'},1100)
@@ -20405,7 +20552,7 @@ function initPicker(root,dest,inline){
  each.oninput=()=>{
   if(!chosen.size&&each.validity.valid){
    uniform=+each.value
-   $$('input',box).forEach(el=>el.value=uniform)
+   $$('input',box).forEach(el=>el.value=up(el.closest('[data-variation]').dataset.variation,uniform))
   }
   apply.textContent='החל על הנבחרים';totals()
  }
@@ -20413,7 +20560,7 @@ function initPicker(root,dest,inline){
  apply.onclick=applyQty
  all.onclick=()=>{
   const remove=items.every(a=>chosen.has(a.sku))
-  for(const a of items)if(remove)chosen.delete(a.sku);else if(!chosen.has(a.sku))chosen.set(a.sku,uniform)
+  for(const a of items)if(remove)chosen.delete(a.sku);else if(!chosen.has(a.sku))chosen.set(a.sku,up(a.sku,uniform))
   draw()
  }
  marked.onclick=()=>{onlySelected=!onlySelected;draw(true)}
@@ -20427,10 +20574,11 @@ function initPicker(root,dest,inline){
  box.oninput=e=>{
   if(e.target.matches('input')&&e.target.validity.valid)set(e.target.closest('[data-variation]'),+e.target.value)
  }
- box.onfocusout=e=>{
-  if(e.target.matches('input')&&!e.target.validity.valid)
-   e.target.value=chosen.get(e.target.closest('[data-variation]').dataset.variation)||uniform
- }
+ box.addEventListener('focusout',e=>{
+  if(!e.target.matches('input'))return
+  const sku=e.target.closest('[data-variation]').dataset.variation
+  e.target.value=!e.target.validity.valid?chosen.get(sku)||up(sku,uniform):up(sku,+e.target.value)
+ })
  function submit(){
   const bad=$('input:invalid',box)
   if(bad)return bad.reportValidity()
@@ -20454,7 +20602,7 @@ function initPicker(root,dest,inline){
   if(a)replaceAt(dest,make(a.sku,many?uniform:1))
  },async selectUnique(){
   await pending.catch(()=>{});await null
-  if(items.length===1&&!chosen.has(items[0].sku)){chosen.set(items[0].sku,uniform);draw()}
+  if(items.length===1&&!chosen.has(items[0].sku)){chosen.set(items[0].sku,up(items[0].sku,uniform));draw()}
  }}
  return api
 }
@@ -20506,8 +20654,8 @@ function docRow(r,i,f=factor()){
  const facts=list.map(([k,v])=>`<div><span>${k}</span><span>${v}</span></div>`).join('')
  const pic=r.noImage?'':img(r)?`<img class="prPic" width="75" height="75" src="${esc(img(r))}" alt="${esc(r.des)}">`:''
  const name=esc(r.des).replace(/(IRON [A-Za-z0-9 /]*[a-zA-Z]|[0-9]+X[0-9]+X[0-9]+)/g,'<bdi dir="ltr">$1</bdi>')
- const notes=(r.rem||'').split('\n').map(t=>/\*\*|==/.test(r.rem)?rich(t):esc(t).replace(/^(מאפיינים עיקריים:|מידות:|משקל המכשיר:|[1-9]\.)/,'<b>$1</b>')).join('<br>')
- return `<section class="prItem"><div class="prMain"><div class="productInfo"><div>${i+1}. ${name}</div>${pic}</div><div class="priceFacts">${facts}</div></div><div class="prNote ${r.kind==='service'?'serviceNote':''}">${r.rem&&r.kind==='service'&&!/^[*=]/.test(r.rem)?'* ':''}${notes}</div></section>`
+ const notes=(r.rem||'').split('\n').map(t=>H.rt.marked(r.rem)?rich(t):esc(t).replace(/^(מאפיינים עיקריים:|מידות:|משקל המכשיר:|[1-9]\.)/,'<b>$1</b>')).join('<br>')
+ return `<section class="prItem"><div class="prMain"><div class="productInfo"><div>${i+1}. ${name}</div>${pic}</div><div class="priceFacts">${facts}</div></div><div class="prNote ${r.kind==='service'?'serviceNote':''}">${r.rem&&r.kind==='service'&&!/^[*={]/.test(r.rem)?'* ':''}${notes}</div></section>`
 }
 function docSummary(c,t,no,rev,rate){
  return `<div class="prSummary"><div class="ident">ברקוד הצעת מחיר: ${ltr('*'+no+'*')}<br>בתוקף עד: ${docDate(c.until)}<br>תנאי תשלום: ${esc(c.payment)}<br>
@@ -20530,8 +20678,8 @@ function drawDocument(source=null){
  <div>תאריך ההצעה: ${docDate(issued)}<br>תאריך הדפסה: ${docDate(printed)}</div></div>`
  function next(){
   idx++
-  sheets.insertAdjacentHTML('beforeend',`<div class="sheetframe"><article class="page prPage ${idx===1?'first':''}">${source?'':'<div class="originNote">'+(Q.status==='מבוטלת'?'ההצעה בוטלה':'הצעת מחיר מספר '+ltr(no)+' - טיוטא')+'</div>'}${head}${info}
-   <div class="prTitle">הצעת מחיר מספר ${esc(no)}</div><div class="dbody"></div></article></div>`)
+  sheets.insertAdjacentHTML('beforeend',`<div class="sheetframe"><article class="page prPage ${idx===1?'first':''}">${head}${info}
+   <div class="prTitle">הצעת מחיר מספר ${esc(no)}${source?'':Q.status==='מבוטלת'?' - בוטלה':' - טיוטא'}</div><div class="dbody"></div></article></div>`)
   body=sheets.lastElementChild.querySelector('.dbody')
  }
  // Only a continuation is repeated, never an item or amount.
@@ -20597,7 +20745,7 @@ function drawDocument(source=null){
  }
  if(part('closing'))add(`<div class="pLegal">${esc(part('closing').text).replaceAll('{קישור לתקנון}','<a target="_blank" rel="noreferrer" href="https://ironfitness.co.il/תקנון-האתר/">לתקנון לחץ כאן</a>')}</div>`)
  const bye=String(part('bye')?.text||'').split('\n'),bank=part('bank')
- const note=c.visible&&c.note?`<div class="pDetails"><div class="pSec">הערות:</div>${esc(c.note)}</div>`:''
+ const note=c.visible&&c.note?`<div class="pDetails"><div class="pSec">הערות:</div>${rich(c.note)}</div>`:''
  add(`<div class="pBank"><div class="pSec">${esc(bank?.t||'')}:</div>${esc(bank?.text||'').replaceAll('\n','<br>')}</div>`)
  if(note)add(note)
  add(`<div class="pBank pEnd"><b>${esc(bye[0])}</b><div class="pBye">${esc(bye.slice(1).join(' '))}</div></div>`)
@@ -20618,7 +20766,7 @@ function viewAction(a){
 
 /* ── פתיחה ── */
 function screen(html){$('#editor').innerHTML=`<header class="topnav"><div class="wrap navin"><img class="iron" alt="IRON" src="${WHITE}"><span class="vline"></span>${btn('leave','<span>כרטיס העסקה</span>','ChevronRight','navback')}<h1>הצעת מחיר</h1></div></header><main class="wrap"><div class="paper qstart" role="status">${html}</div></main>`}
-function open(data){load(data);finds.clear();render();H.changed(Q);details()}
+function open(data){load(data);finds.clear();render();H.changed(Q);details();orderNotes=null;loadOrderNotes()}
 async function create(pl){
  screen('פותח הצעה חדשה…')
  const {data,error}=await H.rpc('quote_create',{p_deal:H.id,p_plname:pl||null})
@@ -20635,13 +20783,13 @@ async function create(pl){
 }
 async function boot(){
  screen('טוען את ההצעה…');readSettings()
- const {data,error}=await H.rpc('quote_get',{p_deal:H.id})
+ const [{data,error}]=await Promise.all([H.rpc('quote_get',{p_deal:H.id}),loadFlags()])
  if(error)return screen(`<h2>ההצעה לא נטענה</h2><p class="danger">${esc(error.message||'אין חיבור לשרת')}</p>${btn('reload','ניסיון נוסף','RotateCcw')}`)
  if(data)return open(data)
  if(H.canEdit)return create()
  screen('עדיין אין הצעה בעסקה הזאת.')
 }
-H.api={unsaved:()=>!locked()&&(dirty||!!saving),dirty:()=>dirty||!!saving||modal.open&&!!$('.mb input:not([type=hidden]),.mb textarea',modal),flush,leave,focus:()=>($('#editor button')||document.body).focus()}
+H.api={flags:()=>loadFlags().then(()=>{if(!modal.open&&pop.hidden&&$('#viewer').hidden&&Q)render()}),unsaved:()=>!locked()&&(dirty||!!saving),dirty:()=>dirty||!!saving||modal.open&&!!$('.mb input:not([type=hidden]),.mb textarea',modal),flush,leave,focus:()=>($('#editor button')||document.body).focus()}
 boot()
 
 }
@@ -20808,7 +20956,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'quoteround-2027-01-02c';
+const BUILD_ID = 'quotenotes-2027-01-02d';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
