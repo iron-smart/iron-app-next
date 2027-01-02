@@ -4373,6 +4373,7 @@ a.mt-go:hover, a.mt-go:focus-visible{ text-decoration:underline; }
 #dlOrdModal .oo-v{ font-size:var(--fs-md); font-weight:700; color:var(--ink-1); }
 #dlOrdModal .oo-info{ font-size:var(--fs-sm); padding:var(--sp-2) var(--sp-2h); border-radius:var(--r-md); margin-top:var(--sp-2); background:var(--bg-subtle); color:var(--ink-2); }
 #dlOrdModal .oo-info.warn{ background:var(--amber-bg); color:#92400e; }
+#dlOrdModal .oo-dup{ display:flex; align-items:center; justify-content:space-between; gap:var(--sp-2); margin-top:var(--sp-2); flex-wrap:wrap; }
 #dlOrdModal .oo-info.bad{ background:var(--red-bg); color:var(--red); font-weight:600; }
 #dlOrdModal .oo-msg{ font-size:var(--fs-sm); margin-top:var(--sp-3); min-height:1em; }
 #dlOrdModal .oo-msg.busy{ color:var(--navy); font-weight:600; }
@@ -5217,7 +5218,7 @@ body.qe-open{ overflow:hidden; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.153.1</div>
+      <div class="ver">גרסה 7.154.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5387,7 +5388,7 @@ body.qe-open{ overflow:hidden; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="porterdef-2027-01-02h">גרסה 7.153.1</div>
+    <div class="side-foot" title="leadquote-2027-01-02i">גרסה 7.154.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -6741,7 +6742,7 @@ let CV_PICK = null;   /* { id, btn, sel, n } — הליד, הכפתור שלחצ
 function cvCnt(n, one, many, none){ n = +n || 0; return !n ? none : (n === 1 ? one : n + ' ' + many); }
 function cvPickOpen(id, btn, cands, canOv){
   const rows = Array.isArray(cands) ? cands : [];
-  const l = (LEADS||[]).find(x=>x.id===id) || {};
+  const l = (LEADS||[]).find(x=>x.id===id) || {}, sys = qeSysOn(l.is_test);
   /* 7.8.0 — canOv מגיע מהשרת (can_override ב-need_pick, crm-convert-lead v25), לא ממפת ההרשאות בלקוח. */
   CV_PICK = { id, btn, sel:'', n:rows.length, ov: canOv === true };
   const by = (rows[0] && rows[0].matched_by) || 'טלפון';
@@ -6754,7 +6755,7 @@ function cvPickOpen(id, btn, cands, canOv){
         + esc(String(l.company || '').trim() || l.full_name || '') + '».'
       : 'פתיחת לקוח חדש על אותם פרטים אינה אפשרית.');
   $('#cvp-list').innerHTML = rows.map(k=>{
-    const ok = !!k.priority_id;
+    const ok = !!k.priority_id || (sys && k.pick === true);   /* 7.154.0 — לקוח שנפתח במערכת ועוד אין לו מספר */
     const st = [k.status && k.status !== 'פעיל' ? k.status : '', k.is_test ? 'בדיקה' : ''].filter(Boolean)
       .map(s=>'<span class="cvp-st">' + esc(s) + '</span>').join('');
     const meta = [k.city || '', cvCnt(k.orders, 'הזמנה אחת', 'הזמנות', 'אין הזמנות'),
@@ -6765,11 +6766,12 @@ function cvPickOpen(id, btn, cands, canOv){
     return '<button type="button" class="cvp-row" role="radio" aria-checked="false" data-id="' + esc(k.id) + '"'
       + (ok ? ' onclick="cvPickSel(\'' + jsq(k.id) + '\')"' : ' disabled title="אין ללקוח מספר בפריוריטי — אי אפשר לפתוח עליו הצעה"') + '>'
       + '<span class="cvp-main"><b>' + esc(k.name || 'ללא שם') + '</b>'
-      + '<span class="cvp-pid">' + (ok ? esc(k.priority_id) : 'אין מספר בפריוריטי') + '</span>' + st + '</span>'
+      + '<span class="cvp-pid">' + (k.priority_id ? esc(k.priority_id) : ok ? 'עוד לא בפריוריטי' : 'אין מספר בפריוריטי') + '</span>' + st + '</span>'
       + '<span class="cvp-meta">' + meta + '</span></button>';
   }).join('');
   $('#cvp-go').disabled = true;
   $('#cvp-new').classList.toggle('hidden', canOv !== true);
+  $('#cvp-new').textContent = sys ? '＋ לקוח חדש (התרת כפילות)' : '＋ לקוח חדש בפריוריטי (התרת כפילות)';
   $('#cvPickModal').classList.remove('hidden');
 }
 window.cvPickSel = (cid)=>{
@@ -6790,8 +6792,8 @@ window.cvPickNew = async ()=>{
   const l = (LEADS||[]).find(x=>x.id===s.id) || {};
   const nm = String(l.company || '').trim() || l.full_name || '';
   /* ⚠️ CV_PICK !== s / hidden — הבורר נסגר או נפתח לליד אחר בזמן שהאישור היה פתוח. */
-  if(!(await sysConfirm('ייפתח בפריוריטי לקוח חדש «' + nm + '», למרות ש' + (s.n > 1 ? '-' + s.n + ' לקוחות קיימים תואמים' : 'לקוח קיים תואם')
-      + ' לטלפון או למייל של הליד. כרטיס בפריוריטי אי אפשר למחוק.\n\nלהמשיך?', { ok:'כן, לקוח חדש', cancel:'חזרה לבחירה' }))
+  if(!(await sysConfirm((qeSysOn(l.is_test) ? 'ייפתח לקוח חדש «' : 'ייפתח בפריוריטי לקוח חדש «') + nm + '», למרות ש' + (s.n > 1 ? '-' + s.n + ' לקוחות קיימים תואמים' : 'לקוח קיים תואם')
+      + ' לטלפון או למייל של הליד.' + (qeSysOn(l.is_test) ? '' : ' כרטיס בפריוריטי אי אפשר למחוק.') + '\n\nלהמשיך?', { ok:'כן, לקוח חדש', cancel:'חזרה לבחירה' }))
       || CV_PICK !== s || $('#cvPickModal').classList.contains('hidden')) return;
   CV_PICK = null; $('#cvPickModal').classList.add('hidden');
   convertLead(s.id, s.btn, { new_customer:true });
@@ -6807,8 +6809,8 @@ function cvTypeOpen(id, btn, d, choice){
   const lists = (d && Array.isArray(d.lists) ? d.lists : []).filter(x=>typeof x === 'string' && x.trim());
   CV_TYPE = { id, btn, choice: choice || null, sel:'' };
   $('#cvt-note').innerHTML = (d && d.new_customer
-      ? 'ייפתח לקוח חדש בפריוריטי' + (d.customer_name ? ' — <b>' + esc(d.customer_name) + '</b>' : '') + '. '
-      : 'ללקוח <b>' + esc((d && d.customer_name) || '') + '</b> אין מחירון בפריוריטי. ')
+      ? (qeSysOn((((choice && choice.cust ? CUSTS : LEADS)||[]).find(x=>x.id===id)||{}).is_test) ? 'ייפתח לקוח חדש' : 'ייפתח לקוח חדש בפריוריטי') + (d.customer_name ? ' — <b>' + esc(d.customer_name) + '</b>' : '') + '. '
+      : 'ללקוח <b>' + esc((d && d.customer_name) || '') + '</b> אין מחירון' + (d && d.priority_id === null ? '' : ' בפריוריטי') + '. ')
     + 'המחירון קובע את המחירים בהצעה ואת סוג הלקוח במערכת. בלי בחירה לא נפתח דבר.';
   $('#cvt-list').innerHTML = lists.map(p=>
     '<button type="button" class="cvp-row" role="radio" aria-checked="false" data-pl="' + esc(p) + '" onclick="cvTypeSel(this.dataset.pl)">'
@@ -6827,6 +6829,7 @@ window.cvTypeSel = (pl)=>{
 window.cvTypeGo = ()=>{
   const s = CV_TYPE; if(!s || !s.sel) return;
   CV_TYPE = null; $('#cvTypeModal').classList.add('hidden');
+  if(s.choice && s.choice.cust){ qeCustDeal(s.id, s.btn, s.choice.force, s.sel); return; }   /* 7.154.0 — מכרטיס הלקוח */
   convertLead(s.id, s.btn, Object.assign({}, s.choice, { price_list:s.sel }));
 };
 /* אחרי ההמרה "סוג לקוח" בליד נעול: המחירון חי בכרטיס הלקוח בפריוריטי, ושינוי בליד לא היה מגיע אליו
@@ -6835,7 +6838,7 @@ window.cvTypeGo = ()=>{
 function lbTypeLocked(l){
   if(!l || !l.customer_id) return null;
   const k = (CUSTS||[]).find(x=>x.id === l.customer_id);
-  return (k && k.priority_id) ? k : null;
+  return (k && (k.priority_id || cplSys(k))) ? k : null;
 }
 /* מה מוצג בשדה הנעול: מחירון הכרטיס (המראה); לפני שנטענה, או למי שאינו רואה מחירונים — סוג הליד, שההמרה כתבה. */
 function lbTypeShown(l, k){
@@ -18867,8 +18870,10 @@ window.dlSignBox = (d)=>{
    🔴 הצעה במערכת = PQ + שנה + 5 + חמש ספרות (qeIs). היא אינה קיימת בפריוריטי: אין "משוך", אין מסמך חתימה מפריוריטי.
    כבוי עד המעבר: עסקאות בדיקה בלבד, או crm_quotes_enabled='כן' (אותו שער בשרת, crm.quote_create). */
 window.qeIs = d => !!(d && /^PQ[0-9]{2}5[0-9]{5}$/.test(String(d.priority_quote_id || '').trim()));
+/* 7.154.0 — האם ההצעות במערכת פעילות: לכולם (crm_quotes_enabled), או לרשומת בדיקה. אותו שער בשרת: crm.quotes_on */
+window.qeSysOn = test => test === true || osetStr('crm_quotes_enabled', '') === 'כן';
 window.qeMay = d => !!(d && !d.priority_quote_id && d.customer_id && window.canEdit('crm.deals')
-  && (d.is_test || osetStr('crm_quotes_enabled', '') === 'כן')
+  && qeSysOn(d.is_test)
   && !['אושרה ע״י לקוח','הזמנה','הושלם','לא רלוונטי'].includes(d.stage));
 const QE = { f:null, id:null, h:null, obs:null, back:null, pay:false };
 /* 7.152.0 — תנאי התשלום של הצעה במערכת נערכים רק מתוך ההצעה; בכרטיס העסקה הם לקריאה (dlPayDraw) */
@@ -19141,13 +19146,93 @@ window.qeTestDeal = async ()=>{
   DEALS.unshift(data); try{ renderDeals(); }catch(_e){}
   window.openDeal(data.id);
 };
+/* ═══ 7.154.0 leadquote — מליד או מלקוח ישר להצעה ═══
+   רומן, 02/01/2027: "המרת ליד ללקוח בלי הצעה בפריוריטי". הלקוח, איש הקשר, התהליך וההצעה נפתחים במערכת בקריאה אחת
+   (crm.lead_open_quote · crm.customer_open_quote). בפריוריטי הלקוח נפתח רק אחרי שההצעה אושרה, לפני ההזמנה. */
+const qeErr = e => { const m = String((e && e.message) || ''); return !m || /failed to fetch|load failed|networkerror|fetch failed/i.test(m) ? 'אין תשובה מהשרת. אפשר ללחוץ שוב: אם ההצעה כבר נפתחה, תיפתח אותה הצעה' : m; };
+async function qeRpc(fn, args){
+  let r; try{ r = await sb.schema('crm').rpc(fn, args); }catch(e){ r = { data:null, error:e }; }
+  return r && r.error ? { data:null, error:{ message:qeErr(r.error) } } : { data:(r && r.data) || null, error:r && r.data ? null : { message:qeErr(null) } };
+}
+/* התהליך שנפתח נכנס לרשימה מיד, וההצעה נפתחת. השאר (איש קשר, לקוח מלא) מגיע ברענון ברקע. */
+async function qeGo(r){
+  let d = (DEALS || []).find(x => x.id === r.deal_id);
+  if(!d){
+    try{ const { data:row } = await sb.schema('crm').from('deals').select(DLIVE_COLS).eq('id', r.deal_id).maybeSingle(); if(row){ d = (DEALS || []).find(x => x.id === row.id); if(!d){ DEALS.unshift(row); d = row; } } }catch(_e){}
+  }
+  if(r.customer_id && !(CUSTS || []).some(x => x.id === r.customer_id)) CUSTS.push({ id:r.customer_id, name:r.cust_name || '', priority_id:r.custname || null, customer_type:r.price_list || null });
+  if(d && (qeIs(d) || qeMay(d))) await window.quoteOpen(d.id);
+  else if(d) goCard(()=>openDeal(d.id));
+  if(r.created === false) toast(d && qeIs(d) ? 'ההצעה הזאת כבר נפתחה קודם' : 'לליד כבר יש תהליך מכירה', 'ok', 5000);
+  else if(!d) toast('נפתחה הצעה ' + (r.cprofnum || '') + '. יש לרענן כדי לראות אותה', 'warn', 8000);
+  Promise.resolve(loadLeads()).then(()=>{ try{ crmRepaint(); }catch(_e){} }).catch(()=>{});
+}
+/* מכרטיס הלקוח ומהשורה ברשימה */
+async function qeCustDeal(id, btn, force, pl){
+  if(btn){ if(btn.disabled) return; btn.disabled = true; }
+  busyShow('פותח הצעת מחיר…');
+  let r = null;
+  try{ r = await qeRpc('customer_open_quote', { p_customer:id, p_choice:Object.assign({}, force === true ? { force:true } : {}, pl ? { price_list:pl } : {}) }); }
+  finally{ busyHide(); if(btn) btn.disabled = false; }
+  const d = r.data;
+  if(r.error){ CUD_RESULT = { id, html:'<div class="note" style="color:var(--red)">' + esc(r.error.message) + '</div>' }; cudPaint(id); if(!document.getElementById('cudResultSlot')) toast(r.error.message, 'err', 8000); return; }
+  if(d.need_type){ cvTypeOpen(id, btn, d, { cust:true, force:force === true }); return; }
+  if(d.created === false && force !== true){
+    /* נפתחה הצעה ללקוח הזה ממש עכשיו: לחיצה כפולה, או שנייה בכוונה */
+    if(!(await sysConfirm('לפני רגע כבר נפתחה ללקוח הזה הצעה ' + (d.cprofnum || '') + '.', { ok:'פתיחת ההצעה הקיימת', cancel:'הצעה נוספת' }))) return qeCustDeal(id, btn, true, pl);
+  }
+  CUD_RESULT = null; await qeGo(d);
+}
+/* ליד בדיקה: admin בלבד, מההגדרות. is_test ⇒ מחוץ לדוחות, ללוח של תום מדיה ולמעקב, והלקוח שייפתח ממנו לעולם לא נשלח לפריוריטי. */
+window.qeTestLead = async btn => {
+  const nm = String((document.getElementById('qe-tl-name') || {}).value || '').trim(), ph = String((document.getElementById('qe-tl-phone') || {}).value || '').trim();
+  if(!nm || ph.replace(/[^0-9]/g, '').length < 9){ toast('יש למלא שם וטלפון. להצעה שתישלח ממנו הוואטסאפ יוצא באמת, ולכן כדאי לכתוב את הטלפון שלך', 'warn', 7000); return; }
+  if(btn){ if(btn.disabled) return; btn.disabled = true; }
+  try{
+    const { data, error } = await sb.schema('crm').from('leads').insert({ full_name:nm, phone:ph, status:'ליד חדש', is_test:true }).select('id').maybeSingle();
+    if(error || !data){ toast('הליד לא נפתח: ' + qeErr(error), 'err'); return; }
+    const { error:oe } = await sb.schema('crm').rpc('lead_set_owner', { p_lead:data.id, p_owner:ME.id });
+    if(oe) toast('הליד נפתח, אבל בלי בעלים: ' + oe.message, 'warn');
+    await loadLeads(); openLead(data.id);
+  }finally{ if(btn) btn.disabled = false; }
+};
+/* חלון פתיחת ההזמנה: לקוח שעוד אין לו מספר קבוע בפריוריטי. המצב מהשרת (crm.customer_open_state) */
+window.qeNewCustHtml = (id, n) => {
+  if(!n) return '';
+  const dups = Array.isArray(n.dups) ? n.dups : [], last = n.last || {};
+  let h = '';
+  if(dups.length) h += '<div class="oo-info warn" id="oo-dups"><b>בפריוריטי כבר קיים לקוח עם אותם פרטים.</b> לפני ההזמנה יש לבחור:'
+    + dups.map(k => '<div class="oo-dup"><span><b>' + esc(k.name || '') + '</b> · <span dir="ltr">' + esc(k.priority_id || '') + '</span>' + [k.city, k.phone, k.orders ? k.orders + ' הזמנות' : 'אין הזמנות', 'אותו ' + (k.matched_by || 'טלפון')].filter(Boolean).map(x => ' · ' + esc(String(x))).join('') + '</span>'
+      + '<button type="button" class="chip" onclick="qeCustPick(\'' + jsq(id) + '\',\'' + jsq(k.id) + '\')">זה הלקוח</button></div>').join('')
+    + (n.can_override ? '<div class="oo-dup"><span>אף אחד מהם</span><button type="button" class="chip" onclick="qeCustPick(\'' + jsq(id) + '\',null)">לקוח חדש בכל זאת</button></div>' : '<div class="oo-dup"><span>אם זה לקוח אחר, מנהל יכול לאשר פתיחת לקוח חדש.</span></div>') + '</div>';
+  else h += '<div class="oo-info" id="oo-newcust">' + (n.temp ? 'הלקוח <b>' + esc(n.name || '') + '</b> רשום בפריוריטי כזמני (<span dir="ltr">' + esc(n.temp) + '</span>) ויקבל מספר קבוע לפני שההזמנה נפתחת.'
+      : 'הלקוח <b>' + esc(n.name || '') + '</b> עוד לא קיים בפריוריטי. הוא ייפתח שם לפני ההזמנה, לפי פרטי החשבונית שבהצעה.') + ' זה יכול להוסיף כדקה.</div>';
+  if(!dups.length && last.status === 'failed' && last.error) h += '<div class="oo-info warn" id="oo-custerr">בניסיון הקודם: ' + esc(last.error) + '</div>';
+  return h;
+};
+window.qeCustPick = async (id, use) => {
+  const s = DL_OO; if(!s || s.id !== id || s.busy) return;
+  const k = ((s.pv && s.pv.new_customer && s.pv.new_customer.dups) || []).find(x => x.id === use), nm = (s.pv && s.pv.new_customer && s.pv.new_customer.name) || '';
+  if(!(await sysConfirm(use ? 'התהליך יעבור ללקוח «' + ((k && k.name) || '') + '» (' + ((k && k.priority_id) || '') + '), ויחד איתו איש הקשר והליד. ההזמנה והחשבונית יצאו על שמו.'
+      : 'ייפתח בפריוריטי לקוח חדש «' + nm + '», למרות שקיים לקוח עם אותם פרטים. כרטיס בפריוריטי אי אפשר למחוק.', { ok:use ? 'כן, זה הלקוח' : 'כן, לקוח חדש' })) || DL_OO !== s) return;
+  const r = await qeRpc('customer_open_resolve', { p_deal:id, p_use:use });
+  if(r.error) toast(r.error.message, 'err', 9000);
+  else if(use){
+    const d = (DEALS || []).find(x => x.id === id), old = d && d.customer_id;
+    [DEALS, LEADS].forEach(a => (a || []).forEach(x => { if(old && x.customer_id === old) x.customer_id = use; }));
+    toast('התהליך חובר ללקוח ' + (r.data.name || ''), 'ok'); Promise.resolve(loadLeads()).then(()=>{ try{ crmRepaint(); }catch(_e){} }).catch(()=>{});
+  } else toast('הלקוח החדש נפתח עכשיו בפריוריטי', 'ok');
+  if(DL_OO === s) window.dlOrdOpen(id);
+};
 /* כרטיס העסקה: התא של ההצעה */
 window.qeCell = d => qeIs(d)
   ? `<label>הצעת מחיר</label>` + roIn(d.priority_quote_id, {ltr:1}) + `<div class="dd-acts"><button type="button" class="btn" id="dl-qe" onclick="quoteOpen('${jsq(d.id)}')">פתיחת ההצעה</button></div>`
   : `<label>הצעת מחיר</label>` + roIn('') + `<div class="dd-acts"><button type="button" class="btn" id="dl-qe" onclick="quoteOpen('${jsq(d.id)}')">הצעת מחיר חדשה</button></div>`;
 window.qeSetHtml = ()=> (typeof ME === 'undefined' || !ME || ME.role !== 'admin') ? '' : `<div class="st-top"><h2 class="sec">הצעת מחיר במערכת · בדיקה</h2></div>
   <section class="st-card"><div class="st-rows"><div class="st-row"><div class="st-l"><b>עסקת בדיקה חדשה</b><small>נפתחת על שם לקוח בדיקה בלבד, ולא נספרת בדוחות, ביעדים ובעמלות. ללקוח בלי מחירון אפשר לבחור מחירון.</small></div>
-  <div class="st-c"><select id="qe-testcust" data-nodirty aria-label="לקוח לעסקת הבדיקה">${qeTestCusts().map(x => `<option value="${esc(x.priority_id)}">${esc(x.name)} · ${esc(x.priority_id)}</option>`).join('') || '<option value="">לא נמצא לקוח בדיקה</option>'}</select><button type="button" class="st-save st-go" onclick="qeTestDeal()">פתיחה</button></div></div></div></section>`;
+  <div class="st-c"><select id="qe-testcust" data-nodirty aria-label="לקוח לעסקת הבדיקה">${qeTestCusts().map(x => `<option value="${esc(x.priority_id)}">${esc(x.name)} · ${esc(x.priority_id)}</option>`).join('') || '<option value="">לא נמצא לקוח בדיקה</option>'}</select><button type="button" class="st-save st-go" onclick="qeTestDeal()">פתיחה</button></div></div>
+  <div class="st-row"><div class="st-l"><b>ליד בדיקה חדש</b><small>לבדיקת המסלול מליד להצעה. הלקוח שייפתח ממנו נשאר במערכת בלבד. הודעת וואטסאפ מההצעה יוצאת באמת לטלפון שכתוב כאן.</small></div>
+  <div class="st-c"><input type="text" id="qe-tl-name" data-nodirty aria-label="שם ליד הבדיקה" placeholder="שם" value="ליד בדיקה"><input type="text" id="qe-tl-phone" data-nodirty dir="ltr" inputmode="tel" aria-label="טלפון ליד הבדיקה" placeholder="טלפון"><button type="button" class="st-save st-go" id="qe-tl-go" onclick="qeTestLead(this)">פתיחה</button></div></div></div></section>`;
 
 /* השלב של הצעה במערכת: «לחתימה» נקבע בשליחה עצמה, אישור ידני רק למהדורה שננעלה, ו«הזמנה» רק דרך פתיחת ההזמנה בפריוריטי (7.153.0). */
 window.qeStageStop = (d, stage)=>{
@@ -21199,7 +21284,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'porterdef-2027-01-02h';
+const BUILD_ID = 'leadquote-2027-01-02i';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -30278,8 +30363,8 @@ const LOAD_NAMES = ['לידים','לקוחות','משימות','עסקאות','�
    expires_at נוסף — בלעדיו "פג תוקף" אינו ניתן לחישוב. */
 const PROTS_COLS = 'id,order_id,call_id,deal_id,order_number,customer_name,phone,doc_type,category,status,sent_at,signed_at,signer_name,link_sent_at,link_sent_via,link_sent_by,link_sent_count,expires_at,superseded_at,superseded_reason';
 const CRM_Q = {
-  leads: () => sb.schema('crm').from('leads').select('id,full_name,company,phone,email,city,source,status,sub_status,reject_reason,irrelevant_reason,customer_type,customer_id,created_at,position,address,notes,utm_campaign,utm_source,utm_medium,utm_term,landing_page_url,inquiry_subject,send_whatsapp_catalog,owner_id,updated_at,contact_id,returned_at,return_count,return_kind,prev_lead_id').order('created_at',{ascending:false}).limit(10000),
-  custs: () => sb.schema('core').from('customers').select('id,name,phone,email,priority_id,status,opened_at,customer_type,price_group,city,address,region,truck_access,elevator,freight_elevator,logistics_notes').order('created_at',{ascending:false}).limit(10000),
+  leads: () => sb.schema('crm').from('leads').select('id,full_name,company,phone,email,city,source,status,sub_status,reject_reason,irrelevant_reason,customer_type,customer_id,created_at,position,address,notes,utm_campaign,utm_source,utm_medium,utm_term,landing_page_url,inquiry_subject,send_whatsapp_catalog,owner_id,updated_at,contact_id,returned_at,return_count,return_kind,prev_lead_id,is_test').order('created_at',{ascending:false}).limit(10000),
+  custs: () => sb.schema('core').from('customers').select('id,name,phone,email,priority_id,status,opened_at,customer_type,price_group,city,address,region,truck_access,elevator,freight_elevator,logistics_notes,is_test,monday_id').order('created_at',{ascending:false}).limit(10000),
   /* 7.31.0 — הפתוחות קודם, ואז מיון מקומי לפי due_at (הסדר שהצרכנים מכירים — עולה, ריקים בסוף). עד כאן
      order(due_at).limit(10000) — 8,524 ב-21/10/2026; מעבר לתקרה היו נחתכות **בשקט** המשימות עם המועד הרחוק,
      כלומר דווקא הפתוחות. ⚠️ מחזיר Promise ולא builder — אין קורא שמשרשר עליו (נבדק: 4 קוראים, כולם await/Promise.all). */
@@ -35179,7 +35264,10 @@ const CPL_TTL = 5*60*1000;
 let CPL_BY = null, CPL_AT = 0, CPL_P = null, CPL_ERR = '', CPL_ERR_AT = 0;
 const CPL_LATE = new Map();   /* 7.133.0 — שורות שנקראו בזמן שהטעינה המלאה באוויר: הן חדשות ממנה */
 const cuIsWP = c => /^wp/i.test(String((c && c.priority_id) || ''));
+/* 7.154.0 — לקוח שנפתח במערכת ועוד אין לו מספר: המחירון שנבחר לו שמור אצלנו (crm.customer_plname בשרת). לקוח ישן ממאנדיי — לא */
+const cplSys = c => c && !String(c.priority_id || '').trim() && !c.monday_id && CU_SEG_OF[c.customer_type] ? c.customer_type : '';
 function cplOf(c){
+  if(CPL_BY && cplSys(c)) return cplSys(c);
   if(!CPL_BY || !c || c.priority_id == null) return '';
   return CPL_BY.get(String(c.priority_id).trim()) || '';
 }
@@ -35281,13 +35369,13 @@ window.addEventListener('focus', cplBack);
    הכתיבה בפונקציית הקצה customer-pricelist-set: פריוריטי ⇐ קריאה חוזרת ⇐ המראה שלנו. שם גם ההרשאה (admin); כאן רק
    לא מציגים כפתור שייכשל. expect = מה שהמשתמש ראה: אם המחירון השתנה בינתיים בפריוריטי — לא נשמר דבר, ומוצג החדש. */
 const CU_PL_LISTS = ['בסיס','פ.ע','עסקי','ארגוני','מוסדי','מסחרי','סטונאי','ריטייל'];   /* = PRICE_LISTS בפונקציה */
-const cuPlCan = c => !!(c && String(c.priority_id || '').trim() && typeof ME !== 'undefined' && ME && ME.role === 'admin');
-const cuPlLabel = c => '<label>מחירון' + (cuPlCan(c) ? ' <span class="ph-group"><button type="button" class="ph-btn call" id="cu-pl-ed" onclick="cuPlOpen(\'' + jsq(c.id) + '\')" title="שינוי המחירון של הלקוח בפריוריטי">שינוי</button></span>' : '') + '</label>';
+const cuPlCan = c => !!(c && (String(c.priority_id || '').trim() || cplSys(c)) && typeof ME !== 'undefined' && ME && ME.role === 'admin');
+const cuPlLabel = c => '<label>מחירון' + (cuPlCan(c) ? ' <span class="ph-group"><button type="button" class="ph-btn call" id="cu-pl-ed" onclick="cuPlOpen(\'' + jsq(c.id) + '\')" title="שינוי המחירון של הלקוח">שינוי</button></span>' : '') + '</label>';
 let CU_PLE = null;   /* { id, num, name, cur, sel } */
 function cuPlPaint(){
   const s = CU_PLE; if(!s) return;
   $('#cpl-note').innerHTML = 'הלקוח: <b>' + esc(s.name) + '</b>. המחירון היום: <b>' + esc(s.cur || 'לא שויך') + '</b>.<br>'
-    + 'השינוי נשמר בפריוריטי וקובע את המחירים בהצעות חדשות ואת סוג הלקוח. הצעות והזמנות שכבר נפתחו לא משתנות.';
+    + (s.num ? 'השינוי נשמר בפריוריטי וקובע' : 'הלקוח עוד לא קיים בפריוריטי, ולכן השינוי נשמר במערכת. הוא קובע ') + ' את המחירים בהצעות חדשות ואת סוג הלקוח. הצעות והזמנות שכבר נפתחו לא משתנות.';
   $('#cpl-list').innerHTML = CU_PL_LISTS.map(p=>{ const now = p === s.cur, on = p === s.sel;
     return '<button type="button" class="cvp-row' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '"' + (now ? ' disabled' : '') + ' data-pl="' + esc(p) + '" onclick="cuPlSel(this.dataset.pl)">'
       + '<span class="cvp-main"><b>' + esc(p) + '</b>' + (now ? '<span class="cvp-pid">המחירון היום</span>' : '') + '</span>'
@@ -35297,7 +35385,7 @@ function cuPlPaint(){
 window.cuPlOpen = id=>{
   const c = (CUSTS||[]).find(x=>x.id === id); if(!cuPlCan(c)) return;
   if(!CPL_BY){ cplEnsure(); toast('המחירון עוד נטען. נסו שוב בעוד רגע', 'warn'); return; }
-  CU_PLE = { id, num:String(c.priority_id).trim(), name:c.name || '', cur:cplOf(c), sel:'' };
+  CU_PLE = { id, num:String(c.priority_id || '').trim(), name:c.name || '', cur:cplOf(c), sel:'' };
   $('#cpl-err').textContent = ''; cuPlPaint();
   $('#cuPlModal').classList.remove('hidden');
 };
@@ -35310,6 +35398,14 @@ window.cuPlSel = pl=>{
 window.cuPlSave = async ()=>{
   const s = CU_PLE; if(!s || !s.sel || s.busy) return;
   s.busy = true; $('#cpl-go').disabled = true; $('#cpl-err').textContent = '';
+  if(!s.num){   /* 7.154.0 — עוד אין מספר בפריוריטי: נשמר אצלנו בלבד, ויעבור לשם עם פתיחת הלקוח */
+    const r = await qeRpc('customer_plname_set', { p_customer:s.id, p_plname:s.sel, p_expect:s.cur || null });
+    s.busy = false;
+    if(r.error){ $('#cpl-go').disabled = false; $('#cpl-err').textContent = r.error.message; return; }
+    const c = (CUSTS||[]).find(x=>x.id === s.id); if(c) c.customer_type = s.sel;
+    if(CU_PLE === s){ CU_PLE = null; $('#cuPlModal').classList.add('hidden'); }
+    if(window.cuPlSync) window.cuPlSync(s.id, true); cplRepaint(); toast('✓ המחירון שונה ל«' + s.sel + '»', 'ok', 3000); return;
+  }
   busyShow('שומר את המחירון בפריוריטי…\nזה עשוי לקחת כמה שניות.');
   let d = null, msg = '';
   try{
@@ -40163,8 +40259,8 @@ window.dlLivePoll = async (first)=>{
 const DL_TASK_COLS = 'id,name,status,value_tag,category,due_at,closed_at,created_at,linked_type,linked_id,owner_id';
 const DL_MEET_COLS = 'id,subject,status,meet_date,start_time,end_time,meet_type,location,teams_link,linked_type,linked_id,source,organizer_name,attendees,all_day,web_link,owner_id,contact_phone,created_at';
 const DL_PROT_COLS = 'id,order_id,call_id,deal_id,order_number,customer_name,phone,doc_type,category,status,sent_at,signed_at,signer_name,link_sent_at,link_sent_via,link_sent_by,link_sent_count,expires_at,superseded_at,superseded_reason';
-const DL_CUST_COLS = 'id,name,phone,email,priority_id,status,opened_at,customer_type,price_group,city,address,region,truck_access,elevator,freight_elevator,logistics_notes';
-const DL_LEAD_COLS = 'id,full_name,company,phone,email,city,source,status,sub_status,reject_reason,irrelevant_reason,customer_type,customer_id,created_at,position,address,notes,utm_campaign,utm_source,utm_medium,utm_term,landing_page_url,inquiry_subject,send_whatsapp_catalog,owner_id,updated_at,contact_id,returned_at,return_count,return_kind,prev_lead_id';
+const DL_CUST_COLS = 'id,name,phone,email,priority_id,status,opened_at,customer_type,price_group,city,address,region,truck_access,elevator,freight_elevator,logistics_notes,is_test,monday_id';
+const DL_LEAD_COLS = 'id,full_name,company,phone,email,city,source,status,sub_status,reject_reason,irrelevant_reason,customer_type,customer_id,created_at,position,address,notes,utm_campaign,utm_source,utm_medium,utm_term,landing_page_url,inquiry_subject,send_whatsapp_catalog,owner_id,updated_at,contact_id,returned_at,return_count,return_kind,prev_lead_id,is_test';
 window.dlDatesHtml = (d)=>{
   const dt = v => v ? fmtIso(v) : '—';   /* 6.206.0 */
   return `<div class="c2-half"><label>תאריך אישור ההצעה</label>${roIn(dt(d.approved_at))}</div>`
@@ -41491,6 +41587,7 @@ function dlOoDraw(){
   if(beats.length && !plan.paycode) info.push(`<div class="oo-info warn">לאמצעי «${esc(plan.basis_method||'')}» אין עדיין תנאי תשלום מוגדר בפריוריטי — ההזמנה תיפתח בלי קוד תשלום.</div>`);
   /* 7.153.0 — הצעה מהמערכת: החשבונית יוצאת מכרטיס הלקוח ולא מההצעה, ולכן הבדל נאמר לפני הפתיחה. */
   if(Array.isArray(pv.bill_diff) && pv.bill_diff.length) info.push(`<div class="oo-info warn" id="oo-bill">החשבונית תצא לפי כרטיס הלקוח בפריוריטי, והוא שונה מההצעה: ${pv.bill_diff.map(x => esc(x.f) + ' <b>' + esc(x.quote) + '</b> (בכרטיס: ' + esc(x.card || 'ריק') + ')').join(' · ')}. יש לעדכן את הכרטיס לפני החשבונית.</div>`);
+  if(pv.new_customer && !pv.test) info.push(qeNewCustHtml(DL_OO.id, pv.new_customer));   /* 7.154.0 */
   if(pv.system && pv.test) info.push(`<div class="oo-info" id="oo-test">עסקת בדיקה: ההזמנה נפתחת בפריוריטי כטיוטא, בלי אישור ללקוח ובלי קבלה. אחרי הבדיקה יש לבטל אותה שם.</div>`);
   (pv.blockers||[]).forEach(t=>info.push(`<div class="oo-info bad">${esc(t)}</div>`));
   box.innerHTML = `<div class="oo-head"><span>הצעה <b dir="ltr">${esc(pv.quote||'')}</b></span>`
@@ -44490,8 +44587,8 @@ window.openLead = (id)=>{
             ההגנה מפני עסקה כפולה נשארת בשרת (crm-convert-lead בודקת
             eq('lead_id') לפני היצירה ומחזירה את ההצעה הקיימת). -->
     ${editable?`<div class="lb-convrow">
-      <button class="btn green" style="width:auto" onclick="convertLead('${l.id}', this)">פתח לקוח והצעת מחיר בפריוריטי</button>
-      <span class="note">הפעולה תפתח לקוח זמני והצעה בפריוריטי ובמערכת. אם הטלפון או המייל כבר רשומים אצל לקוח — תתבקש לבחור.</span>
+      <button class="btn green" style="width:auto" id="lb-conv" onclick="convertLead('${l.id}', this)">${qeSysOn(l.is_test) ? 'פתיחת הצעת מחיר' : 'פתח לקוח והצעת מחיר בפריוריטי'}</button>
+      <span class="note">${qeSysOn(l.is_test) ? 'הלקוח וההצעה נפתחים במערכת. בפריוריטי הלקוח ייפתח רק אחרי שההצעה תאושר.' : 'הפעולה תפתח לקוח זמני והצעה בפריוריטי ובמערכת.'} אם הטלפון או המייל כבר רשומים אצל לקוח — תתבקש לבחור.</span>
     </div>`:''}
     <div class="form-grid">
       <div class="form-sep">פרטי הפנייה</div>
@@ -44501,7 +44598,7 @@ window.openLead = (id)=>{
       <div title="כשיש שם לקוח / חברה — השם המלא חובה (הוא איש הקשר)"><label>שם לקוח / חברה</label><input id="lb-company" value="${esc(l.company||'')}"></div>
       <div><label>תפקיד</label><input id="lb-position" value="${esc(l.position||'')}"></div>
       <div><label>עיר</label><input id="lb-city" value="${esc(l.city||'')}"></div>
-      ${(k=>k ? `<div id="lb-ctype-lock" data-lead="${esc(l.id)}" title="המחירון נקבע בכרטיס הלקוח בפריוריטי. שינוי שם מתעדכן כאן לבד."><label>סוג לקוח (לפי כרטיס הלקוח)</label>${roIn((cplSoon(k), lbTypeShown(l,k)))}</div>`
+      ${(k=>k ? `<div id="lb-ctype-lock" data-lead="${esc(l.id)}" title="המחירון נקבע בכרטיס הלקוח. שינוי שם מתעדכן כאן לבד."><label>סוג לקוח (לפי כרטיס הלקוח)</label>${roIn((cplSoon(k), lbTypeShown(l,k)))}</div>`
         : `<div><label>סוג לקוח</label>${selHtml('lb-ctype',LEAD_TYPES,l.customer_type,true,'','leadtype')}</div>`)(lbTypeLocked(l))}
       <div><label>מקור הגעה${srcHelp()}</label>${selHtml('lb-source',LEAD_SOURCES,l.source,true,'','leadsrc')}</div>
       <div><label>לשלוח קטלוג בוואטסאפ?</label>${selHtml('lb-wacat',['כן','לא'],l.send_whatsapp_catalog===true?'כן':(l.send_whatsapp_catalog===false?'לא':null),true)}</div>
@@ -45482,19 +45579,20 @@ let CUD_RESULT = null;   /* {id, html} — תוצאת פתיחת התהליך, �
    נמדד 01/09/2026: 109 לקוחות פעילים מתוך 3,434 במצב הזה. */
 window.cuDealBox = (c)=>{
   if(!c || !window.canEdit('crm.deals')) return '';
-  if(!String(c.priority_id||'').trim())
+  const sys = qeSysOn(c.is_test);   /* 7.154.0 — הצעה במערכת אינה צריכה מספר בפריוריטי */
+  if(!sys && !String(c.priority_id||'').trim())
     return '<div class="note">ללקוח אין מספר בפריוריטי — אי אפשר לפתוח לו הצעת מחיר.</div>';
   if(cuDealBlocked(c))
     return '<div class="note">הלקוח לא פעיל בפריוריטי — אי אפשר לפתוח לו תהליך מכירה.</div>';
   return '<button class="btn green" style="width:auto" onclick="custDeal(\'' + jsq(c.id) + '\', this)">＋ יצירת תהליך מכירה</button>'
-       + '<span class="note">תיפתח הצעת מחיר בפריוריטי ועסקה חדשה. הלקוח עצמו אינו נפתח מחדש.</span>';
+       + (sys ? '<span class="note">נפתחים תהליך חדש והצעת מחיר במערכת.</span>' : '<span class="note">תיפתח הצעת מחיר בפריוריטי ועסקה חדשה. הלקוח עצמו אינו נפתח מחדש.</span>');
 };
 
 window.cuRowActs = (c)=>{
   const a = [];
   /* ⚠️ event.stopPropagation() בשניהם: כל השורה היא onclick="openCust",
      ובלעדיו כל לחיצה על אייקון הייתה פותחת את הכרטיס במקום לפעול. */
-  if(window.canEdit('crm.deals') && String(c.priority_id||'').trim() && !cuDealBlocked(c))
+  if(window.canEdit('crm.deals') && (String(c.priority_id||'').trim() || qeSysOn(c.is_test)) && !cuDealBlocked(c))
     a.push('<button type="button" class="cu-ab" title="יצירת תהליך מכירה" onclick="event.stopPropagation();custDeal(\'' + jsq(c.id) + '\', this)">＋ תהליך</button>');
   if(window.canEdit('crm.meets'))
     a.push('<button type="button" class="cu-ab" title="יצירת פגישה" onclick="event.stopPropagation();custMeet(\'' + jsq(c.id) + '\')">＋ פגישה</button>');
@@ -45509,6 +45607,7 @@ function cudPaint(id){
 }
 
 window.custDeal = async (id, btn, force)=>{
+  if(qeSysOn(((CUSTS||[]).find(x=>x.id===id)||{}).is_test)) return qeCustDeal(id, btn, force);   /* 7.154.0 */
   /* מניעת לחיצה כפולה בדפוס convertLead. ⚠️ והיא **אינה** ההגנה
      היחידה: crm-customer-deal מחזירה עסקה שנפתחה בשתי הדקות האחרונות
      במקום ליצור שנייה, כי שתי לשוניות עוקפות ניטרול כפתור (6.168.0).
@@ -45772,7 +45871,7 @@ function convLocalApply(id, data){
   /* שורת לקוח מינימלית: שלושת השדות מגיעים מהשרת ואינם ניחוש. בלעדיה
      קישור הלקוח בכרטיס נעלם עד שהרענון ברקע יחזור. */
   if(data.customer_id && !(CUSTS||[]).some(x=>x.id===data.customer_id))
-    CUSTS.push({ id:data.customer_id, name:data.cust_name||'', priority_id:data.custname||null });
+    CUSTS.push({ id:data.customer_id, name:data.cust_name||'', priority_id:data.custname||null, customer_type:data.custname ? null : data.price_list||null });
 }
 /* הכפתור בריבוע הירוק (רומן: "כפתור קישור לתהליך המכירה במערכת").
    🔴 `DEALS` ולא `window.DEALS` — הוא let בסקופ הלקסיקלי ואינו תכונה
@@ -45786,6 +45885,8 @@ window.convGoDeal = async (dealId)=>{
   goCard(()=>openDeal(dealId));
 };
 window.convertLead = async (id, btn, choice)=>{
+  const sys = qeSysOn(((LEADS||[]).find(x=>x.id===id)||{}).is_test);   /* 7.154.0 — לקוח והצעה במערכת, בלי פריוריטי */
+  if(sys && !choice && !$('#leadModal').classList.contains('hidden') && cgDirty(cgTopCard())){ toast('יש בכרטיס שינויים שלא נשמרו. יש לשמור לפני פתיחת ההצעה', 'warn'); return; }
   /* 🔴 רומן, 29/08/2026: "צריך איזושהי מניעה מללחוץ על הכפתור פעמיים".
      לחיצה כפולה יוצרת **שני לקוחות ושתי הצעות בפריוריטי** — ההחלטה
      בשרת היא לפי lead.customer_id, שנכתב רק בסוף, ולכן שתי קריאות
@@ -45794,8 +45895,8 @@ window.convertLead = async (id, btn, choice)=>{
      ⚠️ אין נעילה בצד השרת (הכרעת רומן), ולכן שתי לשוניות פתוחות
         עדיין יכולות לייצר כפילות. הכרעה מודעת. */
   if(btn){ if(btn.disabled) return; btn.disabled = true;
-           btn.dataset.lbl = btn.textContent; btn.textContent = 'פותח בפריוריטי…'; }
-  busyShow((choice && choice.customer_id ? 'פותח הצעת מחיר בפריוריטי על הלקוח שנבחר…' : 'פותח לקוח והצעת מחיר בפריוריטי…') + '\nזה עשוי לקחת כמה שניות.');
+           btn.dataset.lbl = btn.textContent; btn.textContent = sys ? 'פותח…' : 'פותח בפריוריטי…'; }
+  busyShow(sys ? 'פותח הצעת מחיר…' : (choice && choice.customer_id ? 'פותח הצעת מחיר בפריוריטי על הלקוח שנבחר…' : 'פותח לקוח והצעת מחיר בפריוריטי…') + '\nזה עשוי לקחת כמה שניות.');
   const res = $('#convResult'); if(res) res.innerHTML='';
   /* 6.252.0 — רשימת היתר לגוף. 7.2.0 — new_customer ירד עם "לקוח חדש" (והשרת v24 אינו מכבד אותו עוד). */
   const body = { lead_id:id };
@@ -45808,9 +45909,10 @@ window.convertLead = async (id, btn, choice)=>{
      מריץ את שער איש הקשר **לפני** הקישור, ולכן הבחירה הראשונה חייבת להישלח שוב יחד איתו. */
   if(choice && choice.contact_id) body.contact_id = String(choice.contact_id);
   else if(choice && choice.new_contact === true) body.new_contact = true;
-  let pick = null, pickOv = false, needCt = null, needTy = null;
+  let pick = null, pickOv = false, needCt = null, needTy = null, done = null;
   try{
-  const { data, error } = await sb.functions.invoke('crm-convert-lead', { body });
+  const { data, error } = sys ? await qeRpc('lead_open_quote', { p_lead:id, p_choice:{ customer_id:body.customer_id, new_customer:body.new_customer, contact_id:body.contact_id, new_contact:body.new_contact, price_list:body.price_list } })
+    : await sb.functions.invoke('crm-convert-lead', { body });
   /* 6.252.0 — השרת עצר לבחירה: לא נוצר דבר. הבורר נפתח ב-finally, **אחרי** busyHide — אחרת חלון
      ההמתנה (שאינו נסגר בלחיצת רקע) היה מכסה אותו. */
   if(data && data.need_pick && Array.isArray(data.candidates) && data.candidates.length){ pick = data.candidates; pickOv = data.can_override === true; return; }
@@ -45825,6 +45927,7 @@ window.convertLead = async (id, btn, choice)=>{
   /* 🔴 6.166.0 — התוצאה נשמרת ב**מצב** ולא רק ב-DOM. openLead שאחריו
      בונה את הכרטיס מחדש (וזה כל העניין: הרצועה, השבב ותת-הסטטוס
      מתעדכנים), ולכן כל מה שנכתב ל-#convResult היה נמחק. */
+  if(sys){ if(data.created !== false) convLocalApply(id, data); openLead(id); done = data; return; }   /* ההצעה נפתחת ב-finally, אחרי busyHide */
   const warn = [data.owner_login_error, data.owner_error].filter(Boolean).join(' · ');
   CONV_RESULT = { id, html: `<div class="ok-box">✓ הומר בהצלחה!<br>לקוח בפריוריטי: <b>${esc(data.custname||'—')}</b>${data.picked_existing ? ' · לקוח קיים' : ''}<br>הצעת מחיר: <b>${esc(data.cprofnum||'—')}</b>`
     + (data.price_list ? `<br>מחירון: <b>${esc(data.price_list)}</b>`
@@ -45852,6 +45955,7 @@ window.convertLead = async (id, btn, choice)=>{
     if(pick) cvPickOpen(id, btn, pick, pickOv);
     if(needCt) cvContOpen(id, btn, needCt, choice);
     if(needTy) cvTypeOpen(id, btn, needTy, choice);
+    if(done) qeGo(done);
   }
 };
 /* ═══ 7.33.0 (7.33.1: נוסח ההודעה — רומן) — ליד עם שם באנגלית ═══════════════════════════════════════
@@ -45864,7 +45968,7 @@ function cvLatinBox(id, d){
   const act = d.can_approve
     ? `<button type="button" class="chip" onclick="cvLatinApprove('${jsq(id)}',this)">✓ אישור מנהל — להמשיך עם השם באנגלית</button>`
     : `<button type="button" class="chip" onclick="cvLatinRequest('${jsq(id)}',this)">בקשת אישור מנהל</button>`;
-  return `<div class="note" style="color:var(--warn-ink)">⚠️ השם <b dir="ltr">${esc(d.full_name||'')}</b> באנגלית. נא לתקן את שם הליד לעברית, לשמור וללחוץ שוב.<br>אם השם חייב להישאר באנגלית — נדרש אישור מנהל. לא נוצר דבר בפריוריטי.<div class="okb-act">${act}</div></div>`;
+  return `<div class="note" style="color:var(--warn-ink)">⚠️ השם <b dir="ltr">${esc(d.full_name||'')}</b> באנגלית. נא לתקן את שם הליד לעברית, לשמור וללחוץ שוב.<br>אם השם חייב להישאר באנגלית — נדרש אישור מנהל. לא נוצר דבר.<div class="okb-act">${act}</div></div>`;
 }
 window.cvLatinRequest = async (id, btn)=>{
   if(btn){ if(btn.disabled) return; btn.disabled = true; }
@@ -53503,6 +53607,7 @@ boot();
             pldes = pr.data && pr.data.pldes;
           }
         }
+        if(c && !c.priority_id && cplSys(c)){ plname = cplSys(c); assigned = true; }   /* 7.154.0 */
         var label = assigned ? (pldes || plname) : 'לא שויך — מחירי בסיס';   /* 7.89.1 — היה "מחירון בסיס (ברירת מחדל)", שנראה כמו שיוך */
         var target = assigned ? plname : 'בסיס';
         /* 7.119.1 — cplview (רומן, 09/12/2026: "תעשה גם טקסט במקום קישור"). מ-09/12 כל מי שיש לו גישה ללקוחות קורא את
