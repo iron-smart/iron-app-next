@@ -5217,7 +5217,7 @@ body.qe-open{ overflow:hidden; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.152.0</div>
+      <div class="ver">גרסה 7.153.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5387,7 +5387,7 @@ body.qe-open{ overflow:hidden; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="quoteround4-2027-01-02f">גרסה 7.152.0</div>
+    <div class="side-foot" title="quoteorder-2027-01-02g">גרסה 7.153.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -19149,12 +19149,13 @@ window.qeSetHtml = ()=> (typeof ME === 'undefined' || !ME || ME.role !== 'admin'
   <section class="st-card"><div class="st-rows"><div class="st-row"><div class="st-l"><b>עסקת בדיקה חדשה</b><small>נפתחת על שם לקוח בדיקה בלבד, ולא נספרת בדוחות, ביעדים ובעמלות. ללקוח בלי מחירון אפשר לבחור מחירון.</small></div>
   <div class="st-c"><select id="qe-testcust" data-nodirty aria-label="לקוח לעסקת הבדיקה">${qeTestCusts().map(x => `<option value="${esc(x.priority_id)}">${esc(x.name)} · ${esc(x.priority_id)}</option>`).join('') || '<option value="">לא נמצא לקוח בדיקה</option>'}</select><button type="button" class="st-save st-go" onclick="qeTestDeal()">פתיחה</button></div></div></div></section>`;
 
-/* השלב של הצעה במערכת: «לחתימה» נקבע בשליחה עצמה, אישור ידני רק למהדורה שננעלה, ו«הזמנה» עדיין לא פעיל (השלב הבא). */
+/* השלב של הצעה במערכת: «לחתימה» נקבע בשליחה עצמה, אישור ידני רק למהדורה שננעלה, ו«הזמנה» רק דרך פתיחת ההזמנה בפריוריטי (7.153.0). */
 window.qeStageStop = (d, stage)=>{
   if(!qeIs(d) || stage === d.stage) return '';
   if(stage === 'נשלחה הצעת מחיר לחתימה') return 'לחתימה שולחים מתוך ההצעה, בכפתור «שליחה ללקוח»';
   if(stage === 'אושרה ע״י לקוח') return d.priority_quote_status === 'טיוטא' ? 'ההצעה פתוחה לעריכה. יש לשלוח אותה ללקוח לפני האישור' : d.priority_quote_status === 'מבוטלת' ? 'ההצעה בוטלה, ולכן אי אפשר לאשר את העסקה' : '';
-  return stage === 'הזמנה' ? 'פתיחת הזמנה מהצעה במערכת עדיין לא פעילה' : '';
+  if(stage === 'הזמנה' && d.stage !== 'אושרה ע״י לקוח') return 'ההזמנה נפתחת אחרי שהלקוח אישר את ההצעה';
+  return stage === 'הזמנה' && !(Array.isArray(d.pay_plan) && d.pay_plan.length) ? 'להצעה אין תנאי תשלום, ולכן אי אפשר לפתוח הזמנה' : '';
 };
 
 /* הגדרות ← טקסטים ומסמכים ← הצעות מחיר במערכת: התנאים כטקסט רגיל במקום JSON, והמספר הבא מהשרת.
@@ -21198,7 +21199,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'quoteround4-2027-01-02f';
+const BUILD_ID = 'quoteorder-2027-01-02g';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -41385,7 +41386,7 @@ function dlOrdLive(d){
   return (ORDS||[]).some(o => String(o.priority_quote_id || '').trim() === q && !['מבוטלת','טיוטא'].includes(o.erp_status));
 }
 function dlOrdOpenShow(d){
-  return !!(d && !(window.qeIs && qeIs(d)) && window.canEdit('crm.deals') && ['אושרה ע״י לקוח','הזמנה'].includes(d.stage)
+  return !!(d && window.canEdit('crm.deals') && ['אושרה ע״י לקוח','הזמנה'].includes(d.stage)
     && Array.isArray(d.pay_plan) && d.pay_plan.length && /^PQ[0-9]+$/.test(String(d.priority_quote_id || '')) && !dlOrdLive(d));
 }
 window.DL_OO_PEND = window.DL_OO_PEND || {};   /* 7.18.0 — id ⇒ תביעה: פתיחה שרצה ברקע בפריוריטי */
@@ -41488,6 +41489,9 @@ function dlOoDraw(){
   if(pv.existing) info.push(`<div class="oo-info warn">בפריוריטי כבר קיימת הזמנה ${esc(pv.existing.order_number)} (${esc(pv.existing.erp_status||'—')}) מההצעה — היא תאומץ ולא תיפתח שנייה. תנאי התשלום והסטטוס ייכתבו בה רק אם היא עדיין בטיוטא.</div>`);
   if(pv.last && pv.last.status==='failed') info.push(`<div class="oo-info warn">הניסיון הקודם נכשל: ${esc(pv.last.error||'')}</div>`);
   if(beats.length && !plan.paycode) info.push(`<div class="oo-info warn">לאמצעי «${esc(plan.basis_method||'')}» אין עדיין תנאי תשלום מוגדר בפריוריטי — ההזמנה תיפתח בלי קוד תשלום.</div>`);
+  /* 7.153.0 — הצעה מהמערכת: החשבונית יוצאת מכרטיס הלקוח ולא מההצעה, ולכן הבדל נאמר לפני הפתיחה. */
+  if(Array.isArray(pv.bill_diff) && pv.bill_diff.length) info.push(`<div class="oo-info warn" id="oo-bill">החשבונית תצא לפי כרטיס הלקוח בפריוריטי, והוא שונה מההצעה: ${pv.bill_diff.map(x => esc(x.f) + ' <b>' + esc(x.quote) + '</b> (בכרטיס: ' + esc(x.card || 'ריק') + ')').join(' · ')}. יש לעדכן את הכרטיס לפני החשבונית.</div>`);
+  if(pv.system && pv.test) info.push(`<div class="oo-info" id="oo-test">עסקת בדיקה: ההזמנה נפתחת בפריוריטי כטיוטא, בלי אישור ללקוח ובלי קבלה. אחרי הבדיקה יש לבטל אותה שם.</div>`);
   (pv.blockers||[]).forEach(t=>info.push(`<div class="oo-info bad">${esc(t)}</div>`));
   box.innerHTML = `<div class="oo-head"><span>הצעה <b dir="ltr">${esc(pv.quote||'')}</b></span>`
       + (pv.total!=null ? `<span>סה"כ כולל מע"מ <b>${esc(DL_OO_F2(pv.total))}</b></span>` : '') + `</div>`
@@ -41495,7 +41499,7 @@ function dlOoDraw(){
     + `<div class="oo-sched">${rows}</div>`
     + `<div class="oo-facts">`
       + `<div><span class="oo-k">תנאי התשלום בהזמנה${beats.length > 1 ? ' (לפי היתרה)' : ''}</span><span class="oo-v" id="oo-pc">${pc}</span></div>`
-      + `<div><span class="oo-k">סטטוס ההזמנה בפריוריטי</span><span class="oo-v" id="oo-st">${esc(plan.target_status||'—')}</span></div>`
+      + `<div><span class="oo-k">סטטוס ההזמנה בפריוריטי</span><span class="oo-v" id="oo-st">${esc(pv.system && pv.test ? 'טיוטא' : plan.target_status||'—')}</span></div>`
       + `<div><span class="oo-k">שלב העסקה</span><span class="oo-v">הזמנה</span></div></div>`
     + info.join('') + `<div id="oo-msg" class="oo-msg" aria-live="polite"></div>`;
   beats.forEach(b=>{ if(b.need==='ref') dlOoFilesDraw(b.seq); });
