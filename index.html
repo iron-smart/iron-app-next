@@ -5210,7 +5210,7 @@ body.qe-open{ overflow:hidden; }
   <div class="card">
     <div class="brand">
       <img class="wm" id="loginLogo" src="assets/logo-white.png" alt="IRON FITNESS" onerror="this.style.display='none'; var d=document.createElement('div'); d.className='wmtxt'; d.textContent='IRON FITNESS'; if(this.parentNode) this.parentNode.insertBefore(d,this);">
-      <div class="ver">גרסה 7.150.0</div>
+      <div class="ver">גרסה 7.151.0</div>
     </div>
     <div class="form">
       <h1>ברוכים הבאים</h1>
@@ -5380,7 +5380,7 @@ body.qe-open{ overflow:hidden; }
       </div>
       <button class="side-out" id="logoutBtn" title="יציאה מהמערכת" aria-label="יציאה מהמערכת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
-    <div class="side-foot" title="quotenotes-2027-01-02d">גרסה 7.150.0</div>
+    <div class="side-foot" title="quotesend-2027-01-02e">גרסה 7.151.0</div>
     <button class="side-collapse" title="כיווץ התפריט" aria-label="כיווץ התפריט" onclick="setSide(false)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </aside>
   <button id="sideOpenTab" title="פתיחת התפריט" aria-label="פתיחת התפריט" onclick="setSide(true)"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -18638,7 +18638,7 @@ window.dlAmtVCell = (d) =>
         : (d.amount != null ? shekel(Number(d.amount) * VAT_RATE) : ''));
 
 /* 7.15.0 — קובץ: תג PDF + שם לחיץ (פותח), במקום צ'יפ בתוך קופסה. */
-window.dlQDocBox = (d) => (window.qeIs && qeIs(d)) ? roIn('בתוך ההצעה, בתצוגה המקדימה') : d.quote_doc_path
+window.dlQDocBox = (d) => (window.qeIs && qeIs(d) && !d.quote_doc_path) ? roIn('ה-PDF נוצר בשליחה ללקוח') : d.quote_doc_path
   ? `<div class="tk-lnk dd-file"><span class="dd-pdf">PDF</span><button type="button" class="chip" onclick="dlOpenDoc('${jsq(d.quote_doc_path)}')">`
     + esc(String(d.quote_doc_path).split('/').pop()) + ` &#8599;</button></div>`
   : roIn('טרם נמשך');
@@ -18810,8 +18810,6 @@ window.dlSignLinkHtml = (d)=>{
 };
 window.dlSignBox = (d)=>{
   if(!d) return '';
-  /* 7.148.0 — להצעה שנוצרה במערכת אין מסמך בפריוריטי; השליחה והחתימה שלה הן השלב הבא */
-  if(window.qeIs && qeIs(d)) return `<div class="note">השליחה והחתימה של הצעות במערכת עדיין לא פעילות.</div>`;
   const rows   = window.dlQuoteRows(d.id);
   /* 7.24.0 — מסמך שבוטל (ביטול אישור) נושא signed_at ואינו "חתום" */
   const signed = rows.find(p => p.status!=='בוטל' && !p.superseded_at && (p.status==='נחתם' || p.signed_at));   /* 7.26.0 — גם לא «נחתם · בוטל» */
@@ -18833,6 +18831,8 @@ window.dlSignBox = (d)=>{
       + dlUnapproveChip(d, !!signed)
       + `</span></div>`;
   }
+  /* 7.151.0 — הצעה במערכת נשלחת לחתימה מתוך ההצעה עצמה */
+  if(window.qeIs && qeIs(d)) return `<div class="note">${d.stage === 'אושרה ע״י לקוח' ? 'ההצעה אושרה בלי מסמך חתום.' : 'לחתימה שולחים מתוך ההצעה, בכפתור «שליחה ללקוח».'}</div>`;
   /* 🔴 פעולה שאי אפשר לבצע — לא מציגים. עסקה בלי מספר הצעה בפריוריטי
      הייתה מקבלת 409 מהשרת, וכפתור שנלחץ ולא קורה כלום הוא בדיוק מה
      שמדווח כ"תקוע". מציגים את הסיבה. */
@@ -18943,11 +18943,22 @@ function qeHost(d){
     when: v => { try{ return new Date(v).toLocaleString('he-IL', { timeZone:'Asia/Jerusalem', day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit' }); }catch(_e){ return ''; } },
     rpc: async (fn, args)=>{ try{ const r = await sb.schema('crm').rpc(fn, args); return { data:r.data, error:r.error }; }catch(e){ return { data:null, error:{ message:'אין חיבור לשרת' } }; } },
     changed: q => qeMirror(d.id, q),
+    /* 7.151.0 — שליחה וחתימה (פונקציית הקצה quote-doc) */
+    me: String((typeof ME !== 'undefined' && ME && ME.full_name) || '').trim(), canSign: window.canEdit('docs.quotes'), needPlan: osetStr('crm_payterms_required', 'לא') === 'כן',
+    hasPlan: ()=>{ const x = (DEALS || []).find(y => y.id === d.id) || d; return Array.isArray(x.pay_plan) && x.pay_plan.length > 0; },
+    openPdf: qePdf, waOpen: qeWa,
+    send: async body => {
+      let r = null; try{ r = await sb.functions.invoke('quote-doc', { body }); }catch(e){ r = { data:null, error:e }; }
+      if(!r.error && r.data && r.data.ok) return r.data;
+      let j = r.data; if(r.error && r.error.context && typeof r.error.context.json === 'function'){ try{ j = await r.error.context.json(); }catch(_e){} }
+      return { error:(j && j.error) || 'אין חיבור לשרת. המהדורה נעולה ואפשר לנסות שוב', detail:(j && j.detail) || '' };
+    },
     canItem: pn => window.canView('sku.cards') && (SKUS || []).some(x => String(x.partname) === String(pn)),
     openItem: qeItem,
     signUrl: async p => { try{ const r = await sb.storage.from('docs').createSignedUrl(p, 3600); return (r.data && r.data.signedUrl) || ''; }catch(_e){ return ''; } },
     upload: async file => {
-      const ext = { 'image/png':'png', 'image/jpeg':'jpg', 'image/webp':'webp' }[file.type]; if(!ext) return { error:'סוג קובץ לא נתמך' };
+      if(!/^image\/(png|jpeg|webp)$/.test(file.type)) return { error:'סוג קובץ לא נתמך' };
+      file = await qeShrink(file); const ext = { 'image/png':'png', 'image/jpeg':'jpg', 'image/webp':'webp' }[file.type];
       const path = 'quoteimg/' + d.id + '/' + crypto.randomUUID() + '.' + ext;
       try{ const r = await sb.storage.from('docs').upload(path, file, { contentType:file.type, upsert:false }); if(r.error) return { error:'התמונה לא הועלתה: ' + r.error.message }; }
       catch(_e){ return { error:'התמונה לא הועלתה. בדקו את החיבור ונסו שוב' }; }
@@ -18991,6 +19002,37 @@ function qeMirror(id, q){
   const d = (DEALS || []).find(x => x.id === id); if(!d || !q) return;
   const has = (q.lines || []).length > 0, off = q.status === 'מבוטלת';
   Object.assign(d, { priority_quote_id:q.quote_number, priority_quote_status: q.status === 'נשלחה' ? 'נעולה' : q.status, amount: off ? null : has ? Number(q.net) : d.amount, amount_incl_vat: off ? null : has ? Number(q.total) : d.amount_incl_vat });
+}
+/* תמונה שצורפה לשורה מוקטנת ל-JPEG: היא נכנסת ל-PDF של הלקוח */
+async function qeShrink(file){
+  try{
+    const im = await createImageBitmap(file), k = Math.min(1, 900 / Math.max(im.width, im.height)), cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(im.width * k)); cv.height = Math.max(1, Math.round(im.height * k));
+    const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height);
+    return (await new Promise(ok => cv.toBlob(ok, 'image/jpeg', 0.88))) || file;
+  }catch(_e){ return file; }
+}
+/* ה-PDF של מהדורה, בלשונית חדשה. הלשונית נפתחת לפני ההמתנה, אחרת הדפדפן חוסם אותה */
+async function qePdf(path){
+  const w = window.open('', '_blank'); let u = '';
+  try{ const r = await sb.storage.from('docs').createSignedUrl(path, 600); u = (r.data && r.data.signedUrl) || ''; }catch(_e){}
+  if(!u){ if(w) w.close(); return false; }
+  if(w){ try{ w.opener = null; }catch(_e){} w.location.href = u; } else window.open(u, '_blank', 'noopener');
+  return true;
+}
+/* אותה דרך של «שליחה בוואטסאפ» (dlQuoteWa): תוסף ⇒ לשונית קיימת, מחשב ⇒ WhatsApp Web, טלפון ⇒ wa.me */
+function qeWa(){
+  const web = waWebOk(), ext = web && waExt(); let w = null;
+  if(!ext){ try{ w = web ? window.open('', 'iron_wa') : window.open('', '_blank'); }catch(_e){} if(w){ try{ w.opener = null; }catch(_e){} } }
+  return {
+    cancel: ()=>{ if(w && !web){ try{ w.close(); }catch(_e){} } },
+    go: (phone, text)=>{
+      const q = encodeURIComponent(text), url = web ? 'https://web.whatsapp.com/send?phone=' + phone + '&text=' + q : 'https://wa.me/' + phone + '?text=' + q;
+      if(ext && waExtGo(url)) return;
+      if(w){ try{ w.location.href = url; w.focus(); return; }catch(_e){} }
+      window.open(url, '_blank', 'noopener');
+    },
+  };
 }
 window.quoteOpen = async id => {
   const d = (DEALS || []).find(x => x.id === id);
@@ -19059,10 +19101,12 @@ window.qeSetHtml = ()=> (typeof ME === 'undefined' || !ME || ME.role !== 'admin'
   <section class="st-card"><div class="st-rows"><div class="st-row"><div class="st-l"><b>עסקת בדיקה חדשה</b><small>נפתחת על שם לקוח בדיקה בלבד, ולא נספרת בדוחות, ביעדים ובעמלות. ללקוח בלי מחירון אפשר לבחור מחירון.</small></div>
   <div class="st-c"><select id="qe-testcust" data-nodirty aria-label="לקוח לעסקת הבדיקה">${qeTestCusts().map(x => `<option value="${esc(x.priority_id)}">${esc(x.name)} · ${esc(x.priority_id)}</option>`).join('') || '<option value="">לא נמצא לקוח בדיקה</option>'}</select><button type="button" class="st-save st-go" onclick="qeTestDeal()">פתיחה</button></div></div></div></section>`;
 
-/* שלבים ששייכים לשליחה, לחתימה ולהזמנה: עדיין לא פעילים להצעה במערכת, ולכן לא עוברים אליהם ידנית */
+/* השלב של הצעה במערכת: «לחתימה» נקבע בשליחה עצמה, אישור ידני רק למהדורה שננעלה, ו«הזמנה» עדיין לא פעיל (השלב הבא). */
 window.qeStageStop = (d, stage)=>{
-  if(!qeIs(d) || stage === d.stage || !['נשלחה הצעת מחיר לחתימה','אושרה ע״י לקוח','הזמנה'].includes(stage)) return '';
-  return 'להצעה במערכת השלב «' + stage + '» עדיין לא פעיל';
+  if(!qeIs(d) || stage === d.stage) return '';
+  if(stage === 'נשלחה הצעת מחיר לחתימה') return 'לחתימה שולחים מתוך ההצעה, בכפתור «שליחה ללקוח»';
+  if(stage === 'אושרה ע״י לקוח') return d.priority_quote_status === 'טיוטא' ? 'ההצעה פתוחה לעריכה. יש לשלוח אותה ללקוח לפני האישור' : d.priority_quote_status === 'מבוטלת' ? 'ההצעה בוטלה, ולכן אי אפשר לאשר את העסקה' : '';
+  return stage === 'הזמנה' ? 'פתיחת הזמנה מהצעה במערכת עדיין לא פעילה' : '';
 };
 
 /* הגדרות ← טקסטים ומסמכים ← הצעות מחיר במערכת: התנאים כטקסט רגיל במקום JSON, והמספר הבא מהשרת.
@@ -19404,6 +19448,12 @@ body{font-family:Heebo,-apple-system,"Segoe UI",Arial,sans-serif}
 
 .pairs{color:var(--ink-3);white-space:nowrap}.fields>small.wide{margin-top:calc(-1*var(--sp-2));color:var(--ink-3)}
 .onote{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3)}.onote .obody{white-space:pre-line;overflow-wrap:anywhere}.onote.off .obody{text-decoration:line-through;color:var(--ink-3)}.onote .text{min-height:0}
+/* 7.151.0 — חלון השליחה */
+.optgroup>span{display:block;font-size:var(--fs-sm);color:var(--ink-2);font-weight:600}.optgroup>small{display:block;margin-top:var(--sp-1)}
+.radio{display:flex;align-items:stretch;gap:var(--sp-2);margin-top:var(--sp-1)}
+.radio label{display:flex;justify-content:center;align-items:center;gap:var(--sp-2);flex:1;min-height:44px;border:1px solid var(--field-bd);border-radius:6px;background:#fff;color:var(--ink-2);font-weight:600;font-size:var(--fs-md);cursor:pointer}
+.radio input{width:16px;height:16px;min-height:16px;margin:0;accent-color:var(--navy)}.radio label:has(:checked){background:#eef5f9;border-color:var(--navy);color:var(--navy)}.radio label:has(:disabled){opacity:.55;cursor:not-allowed}
+.linkrow{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;padding:var(--sp-2) var(--sp-3);border-radius:6px;background:var(--bg-muted)}.linkrow>span{overflow-wrap:anywhere;font-size:var(--fs-sm)}
 .rtx{display:block}.rtxTop{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-1)}
 .rtxBar{display:inline-flex;gap:var(--sp-1)}.rtxBar button{width:28px;height:28px;min-height:0;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink-1);font-size:var(--fs-sm);font-weight:700;cursor:pointer}
 .rtxBar button:hover{border-color:var(--navy)}.rtxBar button[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}.rtxBar i{width:14px;height:14px;border-radius:50%;display:block}
@@ -19635,16 +19685,26 @@ addEventListener('resize',place);on('scroll',e=>{if(!pop.hidden&&!pop.contains(e
 on('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&e.target!==anchor&&!anchor?.contains(e.target))dismiss()},true)
 const seg=(items,cur,label)=>`<div class="seg" role="group" aria-label="${label}">${items.map(([v,txt,ic])=>btn(v,txt,ic,'',`aria-pressed="${v===cur}"`)).join('')}</div>`
 function topbar(){
- const st={'טיוטא':'טיוטה','נשלחה':'נעולה'}[Q.status]||Q.status
+ const st=Q.status==='טיוטא'?'טיוטה':Q.status==='נשלחה'?(!Q.sent?'נעולה':Q.sent.purpose==='sign'?'נשלחה לחתימה':'נשלחה'):Q.status
  return `<header class="topnav"><div class="wrap navin"><img class="iron" alt="IRON" src="${WHITE}"><span class="vline"></span>${btn('leave','<span>כרטיס העסקה</span>','ChevronRight','navback','aria-label="חזרה לכרטיס העסקה"')}<span class="sep">/</span><h1>הצעת מחיר ${ltr(Q.quote_number)}</h1><button type="button" class="rev" data-go="versions" title="כל המהדורות">מהדורה ${Number(Q.version)}${icon('ChevronDown',13)}</button><span class="draft">${esc(st)}</span>${H.deal.test?'<span class="draft">עסקת בדיקה</span>':''}<span class="spacer"></span>${locked()?'':`<span class="saved">${icon('CloudCheck',16)}<span id="saved" role="status">${saveMsg()}</span></span>`}${ib('more','Ellipsis','פעולות נוספות')}</div></header><div id="saveError" class="saveError wrap" role="alert" hidden></div>`
 }
-/* הודעת מצב אחת מעל ההצעה: נעולה, מבוטלת, ממתינה לאישור או הוחזרה לתיקון */
+/* מה קרה עם המהדורה אחרי הנעילה: למי נשלחה, מתי, ומה מצב החתימה. מהשרת (crm.quote_json: sent, sign) */
+const VIA={whatsapp:'בוואטסאפ',mail:'במייל'}
+const atTime=v=>{const[a,b]=H.when(v).split(', ');return ltr(a)+(b?' בשעה '+ltr(b):'')}
+function sentLine(){
+ const x=Q.sent,g=Q.sign;if(!x)return ''
+ const where=x.medium==='mail'?'אל '+ltr(x.to):'אל '+ltr(String(x.to||'').replace(/^972/,'0'))
+ const sign=x.purpose!=='sign'&&!g?'':!g?' הקישור לחתימה כבר לא פעיל.':g.status==='נחתם'?` נחתמה${g.signer?' בידי '+esc(g.signer):''}${g.signed_at?' ב-'+atTime(g.signed_at):''}.`:g.expires_at&&new Date(g.expires_at)<new Date()?' תוקף הקישור לחתימה עבר. אפשר לשלוח שוב.':g.opened_at?` הקישור לחתימה נפתח ב-${atTime(g.opened_at)}, ועדיין לא נחתם.`:' הקישור לחתימה עדיין לא נפתח.'
+ const state=x.state==='failed'?' <b>ההודעה לא הגיעה. אפשר לשלוח שוב או בערוץ אחר.</b>':x.state==='נקרא'?' ההודעה נקראה.':x.state==='נמסר'?' ההודעה נמסרה.':''
+ return `נשלחה ${x.purpose==='sign'?'לחתימה':'לעיון'} ${VIA[x.medium]||''} ${where} ב-${atTime(x.at)}${x.by?' · '+esc(x.by):''}.${state}${sign}`
+}
+/* הודעת מצב אחת מעל ההצעה: נעולה, נשלחה, אושרה, מבוטלת, ממתינה לאישור או הוחזרה לתיקון */
 function notice(){
  const box=(t,b='',cls='')=>`<div class="paper qnotice ${cls}"><span>${t}</span><span class="flex">${b}</span></div>`
- if(Q.status==='נשלחה')return box(`<b>מהדורה ${Number(Q.version)} נעולה.</b> כדי לשנות, מעדכנים מהדורה.`,H.canEdit?btn('reopen','עדכון מהדורה','FileText','btn'):'')
+ if(Q.status==='נשלחה')return box(Q.sent?`<b>מהדורה ${Number(Q.version)}</b> ${sentLine()}`:`<b>מהדורה ${Number(Q.version)} נעולה ועוד לא נשלחה ללקוח.</b>`,H.canEdit?btn('reopen','עדכון מהדורה','FileText')+btn('send',Q.sent?'שליחה חוזרת':'שליחה ללקוח','Send','btn'):'')
  const mine=draft?box(`<b>נמצאו שינויים שלא נשמרו</b>, מ-${ltr(H.when(draft.at))}${draft.rev!==Q.rev?'. מאז ההצעה נשמרה שוב, והשחזור יחליף את מה שנשמר':''}`,btn('restoreDraft','שחזור','RotateCcw','btn')+btn('dropDraft','מחיקה'),'wait'):''
  if(Q.status==='מבוטלת')return box('<b>ההצעה בוטלה.</b>',H.canEdit?btn('recreate','הצעה חדשה','Plus'):'')
- if(Q.status!=='טיוטא')return box('<b>ההצעה אושרה ולכן נעולה.</b>')
+ if(Q.status!=='טיוטא')return box(`<b>ההצעה אושרה ולכן נעולה.</b> ${sentLine()}`)
  if(!H.canEdit)return box('צפייה בלבד')
  if(mine)return mine
  const old=dirty?[]:drifted()
@@ -19654,13 +19714,13 @@ function notice(){
  if(Q.approval_note)return box(`<b>הוחזרה לתיקון:</b> ${esc(Q.approval_note)}`,'','wait')
  return ''
 }
-const LOCK_OK=/^(ordnotes|leave|terms|more|versions|preview|summary|grid|pics|net|gross|item|zoom|details|reopen|recreate|lockinfo)\b/
+const LOCK_OK=/^(ordnotes|leave|terms|more|versions|preview|summary|grid|pics|net|gross|item|zoom|details|reopen|recreate|lockinfo|send|pdf)\b/
 const lockedRev=()=>Q.status==='נשלחה'
 /* מהדורה שננעלה לא משתנה. גם כפתור העדכון וגם ניסיון לשנות שדה נעול מגיעים לכאן. */
 function askReopen(){
  if(modal.open||!H.canEdit||!lockedRev())return
  const v=Number(Q.version)
- confirmDialog('עדכון מהדורה',`${Q.sent_at?'ההצעה כבר נשלחה ללקוח.':'מהדורה '+v+' כבר נעולה.'} ייפתח נוסח חדש, מהדורה ${v+1}. מהדורה ${v} תישמר כפי ש${Q.sent_at?'נשלחה':'היא'}.`,()=>act('quote_reopen',{},'פותח…','נפתחה מהדורה '+(v+1)),'פתיחת מהדורה '+(v+1))
+ confirmDialog('עדכון מהדורה',`${Q.sent?'ההצעה כבר נשלחה ללקוח.':'מהדורה '+v+' כבר נעולה.'} ייפתח נוסח חדש, מהדורה ${v+1}. מהדורה ${v} תישמר כפי ש${Q.sent?'נשלחה':'היא'}.${Q.sign&&Q.sign.status!=='נחתם'?' <b>הקישור לחתימה שנשלח ללקוח יפסיק לעבוד.</b>':''}`,()=>act('quote_reopen',{},'פותח…','נפתחה מהדורה '+(v+1)),'פתיחת מהדורה '+(v+1))
 }
 function lockEditor(){
  if(!locked())return
@@ -19727,10 +19787,10 @@ function refreshTotals(){
  $('#numbers').innerHTML=sumRow('הנחה כללית ועיגול',cash(-t.reduction),'saving')+sumRow('לפני מע״מ',cash(t.net),'subtotal')+sumRow('מע״מ '+pct(qRate()),cash(t.vat))+`<div class="between grand"><div><strong>סה״כ לתשלום</strong><small>כולל מע״מ</small></div><b>${cash(t.total,0)}</b></div>`
  const mainTxt=need?(H.canApprove?'אישור ההצעה':'בקשת אישור מנהל'):'שליחה ללקוח',off=locked()||wait||!lines().length
  const why=reasons().join('<br>')
- $('#next').innerHTML=`${need&&!locked()?`<div class="warn">${why}</div>`:wait?'<div class="warn">ממתין לאישור מנהל</div>':isApproved()?'<div class="ok">ההצעה אושרה</div>':''}${lockedRev()?btn('reopen','עדכון מהדורה','FileText','btn full',H.canEdit?'':'disabled'):btn('send',mainTxt,need?'BadgePercent':'Send','btn full',off?'disabled':'')}`
+ $('#next').innerHTML=`${need&&!locked()?`<div class="warn">${why}</div>`:wait?'<div class="warn">ממתין לאישור מנהל</div>':isApproved()?'<div class="ok">ההצעה אושרה</div>':''}${lockedRev()?btn('send',Q.sent?'שליחה חוזרת':'שליחה ללקוח','Send','btn full',H.canEdit?'':'disabled')+btn('reopen','עדכון מהדורה','FileText','ghost full',H.canEdit?'':'disabled'):btn('send',mainTxt,need?'BadgePercent':'Send','btn full',off?'disabled':'')}`
  const sh=locked()?[]:shortages()
  $('#warnings').innerHTML=(shipStale()?`<section class="stocknote">${icon('Truck',18)}<div><b>הפריטים או הכתובת השתנו מאז חישוב המשלוח</b><div>המחירים לא השתנו לבד.</div>${btn('shipcalc','חישוב מחדש','ChevronLeft','text reverse')}</div></section>`:'')+(sh.length?`<section class="stocknote">${icon('Clock3',18)}<div><b>${sh.length===1?'פריט אחד חסר במלאי':sh.length+' פריטים חסרים במלאי'}</b>${sh.map(r=>`<div>${skuButton(r)} · ${r.eta?'צפי הגעה '+ltr(dayText(r.eta)):'עדיין אין צפי הגעה'}</div>`).join('')}${btn('client:supply','בדיקת זמן האספקה','ChevronLeft','text reverse')}</div></section>`:'')
- $('#mobile').innerHTML=`<button type="button" data-go="summary" class="mTotal"><span>כולל מע״מ ${icon('ChevronUp',14)}</span><b>${cash(t.total,0)}</b></button>${ib('preview','Eye','תצוגה מקדימה')}${lockedRev()?btn('reopen','עדכון מהדורה','','btn',H.canEdit?'':'disabled'):btn('send',mainTxt,'','btn',off?'disabled':'')}`
+ $('#mobile').innerHTML=`<button type="button" data-go="summary" class="mTotal"><span>כולל מע״מ ${icon('ChevronUp',14)}</span><b>${cash(t.total,0)}</b></button>${ib('preview','Eye','תצוגה מקדימה')}${lockedRev()?btn('send',Q.sent?'שליחה חוזרת':'שליחה ללקוח','','btn',H.canEdit?'':'disabled'):btn('send',mainTxt,'','btn',off?'disabled':'')}`
 }
 function render(){
  dismiss()
@@ -20227,7 +20287,7 @@ function confirmDialog(t,p,go,label){dialog(t,`<p>${p}</p>`,foot(label),440,()=>
 function versions(){
  const t=totals(),list=Q.versions||[]
  dialog('מהדורות ההצעה',`<div class="stack">${Q.status==='טיוטא'?`<div class="between"><span><b>מהדורה ${Number(Q.version)}</b> <small>טיוטה, המהדורה הנוכחית</small></span><span>${cash(t.total,0)}</span></div>`:''}
- ${list.map(v=>`<div class="between"><span><b>מהדורה ${Number(v.version)}</b> <small>${v.sent_at?'נשלחה':'ננעלה'} ${ltr(H.when(v.sent_at||v.at))}${v.by?' · '+esc(v.by):''}</small></span><span class="flex">${cash(Number(v.total),0)}${btn('version:'+Number(v.version),'צפייה','Eye')}</span></div>`).join('')||'<small>עדיין לא ננעלה מהדורה.</small>'}</div>`,btn('close','סגירה'),520,null,ltr(Q.quote_number))
+ ${list.map(v=>`<div class="between"><span><b>מהדורה ${Number(v.version)}</b> <small>${v.sent_at?'נשלחה':'ננעלה'} ${ltr(H.when(v.sent_at||v.at))}${v.by?' · '+esc(v.by):''}</small></span><span class="flex">${cash(Number(v.total),0)}${v.doc?btn('pdf:'+Number(v.version),'PDF','FileText'):''}${btn('version:'+Number(v.version),'צפייה','Eye')}</span></div>`).join('')||'<small>עדיין לא ננעלה מהדורה.</small>'}</div>`,btn('close','סגירה'),520,null,ltr(Q.quote_number))
 }
 /* הערות להזמנה, עם חותמת של שם ושעה מהשרת (crm.quote_note_*). רומן, 02/01/2027: "שתהיה חותמת ומעקב מי רשם את ההערה".
    פנימי: לא במסמך הלקוח. לא נערכות ולא נמחקות, רק מבוטלות. אפשר להוסיף גם אחרי שהמהדורה נעולה. */
@@ -20260,12 +20320,69 @@ function decide(){
  ${S.disc>pref.limit?sumRow('תוספת הנחה מעבר לתקרה',cash(totals(pref.limit).total-t.total,0)):''}${sumRow('לתשלום כולל מע״מ',cash(t.total,0),'subtotal')}
  ${area('feedback','הערה לאיש המכירות, חובה בהחזרה לתיקון','',2,'maxlength="500"')}</div>`,submitBtn('אישור')+btn('return','החזרה לתיקון'),520,()=>act('quote_approve_exception',{},'מאשר…','ההצעה אושרה'))
 }
-/* השליחה והחתימה הן השלב הבא. כאן אפשר רק לנעול מהדורה, כדי לבדוק את המסמך ואת המהדורות. */
+/* שליחה ללקוח: לעיון או לחתימה, בוואטסאפ או במייל. הנוסחים מההגדרות, ואפשר לשנות אותם כאן לפני השליחה.
+   המהדורה ננעלת, והשרת (quote-doc) בונה ממנה PDF ומחזיר קישור. וואטסאפ נפתח אצל איש המכירות; מייל יוצא מהמערכת. */
+const LINKTXT='[הקישור להצעה]'
+const radios=(name,opts,on)=>`<div class="radio">${opts.map(([v,t])=>`<label><input type="radio" name="${name}" value="${v}" ${v===on?'checked':''}><span>${t}</span></label>`).join('')}</div>`
+function sendText(purpose,medium){
+ const s=H.settings(),first=String(S.client.contact||'').trim().split(/\s+/)[0]||''
+ const def={view_whatsapp:'היי {שם},\nמצ״ב הצעת מחיר{מעודכנת}\n{קישור}\n{נציג}',view_mail:'היי {שם},\nמצורפת הצעת מחיר{מעודכנת}.\n{נציג}',sign_mail:'היי {שם},\nהצעת המחיר מוכנה לחתימה.\n{נציג}'}
+ const key={view_whatsapp:'wa_quote_text',view_mail:'crm_quote_msg_view_mail',sign_mail:'crm_quote_msg_sign_mail'},k=purpose+'_'+medium
+ let t=String(s[key[k]]||'').trim()||def[k];if(medium==='whatsapp'&&!t.includes('{קישור}'))t+='\n{קישור}'
+ const v={'{שם}':first,'{מעודכנת}':Number(Q.version)>1?' מעודכנת':'','{קישור}':LINKTXT,'{נציג}':H.me,'{מהדורה}':String(Number(Q.version)),'{הצעה}':Q.quote_number}
+ for(const x in v)t=t.split(x).join(v[x])
+ return t.split(' ,').join(',').split('\n').map(x=>x.trim()).filter((x,i,a)=>x||a[i-1]).join('\n').trim()
+}
 function sendForm(){
- if(approval())return approvalForm()
- if(String(S.client.until||'')<H.today())return customerForm('until')
+ if(Q.status==='טיוטא'&&approval())return approvalForm()
+ if(Q.status==='טיוטא'&&String(S.client.until||'')<H.today())return customerForm('until')
+ const open=Q.status==='טיוטא',n=Number(Q.version),noSign=!H.canSign?'לשליחה לחתימה נדרשת הרשאה למסמכי הצעות מחיר.':H.needPlan&&!H.hasPlan()?'כדי לשלוח לחתימה צריך להגדיר קודם תנאי תשלום בכרטיס העסקה.':''
+ const last=Q.sent||{},p0=noSign?'view':last.purpose||'view',m0=last.medium||'whatsapp';let touched=false
  dialog('שליחה ללקוח',`<div class="stack"><div class="fields panel">${desc('לקוח',esc(S.client.name))}${desc('סה״כ כולל מע״מ',cash(totals().total,0))}</div>
- <p><b>השליחה והחתימה עדיין לא פעילות.</b> בינתיים אפשר לנעול את המהדורה ולבדוק את המסמך. שום הודעה לא תישלח ללקוח.</p></div>`,submitBtn('נעילת מהדורה '+Number(Q.version))+closeButton(),510,async()=>{const v=Number(Q.version);try{await act('quote_finalize',{},'נועל…','מהדורה '+v+' ננעלה')}catch(x){if(x.detail!=='need:reprice')throw x;dialog('המחירון השתנה',`<p>${esc(x.message.replace(/\. יש לשמור מחדש$/,''))}.</p><p>אחרי העדכון אפשר לבדוק את הסכום החדש ולנעול.</p>`,submitBtn('עדכון מחירים')+closeButton(),480,()=>reprice())}},ltr(Q.quote_number)+' · מהדורה '+Number(Q.version))
+ <div class="optgroup"><span>מטרת השליחה</span>${radios('purpose',[['view','לעיון'],['sign','לחתימה']],p0)}${noSign?`<small>${esc(noSign)}</small>`:''}</div>
+ <div class="optgroup"><span>ערוץ שליחה</span>${radios('medium',[['whatsapp','וואטסאפ'],['mail','מייל']],m0)}</div>
+ ${inp('to','אל','','text','dir="ltr" required maxlength="200"')}<div id="msgBox">${area('msg','הודעה ללקוח','',6,'required maxlength="1800"')}</div><small id="sendNote"></small></div>`,submitBtn('שליחה')+closeButton(),510,async d=>{
+  const auto=d.medium==='whatsapp'&&d.purpose==='sign',wa=d.medium==='whatsapp'&&!auto?H.waOpen():null     // הלשונית נפתחת בתוך הלחיצה, אחרת הדפדפן חוסם אותה
+  try{
+   const msg=auto?'':String(d.msg).split(LINKTXT).join('{קישור}')
+   if(d.medium==='whatsapp'&&!/^\+?[\d\s()-]{9,20}$/.test(String(d.to).trim()))throw new Error('מספר הטלפון לא תקין')
+   if(!await flush())throw new Error(failed||'יש שינויים שלא נשמרו')
+   if(Q.status==='טיוטא'){
+    const fin=await server('quote_finalize',{p_quote:Q.id,p_rev:Q.rev},'נועל את המהדורה…')
+    Q=fin;dirty=false;H.changed(Q)     // החלון נשאר פתוח: מכאן השליחה היא על מהדורה נעולה
+   }
+   setBusy(true,'מכין את המסמך ושולח…')
+   const r=await H.send({quote_id:Q.id,version:Number(Q.version),purpose:d.purpose,medium:d.medium,to:String(d.to).trim(),message:msg})
+   setBusy(false);if(r.error)throw Object.assign(new Error(r.error),{detail:r.detail})
+   if(wa)wa.go(r.phone,r.text)
+   load(r.quote);$('#toast').hidden=true;closeModal();render();H.changed(Q);details();sentDialog(d,r)
+  }catch(x){
+   if(wa)wa.cancel();setBusy(false)
+   if(x.detail==='need:reprice')return dialog('המחירון השתנה',`<p>${esc(x.message.replace(/\. יש לשמור מחדש$/,''))}.</p><p>אחרי העדכון אפשר לבדוק את הסכום החדש ולשלוח.</p>`,submitBtn('עדכון מחירים')+closeButton(),480,()=>reprice())
+   if(Q.status!=='טיוטא'&&open){render();details()}
+   throw x
+  }
+ },ltr(Q.quote_number)+' · מהדורה '+n)
+ const pick=k=>$(`[name=${k}]:checked`,modal).value
+ if(noSign)$('[name=purpose][value=sign]',modal).disabled=true
+ const fill=()=>{
+  const p=pick('purpose'),m=pick('medium'),to=$('#f_to',modal)
+  to.type=m==='mail'?'email':'tel';to.value=last.medium===m&&last.to?(m==='mail'?last.to:String(last.to).replace(/^972/,'0')):(m==='mail'?S.client.mail:S.client.phone)||''
+  const auto=p==='sign'&&m==='whatsapp';$('#msgBox',modal).hidden=auto;$('#f_msg',modal).disabled=auto     // תבנית קבועה של Heyy: אין נוסח לערוך
+  if(!touched&&!auto)$('#f_msg',modal).value=sendText(p,m)
+  $('#sendNote',modal).textContent=(open?`מהדורה ${n} תינעל. `:'')+(m==='mail'?'המייל יוצא מהמערכת, '+(p==='view'?'עם ה-PDF וכפתור לצפייה.':'עם כפתור להצעה ולחתימה.'):auto?'ההודעה הקבועה עם הקישור לחתימה יוצאת מהמערכת מיד.':'ייפתח וואטסאפ עם ההודעה מוכנה. השליחה שם.')
+  $('.mf .btn',modal).textContent=m==='mail'?'שליחת המייל':auto?'שליחה לחתימה':'פתיחה בוואטסאפ'
+ }
+ $('#f_msg',modal).oninput=()=>{touched=true}
+ for(const x of $$('.radio input',modal))x.onchange=fill
+ fill()
+}
+/* סיכום אחרי השליחה, עם הקישור שהלקוח קיבל */
+function sentDialog(d,r){
+ const mail=d.medium==='mail',auto=!mail&&d.purpose==='sign',miss=r.missing||[]
+ dialog(mail?'המייל נשלח':auto?'נשלחה לחתימה בוואטסאפ':'ההודעה מוכנה בוואטסאפ',`<div class="stack"><p>${mail?'המייל יצא אל '+ltr(d.to)+'.':auto?'ההודעה יצאה אל '+ltr(d.to)+'.':'ההודעה מחכה בוואטסאפ. צריך ללחוץ שם על שליחה.'}</p>
+ <div class="linkrow"><span dir="ltr" id="sentLink">${esc(r.link)}</span>${btn('copylink','העתקת הקישור','Copy')}</div>
+ ${r.note?`<div class="warn">${esc(r.note)}</div>`:''}${miss.length?`<div class="warn">במסמך חסרה תמונה של: ${miss.map(code).join(' ')}</div>`:''}</div>`,btn('pdf:'+Number(Q.version),'צפייה ב-PDF','FileText')+btn('close','סגירה','','btn'),500,null,ltr(Q.quote_number)+' · מהדורה '+Number(Q.version))
 }
 function readSettings(){
  const s=H.settings(),n=(k,d)=>{const v=String(s[k]??'').trim();return v!==''&&isFinite(v)?Number(v):d}
@@ -20294,6 +20411,8 @@ function route(a,id,arg,el,q){
  case 'reprice':reprice().catch(x=>say(x.message));break
  case 'versions':versions();break
  case 'version':openVersion(+id);break
+ case 'pdf':{const v=(Q.versions||[]).find(x=>Number(x.version)===+id);if(v&&v.doc)H.openPdf(v.doc).then(x=>{if(!x)formError('ה-PDF לא נפתח. אפשר לנסות שוב')});break}
+ case 'copylink':navigator.clipboard.writeText($('#sentLink').textContent).then(()=>say('הקישור הועתק'),()=>formError('לא הועתק. אפשר לסמן את הקישור ולהעתיק'));break
  case 'cancelQuote':cancelQuote();break
  case 'reopen':askReopen();break
  case 'recreate':create();break
@@ -20626,7 +20745,7 @@ function openView(type,source=null){
  if(viewer.hidden)oldY=scrollY
  $('#editor').hidden=true;viewer.hidden=false
  view=type;shown=source;$('#toast').hidden=true
- viewer.innerHTML=`<div class="topnav noPrint"><div class="navin wrap">${btn('back','חזרה להצעה','ChevronRight','navback')}<span class="vline"></span><h1>${source?'מהדורה '+source.rev:'תצוגה מקדימה'}</h1><div class="spacer"></div>${btn('print','הדפסה','Printer','ghost')}</div></div><div id="sheets"></div>`
+ viewer.innerHTML=`<div class="topnav noPrint"><div class="navin wrap">${btn('back','חזרה להצעה','ChevronRight','navback')}<span class="vline"></span><h1>${source?'מהדורה '+source.rev:'תצוגה מקדימה'}</h1><div class="spacer"></div>${source&&(Q.versions||[]).some(v=>Number(v.version)===source.rev&&v.doc)?btn('pdf:'+source.rev,'ה-PDF שנשלח','FileText','ghost'):''}${btn('print','הדפסה','Printer','ghost')}</div></div><div id="sheets"></div>`
  drawDocument(source)
  scrollTo(0,0)
 }
@@ -20819,7 +20938,7 @@ function dlUnapproveChip(d, signed){
   if(!d || ['אושרה ע״י לקוח','נשלחה הצעת מחיר לחתימה'].indexOf(d.stage||'') < 0) return '';
   if(!dlUnapproveMay(d, signed)) return '';
   return ` <button type="button" class="chip dl-unapp" onclick="dlUnapprove('${jsq(d.id)}')" title="${signed
-    ? 'ביטול אישור ההצעה — המסמך החתום נשמר לתיעוד, העסקה חוזרת לשלב ההצעה וההצעה בפריוריטי חוזרת ל«נשלחה»'
+    ? 'ביטול אישור ההצעה — המסמך החתום נשמר לתיעוד, העסקה חוזרת לשלב ההצעה' + (window.qeIs && qeIs(d) ? '' : ' וההצעה בפריוריטי חוזרת ל«נשלחה»')
     : 'ביטול השליחה לחתימה — קישור החתימה מתבטל והעסקה חוזרת לשלב ההצעה'}">✕ ${signed ? 'ביטול אישור' : 'ביטול שליחה'}</button>`;
 }
 window.dlUnapprove = (id)=>{
@@ -20956,7 +21075,7 @@ window.createProtocol = async (orderId, ctx)=>{
    כאן הוא ברמה העליונה, לפני המודול. שני הצרכנים ממשיכים לעבוד: ייצוא
    המחירון פותר אותו לקסיקלית, ובלוק הגרסה מהסקופ הגלובלי.
    זה הצימוד היחיד שמנע ממודול התמחור להיות ניתן לחילוץ. */
-const BUILD_ID = 'quotenotes-2027-01-02d';
+const BUILD_ID = 'quotesend-2027-01-02e';
 window.BUILD_ID = BUILD_ID;
 /* ===== סביבת בדיקה (iron-smart.github.io/iron-app-next) =====
    אותו קוד, אותו מסד. ההבדל היחיד: לא בודקים גרסה (BUILD_ID כאן תמיד חדש מהגרסה
@@ -27480,7 +27599,6 @@ const ST_REG = [
   ['crm_quote_vat','texts','qsys','מע״מ להצעות חדשות','כשבר: 0.18 = 18%.','num',{min:0,max:1,step:0.01}],
   ['crm_quote_supply','texts','qsys','זמן אספקה להצעה חדשה','','txt'],
   ['crm_quote_details_max','texts','qsys','אורך השדה "פרטים"','בתווים. השדה עובר להזמנה בפריוריטי.','num',{min:1,max:200,step:1,int:1}],
-  ['crm_quote_msg_sign_wa','texts','qsys','וואטסאפ לחתימה','{שם} · {קישור} · {נציג}','area'],
   ['crm_quote_msg_view_mail','texts','qsys','מייל לעיון','{שם} · {מעודכנת} · {נציג}','area'],
   ['crm_quote_msg_sign_mail','texts','qsys','מייל לחתימה','{שם} · {נציג}','area'],
   ['crm_quote_sections','texts','qsys','תנאים ונוסחים במסמך','מופיעים בכל הצעה.','json'],
